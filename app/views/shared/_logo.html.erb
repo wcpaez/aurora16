@@ -1,0 +1,40 @@
+<%# Logo component with responsive display logic %>
+<%
+  context = local_assigns[:context] || :default
+  variant = local_assigns[:variant] || :default
+  size = local_assigns[:size] || :md
+  loading = local_assigns[:loading] || 'eager'
+
+  desktop_logo = logo_file_for_context(context: context, device: :desktop)
+  mobile_logo = logo_file_for_context(context: context, device: :mobile)
+%>
+
+<div class="logo-container" data-controller="responsive-logo" data-responsive-logo-context-value="<%= context %>">
+  <%# Desktop logo %>
+  <div class="hidden md:block" data-responsive-logo-target="desktop">
+    <%= image_tag desktop_logo,
+        alt: logo_alt_text(context: context),
+        class: "opacity-0 transition-opacity duration-300 #{logo_classes(variant: variant, size: size)}",
+        loading: loading,
+        width: context == :hero ? 600 : (context == :navigation ? 200 : 500),
+        height: context == :hero ? 144 : (context == :navigation ? 48 : 120),
+        data: {
+          'responsive-logo-target': 'desktopImage',
+          'action': 'load->responsive-logo#handleImageLoad error->responsive-logo#handleImageError'
+        } %>
+  </div>
+
+  <%# Mobile logo %>
+  <div class="block md:hidden" data-responsive-logo-target="mobile">
+    <%= image_tag mobile_logo,
+        alt: logo_alt_text(context: context),
+        class: "opacity-0 transition-opacity duration-300 #{logo_classes(variant: variant, size: size)}",
+        loading: loading,
+        width: context == :hero ? 360 : (context == :navigation ? 120 : 300),
+        height: context == :hero ? 86 : (context == :navigation ? 29 : 72),
+        data: {
+          'responsive-logo-target': 'mobileImage',
+          'action': 'load->responsive-logo#handleImageLoad error->responsive-logo#handleImageError'
+        } %>
+  </div>
+</div>
