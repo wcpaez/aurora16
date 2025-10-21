@@ -25,7 +25,8 @@ module ApplicationHelper
     variant_classes = {
       default: "",
       hero: "filter drop-shadow-2xl",
-      navigation: "hover:scale-105"
+      navigation: "hover:scale-105",
+      footer: "opacity-90 hover:opacity-100 transition-opacity"
     }
 
     [ base_classes, size_classes[size], variant_classes[variant] ].compact.join(" ")
