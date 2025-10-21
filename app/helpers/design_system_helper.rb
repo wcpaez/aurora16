@@ -32,9 +32,9 @@ module DesignSystemHelper
     [ base_classes, variant_classes[variant], size_classes[size], disabled_classes, magical_classes ].compact.join(" ")
   end
 
-  # Card component classes
-  def card_classes(variant: :default, padding: :md, shadow: :md, magical: false)
-    base_classes = "bg-white rounded-xl border border-neutral-200"
+  # Card component classes with different layouts and purposes
+  def card_classes(variant: :default, padding: :md, shadow: :md, layout: :default, interactive: false, magical: false)
+    base_classes = "bg-white rounded-xl border border-neutral-200 transition-all duration-200"
 
     padding_classes = {
       none: "",
@@ -59,17 +59,26 @@ module DesignSystemHelper
       success: "border-success-200 bg-success-50",
       warning: "border-warning-200 bg-warning-50",
       error: "border-error-200 bg-error-50",
-      magical: "bg-magical-gradient border-0"
+      magical: "bg-gradient-to-br from-primary-500 to-secondary-500 border-0 text-white"
     }
 
-    magical_classes = magical ? "hover-glow-primary animate-float" : ""
+    layout_classes = {
+      default: "",
+      horizontal: "flex flex-row items-center space-x-4",
+      vertical: "flex flex-col space-y-4",
+      feature: "text-center",
+      content: "divide-y divide-neutral-200"
+    }
 
-    [ base_classes, variant_classes[variant], padding_classes[padding], shadow_classes[shadow], magical_classes ].compact.join(" ")
+    interactive_classes = interactive ? "cursor-pointer hover:shadow-lg hover:-translate-y-1" : ""
+    magical_classes = magical ? "hover:shadow-glow-primary animate-pulse" : ""
+
+    [ base_classes, variant_classes[variant], layout_classes[layout], padding_classes[padding], shadow_classes[shadow], interactive_classes, magical_classes ].compact.join(" ")
   end
 
-  # Input component classes
-  def input_classes(state: :default, size: :md)
-    base_classes = "form-input"
+  # Input component classes with comprehensive validation states
+  def input_classes(state: :default, size: :md, disabled: false)
+    base_classes = "block w-full rounded-lg border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
 
     size_classes = {
       sm: "px-2.5 py-1.5 text-sm",
@@ -78,12 +87,15 @@ module DesignSystemHelper
     }
 
     state_classes = {
-      default: "",
-      error: "form-input-error",
-      success: "form-input-success"
+      default: "border-neutral-300 bg-white text-neutral-900 placeholder-neutral-500 focus:border-primary-500 focus:ring-primary-500",
+      success: "border-success-300 bg-success-50 text-success-900 placeholder-success-400 focus:border-success-500 focus:ring-success-500",
+      warning: "border-warning-300 bg-warning-50 text-warning-900 placeholder-warning-400 focus:border-warning-500 focus:ring-warning-500",
+      error: "border-error-300 bg-error-50 text-error-900 placeholder-error-400 focus:border-error-500 focus:ring-error-500"
     }
 
-    [ base_classes, size_classes[size], state_classes[state] ].compact.join(" ")
+    disabled_classes = disabled ? "opacity-50 cursor-not-allowed bg-neutral-100" : ""
+
+    [ base_classes, size_classes[size], state_classes[state], disabled_classes ].compact.join(" ")
   end
 
   # Text component classes with design system typography

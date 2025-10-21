@@ -7,13 +7,13 @@
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 3.5_
 
 - [ ] 2. Create design system helper methods
-  - [ ] 2.1 Implement DesignSystemHelper with component class generators
+  - [x] 2.1 Implement DesignSystemHelper with component class generators
     - Create button_classes method with variant, size, and state support
     - Create input_classes method with validation states
     - Create card_classes method with different layouts
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [ ] 2.2 Create design token configuration class
+  - [x] 2.2 Create design token configuration class
     - Implement DesignTokens class with color, typography, and spacing constants
     - Add methods for accessing design tokens programmatically
     - _Requirements: 1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2_

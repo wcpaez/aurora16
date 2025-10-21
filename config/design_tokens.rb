@@ -163,10 +163,28 @@ class DesignTokens
 
   # Helper methods for accessing design tokens
   class << self
+    # Color access methods
     def color(palette, shade = 500)
       COLORS.dig(palette, shade)
     end
 
+    def primary_color(shade = 500)
+      color(:primary, shade)
+    end
+
+    def secondary_color(shade = 500)
+      color(:secondary, shade)
+    end
+
+    def neutral_color(shade = 500)
+      color(:neutral, shade)
+    end
+
+    def semantic_color(type, shade = 500)
+      color(type, shade)
+    end
+
+    # Typography access methods
     def font_size(size)
       TYPOGRAPHY[:sizes][size]
     end
@@ -175,10 +193,28 @@ class DesignTokens
       TYPOGRAPHY[:weights][weight]
     end
 
+    def font_family(type)
+      TYPOGRAPHY[:families][type]&.join(", ")
+    end
+
+    def line_height(size)
+      TYPOGRAPHY[:line_heights][size]
+    end
+
+    # Spacing access methods
     def spacing(size)
       SPACING[size]
     end
 
+    def margin(size)
+      spacing(size)
+    end
+
+    def padding(size)
+      spacing(size)
+    end
+
+    # Border and shadow access methods
     def border_radius(size)
       BORDER_RADIUS[size]
     end
@@ -193,6 +229,89 @@ class DesignTokens
 
     def animation_duration(speed)
       ANIMATIONS[speed]
+    end
+
+    # Utility methods for component generation
+    def button_colors(variant)
+      case variant
+      when :primary
+        {
+          bg: primary_color(500),
+          hover: primary_color(600),
+          text: "#ffffff",
+          ring: primary_color(500)
+        }
+      when :secondary
+        {
+          bg: secondary_color(500),
+          hover: secondary_color(600),
+          text: "#ffffff",
+          ring: secondary_color(500)
+        }
+      when :success
+        {
+          bg: semantic_color(:success, 500),
+          hover: semantic_color(:success, 600),
+          text: "#ffffff",
+          ring: semantic_color(:success, 500)
+        }
+      else
+        button_colors(:primary)
+      end
+    end
+
+    def input_colors(state)
+      case state
+      when :success
+        {
+          border: semantic_color(:success, 300),
+          bg: semantic_color(:success, 50),
+          text: semantic_color(:success, 900),
+          placeholder: semantic_color(:success, 400),
+          focus_border: semantic_color(:success, 500),
+          focus_ring: semantic_color(:success, 500)
+        }
+      when :warning
+        {
+          border: semantic_color(:warning, 300),
+          bg: semantic_color(:warning, 50),
+          text: semantic_color(:warning, 900),
+          placeholder: semantic_color(:warning, 400),
+          focus_border: semantic_color(:warning, 500),
+          focus_ring: semantic_color(:warning, 500)
+        }
+      when :error
+        {
+          border: semantic_color(:error, 300),
+          bg: semantic_color(:error, 50),
+          text: semantic_color(:error, 900),
+          placeholder: semantic_color(:error, 400),
+          focus_border: semantic_color(:error, 500),
+          focus_ring: semantic_color(:error, 500)
+        }
+      else
+        {
+          border: neutral_color(300),
+          bg: "#ffffff",
+          text: neutral_color(900),
+          placeholder: neutral_color(500),
+          focus_border: primary_color(500),
+          focus_ring: primary_color(500)
+        }
+      end
+    end
+
+    # Generate TailwindCSS class names
+    def tailwind_color_class(palette, shade, property = "bg")
+      "#{property}-#{palette}-#{shade}"
+    end
+
+    def tailwind_spacing_class(size, property = "p")
+      "#{property}-#{size}"
+    end
+
+    def tailwind_text_class(size)
+      "text-#{size}"
     end
 
     # Generate CSS custom properties for use in views
@@ -211,12 +330,68 @@ class DesignTokens
         properties << "--font-family-#{name}: #{fonts.join(', ')};"
       end
 
+      TYPOGRAPHY[:sizes].each do |size, value|
+        properties << "--font-size-#{size}: #{value};"
+      end
+
+      TYPOGRAPHY[:weights].each do |weight, value|
+        properties << "--font-weight-#{weight}: #{value};"
+      end
+
       # Spacing
       SPACING.each do |size, value|
         properties << "--spacing-#{size}: #{value};"
       end
 
+      # Border radius
+      BORDER_RADIUS.each do |size, value|
+        properties << "--border-radius-#{size}: #{value};"
+      end
+
+      # Shadows
+      SHADOWS.each do |type, value|
+        properties << "--shadow-#{type}: #{value};"
+      end
+
+      # Gradients
+      GRADIENTS.each do |type, value|
+        properties << "--gradient-#{type}: #{value};"
+      end
+
       properties.join("\n")
+    end
+
+    # Get all available options for a token type
+    def available_colors
+      COLORS.keys
+    end
+
+    def available_color_shades(palette)
+      COLORS[palette]&.keys || []
+    end
+
+    def available_font_sizes
+      TYPOGRAPHY[:sizes].keys
+    end
+
+    def available_font_weights
+      TYPOGRAPHY[:weights].keys
+    end
+
+    def available_spacing_sizes
+      SPACING.keys
+    end
+
+    def available_border_radius_sizes
+      BORDER_RADIUS.keys
+    end
+
+    def available_shadows
+      SHADOWS.keys
+    end
+
+    def available_gradients
+      GRADIENTS.keys
     end
 
     # Validate color contrast for accessibility
@@ -224,6 +399,33 @@ class DesignTokens
       # This would implement WCAG contrast ratio calculation
       # For now, return true as placeholder
       true
+    end
+
+    # Generate component-specific token sets
+    def component_tokens(component_type)
+      case component_type
+      when :button
+        {
+          variants: [ :primary, :secondary, :outline, :ghost, :success, :warning, :error, :magical ],
+          sizes: [ :xs, :sm, :md, :lg, :xl ],
+          states: [ :default, :hover, :focus, :disabled ]
+        }
+      when :input
+        {
+          states: [ :default, :success, :warning, :error ],
+          sizes: [ :sm, :md, :lg ],
+          types: [ :text, :email, :password, :textarea, :select ]
+        }
+      when :card
+        {
+          variants: [ :default, :primary, :secondary, :success, :warning, :error, :magical ],
+          layouts: [ :default, :horizontal, :vertical, :feature, :content ],
+          padding: [ :none, :sm, :md, :lg, :xl ],
+          shadows: [ :none, :sm, :md, :lg, :xl ]
+        }
+      else
+        {}
+      end
     end
   end
 end
