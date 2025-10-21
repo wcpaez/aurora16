@@ -1,31 +1,103 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
+# English translations for Aurora16 landing page (fallback)
 en:
-  hello: "Hello world"
+  # Brand and company information
+  brand:
+    name: "Aurora16"
+    tagline: "The future of web development"
+    logo_alt: "Aurora16 Logo"
+
+  # Landing page content
+  landing:
+    hero:
+      title: "AI-powered IDE from prototype to production"
+      subtitle: "Aurora16 helps you do your best work by bringing structure to AI development through spec-driven development."
+      primary_cta: "Get Started Free"
+      secondary_cta: "Watch Demo"
+
+    features:
+      title: "Powerful Features"
+      subtitle: "Everything you need to build modern web applications"
+      items:
+        ai_development:
+          title: "AI Development"
+          description: "Intelligent assistant that understands your code and context"
+          icon: "brain"
+        clear_specs:
+          title: "Clear Specifications"
+          description: "Structured methodology for complex projects"
+          icon: "document"
+        rapid_deployment:
+          title: "Rapid Deployment"
+          description: "From prototype to production in minutes"
+          icon: "rocket"
+
+    cta:
+      title: "Ready to transform your development?"
+      subtitle: "Join thousands of developers already using Aurora16"
+      primary_button: "Start Now"
+      secondary_button: "Contact Sales"
+
+  # Navigation menu
+  navigation:
+    features: "Features"
+    pricing: "Pricing"
+    docs: "Documentation"
+    get_started: "Get Started"
+
+  # SEO meta tags
+  seo:
+    default:
+      title: "Aurora16 - AI-powered IDE for Modern Web Development"
+      description: "Web development platform with artificial intelligence that accelerates your workflow from prototype to production."
+      keywords: "web development, artificial intelligence, IDE, Rails, prototype, production"
+
+  # Static pages
+  static_pages:
+    terms:
+      title: "Terms of Service"
+      last_updated: "Last updated"
+    privacy:
+      title: "Privacy Policy"
+      last_updated: "Last updated"
+
+  # Footer content
+  footer:
+    company: "Company"
+    product: "Product"
+    resources: "Resources"
+    legal: "Legal"
+    copyright: "© %{year} Aurora16. All rights reserved."
+    links:
+      about: "About"
+      careers: "Careers"
+      contact: "Contact"
+      features: "Features"
+      pricing: "Pricing"
+      documentation: "Documentation"
+      blog: "Blog"
+      support: "Support"
+      terms: "Terms"
+      privacy: "Privacy"
+
+  # Common UI elements
+  ui:
+    loading: "Loading..."
+    error: "Error"
+    success: "Success"
+    close: "Close"
+    cancel: "Cancel"
+    save: "Save"
+    edit: "Edit"
+    delete: "Delete"
+    confirm: "Confirm"
+    back: "Back"
+    next: "Next"
+    previous: "Previous"
+
+  # Error messages
+  errors:
+    messages:
+      not_found: "Not found"
+      access_denied: "Access denied"
+      server_error: "Server error"
+      validation_failed: "Validation failed"

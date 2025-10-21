@@ -1,0 +1,123 @@
+# Spanish translations for Aurora16 landing page
+es:
+  # Brand and company information
+  brand:
+    name: "Aurora16"
+    tagline: "El futuro del desarrollo web"
+    logo_alt: "Logo de Aurora16"
+
+  # Landing page content
+  landing:
+    hero:
+      title: "El IDE con IA para prototipo a producción"
+      subtitle: "Aurora16 te ayuda a hacer tu mejor trabajo trayendo estructura al desarrollo con IA mediante desarrollo dirigido por especificaciones."
+      primary_cta: "Comenzar Gratis"
+      secondary_cta: "Ver Demo"
+
+    features:
+      title: "Características Poderosas"
+      subtitle: "Todo lo que necesitas para construir aplicaciones web modernas"
+      items:
+        ai_development:
+          title: "Desarrollo con IA"
+          description: "Asistente inteligente que entiende tu código y contexto"
+          icon: "brain"
+        clear_specs:
+          title: "Especificaciones Claras"
+          description: "Metodología estructurada para proyectos complejos"
+          icon: "document"
+        rapid_deployment:
+          title: "Despliegue Rápido"
+          description: "De prototipo a producción en minutos"
+          icon: "rocket"
+
+    cta:
+      title: "¿Listo para transformar tu desarrollo?"
+      subtitle: "Únete a miles de desarrolladores que ya usan Aurora16"
+      primary_button: "Empezar Ahora"
+      secondary_button: "Contactar Ventas"
+
+  # Navigation menu
+  navigation:
+    features: "Características"
+    pricing: "Precios"
+    docs: "Documentación"
+    get_started: "Comenzar"
+
+  # SEO meta tags
+  seo:
+    default:
+      title: "Aurora16 - IDE con IA para Desarrollo Web Moderno"
+      description: "Plataforma de desarrollo web con inteligencia artificial que acelera tu flujo de trabajo desde prototipo hasta producción."
+      keywords: "desarrollo web, inteligencia artificial, IDE, Rails, prototipo, producción"
+
+  # Static pages
+  static_pages:
+    terms:
+      title: "Términos de Servicio"
+      last_updated: "Última actualización"
+    privacy:
+      title: "Política de Privacidad"
+      last_updated: "Última actualización"
+
+  # Footer content
+  footer:
+    company: "Empresa"
+    product: "Producto"
+    resources: "Recursos"
+    legal: "Legal"
+    copyright: "© %{year} Aurora16. Todos los derechos reservados."
+    links:
+      about: "Acerca de"
+      careers: "Carreras"
+      contact: "Contacto"
+      features: "Características"
+      pricing: "Precios"
+      documentation: "Documentación"
+      blog: "Blog"
+      support: "Soporte"
+      terms: "Términos"
+      privacy: "Privacidad"
+
+  # Common UI elements
+  ui:
+    loading: "Cargando..."
+    error: "Error"
+    success: "Éxito"
+    close: "Cerrar"
+    cancel: "Cancelar"
+    save: "Guardar"
+    edit: "Editar"
+    delete: "Eliminar"
+    confirm: "Confirmar"
+    back: "Volver"
+    next: "Siguiente"
+    previous: "Anterior"
+
+  # Date and time formats
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      short: "%d %b"
+      long: "%d de %B de %Y"
+
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+      short: "%d %b %H:%M"
+      long: "%d de %B de %Y a las %H:%M"
+
+  # Month names in Spanish
+  date:
+    month_names: [~, "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+    abbr_month_names: [~, "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    day_names: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]
+    abbr_day_names: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"]
+
+  # Error messages
+  errors:
+    messages:
+      not_found: "No encontrado"
+      access_denied: "Acceso denegado"
+      server_error: "Error del servidor"
+      validation_failed: "Error de validación"
