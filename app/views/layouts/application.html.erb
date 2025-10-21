@@ -19,8 +19,11 @@
     <%= yield :structured_data %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="bg-black">
+    <%# Main navigation %>
+    <%= render 'shared/navigation' %>
+
+    <main class="pt-16">
       <%= yield %>
     </main>
   </body>

@@ -1,28 +1,90 @@
-<!-- Temporary navigation placeholder for static pages -->
-<nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
+<%# Main navigation component with responsive design and logo integration %>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-neutral-800 transition-all duration-300"
+     data-controller="navigation"
+     data-navigation-transparent-value="false">
   <div class="max-w-6xl mx-auto px-6">
     <div class="flex items-center justify-between h-16">
-      <!-- Logo placeholder -->
+      <%# Logo section %>
       <div class="flex-shrink-0">
-        <%= link_to root_path, class: "block" do %>
-          <span class="text-xl font-bold text-primary-600">Aurora16</span>
+        <%= link_to root_path, class: "block focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black rounded-lg" do %>
+          <%= render 'shared/logo', context: :navigation, variant: :navigation, size: :md %>
         <% end %>
       </div>
 
-      <!-- Navigation links -->
+      <%# Desktop navigation links %>
       <div class="hidden md:flex items-center space-x-8">
         <%= link_to t('navigation.features'), '#features',
-            class: "text-neutral-700 hover:text-primary-600 transition-colors" %>
+            class: "text-neutral-300 hover:text-white transition-colors duration-200 font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black rounded-md px-2 py-1",
+            data: {
+              'navigation-target': 'navLink',
+              'action': 'click->navigation#smoothScroll'
+            } %>
         <%= link_to t('navigation.pricing'), '#pricing',
-            class: "text-neutral-700 hover:text-primary-600 transition-colors" %>
+            class: "text-neutral-300 hover:text-white transition-colors duration-200 font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black rounded-md px-2 py-1",
+            data: {
+              'navigation-target': 'navLink',
+              'action': 'click->navigation#smoothScroll'
+            } %>
         <%= link_to t('navigation.docs'), '#docs',
-            class: "text-neutral-700 hover:text-primary-600 transition-colors" %>
+            class: "text-neutral-300 hover:text-white transition-colors duration-200 font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black rounded-md px-2 py-1",
+            data: {
+              'navigation-target': 'navLink',
+              'action': 'click->navigation#smoothScroll'
+            } %>
       </div>
 
-      <!-- CTA button -->
-      <div class="flex items-center space-x-4">
-        <%= link_to t('navigation.get_started'), '#',
-            class: "px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors" %>
+      <%# Desktop CTA button %>
+      <div class="hidden md:flex items-center space-x-4">
+        <%= link_to t('navigation.get_started'), '#get-started',
+            class: button_classes(variant: :primary, size: :sm),
+            data: { 'action': 'click->navigation#smoothScroll' } %>
+      </div>
+
+      <%# Mobile menu button %>
+      <button class="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black"
+              data-action="click->navigation#toggleMobile"
+              data-navigation-target="mobileMenuButton"
+              aria-label="<%= t('navigation.toggle_menu', default: 'Toggle menu') %>">
+        <%# Hamburger icon %>
+        <svg class="w-6 h-6" data-navigation-target="hamburgerIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <%# Close icon (hidden by default) %>
+        <svg class="w-6 h-6 hidden" data-navigation-target="closeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <%# Mobile menu (hidden by default) %>
+    <div class="md:hidden hidden border-t border-neutral-800 bg-black/95 backdrop-blur-sm"
+         data-navigation-target="mobileMenu">
+      <div class="py-4 space-y-1">
+        <%= link_to t('navigation.features'), '#features',
+            class: "block px-4 py-3 text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors duration-200 font-medium rounded-lg mx-2",
+            data: {
+              'navigation-target': 'mobileNavLink',
+              'action': 'click->navigation#handleMobileNavClick'
+            } %>
+        <%= link_to t('navigation.pricing'), '#pricing',
+            class: "block px-4 py-3 text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors duration-200 font-medium rounded-lg mx-2",
+            data: {
+              'navigation-target': 'mobileNavLink',
+              'action': 'click->navigation#handleMobileNavClick'
+            } %>
+        <%= link_to t('navigation.docs'), '#docs',
+            class: "block px-4 py-3 text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors duration-200 font-medium rounded-lg mx-2",
+            data: {
+              'navigation-target': 'mobileNavLink',
+              'action': 'click->navigation#handleMobileNavClick'
+            } %>
+
+        <%# Mobile CTA button %>
+        <div class="pt-4 px-2">
+          <%= link_to t('navigation.get_started'), '#get-started',
+              class: button_classes(variant: :primary, size: :sm) + ' w-full justify-center',
+              data: { 'action': 'click->navigation#handleMobileNavClick' } %>
+        </div>
       </div>
     </div>
   </div>

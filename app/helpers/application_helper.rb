@@ -1,15 +1,26 @@
 module ApplicationHelper
   # Logo component helper methods
-  def logo_classes(variant: :default, size: :md)
+  def logo_classes(variant: :default, size: :md, device: :desktop)
     base_classes = "transition-all duration-200"
 
-    size_classes = {
-      sm: "h-8",
-      md: "h-12",
-      lg: "h-16",
-      xl: "h-20",
-      hero: "h-24 md:h-32"
-    }
+    # Different size classes for desktop vs mobile
+    if device == :mobile
+      size_classes = {
+        sm: "h-8 w-8",
+        md: "h-12 w-12",
+        lg: "h-16 w-16",
+        xl: "h-20 w-20",
+        hero: "h-20 w-20"
+      }
+    else
+      size_classes = {
+        sm: "h-8",
+        md: "h-12",
+        lg: "h-16",
+        xl: "h-20",
+        hero: "h-24 md:h-32"
+      }
+    end
 
     variant_classes = {
       default: "",
@@ -34,25 +45,18 @@ module ApplicationHelper
     end
   end
 
-  # Check if an asset exists in the asset pipeline
-  def asset_exists?(path)
-    Rails.application.assets&.find_asset(path).present? ||
-      File.exist?(Rails.root.join("app", "assets", "images", path))
-  end
-
   # Get the appropriate logo file based on context and device
   def logo_file_for_context(context: :default, device: :desktop)
-    context_files = {
-      hero: device == :mobile ? "logo-hero-mobile.png" : "logo-hero.png",
-      navigation: device == :mobile ? "logo-navigation-mobile.png" : "logo-navigation.png",
-      footer: device == :mobile ? "logo-footer-mobile.png" : "logo-footer.png",
-      default: device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
-    }
-
-    preferred_file = context_files[context]
-    fallback_file = device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
-
-    # Return preferred file if it exists, otherwise fallback
-    asset_exists?(preferred_file) ? preferred_file : fallback_file
+    # For now, use simple fallback logic - can be enhanced later with actual logo files
+    case context
+    when :hero
+      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
+    when :navigation
+      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
+    when :footer
+      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
+    else
+      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
+    end
   end
 end

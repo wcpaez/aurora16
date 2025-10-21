@@ -43,6 +43,8 @@ es:
     pricing: "Precios"
     docs: "Documentación"
     get_started: "Comenzar"
+    toggle_menu: "Alternar menú"
+    home: "Inicio"
 
   # SEO meta tags
   seo:

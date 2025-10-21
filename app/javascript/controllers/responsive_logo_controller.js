@@ -73,8 +73,8 @@ export default class extends Controller {
   // Method to handle logo loading states
   handleImageLoad(event) {
     const image = event.target
+    // Logo is already visible, just ensure it stays visible
     image.classList.add('opacity-100')
-    image.classList.remove('opacity-0')
   }
 
   // Method to handle logo loading errors

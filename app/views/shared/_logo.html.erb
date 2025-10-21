@@ -14,7 +14,7 @@
   <div class="hidden md:block" data-responsive-logo-target="desktop">
     <%= image_tag desktop_logo,
         alt: logo_alt_text(context: context),
-        class: "opacity-0 transition-opacity duration-300 #{logo_classes(variant: variant, size: size)}",
+        class: "opacity-100 transition-opacity duration-300 #{logo_classes(variant: variant, size: size, device: :desktop)}",
         loading: loading,
         width: context == :hero ? 600 : (context == :navigation ? 200 : 500),
         height: context == :hero ? 144 : (context == :navigation ? 48 : 120),
@@ -28,10 +28,10 @@
   <div class="block md:hidden" data-responsive-logo-target="mobile">
     <%= image_tag mobile_logo,
         alt: logo_alt_text(context: context),
-        class: "opacity-0 transition-opacity duration-300 #{logo_classes(variant: variant, size: size)}",
+        class: "opacity-100 transition-opacity duration-300 #{logo_classes(variant: variant, size: size, device: :mobile)}",
         loading: loading,
-        width: context == :hero ? 360 : (context == :navigation ? 120 : 300),
-        height: context == :hero ? 86 : (context == :navigation ? 29 : 72),
+        width: context == :hero ? 360 : (context == :navigation ? 48 : 300),
+        height: context == :hero ? 86 : (context == :navigation ? 48 : 72),
         data: {
           'responsive-logo-target': 'mobileImage',
           'action': 'load->responsive-logo#handleImageLoad error->responsive-logo#handleImageError'
