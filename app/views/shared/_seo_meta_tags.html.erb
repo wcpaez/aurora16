@@ -1,0 +1,57 @@
+<%# SEO Meta Tags Partial %>
+<%# Basic meta tags %>
+<title><%= data[:title] %></title>
+<meta name="description" content="<%= data[:description] %>">
+<meta name="keywords" content="<%= data[:keywords] %>">
+<meta name="author" content="<%= data[:author] %>">
+<meta name="robots" content="index, follow">
+
+<%# Canonical URL %>
+<%= canonical_url_tag(data[:url]) %>
+
+<%# Open Graph tags %>
+<meta property="og:title" content="<%= data[:title] %>">
+<meta property="og:description" content="<%= data[:description] %>">
+<meta property="og:image" content="<%= data[:image] %>">
+<meta property="og:url" content="<%= data[:url] %>">
+<meta property="og:type" content="<%= data[:type] %>">
+<meta property="og:locale" content="<%= data[:locale] %>">
+<meta property="og:site_name" content="<%= data[:site_name] %>">
+
+<%# Twitter Card tags %>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= data[:title] %>">
+<meta name="twitter:description" content="<%= data[:description] %>">
+<meta name="twitter:image" content="<%= data[:image] %>">
+<% if data[:twitter_handle] %>
+<meta name="twitter:site" content="<%= data[:twitter_handle] %>">
+<% end %>
+
+<%# Theme color and mobile app meta tags %>
+<%= theme_color_tag %>
+<meta name="msapplication-TileColor" content="<%= data[:theme_color] || (defined?(DesignTokens) ? DesignTokens.color(:primary, 500) : '#3B82F6') %>">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="<%= data[:site_name] %>">
+
+<%# Viewport and mobile optimization %>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="format-detection" content="telephone=no">
+
+<%# Additional SEO meta tags %>
+<meta name="language" content="<%= data[:locale] %>">
+<meta name="revisit-after" content="7 days">
+<meta name="distribution" content="global">
+<meta name="rating" content="general">
+
+<%# Favicon and app icons %>
+<link rel="icon" type="image/png" href="<%= asset_path('icon.png') %>">
+<link rel="apple-touch-icon" href="<%= asset_path('icon.png') %>">
+
+<%# Preconnect to external domains for performance %>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<%# DNS prefetch for better performance %>
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//fonts.gstatic.com">

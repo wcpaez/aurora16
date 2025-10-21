@@ -1,0 +1,29 @@
+<!-- Temporary navigation placeholder for static pages -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo placeholder -->
+      <div class="flex-shrink-0">
+        <%= link_to root_path, class: "block" do %>
+          <span class="text-xl font-bold text-primary-600">Aurora16</span>
+        <% end %>
+      </div>
+
+      <!-- Navigation links -->
+      <div class="hidden md:flex items-center space-x-8">
+        <%= link_to t('navigation.features'), '#features',
+            class: "text-neutral-700 hover:text-primary-600 transition-colors" %>
+        <%= link_to t('navigation.pricing'), '#pricing',
+            class: "text-neutral-700 hover:text-primary-600 transition-colors" %>
+        <%= link_to t('navigation.docs'), '#docs',
+            class: "text-neutral-700 hover:text-primary-600 transition-colors" %>
+      </div>
+
+      <!-- CTA button -->
+      <div class="flex items-center space-x-4">
+        <%= link_to t('navigation.get_started'), '#',
+            class: "px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors" %>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,51 @@
+<!-- Temporary footer placeholder for static pages -->
+<footer class="bg-neutral-900 text-white py-12">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8">
+      <!-- Company info -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4"><%= t('footer.company') %></h3>
+        <ul class="space-y-2">
+          <li><%= link_to t('footer.links.about'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+          <li><%= link_to t('footer.links.careers'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+          <li><%= link_to t('footer.links.contact'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+        </ul>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4"><%= t('footer.product') %></h3>
+        <ul class="space-y-2">
+          <li><%= link_to t('footer.links.features'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+          <li><%= link_to t('footer.links.pricing'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+          <li><%= link_to t('footer.links.documentation'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4"><%= t('footer.resources') %></h3>
+        <ul class="space-y-2">
+          <li><%= link_to t('footer.links.blog'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+          <li><%= link_to t('footer.links.support'), '#', class: "text-neutral-300 hover:text-white transition-colors" %></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4"><%= t('footer.legal') %></h3>
+        <ul class="space-y-2">
+          <li><%= link_to t('footer.links.terms'), terms_path, class: "text-neutral-300 hover:text-white transition-colors" %></li>
+          <li><%= link_to t('footer.links.privacy'), privacy_path, class: "text-neutral-300 hover:text-white transition-colors" %></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-neutral-800 mt-8 pt-8 text-center">
+      <p class="text-neutral-400">
+        <%= t('footer.copyright', year: Date.current.year) %>
+      </p>
+    </div>
+  </div>
+</footer>

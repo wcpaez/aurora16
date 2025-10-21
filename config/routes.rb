@@ -9,6 +9,10 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # HighVoltage static pages
+  get "/terms", to: "high_voltage/pages#show", id: "terms", as: :terms
+  get "/privacy", to: "high_voltage/pages#show", id: "privacy", as: :privacy
+
+  # Landing page routes
+  get "home", to: "pages#home"
 end

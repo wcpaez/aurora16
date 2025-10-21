@@ -1,0 +1,90 @@
+<% content_for :title, t('static_pages.terms.title') %>
+
+<div class="min-h-screen bg-neutral-50">
+  <!-- Navigation -->
+  <%= render 'shared/navigation' %>
+
+  <!-- Main content -->
+  <main class="pt-20 pb-16">
+    <div class="max-w-4xl mx-auto px-6">
+      <!-- Page header -->
+      <div class="text-center mb-12">
+        <h1 class="<%= text_classes(variant: :heading, size: '4xl', weight: :bold) %> mb-4">
+          <%= t('static_pages.terms.title') %>
+        </h1>
+        <p class="<%= text_classes(color: :muted) %>">
+          <%= t('static_pages.terms.last_updated') %>: <%= Date.current.strftime("%d de %B de %Y") %>
+        </p>
+      </div>
+
+      <!-- Terms content -->
+      <div class="<%= card_classes(padding: :xl, shadow: :sm) %> prose prose-lg max-w-none">
+        <h2>1. Aceptación de los Términos</h2>
+        <p>
+          Al acceder y utilizar Aurora16, usted acepta estar sujeto a estos Términos de Servicio
+          y todas las leyes y regulaciones aplicables, y acepta que es responsable del cumplimiento
+          de las leyes locales aplicables.
+        </p>
+
+        <h2>2. Descripción del Servicio</h2>
+        <p>
+          Aurora16 es una plataforma de desarrollo web con inteligencia artificial que proporciona
+          herramientas y servicios para acelerar el desarrollo de aplicaciones web desde prototipo
+          hasta producción.
+        </p>
+
+        <h2>3. Registro de Cuenta</h2>
+        <p>
+          Para utilizar ciertos aspectos del servicio, debe registrar una cuenta. Usted es responsable
+          de mantener la confidencialidad de su cuenta y contraseña, y acepta la responsabilidad de
+          todas las actividades que ocurran bajo su cuenta.
+        </p>
+
+        <h2>4. Uso Aceptable</h2>
+        <p>
+          Usted acepta utilizar Aurora16 únicamente para fines legales y de acuerdo con estos términos.
+          No debe utilizar el servicio de manera que pueda dañar, deshabilitar, sobrecargar o
+          comprometer nuestros servidores o redes.
+        </p>
+
+        <h2>5. Propiedad Intelectual</h2>
+        <p>
+          El contenido, características y funcionalidad de Aurora16 son propiedad de Aurora16 y están
+          protegidos por derechos de autor, marcas comerciales y otras leyes de propiedad intelectual.
+        </p>
+
+        <h2>6. Privacidad</h2>
+        <p>
+          Su privacidad es importante para nosotros. Consulte nuestra
+          <%= link_to "Política de Privacidad", page_path("privacy"),
+              class: "text-primary-600 hover:text-primary-700 underline" %>
+          para obtener información sobre cómo recopilamos, utilizamos y protegemos su información.
+        </p>
+
+        <h2>7. Limitación de Responsabilidad</h2>
+        <p>
+          En ningún caso Aurora16 será responsable de daños indirectos, incidentales, especiales,
+          consecuentes o punitivos, incluida la pérdida de beneficios, datos, uso, buena voluntad
+          u otras pérdidas intangibles.
+        </p>
+
+        <h2>8. Modificaciones</h2>
+        <p>
+          Nos reservamos el derecho de modificar estos términos en cualquier momento. Las modificaciones
+          entrarán en vigor inmediatamente después de su publicación en esta página.
+        </p>
+
+        <h2>9. Contacto</h2>
+        <p>
+          Si tiene preguntas sobre estos Términos de Servicio, puede contactarnos en:
+          <a href="mailto:legal@aurora16.com" class="text-primary-600 hover:text-primary-700 underline">
+            legal@aurora16.com
+          </a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <%= render 'shared/footer' %>
+</div>

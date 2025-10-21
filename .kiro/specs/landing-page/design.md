@@ -144,7 +144,7 @@ Landing Page System
 <div class="logo-container" data-controller="responsive-logo">
   <!-- Desktop logo -->
   <div class="hidden md:block" data-responsive-logo-target="desktop">
-    <%= image_tag 'logo-desktop.svg',
+    <%= image_tag 'logo-desktop.png',
         alt: t('brand.logo_alt'),
         class: logo_classes(variant: variant, size: size),
         loading: 'eager' %>
@@ -152,7 +152,7 @@ Landing Page System
 
   <!-- Mobile logo -->
   <div class="block md:hidden" data-responsive-logo-target="mobile">
-    <%= image_tag 'logo-mobile.svg',
+    <%= image_tag 'logo-mobile.png',
         alt: t('brand.logo_alt'),
         class: logo_classes(variant: variant, size: size),
         loading: 'eager' %>
@@ -520,8 +520,8 @@ app/
 │       └── responsive_logo_controller.js
 └── assets/
     └── images/
-        ├── logo-desktop.svg
-        ├── logo-mobile.svg
+        ├── logo-desktop.png
+        ├── logo-mobile.png
         └── og-image.jpg
 
 config/

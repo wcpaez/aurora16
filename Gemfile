@@ -59,3 +59,6 @@ group :development do
 end
 
 gem "tailwindcss-rails", "~> 4.3"
+
+# Static page management [https://github.com/thoughtbot/high_voltage]
+gem "high_voltage"

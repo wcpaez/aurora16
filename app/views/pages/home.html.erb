@@ -1,0 +1,55 @@
+<%# Set SEO meta tags for the landing page %>
+<% seo_meta_tags(
+  title: t('seo.default.title'),
+  description: t('seo.default.description'),
+  keywords: t('seo.default.keywords'),
+  image: asset_url('og-image.jpg'),
+  type: 'website'
+) %>
+
+<%# Add structured data for organization %>
+<% structured_data(:organization, {
+  name: t('brand.name'),
+  url: root_url,
+  logo: asset_url('logo-desktop.png'),
+  description: t('seo.default.description'),
+  address: {
+    "@type": "PostalAddress",
+    "addressCountry": "PE",
+    "addressLocality": "Lima"
+  },
+  contact_point: {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "contact@aurora16.com"
+  },
+  social_links: [
+    "https://twitter.com/aurora16",
+    "https://linkedin.com/company/aurora16"
+  ]
+}) %>
+
+<%# Add structured data for website %>
+<% structured_data(:website, {
+  name: t('brand.name'),
+  url: root_url,
+  description: t('seo.default.description')
+}) %>
+
+<%# Landing page home view %>
+<div class="min-h-screen">
+  <h1 class="text-4xl font-bold text-center mb-8">
+    <%= t('landing.hero.title') %>
+  </h1>
+
+  <p class="text-xl text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+    <%= t('landing.hero.subtitle') %>
+  </p>
+
+  <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <%= link_to t('landing.hero.primary_cta'), '#',
+        class: "bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors text-center" %>
+    <%= link_to t('landing.hero.secondary_cta'), '#',
+        class: "border border-blue-600 text-blue-600 px-8 py-3 rounded-lg hover:bg-blue-50 transition-colors text-center" %>
+  </div>
+</div>
