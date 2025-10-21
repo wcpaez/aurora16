@@ -1,0 +1,62 @@
+{
+  "name": "Aurora16",
+  "dockerComposeFile": "compose.yaml",
+  "service": "rails-app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/rails/devcontainer/features/postgres-client": {},
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.6.5": {
+      "moby": false,
+      "version": "latest",
+      "installDockerBuildx": true,
+      "dockerDashComposeVersion": "v2"
+    }
+  },
+  "forwardPorts": [
+    3000,
+    5432
+  ],
+  "remoteEnv": {
+    "RAILS_ENV": "development",
+    "NODE_ENV": "development",
+    "KAMAL_REGISTRY_PASSWORD": "${localEnv:KAMAL_REGISTRY_PASSWORD}",
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "rubyLsp.rubyVersionManager": {
+          "identifier": "mise",
+          "miseExecutablePath": "/home/vscode/.local/bin/mise"
+        },
+        "rubyLsp.rubyExecutable": "/home/vscode/.local/share/mise/shims/ruby",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "bash",
+            "icon": "terminal-bash"
+          },
+          "zsh": {
+            "path": "zsh"
+          }
+        }
+      },
+      "extensions": [
+        "Shopify.ruby-lsp",
+        "ms-azuretools.vscode-docker",
+        "anthropic.claude-code",
+        "thadeu.vscode-run-rspec-file"
+      ],
+    }
+  },
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    "DOCKER_CONFIG": "/home/vscode/.docker-nonpersistent"
+  },
+  "postCreateCommand": "bundle install && rails db:create && mkdir -p $DOCKER_CONFIG && printf '{ \"auths\": {} }\\n' > $DOCKER_CONFIG/config.json"
+}
