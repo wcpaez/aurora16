@@ -1,0 +1,23 @@
+<%# Página de demostración para botones blancos y negros %>
+<% content_for :title, "Botones Blancos y Negros - Aurora16 Design System" %>
+
+<div class="container mx-auto px-4 py-8">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-heading font-bold text-neutral-900 mb-4">
+      Botones Blancos y Negros
+    </h1>
+    <p class="text-lg text-neutral-600">
+      Botones elegantes y minimalistas para cualquier diseño
+    </p>
+  </div>
+
+  <%= render "shared/white_black_buttons" %>
+
+  <!-- Navegación -->
+  <div class="mt-12 pt-8 border-t border-neutral-200">
+    <div class="flex justify-between items-center">
+      <%= link_to "← Volver a Pruebas de Botones", button_test_path, class: button_classes(variant: :white) %>
+      <%= link_to "Ver Todos los Componentes →", home_path, class: button_classes(variant: :black) %>
+    </div>
+  </div>
+</div>

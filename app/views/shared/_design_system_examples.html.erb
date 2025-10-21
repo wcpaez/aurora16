@@ -100,30 +100,40 @@
 
   <!-- Buttons -->
   <section class="space-y-6">
-    <h2 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %>">Buttons</h2>
+    <div class="flex items-center justify-between">
+      <h2 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %>">Buttons</h2>
+      <button onclick="toggleButtonExamples()" class="<%= button_classes(variant: :outline, size: :sm) %>">
+        View All Button Examples
+      </button>
+    </div>
 
     <div class="space-y-4">
       <div class="flex flex-wrap gap-4">
-        <button class="<%= button_classes(variant: :primary) %>">Primary Button</button>
-        <button class="<%= button_classes(variant: :secondary) %>">Secondary Button</button>
-        <button class="<%= button_classes(variant: :outline) %>">Outline Button</button>
-        <button class="<%= button_classes(variant: :ghost) %>">Ghost Button</button>
-        <button class="<%= button_classes(variant: :magical, magical: true) %>">Magical Button</button>
+        <%= render "shared/button", text: "Primary Button", variant: :primary %>
+        <%= render "shared/button", text: "Secondary Button", variant: :secondary %>
+        <%= render "shared/button", text: "Outline Button", variant: :outline %>
+        <%= render "shared/button", text: "Ghost Button", variant: :ghost %>
+        <%= render "shared/button", text: "Magical Button", variant: :magical, magical: true %>
       </div>
 
       <div class="flex flex-wrap gap-4">
-        <button class="<%= button_classes(variant: :success) %>">Success</button>
-        <button class="<%= button_classes(variant: :warning) %>">Warning</button>
-        <button class="<%= button_classes(variant: :error) %>">Error</button>
+        <%= render "shared/button", text: "Success", variant: :success %>
+        <%= render "shared/button", text: "Warning", variant: :warning %>
+        <%= render "shared/button", text: "Error", variant: :error %>
       </div>
 
       <div class="flex flex-wrap gap-4 items-center">
-        <button class="<%= button_classes(size: :xs) %>">Extra Small</button>
-        <button class="<%= button_classes(size: :sm) %>">Small</button>
-        <button class="<%= button_classes(size: :md) %>">Medium</button>
-        <button class="<%= button_classes(size: :lg) %>">Large</button>
-        <button class="<%= button_classes(size: :xl) %>">Extra Large</button>
+        <%= render "shared/button", text: "Extra Small", variant: :primary, size: :xs %>
+        <%= render "shared/button", text: "Small", variant: :primary, size: :sm %>
+        <%= render "shared/button", text: "Medium", variant: :primary, size: :md %>
+        <%= render "shared/button", text: "Large", variant: :primary, size: :lg %>
+        <%= render "shared/button", text: "Extra Large", variant: :primary, size: :xl %>
       </div>
+    </div>
+
+    <!-- Comprehensive Button Examples (Hidden by default) -->
+    <div id="button-examples" class="hidden">
+      <%= render "shared/button_examples" %>
     </div>
   </section>
 
@@ -270,3 +280,18 @@
     </div>
   </section>
 </div>
+
+<script>
+  function toggleButtonExamples() {
+    const examples = document.getElementById('button-examples');
+    const button = event.target;
+
+    if (examples.classList.contains('hidden')) {
+      examples.classList.remove('hidden');
+      button.textContent = 'Hide Button Examples';
+    } else {
+      examples.classList.add('hidden');
+      button.textContent = 'View All Button Examples';
+    }
+  }
+</script>

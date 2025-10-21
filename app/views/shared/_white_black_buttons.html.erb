@@ -1,0 +1,350 @@
+<%# Aurora16 Design System - Botones Blancos y Negros
+  Demostración de botones blancos con letras negras y botones negros con letras blancas
+%>
+
+<div class="space-y-12 p-8">
+  <!-- Botones Blancos -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Botones Blancos con Letras Negras</h2>
+
+    <!-- Botón Blanco Sólido -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Blanco Sólido</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <%= render "shared/button", text: "Pequeño", variant: :white, size: :sm %>
+        <%= render "shared/button", text: "Mediano", variant: :white, size: :md %>
+        <%= render "shared/button", text: "Grande", variant: :white, size: :lg %>
+        <%= render "shared/button", text: "Deshabilitado", variant: :white, disabled: true %>
+      </div>
+
+      <!-- Ejemplo de código -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;%= render "shared/button", text: "Botón Blanco", variant: :white %&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Botón Blanco con Borde (para fondos oscuros) -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Blanco con Borde (para fondos oscuros)</h3>
+      <div class="bg-neutral-900 p-6 rounded-lg">
+        <div class="flex flex-wrap gap-4 items-center mb-4">
+          <%= render "shared/button", text: "Pequeño", variant: :white_outline, size: :sm %>
+          <%= render "shared/button", text: "Mediano", variant: :white_outline, size: :md %>
+          <%= render "shared/button", text: "Grande", variant: :white_outline, size: :lg %>
+          <%= render "shared/button", text: "Deshabilitado", variant: :white_outline, disabled: true %>
+        </div>
+      </div>
+
+      <!-- Ejemplo de código -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;%= render "shared/button", text: "Botón Blanco Borde", variant: :white_outline %&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botones Negros -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Botones Negros con Letras Blancas</h2>
+
+    <!-- Botón Negro Sólido -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Negro Sólido</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <%= render "shared/button", text: "Pequeño", variant: :black, size: :sm %>
+        <%= render "shared/button", text: "Mediano", variant: :black, size: :md %>
+        <%= render "shared/button", text: "Grande", variant: :black, size: :lg %>
+        <%= render "shared/button", text: "Deshabilitado", variant: :black, disabled: true %>
+      </div>
+
+      <!-- Ejemplo de código -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;%= render "shared/button", text: "Botón Negro", variant: :black %&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Botón Negro con Borde -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Negro con Borde</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <%= render "shared/button", text: "Pequeño", variant: :black_outline, size: :sm %>
+        <%= render "shared/button", text: "Mediano", variant: :black_outline, size: :md %>
+        <%= render "shared/button", text: "Grande", variant: :black_outline, size: :lg %>
+        <%= render "shared/button", text: "Deshabilitado", variant: :black_outline, disabled: true %>
+      </div>
+
+      <!-- Ejemplo de código -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;%= render "shared/button", text: "Botón Negro Borde", variant: :black_outline %&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparación de Estados -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Comparación de Estados</h2>
+
+    <div class="space-y-8">
+      <!-- Estados del Botón Blanco -->
+      <div>
+        <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Estados del Botón Blanco</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Normal:</span>
+            <%= render "shared/button", text: "Blanco", variant: :white %>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Hover:</span>
+            <button class="<%= button_classes(variant: :white) %> hover:bg-neutral-50">
+              Estado Hover
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Focus:</span>
+            <button class="<%= button_classes(variant: :white) %> focus:ring-2 focus:ring-neutral-500">
+              Estado Focus
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Disabled:</span>
+            <%= render "shared/button", text: "Deshabilitado", variant: :white, disabled: true %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estados del Botón Negro -->
+      <div>
+        <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Estados del Botón Negro</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Normal:</span>
+            <%= render "shared/button", text: "Negro", variant: :black %>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Hover:</span>
+            <button class="<%= button_classes(variant: :black) %> hover:bg-neutral-800">
+              Estado Hover
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Focus:</span>
+            <button class="<%= button_classes(variant: :black) %> focus:ring-2 focus:ring-neutral-500">
+              Estado Focus
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <span class="w-20 text-sm text-neutral-600">Disabled:</span>
+            <%= render "shared/button", text: "Deshabilitado", variant: :black, disabled: true %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ejemplos de Uso en Contexto -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Ejemplos de Uso en Contexto</h2>
+
+    <!-- Fondo Claro -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">En Fondo Claro</h3>
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h4 class="text-lg font-medium text-neutral-800 mb-4">Acciones de Formulario</h4>
+        <div class="flex gap-3 justify-end">
+          <%= render "shared/button", text: "Cancelar", variant: :white %>
+          <%= render "shared/button", text: "Guardar", variant: :black %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fondo Oscuro -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">En Fondo Oscuro</h3>
+      <div class="bg-neutral-900 p-8 rounded-lg">
+        <h4 class="text-lg font-medium text-white mb-4">Llamada a la Acción</h4>
+        <div class="flex gap-3 justify-center">
+          <%= render "shared/button", text: "Más Información", variant: :white_outline %>
+          <%= render "shared/button", text: "Comenzar", variant: :white %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fondo con Imagen -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Sobre Imagen de Fondo</h3>
+      <div class="bg-gradient-to-r from-primary-600 to-secondary-600 p-8 rounded-lg text-center">
+        <h4 class="text-2xl font-heading font-bold text-white mb-4">¡Únete a Nosotros!</h4>
+        <p class="text-white opacity-90 mb-6">Descubre todas las funcionalidades de nuestra plataforma</p>
+        <div class="flex gap-3 justify-center">
+          <%= render "shared/button", text: "Explorar", variant: :white_outline %>
+          <%= render "shared/button", text: "Registrarse", variant: :white %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal/Dialog -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">En Modal/Diálogo</h3>
+      <div class="<%= card_classes(padding: :lg, shadow: :xl) %> max-w-md mx-auto">
+        <h4 class="text-lg font-medium text-neutral-800 mb-2">Confirmar Acción</h4>
+        <p class="text-neutral-600 mb-6">¿Estás seguro de que quieres continuar con esta acción?</p>
+        <div class="flex gap-3 justify-end">
+          <%= render "shared/button", text: "Cancelar", variant: :white %>
+          <%= render "shared/button", text: "Confirmar", variant: :black %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Combinaciones con Otros Botones -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Combinaciones con Otros Botones</h2>
+
+    <div class="space-y-6">
+      <!-- Jerarquía de Acciones -->
+      <div>
+        <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Jerarquía de Acciones</h3>
+        <div class="flex gap-3 flex-wrap">
+          <%= render "shared/button", text: "Acción Principal", variant: :primary %>
+          <%= render "shared/button", text: "Acción Secundaria", variant: :black %>
+          <%= render "shared/button", text: "Acción Terciaria", variant: :white %>
+          <%= render "shared/button", text: "Cancelar", variant: :ghost %>
+        </div>
+      </div>
+
+      <!-- Navegación -->
+      <div>
+        <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Navegación</h3>
+        <div class="flex gap-3 justify-between">
+          <%= render "shared/button", text: "← Anterior", variant: :white %>
+          <div class="flex gap-2">
+            <%= render "shared/button", text: "Guardar Borrador", variant: :white %>
+            <%= render "shared/button", text: "Continuar →", variant: :black %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones Destructivas -->
+      <div>
+        <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Acciones Destructivas</h3>
+        <div class="flex gap-3">
+          <%= render "shared/button", text: "Cancelar", variant: :white %>
+          <%= render "shared/button", text: "Eliminar", variant: :error %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guías de Uso -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Guías de Uso</h2>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Cuándo Usar -->
+      <div class="<%= card_classes(variant: :success, padding: :lg) %>">
+        <h3 class="text-lg font-heading font-semibold text-success-800 mb-4">✓ Cuándo Usar</h3>
+        <div class="space-y-3 text-success-700">
+          <div>
+            <strong>Botón Blanco:</strong>
+            <ul class="mt-1 ml-4 space-y-1">
+              <li>• Acciones secundarias en fondos claros</li>
+              <li>• Botones de cancelación</li>
+              <li>• Acciones menos importantes</li>
+              <li>• Sobre fondos oscuros o coloridos</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Botón Negro:</strong>
+            <ul class="mt-1 ml-4 space-y-1">
+              <li>• Acciones importantes pero no primarias</li>
+              <li>• Estilo minimalista y elegante</li>
+              <li>• Contraste fuerte en fondos claros</li>
+              <li>• Botones de confirmación</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuándo NO Usar -->
+      <div class="<%= card_classes(variant: :warning, padding: :lg) %>">
+        <h3 class="text-lg font-heading font-semibold text-warning-800 mb-4">⚠️ Cuándo NO Usar</h3>
+        <div class="space-y-3 text-warning-700">
+          <div>
+            <strong>Botón Blanco:</strong>
+            <ul class="mt-1 ml-4 space-y-1">
+              <li>• Como acción principal única</li>
+              <li>• En fondos muy claros sin borde</li>
+              <li>• Para acciones críticas</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Botón Negro:</strong>
+            <ul class="mt-1 ml-4 space-y-1">
+              <li>• En fondos muy oscuros sin borde</li>
+              <li>• Para acciones positivas (usar success)</li>
+              <li>• Cuando se necesita más color</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accesibilidad -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Consideraciones de Accesibilidad</h2>
+
+    <div class="<%= card_classes(padding: :lg) %>">
+      <div class="space-y-4">
+        <div>
+          <h4 class="font-medium text-neutral-800 mb-2">Contraste de Color</h4>
+          <p class="text-neutral-600 mb-3">Todos los botones cumplen con WCAG 2.1 AA para contraste de color:</p>
+          <div class="flex gap-4 flex-wrap">
+            <div class="flex items-center gap-2">
+              <%= render "shared/button", text: "Blanco", variant: :white %>
+              <span class="text-sm text-neutral-600">Ratio: 21:1</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <%= render "shared/button", text: "Negro", variant: :black %>
+              <span class="text-sm text-neutral-600">Ratio: 21:1</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-medium text-neutral-800 mb-2">Indicadores de Foco</h4>
+          <p class="text-neutral-600 mb-3">Indicadores de foco claros para navegación por teclado:</p>
+          <div class="flex gap-4">
+            <button class="<%= button_classes(variant: :white) %> focus:ring-4 focus:ring-neutral-300">
+              Foco Blanco
+            </button>
+            <button class="<%= button_classes(variant: :black) %> focus:ring-4 focus:ring-neutral-400">
+              Foco Negro
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-medium text-neutral-800 mb-2">Etiquetas ARIA</h4>
+          <div class="flex gap-4">
+            <%= render "shared/button", text: "Guardar", variant: :white, "aria-label": "Guardar documento actual" %>
+            <%= render "shared/button", text: "Eliminar", variant: :black, "aria-label": "Eliminar elemento seleccionado" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

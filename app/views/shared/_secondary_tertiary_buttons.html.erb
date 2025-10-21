@@ -1,0 +1,187 @@
+<%# Aurora16 Design System - Secondary and Tertiary Button Variants
+  This partial demonstrates secondary and tertiary button implementations
+%>
+
+<div class="space-y-8 p-6">
+  <!-- Secondary Button with Cyan Styling -->
+  <section>
+    <h3 class="text-xl font-heading font-semibold text-neutral-900 mb-4">Secondary Button (Cyan Styling)</h3>
+
+    <!-- All sizes -->
+    <div class="flex flex-wrap gap-4 items-center mb-6">
+      <%= render "shared/button", text: "Small Secondary", variant: :secondary, size: :sm %>
+      <%= render "shared/button", text: "Medium Secondary", variant: :secondary, size: :md %>
+      <%= render "shared/button", text: "Large Secondary", variant: :secondary, size: :lg %>
+    </div>
+
+    <!-- States -->
+    <div class="space-y-3">
+      <div class="flex items-center gap-4">
+        <span class="w-16 text-sm text-neutral-600">Normal:</span>
+        <%= render "shared/button", text: "Secondary", variant: :secondary %>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="w-16 text-sm text-neutral-600">Hover:</span>
+        <button class="<%= button_classes(variant: :secondary) %> hover:bg-secondary-600">
+          Hover State
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="w-16 text-sm text-neutral-600">Disabled:</span>
+        <%= render "shared/button", text: "Disabled", variant: :secondary, disabled: true %>
+      </div>
+    </div>
+
+    <!-- Code Example -->
+    <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
+      <code class="text-sm text-neutral-700">
+        &lt;%= render "shared/button", text: "Secondary Button", variant: :secondary %&gt;
+      </code>
+    </div>
+  </section>
+
+  <!-- Ghost/Text Button Variant -->
+  <section>
+    <h3 class="text-xl font-heading font-semibold text-neutral-900 mb-4">Ghost/Text Button Variant</h3>
+
+    <!-- All sizes -->
+    <div class="flex flex-wrap gap-4 items-center mb-6">
+      <%= render "shared/button", text: "Small Ghost", variant: :ghost, size: :sm %>
+      <%= render "shared/button", text: "Medium Ghost", variant: :ghost, size: :md %>
+      <%= render "shared/button", text: "Large Ghost", variant: :ghost, size: :lg %>
+    </div>
+
+    <!-- States -->
+    <div class="space-y-3">
+      <div class="flex items-center gap-4">
+        <span class="w-16 text-sm text-neutral-600">Normal:</span>
+        <%= render "shared/button", text: "Ghost", variant: :ghost %>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="w-16 text-sm text-neutral-600">Hover:</span>
+        <button class="<%= button_classes(variant: :ghost) %> hover:bg-primary-50">
+          Hover State
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="w-16 text-sm text-neutral-600">Disabled:</span>
+        <%= render "shared/button", text: "Disabled", variant: :ghost, disabled: true %>
+      </div>
+    </div>
+
+    <!-- Code Example -->
+    <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
+      <code class="text-sm text-neutral-700">
+        &lt;%= render "shared/button", text: "Ghost Button", variant: :ghost %&gt;
+      </code>
+    </div>
+  </section>
+
+  <!-- Size Variations Comparison -->
+  <section>
+    <h3 class="text-xl font-heading font-semibold text-neutral-900 mb-4">Size Variations (sm, md, lg)</h3>
+
+    <div class="space-y-4">
+      <!-- Secondary sizes -->
+      <div>
+        <h4 class="text-lg font-medium text-neutral-800 mb-2">Secondary Button Sizes</h4>
+        <div class="flex flex-wrap gap-4 items-center">
+          <%= render "shared/button", text: "Small", variant: :secondary, size: :sm %>
+          <%= render "shared/button", text: "Medium", variant: :secondary, size: :md %>
+          <%= render "shared/button", text: "Large", variant: :secondary, size: :lg %>
+        </div>
+      </div>
+
+      <!-- Ghost sizes -->
+      <div>
+        <h4 class="text-lg font-medium text-neutral-800 mb-2">Ghost Button Sizes</h4>
+        <div class="flex flex-wrap gap-4 items-center">
+          <%= render "shared/button", text: "Small", variant: :ghost, size: :sm %>
+          <%= render "shared/button", text: "Medium", variant: :ghost, size: :md %>
+          <%= render "shared/button", text: "Large", variant: :ghost, size: :lg %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code Examples -->
+    <div class="mt-4 space-y-2">
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;%= render "shared/button", text: "Large Button", variant: :secondary, size: :lg %&gt;
+        </code>
+      </div>
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;%= render "shared/button", text: "Small Ghost", variant: :ghost, size: :sm %&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Usage Examples in Context -->
+  <section>
+    <h3 class="text-xl font-heading font-semibold text-neutral-900 mb-4">Usage Examples in Context</h3>
+
+    <!-- Form context -->
+    <div class="<%= card_classes(padding: :lg) %> mb-6">
+      <h4 class="text-lg font-medium text-neutral-800 mb-4">Form Actions</h4>
+      <div class="flex gap-3">
+        <%= render "shared/button", text: "Save Changes", variant: :primary %>
+        <%= render "shared/button", text: "Save Draft", variant: :secondary %>
+        <%= render "shared/button", text: "Cancel", variant: :ghost %>
+      </div>
+    </div>
+
+    <!-- Navigation context -->
+    <div class="<%= card_classes(padding: :lg) %> mb-6">
+      <h4 class="text-lg font-medium text-neutral-800 mb-4">Navigation Actions</h4>
+      <div class="flex gap-3">
+        <%= render "shared/button", text: "Get Started", variant: :primary %>
+        <%= render "shared/button", text: "Learn More", variant: :secondary %>
+        <%= render "shared/button", text: "Skip", variant: :ghost %>
+      </div>
+    </div>
+
+    <!-- Modal context -->
+    <div class="<%= card_classes(padding: :lg) %>">
+      <h4 class="text-lg font-medium text-neutral-800 mb-4">Modal Actions</h4>
+      <div class="flex justify-end gap-3">
+        <%= render "shared/button", text: "Cancel", variant: :ghost %>
+        <%= render "shared/button", text: "Confirm", variant: :secondary %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessibility Features -->
+  <section>
+    <h3 class="text-xl font-heading font-semibold text-neutral-900 mb-4">Accessibility Features</h3>
+
+    <div class="space-y-4">
+      <!-- Focus indicators -->
+      <div>
+        <h4 class="text-lg font-medium text-neutral-800 mb-2">Focus Indicators</h4>
+        <div class="flex gap-4">
+          <button class="<%= button_classes(variant: :secondary) %> focus:ring-4 focus:ring-secondary-200">
+            Secondary Focus
+          </button>
+          <button class="<%= button_classes(variant: :ghost) %> focus:ring-4 focus:ring-primary-200">
+            Ghost Focus
+          </button>
+        </div>
+      </div>
+
+      <!-- ARIA labels -->
+      <div>
+        <h4 class="text-lg font-medium text-neutral-800 mb-2">ARIA Labels</h4>
+        <div class="flex gap-4">
+          <%= render "shared/button", text: "Edit", variant: :secondary, "aria-label": "Edit user profile" %>
+          <%= render "shared/button", text: "Close", variant: :ghost, "aria-label": "Close dialog" %>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

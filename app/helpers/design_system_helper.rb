@@ -4,7 +4,7 @@
 # Provides utility methods for consistent component styling using TailwindCSS classes
 module DesignSystemHelper
   # Button component with design system variants
-  def button_classes(variant: :primary, size: :md, disabled: false, magical: false)
+  def button_classes(variant: :primary, size: :md, disabled: false, magical: false, special_action: false)
     base_classes = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
 
     variant_classes = {
@@ -15,7 +15,12 @@ module DesignSystemHelper
       success: "bg-success-500 hover:bg-success-600 text-white focus:ring-success-500",
       warning: "bg-warning-500 hover:bg-warning-600 text-white focus:ring-warning-500",
       error: "bg-error-500 hover:bg-error-600 text-white focus:ring-error-500",
-      magical: "bg-aurora-gradient hover:glow-primary text-white focus:ring-primary-500"
+      magical: "bg-aurora-gradient hover:glow-primary text-white focus:ring-primary-500 magical-focus",
+      # Nuevas variantes blancas y negras
+      white: "bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-200 focus:ring-neutral-500",
+      white_outline: "border-2 border-white text-white hover:bg-white hover:text-neutral-900 focus:ring-white",
+      black: "bg-neutral-900 hover:bg-neutral-800 text-white focus:ring-neutral-500",
+      black_outline: "border-2 border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white focus:ring-neutral-500"
     }
 
     size_classes = {
@@ -28,8 +33,9 @@ module DesignSystemHelper
 
     disabled_classes = disabled ? "opacity-50 cursor-not-allowed" : ""
     magical_classes = magical ? "animate-magical-pulse glow-primary" : ""
+    special_action_classes = special_action ? "special-action-button magical-hover" : ""
 
-    [ base_classes, variant_classes[variant], size_classes[size], disabled_classes, magical_classes ].compact.join(" ")
+    [ base_classes, variant_classes[variant], size_classes[size], disabled_classes, magical_classes, special_action_classes ].compact.join(" ")
   end
 
   # Card component classes with different layouts and purposes

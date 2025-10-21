@@ -1,0 +1,52 @@
+<%# Aurora16 Design System - Button Component
+
+  Parameters:
+  - text: Button text content (required)
+  - variant: Button style variant (:primary, :secondary, :outline, :ghost, :success, :warning, :error, :magical)
+  - size: Button size (:xs, :sm, :md, :lg, :xl)
+  - disabled: Boolean to disable the button
+  - magical: Boolean to add magical effects
+  - href: If provided, renders as link instead of button
+  - method: HTTP method for link (default: :get)
+  - class: Additional CSS classes
+  - data: Hash of data attributes
+  - **options: Additional HTML attributes
+%>
+
+<%
+  # Set default values
+  text = local_assigns[:text] || "Button"
+  variant = local_assigns[:variant] || :primary
+  size = local_assigns[:size] || :md
+  disabled = local_assigns[:disabled] || false
+  magical = local_assigns[:magical] || false
+  href = local_assigns[:href]
+  method = local_assigns[:method] || :get
+  additional_classes = local_assigns[:class] || ""
+  data_attributes = local_assigns[:data] || {}
+
+  # Generate button classes using design system helper
+  button_classes = button_classes(
+    variant: variant,
+    size: size,
+    disabled: disabled,
+    magical: magical
+  )
+
+  # Combine with additional classes
+  final_classes = [button_classes, additional_classes].compact.join(" ")
+
+  # Extract other HTML attributes
+  html_options = local_assigns.except(:text, :variant, :size, :disabled, :magical, :href, :method, :class, :data)
+  html_options[:class] = final_classes
+  html_options[:data] = data_attributes if data_attributes.any?
+  html_options[:disabled] = true if disabled
+%>
+
+<% if href %>
+  <%= link_to text, href, html_options.merge(method: method) %>
+<% else %>
+  <button <%= html_options.map { |k, v| "#{k}=\"#{v}\"" }.join(" ").html_safe %>>
+    <%= text %>
+  </button>
+<% end %>

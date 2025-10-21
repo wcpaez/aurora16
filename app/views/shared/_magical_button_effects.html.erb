@@ -1,0 +1,366 @@
+<%# Aurora16 Design System - Magical Button Effects
+  This partial demonstrates magical button effects including gradients, glows, and animations
+%>
+
+<div class="space-y-12 p-8">
+  <!-- Gradient Button Variants -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Gradient Button Variants</h2>
+
+    <!-- Aurora Gradient Buttons -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Aurora Gradient</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <%= render "shared/button", text: "Aurora Small", variant: :magical, size: :sm %>
+        <%= render "shared/button", text: "Aurora Medium", variant: :magical, size: :md %>
+        <%= render "shared/button", text: "Aurora Large", variant: :magical, size: :lg %>
+        <%= render "shared/button", text: "Disabled", variant: :magical, disabled: true %>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;%= render "shared/button", text: "Aurora Button", variant: :magical %&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Custom Gradient Buttons -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Custom Gradient Variants</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <button class="<%= button_classes(variant: :primary) %> bg-cosmic-gradient">
+          Cosmic Gradient
+        </button>
+        <button class="<%= button_classes(variant: :primary) %> bg-learning-gradient">
+          Learning Gradient
+        </button>
+        <button class="<%= button_classes(variant: :primary) %> bg-magical-gradient">
+          Magical Gradient
+        </button>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :primary) %&gt; bg-cosmic-gradient"&gt;Cosmic Gradient&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Animated Gradient Buttons -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Animated Gradients</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <button class="<%= button_classes(variant: :primary) %> bg-aurora-gradient animate-gradient">
+          Animated Aurora
+        </button>
+        <button class="<%= button_classes(variant: :primary) %> bg-magical-gradient animate-gradient">
+          Animated Magical
+        </button>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :primary) %&gt; bg-aurora-gradient animate-gradient"&gt;Animated Aurora&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glow Effects for Special Actions -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Glow Effects for Special Actions</h2>
+
+    <!-- Static Glow Effects -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Static Glow Effects</h3>
+      <div class="bg-neutral-900 p-8 rounded-lg">
+        <div class="flex flex-wrap gap-4 items-center mb-4">
+          <button class="<%= button_classes(variant: :primary) %> glow-primary">
+            Primary Glow
+          </button>
+          <button class="<%= button_classes(variant: :secondary) %> glow-secondary">
+            Secondary Glow
+          </button>
+          <button class="<%= button_classes(variant: :success) %> glow-success">
+            Success Glow
+          </button>
+          <button class="<%= button_classes(variant: :magical) %> glow-magical">
+            Magical Glow
+          </button>
+        </div>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :primary) %&gt; glow-primary"&gt;Primary Glow&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Hover Glow Effects -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Hover Glow Effects</h3>
+      <div class="bg-neutral-900 p-8 rounded-lg">
+        <div class="flex flex-wrap gap-4 items-center mb-4">
+          <button class="<%= button_classes(variant: :primary) %> hover-glow-primary">
+            Hover Primary Glow
+          </button>
+          <button class="<%= button_classes(variant: :secondary) %> hover-glow-secondary">
+            Hover Secondary Glow
+          </button>
+          <button class="<%= button_classes(variant: :success) %> hover:glow-success transition-all duration-300">
+            Hover Success Glow
+          </button>
+        </div>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :primary) %&gt; hover-glow-primary"&gt;Hover Primary Glow&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Special Action Buttons -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Special Action Buttons</h3>
+      <div class="bg-neutral-900 p-8 rounded-lg">
+        <div class="space-y-4">
+          <!-- AI Action Button -->
+          <div class="flex items-center gap-4">
+            <span class="text-white text-sm w-24">AI Action:</span>
+            <button class="<%= button_classes(variant: :magical) %> glow-magical animate-magical-pulse">
+              ✨ Generate with AI
+            </button>
+          </div>
+
+          <!-- Critical Action Button -->
+          <div class="flex items-center gap-4">
+            <span class="text-white text-sm w-24">Critical:</span>
+            <button class="<%= button_classes(variant: :error) %> hover:glow-success transition-all duration-500">
+              🚀 Launch Project
+            </button>
+          </div>
+
+          <!-- Success Action Button -->
+          <div class="flex items-center gap-4">
+            <span class="text-white text-sm w-24">Success:</span>
+            <button class="<%= button_classes(variant: :success) %> glow-success">
+              ✅ Complete Task
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :magical) %&gt; glow-magical animate-magical-pulse"&gt;✨ Generate with AI&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Hover Transitions -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Animated Hover Transitions</h2>
+
+    <!-- Transform Animations -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Transform Animations</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <button class="<%= button_classes(variant: :primary) %> transform hover:scale-105 transition-transform duration-200">
+          Scale on Hover
+        </button>
+        <button class="<%= button_classes(variant: :secondary) %> transform hover:-translate-y-1 transition-transform duration-200">
+          Lift on Hover
+        </button>
+        <button class="<%= button_classes(variant: :outline) %> transform hover:rotate-1 transition-transform duration-200">
+          Rotate on Hover
+        </button>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :primary) %&gt; transform hover:scale-105 transition-transform duration-200"&gt;Scale on Hover&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Color Transition Animations -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Color Transition Animations</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <button class="<%= button_classes(variant: :outline) %> hover:bg-primary-500 hover:text-white transition-all duration-300">
+          Fill on Hover
+        </button>
+        <button class="<%= button_classes(variant: :ghost) %> hover:bg-aurora-gradient hover:text-white transition-all duration-300">
+          Gradient Fill
+        </button>
+        <button class="<%= button_classes(variant: :primary) %> hover:bg-secondary-500 transition-colors duration-300">
+          Color Shift
+        </button>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :outline) %&gt; hover:bg-primary-500 hover:text-white transition-all duration-300"&gt;Fill on Hover&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Complex Magical Animations -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Complex Magical Animations</h3>
+      <div class="bg-neutral-900 p-8 rounded-lg">
+        <div class="flex flex-wrap gap-4 items-center mb-4">
+          <button class="<%= button_classes(variant: :magical) %> animate-magical-pulse hover:glow-magical hover:scale-105 transition-all duration-300">
+            Pulse + Glow + Scale
+          </button>
+          <button class="<%= button_classes(variant: :primary) %> bg-aurora-gradient animate-gradient hover:-translate-y-1 hover:glow-primary transition-all duration-300">
+            Gradient + Lift + Glow
+          </button>
+          <button class="<%= button_classes(variant: :secondary) %> hover:bg-magical-gradient hover:glow-magical hover:scale-110 transition-all duration-500">
+            Multi-Effect Hover
+          </button>
+        </div>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :magical) %&gt; animate-magical-pulse hover:glow-magical hover:scale-105 transition-all duration-300"&gt;Pulse + Glow + Scale&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+
+    <!-- Floating Animation -->
+    <div class="mb-8">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Floating Animation</h3>
+      <div class="flex flex-wrap gap-4 items-center mb-4">
+        <button class="<%= button_classes(variant: :primary) %> animate-float">
+          Floating Button
+        </button>
+        <button class="<%= button_classes(variant: :magical) %> animate-float glow-magical">
+          Magical Float
+        </button>
+        <button class="<%= button_classes(variant: :secondary) %> animate-float hover:animate-none hover:scale-105 transition-transform">
+          Float to Scale
+        </button>
+      </div>
+
+      <!-- Code Example -->
+      <div class="p-4 bg-neutral-100 rounded-lg">
+        <code class="text-sm text-neutral-700">
+          &lt;button class="&lt;%= button_classes(variant: :primary) %&gt; animate-float"&gt;Floating Button&lt;/button&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Usage Guidelines for Magical Effects -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Usage Guidelines for Magical Effects</h2>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- When to Use -->
+      <div class="<%= card_classes(variant: :success, padding: :lg) %>">
+        <h3 class="text-lg font-heading font-semibold text-success-800 mb-4">✨ When to Use Magical Effects</h3>
+        <ul class="space-y-2 text-success-700">
+          <li>• AI-powered features and actions</li>
+          <li>• Special achievements or milestones</li>
+          <li>• Premium or pro features</li>
+          <li>• Call-to-action buttons for key conversions</li>
+          <li>• Celebration or success states</li>
+          <li>• Interactive demos or tutorials</li>
+          <li>• Gamification elements</li>
+        </ul>
+      </div>
+
+      <!-- When NOT to Use -->
+      <div class="<%= card_classes(variant: :warning, padding: :lg) %>">
+        <h3 class="text-lg font-heading font-semibold text-warning-800 mb-4">⚠️ When NOT to Use</h3>
+        <ul class="space-y-2 text-warning-700">
+          <li>• Critical system actions (delete, logout)</li>
+          <li>• Form submission buttons</li>
+          <li>• Navigation elements</li>
+          <li>• Frequently used actions</li>
+          <li>• Accessibility-sensitive contexts</li>
+          <li>• Professional/corporate interfaces</li>
+          <li>• When performance is critical</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Performance Considerations -->
+    <div class="mt-8 <%= card_classes(variant: :primary, padding: :lg) %>">
+      <h3 class="text-lg font-heading font-semibold text-primary-800 mb-4">🚀 Performance Considerations</h3>
+      <ul class="space-y-2 text-primary-700">
+        <li>• Use <code class="bg-primary-100 px-2 py-1 rounded">transform</code> and <code class="bg-primary-100 px-2 py-1 rounded">opacity</code> for smooth animations</li>
+        <li>• Limit the number of animated elements on screen</li>
+        <li>• Use <code class="bg-primary-100 px-2 py-1 rounded">will-change</code> property sparingly</li>
+        <li>• Test on lower-end devices</li>
+        <li>• Provide option to disable animations (prefers-reduced-motion)</li>
+        <li>• Use CSS animations over JavaScript when possible</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Accessibility Considerations -->
+  <section>
+    <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Accessibility Considerations</h2>
+
+    <div class="<%= card_classes(padding: :lg) %>">
+      <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Making Magical Effects Accessible</h3>
+
+      <div class="space-y-4">
+        <!-- Reduced Motion -->
+        <div>
+          <h4 class="font-medium text-neutral-800 mb-2">Respect Reduced Motion Preferences</h4>
+          <div class="p-4 bg-neutral-100 rounded-lg">
+            <code class="text-sm text-neutral-700">
+              @media (prefers-reduced-motion: reduce) {<br>
+              &nbsp;&nbsp;.animate-magical-pulse { animation: none; }<br>
+              &nbsp;&nbsp;.animate-float { animation: none; }<br>
+              }
+            </code>
+          </div>
+        </div>
+
+        <!-- Focus Management -->
+        <div>
+          <h4 class="font-medium text-neutral-800 mb-2">Maintain Focus Indicators</h4>
+          <div class="flex gap-4 mb-2">
+            <button class="<%= button_classes(variant: :magical) %> glow-magical focus:ring-4 focus:ring-primary-200">
+              Magical with Focus
+            </button>
+            <button class="<%= button_classes(variant: :primary) %> animate-float focus:ring-4 focus:ring-primary-200">
+              Animated with Focus
+            </button>
+          </div>
+        </div>
+
+        <!-- Screen Reader Considerations -->
+        <div>
+          <h4 class="font-medium text-neutral-800 mb-2">Screen Reader Friendly</h4>
+          <div class="flex gap-4">
+            <button class="<%= button_classes(variant: :magical) %> glow-magical" aria-label="Generate content using AI">
+              ✨ Generate
+            </button>
+            <button class="<%= button_classes(variant: :primary) %> animate-magical-pulse" aria-describedby="special-action-desc">
+              Special Action
+            </button>
+            <span id="special-action-desc" class="sr-only">This action has special visual effects</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

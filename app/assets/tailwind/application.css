@@ -672,3 +672,60 @@
     margin-bottom: 0.5em;
   }
 }
+
+/* Accessibility - Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-magical-pulse,
+  .animate-float,
+  .animate-gradient {
+    animation: none;
+  }
+
+  .transition-magical,
+  .transition-all,
+  .transition-transform,
+  .transition-colors {
+    transition-duration: 0.01ms !important;
+  }
+
+  .hover\:scale-105:hover,
+  .hover\:scale-110:hover,
+  .hover\:-translate-y-1:hover,
+  .hover\:rotate-1:hover {
+    transform: none !important;
+  }
+}
+
+/* Enhanced Focus Indicators for Magical Buttons */
+.magical-focus:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-primary-500), 0 0 20px rgba(134, 39, 229, 0.3);
+}
+
+/* Magical Button Hover States */
+.magical-hover:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-glow-primary), 0 10px 25px rgba(134, 39, 229, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Special Action Button Styles */
+.special-action-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.special-action-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.special-action-button:hover::before {
+  left: 100%;
+}

@@ -15,4 +15,8 @@ Rails.application.routes.draw do
 
   # Landing page routes
   get "home", to: "pages#home"
+
+  # Design system test routes
+  get "button-test", to: "pages#button_test"
+  get "white-black-buttons", to: "pages#white_black_buttons"
 end
