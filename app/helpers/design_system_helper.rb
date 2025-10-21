@@ -1,0 +1,195 @@
+# frozen_string_literal: true
+
+# Aurora16 Design System Helper
+# Provides utility methods for consistent component styling using TailwindCSS classes
+module DesignSystemHelper
+  # Button component with design system variants
+  def button_classes(variant: :primary, size: :md, disabled: false, magical: false)
+    base_classes = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
+
+    variant_classes = {
+      primary: "bg-primary-500 hover:bg-primary-600 text-white focus:ring-primary-500",
+      secondary: "bg-secondary-500 hover:bg-secondary-600 text-white focus:ring-secondary-500",
+      outline: "border-2 border-primary-500 text-primary-500 hover:bg-primary-50 focus:ring-primary-500",
+      ghost: "text-primary-600 hover:bg-primary-50 focus:ring-primary-500",
+      success: "bg-success-500 hover:bg-success-600 text-white focus:ring-success-500",
+      warning: "bg-warning-500 hover:bg-warning-600 text-white focus:ring-warning-500",
+      error: "bg-error-500 hover:bg-error-600 text-white focus:ring-error-500",
+      magical: "bg-aurora-gradient hover:glow-primary text-white focus:ring-primary-500"
+    }
+
+    size_classes = {
+      xs: "px-2.5 py-1.5 text-xs",
+      sm: "px-3 py-2 text-sm",
+      md: "px-4 py-2.5 text-base",
+      lg: "px-6 py-3 text-lg",
+      xl: "px-8 py-4 text-xl"
+    }
+
+    disabled_classes = disabled ? "opacity-50 cursor-not-allowed" : ""
+    magical_classes = magical ? "animate-magical-pulse glow-primary" : ""
+
+    [ base_classes, variant_classes[variant], size_classes[size], disabled_classes, magical_classes ].compact.join(" ")
+  end
+
+  # Card component classes
+  def card_classes(variant: :default, padding: :md, shadow: :md, magical: false)
+    base_classes = "bg-white rounded-xl border border-neutral-200"
+
+    padding_classes = {
+      none: "",
+      sm: "p-4",
+      md: "p-6",
+      lg: "p-8",
+      xl: "p-10"
+    }
+
+    shadow_classes = {
+      none: "",
+      sm: "shadow-sm",
+      md: "shadow-md",
+      lg: "shadow-lg",
+      xl: "shadow-xl"
+    }
+
+    variant_classes = {
+      default: "",
+      primary: "border-primary-200 bg-primary-50",
+      secondary: "border-secondary-200 bg-secondary-50",
+      success: "border-success-200 bg-success-50",
+      warning: "border-warning-200 bg-warning-50",
+      error: "border-error-200 bg-error-50",
+      magical: "bg-magical-gradient border-0"
+    }
+
+    magical_classes = magical ? "hover-glow-primary animate-float" : ""
+
+    [ base_classes, variant_classes[variant], padding_classes[padding], shadow_classes[shadow], magical_classes ].compact.join(" ")
+  end
+
+  # Input component classes
+  def input_classes(state: :default, size: :md)
+    base_classes = "form-input"
+
+    size_classes = {
+      sm: "px-2.5 py-1.5 text-sm",
+      md: "px-3 py-2 text-base",
+      lg: "px-4 py-3 text-lg"
+    }
+
+    state_classes = {
+      default: "",
+      error: "form-input-error",
+      success: "form-input-success"
+    }
+
+    [ base_classes, size_classes[size], state_classes[state] ].compact.join(" ")
+  end
+
+  # Text component classes with design system typography
+  def text_classes(variant: :body, size: :base, weight: :normal, color: :default, magical: false)
+    size_classes = {
+      xs: "text-xs",
+      sm: "text-sm",
+      base: "text-base",
+      lg: "text-lg",
+      xl: "text-xl",
+      "2xl": "text-2xl",
+      "3xl": "text-3xl",
+      "4xl": "text-4xl",
+      "5xl": "text-5xl"
+    }
+
+    weight_classes = {
+      light: "font-light",
+      normal: "font-normal",
+      medium: "font-medium",
+      semibold: "font-semibold",
+      bold: "font-bold"
+    }
+
+    color_classes = {
+      default: "text-neutral-900",
+      muted: "text-neutral-600",
+      subtle: "text-neutral-500",
+      primary: "text-primary-600",
+      secondary: "text-secondary-600",
+      success: "text-success-600",
+      warning: "text-warning-600",
+      error: "text-error-600",
+      white: "text-white"
+    }
+
+    variant_classes = {
+      body: "font-primary",
+      heading: "font-heading",
+      mono: "font-mono"
+    }
+
+    magical_classes = magical ? "text-aurora-gradient" : ""
+
+    [ variant_classes[variant], size_classes[size], weight_classes[weight], color_classes[color], magical_classes ].compact.join(" ")
+  end
+
+  # Badge component classes
+  def badge_classes(variant: :default, size: :md)
+    base_classes = "inline-flex items-center rounded-full font-medium"
+
+    size_classes = {
+      sm: "px-2 py-0.5 text-xs",
+      md: "px-2.5 py-0.5 text-sm",
+      lg: "px-3 py-1 text-base"
+    }
+
+    variant_classes = {
+      default: "bg-neutral-100 text-neutral-800",
+      primary: "bg-primary-100 text-primary-800",
+      secondary: "bg-secondary-100 text-secondary-800",
+      success: "bg-success-100 text-success-800",
+      warning: "bg-warning-100 text-warning-800",
+      error: "bg-error-100 text-error-800",
+      magical: "bg-aurora-gradient text-white glow-primary"
+    }
+
+    [ base_classes, size_classes[size], variant_classes[variant] ].compact.join(" ")
+  end
+
+  # Alert component classes
+  def alert_classes(variant: :info)
+    base_classes = "p-4 rounded-lg border"
+
+    variant_classes = {
+      info: "bg-info-50 border-info-200 text-info-800",
+      success: "bg-success-50 border-success-200 text-success-800",
+      warning: "bg-warning-50 border-warning-200 text-warning-800",
+      error: "bg-error-50 border-error-200 text-error-800",
+      magical: "bg-magical-gradient border-0 text-white glow-magical"
+    }
+
+    [ base_classes, variant_classes[variant] ].compact.join(" ")
+  end
+
+  # Generate magical gradient background
+  def magical_gradient(type: :aurora)
+    gradients = {
+      aurora: "bg-aurora-gradient",
+      cosmic: "bg-cosmic-gradient",
+      learning: "bg-learning-gradient",
+      magical: "bg-magical-gradient"
+    }
+
+    gradients[type] || gradients[:aurora]
+  end
+
+  # Generate glow effect classes
+  def glow_effect(color: :primary, hover: false)
+    effects = {
+      primary: hover ? "hover-glow-primary" : "glow-primary",
+      secondary: hover ? "hover-glow-secondary" : "glow-secondary",
+      success: hover ? "hover-glow-success" : "glow-success",
+      magical: "glow-magical"
+    }
+
+    effects[color] || effects[:primary]
+  end
+end
