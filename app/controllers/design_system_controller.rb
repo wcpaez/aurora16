@@ -18,6 +18,11 @@ class DesignSystemController < ApplicationController
     # This will render comprehensive input examples
   end
 
+  # Card examples and documentation
+  def cards
+    # This will render comprehensive card examples
+  end
+
   # All components overview
   def components
     # This will render all design system components

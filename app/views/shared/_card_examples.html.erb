@@ -1,0 +1,197 @@
+<%# Aurora16 Design System - Card Examples %>
+
+<div class="space-y-12">
+  <!-- Basic Card Examples -->
+  <section>
+    <h2 class="<%= text_classes(variant: :heading, size: :'2xl', weight: :bold) %> mb-6">Basic Cards</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Default Card -->
+      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Default Card</h3>
+        <p class="<%= text_classes(variant: :body, color: :muted) %>">
+          This is a basic card with default styling, medium padding, and medium shadow.
+        </p>
+      <% end %>
+
+      <!-- Primary Card -->
+      <%= render 'shared/card', variant: :primary, padding: :md, shadow: :md do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Primary Card</h3>
+        <p class="<%= text_classes(variant: :body, color: :muted) %>">
+          A card with primary color theming for important content.
+        </p>
+      <% end %>
+
+      <!-- Secondary Card -->
+      <%= render 'shared/card', variant: :secondary, padding: :md, shadow: :md do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Secondary Card</h3>
+        <p class="<%= text_classes(variant: :body, color: :muted) %>">
+          A card with secondary color theming for complementary content.
+        </p>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Interactive Cards -->
+  <section>
+    <h2 class="<%= text_classes(variant: :heading, size: :'2xl', weight: :bold) %> mb-6">Interactive Cards</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Interactive Default -->
+      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, interactive: true do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Interactive Card</h3>
+        <p class="<%= text_classes(variant: :body, color: :muted) %>">
+          Hover over this card to see the interactive effects.
+        </p>
+      <% end %>
+
+      <!-- Interactive with Magical Effects -->
+      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, interactive: true, magical: true, class: "card-glow-hover" do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Magical Interactive</h3>
+        <p class="<%= text_classes(variant: :body, color: :muted) %>">
+          This card has magical glow effects on hover.
+        </p>
+      <% end %>
+
+      <!-- Gradient Border Card -->
+      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, interactive: true, class: "card-gradient-border card-magical-hover" do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Gradient Border</h3>
+        <p class="<%= text_classes(variant: :body, color: :muted) %>">
+          A card with a beautiful gradient border effect.
+        </p>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Magical Cards -->
+  <section>
+    <h2 class="<%= text_classes(variant: :heading, size: :'2xl', weight: :bold) %> mb-6">Magical Cards</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Full Magical Card -->
+      <%= render 'shared/card', variant: :magical, padding: :lg, shadow: :xl, interactive: true, magical: true do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold, color: :white) %> mb-2">Magical Card</h3>
+        <p class="<%= text_classes(variant: :body, color: :white) %>">
+          This card uses the full magical gradient background with white text.
+        </p>
+      <% end %>
+
+      <!-- Magical Border Card -->
+      <%= render 'shared/card', variant: :default, padding: :lg, shadow: :lg, interactive: true, class: "card-magical-gradient-border card-magical-hover" do %>
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Magical Border</h3>
+        <p class="<%= text_classes(variant: :body, color: :muted) %>">
+          A card with magical gradient border and hover effects.
+        </p>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Feature Cards -->
+  <section>
+    <h2 class="<%= text_classes(variant: :heading, size: :'2xl', weight: :bold) %> mb-6">Feature Cards</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Feature Card 1 -->
+      <% feature_icon_1 = capture do %>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+      <% end %>
+
+      <% feature_action_1 = capture do %>
+        <%= link_to "Learn More", "#", class: button_classes(variant: :primary, size: :sm) %>
+      <% end %>
+
+      <%= render 'shared/feature_card',
+          variant: :default,
+          shadow: :md,
+          interactive: true,
+          icon: feature_icon_1,
+          title: "Lightning Fast",
+          description: "Built with performance in mind, delivering exceptional speed and responsiveness.",
+          action: feature_action_1 %>
+
+      <!-- Feature Card 2 -->
+      <% feature_icon_2 = capture do %>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      <% end %>
+
+      <% feature_action_2 = capture do %>
+        <%= link_to "View Details", "#", class: button_classes(variant: :secondary, size: :sm) %>
+      <% end %>
+
+      <%= render 'shared/feature_card',
+          variant: :default,
+          shadow: :md,
+          interactive: true,
+          icon: feature_icon_2,
+          title: "Reliable",
+          description: "Thoroughly tested and battle-proven in production environments.",
+          action: feature_action_2 %>
+
+      <!-- Magical Feature Card -->
+      <% feature_icon_3 = capture do %>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+        </svg>
+      <% end %>
+
+      <% feature_action_3 = capture do %>
+        <%= link_to "Experience Magic", "#", class: button_classes(variant: :magical, size: :sm) %>
+      <% end %>
+
+      <%= render 'shared/feature_card',
+          variant: :magical,
+          shadow: :xl,
+          interactive: true,
+          magical: true,
+          icon: feature_icon_3,
+          title: "Magical Experience",
+          description: "Delightful interactions and beautiful animations that engage users.",
+          action: feature_action_3 %>
+    </div>
+  </section>
+
+  <!-- Card Layouts -->
+  <section>
+    <h2 class="<%= text_classes(variant: :heading, size: :'2xl', weight: :bold) %> mb-6">Card Layouts</h2>
+
+    <div class="space-y-6">
+      <!-- Horizontal Layout -->
+      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, layout: :horizontal do %>
+        <div class="flex-shrink-0">
+          <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center">
+            <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Horizontal Layout</h3>
+          <p class="<%= text_classes(variant: :body, color: :muted) %>">
+            This card uses a horizontal layout with an icon on the left and content on the right.
+          </p>
+        </div>
+      <% end %>
+
+      <!-- Vertical Layout -->
+      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, layout: :vertical do %>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-secondary-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2 text-center">Vertical Layout</h3>
+          <p class="<%= text_classes(variant: :body, color: :muted) %> text-center">
+            This card uses a vertical layout with stacked elements and center alignment.
+          </p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</div>

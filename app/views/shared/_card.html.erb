@@ -1,0 +1,49 @@
+<%#
+  Aurora16 Design System - Card Component
+
+  A flexible card component with multiple variants and layouts
+
+  Parameters:
+  - variant: :default, :primary, :secondary, :success, :warning, :error, :magical
+  - padding: :none, :sm, :md, :lg, :xl
+  - shadow: :none, :sm, :md, :lg, :xl
+  - layout: :default, :horizontal, :vertical, :feature, :content
+  - interactive: boolean - adds hover effects and cursor pointer
+  - magical: boolean - adds magical glow effects
+  - class: additional CSS classes
+  - data: hash of data attributes
+  - id: element ID
+  - content: block content for the card
+%>
+
+<%
+  # Set default values
+  variant ||= :default
+  padding ||= :md
+  shadow ||= :md
+  layout ||= :default
+  interactive ||= false
+  magical ||= false
+  local_assigns[:class] ||= ""
+  data ||= {}
+
+  # Generate card classes
+  card_css_classes = card_classes(
+    variant: variant,
+    padding: padding,
+    shadow: shadow,
+    layout: layout,
+    interactive: interactive,
+    magical: magical
+  )
+
+  # Combine with additional classes
+  final_classes = [card_css_classes, local_assigns[:class]].compact.join(" ")
+%>
+
+<div class="<%= final_classes %>"
+     <%= "id=\"#{id}\"" if defined?(id) && id %>
+     <%= data.map { |key, value| "data-#{key}=\"#{value}\"" }.join(" ").html_safe if data.any? %>
+     <%= "role=\"button\" tabindex=\"0\"" if interactive %>>
+  <%= yield %>
+</div>

@@ -1,0 +1,64 @@
+<%#
+  Aurora16 Design System - Card with Sections Component
+
+  A structured card component with optional header, body, and footer sections
+
+  Parameters:
+  - variant: :default, :primary, :secondary, :success, :warning, :error, :magical
+  - shadow: :none, :sm, :md, :lg, :xl
+  - interactive: boolean - adds hover effects and cursor pointer
+  - magical: boolean - adds magical glow effects
+  - class: additional CSS classes
+  - data: hash of data attributes
+  - id: element ID
+  - header: content for card header
+  - body: content for card body
+  - footer: content for card footer
+%>
+
+<%
+  # Set default values
+  variant ||= :default
+  shadow ||= :md
+  interactive ||= false
+  magical ||= false
+  local_assigns[:class] ||= ""
+  data ||= {}
+
+  # Generate card classes without padding (we'll handle padding per section)
+  card_css_classes = card_classes(
+    variant: variant,
+    padding: :none,
+    shadow: shadow,
+    layout: :content,
+    interactive: interactive,
+    magical: magical
+  )
+
+  # Combine with additional classes
+  final_classes = [card_css_classes, local_assigns[:class]].compact.join(" ")
+%>
+
+<div class="<%= final_classes %>"
+     <%= "id=\"#{id}\"" if defined?(id) && id %>
+     <%= data.map { |key, value| "data-#{key}=\"#{value}\"" }.join(" ").html_safe if data.any? %>
+     <%= "role=\"button\" tabindex=\"0\"" if interactive %>>
+
+  <% if defined?(header) && header %>
+    <div class="px-6 py-4 border-b border-neutral-200">
+      <%= header %>
+    </div>
+  <% end %>
+
+  <% if defined?(body) && body %>
+    <div class="px-6 py-4">
+      <%= body %>
+    </div>
+  <% end %>
+
+  <% if defined?(footer) && footer %>
+    <div class="px-6 py-4 border-t border-neutral-200 bg-neutral-50 rounded-b-xl">
+      <%= footer %>
+    </div>
+  <% end %>
+</div>

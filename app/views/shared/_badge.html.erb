@@ -1,0 +1,29 @@
+<%#
+  Aurora16 Design System - Badge Component
+
+  A small status indicator or label
+
+  Parameters:
+  - variant: :default, :primary, :secondary, :success, :warning, :error, :magical
+  - size: :sm, :md, :lg
+  - content: text content for the badge
+  - class: additional CSS classes
+%>
+
+<%
+  # Set default values
+  variant ||= :default
+  size ||= :md
+  content ||= ""
+  local_assigns[:class] ||= ""
+
+  # Generate badge classes
+  badge_css_classes = badge_classes(variant: variant, size: size)
+
+  # Combine with additional classes
+  final_classes = [badge_css_classes, local_assigns[:class]].compact.join(" ")
+%>
+
+<span class="<%= final_classes %>">
+  <%= content %>
+</span>

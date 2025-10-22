@@ -359,6 +359,30 @@
                 transform var(--animate-duration-normal) ease-in-out;
   }
 
+  /* Card-specific Magical Effects */
+  .card-magical-hover:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-magical), 0 20px 40px rgba(134, 39, 229, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-gradient-border {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #8627e5 0%, #06b6d4 100%) border-box;
+  }
+
+  .card-magical-gradient-border {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #8627e5 0%, #c084fc 50%, #06b6d4 100%) border-box;
+  }
+
+  .card-glow-hover:hover {
+    box-shadow: var(--shadow-glow-primary);
+    transition: box-shadow var(--animate-duration-normal) ease-in-out;
+  }
+
   .transition-fast {
     transition-duration: var(--animate-duration-fast);
   }

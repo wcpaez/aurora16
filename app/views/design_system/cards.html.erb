@@ -1,0 +1,132 @@
+<%# Aurora16 Design System - Cards Documentation %>
+
+<% content_for :title, "Cards - Aurora16 Design System" %>
+<% content_for :description, "Comprehensive card components with multiple variants, layouts, and magical effects for the Aurora16 design system." %>
+
+<div class="min-h-screen bg-neutral-50 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="<%= text_classes(variant: :heading, size: :'4xl', weight: :bold) %> mb-4">
+        Card Components
+      </h1>
+      <p class="<%= text_classes(variant: :body, size: :xl, color: :muted) %> max-w-3xl mx-auto">
+        Flexible and beautiful card components with multiple variants, layouts, and magical effects.
+        Perfect for displaying content, features, and interactive elements.
+      </p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      <%= link_to "Overview", design_system_root_path,
+          class: button_classes(variant: :outline, size: :sm) %>
+      <%= link_to "Buttons", design_system_buttons_path,
+          class: button_classes(variant: :outline, size: :sm) %>
+      <%= link_to "Inputs", design_system_inputs_path,
+          class: button_classes(variant: :outline, size: :sm) %>
+      <%= link_to "Cards", design_system_cards_path,
+          class: button_classes(variant: :primary, size: :sm) %>
+      <%= link_to "All Components", design_system_components_path,
+          class: button_classes(variant: :outline, size: :sm) %>
+    </div>
+
+    <!-- Card Examples -->
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <%= render 'shared/card_examples' %>
+    </div>
+
+    <!-- Usage Guidelines -->
+    <div class="mt-12 bg-white rounded-2xl shadow-lg p-8">
+      <h2 class="<%= text_classes(variant: :heading, size: :'2xl', weight: :bold) %> mb-6">Usage Guidelines</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Card Variants</h3>
+          <ul class="space-y-2 <%= text_classes(variant: :body, color: :muted) %>">
+            <li><strong>Default:</strong> Standard white card for general content</li>
+            <li><strong>Primary:</strong> Purple-themed card for important content</li>
+            <li><strong>Secondary:</strong> Cyan-themed card for complementary content</li>
+            <li><strong>Success/Warning/Error:</strong> Semantic cards for status messages</li>
+            <li><strong>Magical:</strong> Gradient cards with special effects</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Interactive Features</h3>
+          <ul class="space-y-2 <%= text_classes(variant: :body, color: :muted) %>">
+            <li><strong>Hover Effects:</strong> Subtle lift and shadow changes</li>
+            <li><strong>Magical Glows:</strong> Beautiful glow effects on hover</li>
+            <li><strong>Gradient Borders:</strong> Animated gradient borders</li>
+            <li><strong>Accessibility:</strong> Proper focus states and keyboard navigation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 p-6 bg-primary-50 rounded-lg border border-primary-200">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold, color: :primary) %> mb-2">
+          Best Practices
+        </h3>
+        <ul class="space-y-1 <%= text_classes(variant: :body, color: :primary) %>">
+          <li>• Use interactive cards for clickable content</li>
+          <li>• Apply magical effects sparingly for special content</li>
+          <li>• Maintain consistent padding and spacing</li>
+          <li>• Ensure proper contrast for accessibility</li>
+          <li>• Use structured cards for complex content layouts</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Code Examples -->
+    <div class="mt-12 bg-white rounded-2xl shadow-lg p-8">
+      <h2 class="<%= text_classes(variant: :heading, size: :'2xl', weight: :bold) %> mb-6">Code Examples</h2>
+
+      <div class="space-y-8">
+        <!-- Basic Card Example -->
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Basic Card</h3>
+          <div class="bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'shared/card', variant: :default, padding: :md, shadow: :md do %&gt;
+  &lt;h3 class="text-lg font-semibold mb-2"&gt;Card Title&lt;/h3&gt;
+  &lt;p class="text-neutral-600"&gt;Card content goes here.&lt;/p&gt;
+&lt;% end %&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Interactive Card Example -->
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Interactive Card</h3>
+          <div class="bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'shared/card',
+    variant: :primary,
+    padding: :lg,
+    shadow: :md,
+    interactive: true,
+    magical: true do %&gt;
+  &lt;h3 class="text-lg font-semibold mb-2"&gt;Interactive Card&lt;/h3&gt;
+  &lt;p class="text-neutral-600"&gt;This card has hover effects.&lt;/p&gt;
+&lt;% end %&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Feature Card Example -->
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Feature Card</h3>
+          <div class="bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'shared/feature_card',
+    variant: :default,
+    shadow: :md,
+    interactive: true,
+    icon: capture do %&gt;
+      &lt;svg class="w-6 h-6" fill="currentColor"&gt;...&lt;/svg&gt;
+    &lt;% end %&gt;,
+    title: "Feature Title",
+    description: "Feature description text.",
+    action: capture do %&gt;
+      &lt;%= link_to "Learn More", "#", class: button_classes(variant: :primary, size: :sm) %&gt;
+    &lt;% end %&gt; %&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

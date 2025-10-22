@@ -1,0 +1,73 @@
+<%#
+  Aurora16 Design System - Feature Card Component
+
+  A specialized card for displaying features with icon, title, and description
+
+  Parameters:
+  - variant: :default, :primary, :secondary, :success, :warning, :error, :magical
+  - shadow: :none, :sm, :md, :lg, :xl
+  - interactive: boolean - adds hover effects and cursor pointer
+  - magical: boolean - adds magical glow effects
+  - class: additional CSS classes
+  - data: hash of data attributes
+  - id: element ID
+  - icon: icon content (SVG or icon class)
+  - title: feature title
+  - description: feature description
+  - action: optional action button or link
+%>
+
+<%
+  # Set default values
+  variant ||= :default
+  shadow ||= :md
+  interactive ||= false
+  magical ||= false
+  local_assigns[:class] ||= ""
+  data ||= {}
+
+  # Generate card classes
+  card_css_classes = card_classes(
+    variant: variant,
+    padding: :lg,
+    shadow: shadow,
+    layout: :feature,
+    interactive: interactive,
+    magical: magical
+  )
+
+  # Combine with additional classes
+  final_classes = [card_css_classes, local_assigns[:class]].compact.join(" ")
+%>
+
+<div class="<%= final_classes %>"
+     <%= "id=\"#{id}\"" if defined?(id) && id %>
+     <%= data.map { |key, value| "data-#{key}=\"#{value}\"" }.join(" ").html_safe if data.any? %>
+     <%= "role=\"button\" tabindex=\"0\"" if interactive %>>
+
+  <% if defined?(icon) && icon %>
+    <div class="flex justify-center mb-4">
+      <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-primary-100 text-primary-600">
+        <%= icon %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if defined?(title) && title %>
+    <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold, color: variant == :magical ? :white : :default) %> mb-2">
+      <%= title %>
+    </h3>
+  <% end %>
+
+  <% if defined?(description) && description %>
+    <p class="<%= text_classes(variant: :body, size: :base, color: variant == :magical ? :white : :muted) %> mb-4">
+      <%= description %>
+    </p>
+  <% end %>
+
+  <% if defined?(action) && action %>
+    <div class="mt-6">
+      <%= action %>
+    </div>
+  <% end %>
+</div>

@@ -20,5 +20,6 @@ Rails.application.routes.draw do
   get "design-system", to: "design_system#index", as: :design_system_root
   get "design-system/buttons", to: "design_system#buttons", as: :design_system_buttons
   get "design-system/inputs", to: "design_system#inputs", as: :design_system_inputs
+  get "design-system/cards", to: "design_system#cards", as: :design_system_cards
   get "design-system/components", to: "design_system#components", as: :design_system_components
 end
