@@ -1,0 +1,100 @@
+<%# Aurora16 Design System - Radio Group Component %>
+<%#
+  Usage:
+  render "shared/radio_group",
+      name: "size",
+      label: "Choose Size",
+      options: [
+        { value: "small", label: "Small", description: "Perfect for compact layouts" },
+        { value: "medium", label: "Medium", description: "Standard size for most use cases" },
+        { value: "large", label: "Large", description: "Best for accessibility" }
+      ],
+      selected_value: "medium" %>
+%>
+
+<%
+  # Default values
+  name = local_assigns[:name] || ""
+  options = local_assigns[:options] || []
+  selected_value = local_assigns[:selected_value] || local_assigns[:value] || ""
+  state = local_assigns[:state] || :default
+  disabled = local_assigns[:disabled] || false
+  required = local_assigns[:required] || false
+  label = local_assigns[:label]
+  help_text = local_assigns[:help_text]
+  error_message = local_assigns[:error_message]
+  success_message = local_assigns[:success_message]
+  warning_message = local_assigns[:warning_message]
+  layout = local_assigns[:layout] || :vertical # :vertical or :horizontal
+
+  # Determine message based on state
+  message = case state
+  when :error
+    error_message
+  when :success
+    success_message
+  when :warning
+    warning_message
+  else
+    help_text
+  end
+
+  # Message styling based on state
+  message_class = case state
+  when :error
+    "text-sm text-error-600 mt-2"
+  when :success
+    "text-sm text-success-600 mt-2"
+  when :warning
+    "text-sm text-warning-600 mt-2"
+  else
+    "text-sm text-neutral-500 mt-2"
+  end
+
+  # Layout classes
+  layout_class = layout == :horizontal ? "flex flex-wrap gap-6" : "space-y-3"
+
+  # Group ID for accessibility
+  group_id = "#{name}_group"
+%>
+
+<fieldset class="form-group">
+  <% if label %>
+    <legend class="form-label">
+      <%= label %>
+      <% if required %>
+        <span class="text-error-500 ml-1">*</span>
+      <% end %>
+    </legend>
+  <% end %>
+
+  <div class="<%= layout_class %> mt-2" role="radiogroup" aria-labelledby="<%= group_id %>">
+    <% options.each_with_index do |option, index| %>
+      <%
+        option_value = option.is_a?(Hash) ? option[:value] : option
+        option_label = option.is_a?(Hash) ? option[:label] : option
+        option_description = option.is_a?(Hash) ? option[:description] : nil
+        option_disabled = option.is_a?(Hash) ? option[:disabled] : false
+        is_checked = option_value.to_s == selected_value.to_s
+        option_id = "#{name}_#{option_value}"
+      %>
+
+      <%= render "shared/radio",
+          name: name,
+          id: option_id,
+          value: option_value,
+          label: option_label,
+          description: option_description,
+          checked: is_checked,
+          state: state,
+          disabled: disabled || option_disabled,
+          required: required %>
+    <% end %>
+  </div>
+
+  <% if message %>
+    <p class="<%= message_class %>">
+      <%= message %>
+    </p>
+  <% end %>
+</fieldset>

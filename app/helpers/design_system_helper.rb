@@ -84,7 +84,7 @@ module DesignSystemHelper
 
   # Input component classes with comprehensive validation states
   def input_classes(state: :default, size: :md, disabled: false)
-    base_classes = "block w-full rounded-lg border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
+    base_classes = "block w-full rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
 
     size_classes = {
       sm: "px-2.5 py-1.5 text-sm",
@@ -94,14 +94,89 @@ module DesignSystemHelper
 
     state_classes = {
       default: "border-neutral-300 bg-white text-neutral-900 placeholder-neutral-500 focus:border-primary-500 focus:ring-primary-500",
-      success: "border-success-300 bg-success-50 text-success-900 placeholder-success-400 focus:border-success-500 focus:ring-success-500",
-      warning: "border-warning-300 bg-warning-50 text-warning-900 placeholder-warning-400 focus:border-warning-500 focus:ring-warning-500",
-      error: "border-error-300 bg-error-50 text-error-900 placeholder-error-400 focus:border-error-500 focus:ring-error-500"
+      success: "border-success-500 bg-success-50 text-success-900 placeholder-success-400 focus:border-success-500 focus:ring-success-500 pr-10",
+      warning: "border-warning-500 bg-warning-50 text-warning-900 placeholder-warning-400 focus:border-warning-500 focus:ring-warning-500 pr-10",
+      error: "border-error-500 bg-error-50 text-error-900 placeholder-error-400 focus:border-error-500 focus:ring-error-500 pr-10"
     }
 
     disabled_classes = disabled ? "opacity-50 cursor-not-allowed bg-neutral-100" : ""
 
     [ base_classes, size_classes[size], state_classes[state], disabled_classes ].compact.join(" ")
+  end
+
+  # Textarea component classes with consistent styling
+  def textarea_classes(state: :default, size: :md, disabled: false, rows: 3)
+    base_classes = "block w-full rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 resize-vertical"
+
+    size_classes = {
+      sm: "px-2.5 py-1.5 text-sm",
+      md: "px-3 py-2 text-base",
+      lg: "px-4 py-3 text-lg"
+    }
+
+    state_classes = {
+      default: "border-neutral-300 bg-white text-neutral-900 placeholder-neutral-500 focus:border-primary-500 focus:ring-primary-500",
+      success: "border-success-500 bg-success-50 text-success-900 placeholder-success-400 focus:border-success-500 focus:ring-success-500",
+      warning: "border-warning-500 bg-warning-50 text-warning-900 placeholder-warning-400 focus:border-warning-500 focus:ring-warning-500",
+      error: "border-error-500 bg-error-50 text-error-900 placeholder-error-400 focus:border-error-500 focus:ring-error-500"
+    }
+
+    disabled_classes = disabled ? "opacity-50 cursor-not-allowed bg-neutral-100" : ""
+
+    [ base_classes, size_classes[size], state_classes[state], disabled_classes ].compact.join(" ")
+  end
+
+  # Select component classes with consistent styling
+  def select_classes(state: :default, size: :md, disabled: false)
+    base_classes = "block w-full rounded-lg border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-white"
+
+    size_classes = {
+      sm: "px-2.5 py-1.5 text-sm pr-8",
+      md: "px-3 py-2 text-base pr-10",
+      lg: "px-4 py-3 text-lg pr-12"
+    }
+
+    state_classes = {
+      default: "border-neutral-300 text-neutral-900 focus:border-primary-500 focus:ring-primary-500",
+      success: "border-success-500 bg-success-50 text-success-900 focus:border-success-500 focus:ring-success-500",
+      warning: "border-warning-500 bg-warning-50 text-warning-900 focus:border-warning-500 focus:ring-warning-500",
+      error: "border-error-500 bg-error-50 text-error-900 focus:border-error-500 focus:ring-error-500"
+    }
+
+    disabled_classes = disabled ? "opacity-50 cursor-not-allowed bg-neutral-100" : ""
+
+    [ base_classes, size_classes[size], state_classes[state], disabled_classes ].compact.join(" ")
+  end
+
+  # Checkbox and radio button classes
+  def checkbox_classes(state: :default, disabled: false)
+    base_classes = "h-4 w-4 rounded border-neutral-300 text-primary-600 focus:ring-primary-500 focus:ring-offset-0 transition-colors duration-200"
+
+    state_classes = {
+      default: "",
+      success: "border-success-500 text-success-600 focus:ring-success-500",
+      warning: "border-warning-500 text-warning-600 focus:ring-warning-500",
+      error: "border-error-500 text-error-600 focus:ring-error-500"
+    }
+
+    disabled_classes = disabled ? "opacity-50 cursor-not-allowed" : ""
+
+    [ base_classes, state_classes[state], disabled_classes ].compact.join(" ")
+  end
+
+  def radio_classes(state: :default, disabled: false)
+    base_classes = "h-4 w-4 border-neutral-300 text-primary-600 focus:ring-primary-500 focus:ring-offset-0 transition-colors duration-200"
+
+    state_classes = {
+      default: "",
+      success: "border-success-500 text-success-600 focus:ring-success-500",
+      warning: "border-warning-500 text-warning-600 focus:ring-warning-500",
+      error: "border-error-500 text-error-600 focus:ring-error-500"
+    }
+
+    disabled_classes = disabled ? "opacity-50 cursor-not-allowed" : ""
+
+    [ base_classes, state_classes[state], disabled_classes ].compact.join(" ")
   end
 
   # Text component classes with design system typography

@@ -1,0 +1,119 @@
+<%# Aurora16 Design System - Button Examples %>
+<% content_for :title, "Buttons - Aurora16 Design System" %>
+
+<div class="min-h-screen bg-neutral-50">
+  <!-- Header -->
+  <div class="bg-white border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <%= link_to design_system_root_path, class: "#{text_classes(color: :muted)} hover:#{text_classes(color: :primary)} mr-4" do %>
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Design System
+          <% end %>
+          <h1 class="<%= text_classes(variant: :heading, size: '2xl', weight: :bold) %>">
+            Button Components
+          </h1>
+        </div>
+
+        <nav class="flex space-x-4">
+          <%= link_to "Overview", design_system_root_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Buttons", design_system_buttons_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} bg-primary-50 text-primary-700" %>
+          <%= link_to "Inputs", design_system_inputs_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Components", design_system_components_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h2 class="<%= text_classes(variant: :heading, size: '3xl', weight: :bold) %> mb-4">
+        Button Components
+      </h2>
+      <p class="<%= text_classes(size: :lg, color: :muted) %> max-w-3xl">
+        Comprehensive button components with multiple variants, sizes, states, and magical effects.
+        All buttons follow accessibility guidelines and include proper focus states.
+      </p>
+    </div>
+
+    <!-- Button Examples -->
+    <%= render "shared/button_examples" %>
+
+    <!-- Additional Button Variants -->
+    <div class="mt-12">
+      <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %> mb-6">
+        Specialized Button Variants
+      </h3>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- White/Black Buttons -->
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            White & Black Variants
+          </h4>
+          <%= render "shared/white_black_buttons" %>
+        </div>
+
+        <!-- Magical Effects -->
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Magical Effects
+          </h4>
+          <%= render "shared/magical_button_effects" %>
+        </div>
+
+        <!-- Secondary/Tertiary -->
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Secondary & Tertiary
+          </h4>
+          <%= render "shared/secondary_tertiary_buttons" %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage Guidelines -->
+    <div class="mt-12">
+      <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %> mb-6">
+        Usage Guidelines
+      </h3>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            When to Use Each Variant
+          </h4>
+          <ul class="space-y-2 <%= text_classes(color: :muted) %>">
+            <li><strong class="<%= text_classes(color: :default) %>">Primary:</strong> Main actions, CTAs</li>
+            <li><strong class="<%= text_classes(color: :default) %>">Secondary:</strong> Secondary actions</li>
+            <li><strong class="<%= text_classes(color: :default) %>">Outline:</strong> Less prominent actions</li>
+            <li><strong class="<%= text_classes(color: :default) %>">Ghost:</strong> Subtle actions, navigation</li>
+            <li><strong class="<%= text_classes(color: :default) %>">Magical:</strong> Special features, premium actions</li>
+          </ul>
+        </div>
+
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Accessibility Features
+          </h4>
+          <ul class="space-y-2 <%= text_classes(color: :muted) %>">
+            <li>• Proper focus indicators with ring styles</li>
+            <li>• Keyboard navigation support</li>
+            <li>• Sufficient color contrast ratios</li>
+            <li>• Disabled state handling</li>
+            <li>• Screen reader friendly markup</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

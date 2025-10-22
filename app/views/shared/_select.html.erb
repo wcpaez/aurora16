@@ -1,0 +1,128 @@
+<%# Aurora16 Design System - Select Component %>
+<%#
+  Usage:
+  render "shared/select", name: "country", label: "Country", options: [["United States", "us"], ["Canada", "ca"]]
+  render "shared/select", name: "category", options: options_for_select([["Option 1", "1"], ["Option 2", "2"]]), state: :error
+%>
+
+<%
+  # Default values
+  name = local_assigns[:name] || ""
+  id = local_assigns[:id] || name
+  selected_value = local_assigns[:selected_value] || local_assigns[:value] || ""
+  options = local_assigns[:options] || []
+  prompt = local_assigns[:prompt]
+  state = local_assigns[:state] || :default
+  size = local_assigns[:size] || :md
+  disabled = local_assigns[:disabled] || false
+  required = local_assigns[:required] || false
+  label = local_assigns[:label]
+  help_text = local_assigns[:help_text]
+  error_message = local_assigns[:error_message]
+  success_message = local_assigns[:success_message]
+  warning_message = local_assigns[:warning_message]
+  additional_classes = local_assigns[:additional_classes] || ""
+
+  # Generate select classes
+  select_class = select_classes(state: state, size: size, disabled: disabled)
+  select_class += " #{additional_classes}" unless additional_classes.empty?
+
+  # Determine message based on state
+  message = case state
+  when :error
+    error_message
+  when :success
+    success_message
+  when :warning
+    warning_message
+  else
+    help_text
+  end
+
+  # Message styling based on state
+  message_class = case state
+  when :error
+    "text-sm text-error-600 mt-1"
+  when :success
+    "text-sm text-success-600 mt-1"
+  when :warning
+    "text-sm text-warning-600 mt-1"
+  else
+    "text-sm text-neutral-500 mt-1"
+  end
+%>
+
+<div class="form-group">
+  <% if label %>
+    <label for="<%= id %>" class="form-label">
+      <%= label %>
+      <% if required %>
+        <span class="text-error-500 ml-1">*</span>
+      <% end %>
+    </label>
+  <% end %>
+
+  <div class="relative">
+    <select
+      name="<%= name %>"
+      id="<%= id %>"
+      class="<%= select_class %>"
+      <% if disabled %>disabled<% end %>
+      <% if required %>required<% end %>
+      <% if state == :error %>aria-invalid="true"<% end %>
+      <% if message %>aria-describedby="<%= id %>-message"<% end %>
+    >
+      <% if prompt %>
+        <option value=""><%= prompt %></option>
+      <% end %>
+
+      <% if options.is_a?(String) %>
+        <%# If options is already HTML (from options_for_select helper) %>
+        <%= options.html_safe %>
+      <% else %>
+        <%# If options is an array of arrays %>
+        <% options.each do |option| %>
+          <% if option.is_a?(Array) %>
+            <% text, value = option %>
+            <option value="<%= value %>" <%= 'selected' if value.to_s == selected_value.to_s %>><%= text %></option>
+          <% else %>
+            <option value="<%= option %>" <%= 'selected' if option.to_s == selected_value.to_s %>><%= option %></option>
+          <% end %>
+        <% end %>
+      <% end %>
+    </select>
+
+    <%# Custom dropdown arrow %>
+    <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+      <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </div>
+
+    <%# State icons (positioned to the left of the arrow) %>
+    <% if state != :default %>
+      <div class="absolute inset-y-0 right-8 flex items-center pointer-events-none">
+        <% case state %>
+        <% when :success %>
+          <svg class="w-5 h-5 text-success-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+        <% when :error %>
+          <svg class="w-5 h-5 text-error-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+        <% when :warning %>
+          <svg class="w-5 h-5 text-warning-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if message %>
+    <p id="<%= id %>-message" class="<%= message_class %>">
+      <%= message %>
+    </p>
+  <% end %>
+</div>

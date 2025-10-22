@@ -1,0 +1,161 @@
+<%# Aurora16 Design System - Main Overview %>
+<% content_for :title, "Aurora16 Design System" %>
+
+<div class="min-h-screen bg-neutral-50">
+  <!-- Header -->
+  <div class="bg-white border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <h1 class="<%= text_classes(variant: :heading, size: '2xl', weight: :bold, magical: true) %>">
+            Aurora16 Design System
+          </h1>
+        </div>
+
+        <nav class="flex space-x-4">
+          <%= link_to "Overview", design_system_root_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} #{'bg-primary-50 text-primary-700' if request.path == design_system_root_path}" %>
+          <%= link_to "Buttons", design_system_buttons_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} #{'bg-primary-50 text-primary-700' if request.path == design_system_buttons_path}" %>
+          <%= link_to "Inputs", design_system_inputs_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} #{'bg-primary-50 text-primary-700' if request.path == design_system_inputs_path}" %>
+          <%= link_to "Components", design_system_components_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} #{'bg-primary-50 text-primary-700' if request.path == design_system_components_path}" %>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Welcome Section -->
+    <div class="text-center mb-12">
+      <h2 class="<%= text_classes(variant: :heading, size: '4xl', weight: :bold) %> mb-4">
+        Welcome to Aurora16 Design System
+      </h2>
+      <p class="<%= text_classes(size: :xl, color: :muted) %> max-w-3xl mx-auto">
+        A comprehensive, magical design system built with TailwindCSS for modern web applications.
+        Explore our components, patterns, and guidelines to build consistent, beautiful interfaces.
+      </p>
+    </div>
+
+    <!-- Quick Navigation Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      <!-- Buttons Card -->
+      <%= link_to design_system_buttons_path, class: "#{card_classes(interactive: true)} group" do %>
+        <div class="p-6">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-200 transition-colors">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+            </svg>
+          </div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">
+            Buttons
+          </h3>
+          <p class="<%= text_classes(color: :muted) %>">
+            Explore all button variants, sizes, and states including magical effects and special actions.
+          </p>
+        </div>
+      <% end %>
+
+      <!-- Inputs Card -->
+      <%= link_to design_system_inputs_path, class: "#{card_classes(interactive: true)} group" do %>
+        <div class="p-6">
+          <div class="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary-200 transition-colors">
+            <svg class="w-6 h-6 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">
+            Form Inputs
+          </h3>
+          <p class="<%= text_classes(color: :muted) %>">
+            Complete form input components with validation states, accessibility, and consistent styling.
+          </p>
+        </div>
+      <% end %>
+
+      <!-- Components Card -->
+      <%= link_to design_system_components_path, class: "#{card_classes(interactive: true)} group" do %>
+        <div class="p-6">
+          <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-success-200 transition-colors">
+            <svg class="w-6 h-6 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">
+            All Components
+          </h3>
+          <p class="<%= text_classes(color: :muted) %>">
+            Browse the complete component library including cards, badges, alerts, and more.
+          </p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Design System Overview -->
+    <div class="space-y-12">
+      <!-- Color Palette Preview -->
+      <section class="space-y-6">
+        <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %>">Color Palette</h3>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="<%= card_classes(padding: :md) %> text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-primary-500 rounded-lg"></div>
+            <h4 class="<%= text_classes(weight: :medium) %>">Primary</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Aurora Purple</p>
+          </div>
+
+          <div class="<%= card_classes(padding: :md) %> text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-secondary-500 rounded-lg"></div>
+            <h4 class="<%= text_classes(weight: :medium) %>">Secondary</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Cyan</p>
+          </div>
+
+          <div class="<%= card_classes(padding: :md) %> text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-success-500 rounded-lg"></div>
+            <h4 class="<%= text_classes(weight: :medium) %>">Success</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Green</p>
+          </div>
+
+          <div class="<%= card_classes(padding: :md) %> text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-error-500 rounded-lg"></div>
+            <h4 class="<%= text_classes(weight: :medium) %>">Error</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Red</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Getting Started -->
+      <section class="space-y-6">
+        <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %>">Getting Started</h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="<%= card_classes(padding: :lg) %>">
+            <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-3">1. Explore Components</h4>
+            <p class="<%= text_classes(color: :muted) %> mb-4">
+              Browse our comprehensive component library to understand available options.
+            </p>
+            <%= link_to "View Components", design_system_components_path, class: button_classes(variant: :outline, size: :sm) %>
+          </div>
+
+          <div class="<%= card_classes(padding: :lg) %>">
+            <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-3">2. Check Examples</h4>
+            <p class="<%= text_classes(color: :muted) %> mb-4">
+              See real-world usage examples and implementation patterns.
+            </p>
+            <%= link_to "View Buttons", design_system_buttons_path, class: button_classes(variant: :outline, size: :sm) %>
+          </div>
+
+          <div class="<%= card_classes(padding: :lg) %>">
+            <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-3">3. Build Forms</h4>
+            <p class="<%= text_classes(color: :muted) %> mb-4">
+              Learn how to create accessible, validated forms with our input components.
+            </p>
+            <%= link_to "View Inputs", design_system_inputs_path, class: button_classes(variant: :outline, size: :sm) %>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

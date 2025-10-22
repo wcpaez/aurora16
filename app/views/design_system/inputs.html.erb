@@ -1,0 +1,282 @@
+<%# Aurora16 Design System - Input Examples %>
+<% content_for :title, "Form Inputs - Aurora16 Design System" %>
+
+<div class="min-h-screen bg-neutral-50">
+  <!-- Header -->
+  <div class="bg-white border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <%= link_to design_system_root_path, class: "#{text_classes(color: :muted)} hover:#{text_classes(color: :primary)} mr-4" do %>
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Design System
+          <% end %>
+          <h1 class="<%= text_classes(variant: :heading, size: '2xl', weight: :bold) %>">
+            Form Input Components
+          </h1>
+        </div>
+
+        <nav class="flex space-x-4">
+          <%= link_to "Overview", design_system_root_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Buttons", design_system_buttons_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Inputs", design_system_inputs_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} bg-primary-50 text-primary-700" %>
+          <%= link_to "Components", design_system_components_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h2 class="<%= text_classes(variant: :heading, size: '3xl', weight: :bold) %> mb-4">
+        Form Input Components
+      </h2>
+      <p class="<%= text_classes(size: :lg, color: :muted) %> max-w-3xl">
+        Complete form input library with validation states, accessibility features, and consistent styling.
+        All components follow WCAG guidelines and include proper ARIA labels.
+      </p>
+    </div>
+
+    <!-- Input Examples -->
+    <%= render "shared/input_examples" %>
+
+    <!-- Form Patterns -->
+    <div class="mt-12">
+      <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %> mb-6">
+        Common Form Patterns
+      </h3>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Login Form Example -->
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-6">
+            Login Form
+          </h4>
+          <form class="space-y-4">
+            <%= render "shared/input",
+                type: "email",
+                name: "login_email",
+                label: "Email Address",
+                placeholder: "Enter your email",
+                required: true %>
+
+            <%= render "shared/input",
+                type: "password",
+                name: "login_password",
+                label: "Password",
+                placeholder: "Enter your password",
+                required: true %>
+
+            <%= render "shared/checkbox",
+                name: "remember_me",
+                label: "Remember me",
+                value: "1" %>
+
+            <div class="pt-4">
+              <%= render "shared/button", text: "Sign In", variant: :primary, size: :md %>
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact Form Example -->
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-6">
+            Contact Form
+          </h4>
+          <form class="space-y-4">
+            <%= render "shared/input",
+                type: "text",
+                name: "contact_name",
+                label: "Full Name",
+                placeholder: "Enter your full name",
+                required: true %>
+
+            <%= render "shared/input",
+                type: "email",
+                name: "contact_email",
+                label: "Email Address",
+                placeholder: "Enter your email",
+                required: true %>
+
+            <%= render "shared/select",
+                name: "contact_subject",
+                label: "Subject",
+                prompt: "Select a subject",
+                options: [
+                  ["General Inquiry", "general"],
+                  ["Technical Support", "support"],
+                  ["Sales Question", "sales"],
+                  ["Partnership", "partnership"]
+                ],
+                required: true %>
+
+            <%= render "shared/textarea",
+                name: "contact_message",
+                label: "Message",
+                placeholder: "Enter your message...",
+                rows: 4,
+                required: true %>
+
+            <div class="pt-4">
+              <%= render "shared/button", text: "Send Message", variant: :primary, size: :md %>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registration Form Example -->
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-6">
+            Registration Form
+          </h4>
+          <form class="space-y-4">
+            <%= render "shared/input",
+                type: "text",
+                name: "reg_name",
+                label: "Full Name",
+                placeholder: "Enter your full name",
+                required: true %>
+
+            <%= render "shared/input",
+                type: "email",
+                name: "reg_email",
+                label: "Email Address",
+                placeholder: "Enter your email",
+                required: true %>
+
+            <%= render "shared/input",
+                type: "password",
+                name: "reg_password",
+                label: "Password",
+                placeholder: "Create a password",
+                required: true %>
+
+            <%= render "shared/radio_group",
+                name: "account_type",
+                label: "Account Type",
+                layout: :horizontal,
+                options: [
+                  { value: "personal", label: "Personal" },
+                  { value: "business", label: "Business" }
+                ],
+                selected_value: "personal",
+                required: true %>
+
+            <%= render "shared/checkbox",
+                name: "reg_terms",
+                label: "I agree to the Terms of Service and Privacy Policy",
+                value: "1",
+                required: true %>
+
+            <div class="pt-4">
+              <%= render "shared/button", text: "Create Account", variant: :primary, size: :md %>
+            </div>
+          </form>
+        </div>
+
+        <!-- Settings Form Example -->
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-6">
+            Settings Form
+          </h4>
+          <form class="space-y-4">
+            <%= render "shared/input",
+                type: "text",
+                name: "settings_username",
+                label: "Username",
+                value: "john_doe",
+                state: :success,
+                success_message: "Username is available" %>
+
+            <%= render "shared/select",
+                name: "settings_timezone",
+                label: "Timezone",
+                selected_value: "utc",
+                options: [
+                  ["UTC", "utc"],
+                  ["Eastern Time", "est"],
+                  ["Pacific Time", "pst"],
+                  ["Central Time", "cst"]
+                ] %>
+
+            <%= render "shared/radio_group",
+                name: "email_frequency",
+                label: "Email Notifications",
+                options: [
+                  { value: "daily", label: "Daily", description: "Receive daily digest emails" },
+                  { value: "weekly", label: "Weekly", description: "Receive weekly summary emails" },
+                  { value: "never", label: "Never", description: "No email notifications" }
+                ],
+                selected_value: "weekly" %>
+
+            <%= render "shared/checkbox",
+                name: "settings_newsletter",
+                label: "Subscribe to newsletter",
+                description: "Get updates about new features and releases",
+                value: "1",
+                checked: true %>
+
+            <div class="pt-4 flex space-x-3">
+              <%= render "shared/button", text: "Save Changes", variant: :primary, size: :md %>
+              <%= render "shared/button", text: "Cancel", variant: :outline, size: :md %>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Validation Guidelines -->
+    <div class="mt-12">
+      <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %> mb-6">
+        Validation & Accessibility Guidelines
+      </h3>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Validation States
+          </h4>
+          <ul class="space-y-2 <%= text_classes(color: :muted) %>">
+            <li><strong class="<%= text_classes(color: :success) %>">Success:</strong> Valid input confirmed</li>
+            <li><strong class="<%= text_classes(color: :warning) %>">Warning:</strong> Potential issues</li>
+            <li><strong class="<%= text_classes(color: :error) %>">Error:</strong> Invalid input</li>
+            <li><strong class="<%= text_classes(color: :default) %>">Default:</strong> Neutral state</li>
+          </ul>
+        </div>
+
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Accessibility Features
+          </h4>
+          <ul class="space-y-2 <%= text_classes(color: :muted) %>">
+            <li>• ARIA labels and descriptions</li>
+            <li>• Keyboard navigation support</li>
+            <li>• Screen reader compatibility</li>
+            <li>• Focus indicators</li>
+            <li>• Error announcements</li>
+          </ul>
+        </div>
+
+        <div class="<%= card_classes(padding: :lg) %>">
+          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Best Practices
+          </h4>
+          <ul class="space-y-2 <%= text_classes(color: :muted) %>">
+            <li>• Clear, descriptive labels</li>
+            <li>• Helpful placeholder text</li>
+            <li>• Immediate validation feedback</li>
+            <li>• Consistent error messaging</li>
+            <li>• Progressive enhancement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

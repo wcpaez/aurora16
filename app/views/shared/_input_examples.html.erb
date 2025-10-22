@@ -1,0 +1,452 @@
+<%# Aurora16 Design System - Input Validation State Examples %>
+
+<div class="space-y-8">
+  <div class="text-center">
+    <h2 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %>">
+      Form Input Components
+    </h2>
+    <p class="<%= text_classes(color: :muted) %> mt-2">
+      Comprehensive input components with validation states and accessibility features
+    </p>
+  </div>
+
+  <!-- Basic Input States -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Input Validation States</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Default State -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Default State</h4>
+
+        <%= render "shared/input",
+            type: "text",
+            name: "default_input",
+            label: "Default Input",
+            placeholder: "Enter some text",
+            help_text: "This is a helpful message" %>
+
+        <%= render "shared/input",
+            type: "email",
+            name: "email_input",
+            label: "Email Address",
+            placeholder: "user@example.com",
+            required: true %>
+      </div>
+
+      <!-- Success State -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium, color: :success) %>">Success State</h4>
+
+        <%= render "shared/input",
+            type: "text",
+            name: "success_input",
+            label: "Valid Input",
+            value: "Valid data entered",
+            state: :success,
+            success_message: "Looks good!" %>
+
+        <%= render "shared/input",
+            type: "email",
+            name: "success_email",
+            label: "Email Address",
+            value: "user@example.com",
+            state: :success,
+            success_message: "Email format is valid" %>
+      </div>
+
+      <!-- Warning State -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium, color: :warning) %>">Warning State</h4>
+
+        <%= render "shared/input",
+            type: "password",
+            name: "warning_password",
+            label: "Password",
+            value: "weak",
+            state: :warning,
+            warning_message: "Password is too weak. Consider using a stronger password." %>
+
+        <%= render "shared/input",
+            type: "text",
+            name: "warning_input",
+            label: "Username",
+            value: "user123",
+            state: :warning,
+            warning_message: "This username is already taken. Try a different one." %>
+      </div>
+
+      <!-- Error State -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium, color: :error) %>">Error State</h4>
+
+        <%= render "shared/input",
+            type: "email",
+            name: "error_email",
+            label: "Email Address",
+            value: "invalid-email",
+            state: :error,
+            error_message: "Please enter a valid email address",
+            required: true %>
+
+        <%= render "shared/input",
+            type: "text",
+            name: "error_required",
+            label: "Required Field",
+            placeholder: "This field is required",
+            state: :error,
+            error_message: "This field is required",
+            required: true %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Input Sizes -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Input Sizes</h3>
+
+    <div class="space-y-4">
+      <%= render "shared/input",
+          type: "text",
+          name: "small_input",
+          label: "Small Input",
+          placeholder: "Small size input",
+          size: :sm %>
+
+      <%= render "shared/input",
+          type: "text",
+          name: "medium_input",
+          label: "Medium Input (Default)",
+          placeholder: "Medium size input",
+          size: :md %>
+
+      <%= render "shared/input",
+          type: "text",
+          name: "large_input",
+          label: "Large Input",
+          placeholder: "Large size input",
+          size: :lg %>
+    </div>
+  </section>
+
+  <!-- Disabled State -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Disabled State</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <%= render "shared/input",
+          type: "text",
+          name: "disabled_input",
+          label: "Disabled Input",
+          value: "This input is disabled",
+          disabled: true,
+          help_text: "This field cannot be edited" %>
+
+      <%= render "shared/input",
+          type: "email",
+          name: "disabled_email",
+          label: "Disabled Email",
+          placeholder: "Disabled placeholder",
+          disabled: true %>
+    </div>
+  </section>
+
+  <!-- Input Types -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Input Types</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <%= render "shared/input",
+            type: "text",
+            name: "text_input",
+            label: "Text Input",
+            placeholder: "Enter text" %>
+
+        <%= render "shared/input",
+            type: "email",
+            name: "email_type",
+            label: "Email Input",
+            placeholder: "Enter email address" %>
+
+        <%= render "shared/input",
+            type: "password",
+            name: "password_type",
+            label: "Password Input",
+            placeholder: "Enter password" %>
+
+        <%= render "shared/input",
+            type: "tel",
+            name: "phone_type",
+            label: "Phone Input",
+            placeholder: "Enter phone number" %>
+      </div>
+
+      <div class="space-y-4">
+        <%= render "shared/input",
+            type: "url",
+            name: "url_type",
+            label: "URL Input",
+            placeholder: "https://example.com" %>
+
+        <%= render "shared/input",
+            type: "number",
+            name: "number_type",
+            label: "Number Input",
+            placeholder: "Enter number" %>
+
+        <%= render "shared/input",
+            type: "date",
+            name: "date_type",
+            label: "Date Input" %>
+
+        <%= render "shared/input",
+            type: "search",
+            name: "search_type",
+            label: "Search Input",
+            placeholder: "Search..." %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Examples -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Usage Examples</h3>
+
+    <div class="<%= card_classes(padding: :lg) %>">
+      <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Basic Usage</h4>
+      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/input",
+    type: "email",
+    name: "user_email",
+    label: "Email Address",
+    placeholder: "Enter your email",
+    required: true %&gt;</code></pre>
+    </div>
+
+    <div class="<%= card_classes(padding: :lg) %>">
+      <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">With Validation State</h4>
+      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/input",
+    type: "password",
+    name: "user_password",
+    label: "Password",
+    state: :error,
+    error_message: "Password must be at least 8 characters",
+    required: true %&gt;</code></pre>
+    </div>
+
+    <div class="<%= card_classes(padding: :lg) %>">
+      <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Success State with Custom Message</h4>
+      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/input",
+    type: "text",
+    name: "username",
+    label: "Username",
+    value: "john_doe",
+    state: :success,
+    success_message: "Username is available!" %&gt;</code></pre>
+    </div>
+  </section>
+</div>
+  <!-- Specialized Input Types -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Specialized Input Types</h3>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Textarea Examples -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Textarea</h4>
+
+        <%= render "shared/textarea",
+            name: "message",
+            label: "Message",
+            placeholder: "Enter your message here...",
+            rows: 3 %>
+
+        <%= render "shared/textarea",
+            name: "description",
+            label: "Description (Error State)",
+            placeholder: "Describe the issue...",
+            rows: 4,
+            state: :error,
+            error_message: "Description must be at least 10 characters long" %>
+
+        <%= render "shared/textarea",
+            name: "feedback",
+            label: "Feedback (Success State)",
+            value: "This is excellent feedback that meets all requirements.",
+            rows: 3,
+            state: :success,
+            success_message: "Thank you for your detailed feedback!" %>
+      </div>
+
+      <!-- Select Examples -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Select Dropdown</h4>
+
+        <%= render "shared/select",
+            name: "country",
+            label: "Country",
+            prompt: "Select a country",
+            options: [
+              ["United States", "us"],
+              ["Canada", "ca"],
+              ["United Kingdom", "uk"],
+              ["Australia", "au"],
+              ["Germany", "de"]
+            ] %>
+
+        <%= render "shared/select",
+            name: "priority",
+            label: "Priority (Error State)",
+            prompt: "Choose priority level",
+            options: [
+              ["Low", "low"],
+              ["Medium", "medium"],
+              ["High", "high"],
+              ["Critical", "critical"]
+            ],
+            state: :error,
+            error_message: "Please select a priority level" %>
+
+        <%= render "shared/select",
+            name: "category",
+            label: "Category (Success State)",
+            selected_value: "design",
+            options: [
+              ["Development", "dev"],
+              ["Design", "design"],
+              ["Marketing", "marketing"],
+              ["Support", "support"]
+            ],
+            state: :success,
+            success_message: "Category selected successfully" %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkbox and Radio Examples -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Checkbox and Radio Buttons</h3>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Checkbox Examples -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Checkboxes</h4>
+
+        <%= render "shared/checkbox",
+            name: "terms",
+            label: "I agree to the terms and conditions",
+            value: "1",
+            required: true %>
+
+        <%= render "shared/checkbox",
+            name: "newsletter",
+            label: "Subscribe to newsletter",
+            description: "Get updates about new features and releases",
+            value: "1",
+            checked: true %>
+
+        <%= render "shared/checkbox",
+            name: "privacy_error",
+            label: "I have read the privacy policy",
+            value: "1",
+            state: :error,
+            error_message: "You must accept the privacy policy to continue",
+            required: true %>
+
+        <%= render "shared/checkbox",
+            name: "notifications",
+            label: "Enable notifications",
+            description: "Receive push notifications for important updates",
+            value: "1",
+            checked: true,
+            state: :success,
+            success_message: "Notifications enabled successfully" %>
+      </div>
+
+      <!-- Radio Button Examples -->
+      <div class="space-y-4">
+        <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Radio Buttons</h4>
+
+        <%= render "shared/radio_group",
+            name: "size",
+            label: "Choose Size",
+            options: [
+              { value: "small", label: "Small", description: "Perfect for compact layouts" },
+              { value: "medium", label: "Medium", description: "Standard size for most use cases" },
+              { value: "large", label: "Large", description: "Best for accessibility" }
+            ],
+            selected_value: "medium" %>
+
+        <%= render "shared/radio_group",
+            name: "theme",
+            label: "Theme Preference (Error State)",
+            options: [
+              { value: "light", label: "Light Theme" },
+              { value: "dark", label: "Dark Theme" },
+              { value: "auto", label: "Auto (System)" }
+            ],
+            state: :error,
+            error_message: "Please select a theme preference",
+            required: true %>
+
+        <%= render "shared/radio_group",
+            name: "plan",
+            label: "Subscription Plan (Horizontal Layout)",
+            layout: :horizontal,
+            options: [
+              { value: "free", label: "Free" },
+              { value: "pro", label: "Pro" },
+              { value: "enterprise", label: "Enterprise" }
+            ],
+            selected_value: "pro",
+            state: :success,
+            success_message: "Plan selected successfully" %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Code Examples -->
+  <section class="space-y-6">
+    <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Additional Usage Examples</h3>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Textarea</h4>
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/textarea",
+    name: "message",
+    label: "Message",
+    placeholder: "Enter your message",
+    rows: 4 %&gt;</code></pre>
+      </div>
+
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Select Dropdown</h4>
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/select",
+    name: "country",
+    label: "Country",
+    prompt: "Select a country",
+    options: [["US", "us"], ["CA", "ca"]] %&gt;</code></pre>
+      </div>
+
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Checkbox</h4>
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/checkbox",
+    name: "terms",
+    label: "I agree to terms",
+    value: "1",
+    required: true %&gt;</code></pre>
+      </div>
+
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Radio Group</h4>
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/radio_group",
+    name: "size",
+    label: "Choose Size",
+    options: [
+      { value: "sm", label: "Small" },
+      { value: "lg", label: "Large" }
+    ],
+    selected_value: "sm" %&gt;</code></pre>
+      </div>
+    </div>
+  </section>

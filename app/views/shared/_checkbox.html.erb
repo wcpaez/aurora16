@@ -1,0 +1,109 @@
+<%# Aurora16 Design System - Checkbox Component %>
+<%#
+  Usage:
+  render "shared/checkbox", name: "terms", label: "I agree to the terms and conditions", value: "1"
+  render "shared/checkbox", name: "newsletter", label: "Subscribe to newsletter", checked: true
+%>
+
+<%
+  # Default values
+  name = local_assigns[:name] || ""
+  id = local_assigns[:id] || name
+  value = local_assigns[:value] || "1"
+  checked = local_assigns[:checked] || false
+  state = local_assigns[:state] || :default
+  disabled = local_assigns[:disabled] || false
+  required = local_assigns[:required] || false
+  label = local_assigns[:label]
+  description = local_assigns[:description]
+  help_text = local_assigns[:help_text]
+  error_message = local_assigns[:error_message]
+  success_message = local_assigns[:success_message]
+  warning_message = local_assigns[:warning_message]
+  additional_classes = local_assigns[:additional_classes] || ""
+
+  # Generate checkbox classes
+  checkbox_class = checkbox_classes(state: state, disabled: disabled)
+  checkbox_class += " #{additional_classes}" unless additional_classes.empty?
+
+  # Determine message based on state
+  message = case state
+  when :error
+    error_message
+  when :success
+    success_message
+  when :warning
+    warning_message
+  else
+    help_text
+  end
+
+  # Message styling based on state
+  message_class = case state
+  when :error
+    "text-sm text-error-600 mt-1"
+  when :success
+    "text-sm text-success-600 mt-1"
+  when :warning
+    "text-sm text-warning-600 mt-1"
+  else
+    "text-sm text-neutral-500 mt-1"
+  end
+
+  # Label styling based on state
+  label_class = case state
+  when :error
+    "text-sm font-medium text-error-900"
+  when :success
+    "text-sm font-medium text-success-900"
+  when :warning
+    "text-sm font-medium text-warning-900"
+  else
+    "text-sm font-medium text-neutral-900"
+  end
+
+  label_class += " cursor-pointer" unless disabled
+  label_class += " opacity-50 cursor-not-allowed" if disabled
+%>
+
+<div class="form-group">
+  <div class="flex items-start">
+    <div class="flex items-center h-5">
+      <input
+        type="checkbox"
+        name="<%= name %>"
+        id="<%= id %>"
+        value="<%= value %>"
+        class="<%= checkbox_class %>"
+        <% if checked %>checked<% end %>
+        <% if disabled %>disabled<% end %>
+        <% if required %>required<% end %>
+        <% if state == :error %>aria-invalid="true"<% end %>
+        <% if message %>aria-describedby="<%= id %>-message"<% end %>
+      />
+    </div>
+
+    <div class="ml-3">
+      <% if label %>
+        <label for="<%= id %>" class="<%= label_class %>">
+          <%= label %>
+          <% if required %>
+            <span class="text-error-500 ml-1">*</span>
+          <% end %>
+        </label>
+      <% end %>
+
+      <% if description %>
+        <p class="text-sm text-neutral-500 mt-1">
+          <%= description %>
+        </p>
+      <% end %>
+
+      <% if message %>
+        <p id="<%= id %>-message" class="<%= message_class %>">
+          <%= message %>
+        </p>
+      <% end %>
+    </div>
+  </div>
+</div>

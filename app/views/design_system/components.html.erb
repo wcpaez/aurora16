@@ -1,0 +1,105 @@
+<%# Aurora16 Design System - All Components %>
+<% content_for :title, "All Components - Aurora16 Design System" %>
+
+<div class="min-h-screen bg-neutral-50">
+  <!-- Header -->
+  <div class="bg-white border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <%= link_to design_system_root_path, class: "#{text_classes(color: :muted)} hover:#{text_classes(color: :primary)} mr-4" do %>
+            <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Design System
+          <% end %>
+          <h1 class="<%= text_classes(variant: :heading, size: '2xl', weight: :bold) %>">
+            All Components
+          </h1>
+        </div>
+
+        <nav class="flex space-x-4">
+          <%= link_to "Overview", design_system_root_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Buttons", design_system_buttons_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Inputs", design_system_inputs_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Components", design_system_components_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} bg-primary-50 text-primary-700" %>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h2 class="<%= text_classes(variant: :heading, size: '3xl', weight: :bold) %> mb-4">
+        Complete Component Library
+      </h2>
+      <p class="<%= text_classes(size: :lg, color: :muted) %> max-w-3xl">
+        Browse the complete Aurora16 Design System component library. All components are built with
+        accessibility, consistency, and magical user experiences in mind.
+      </p>
+    </div>
+
+    <!-- Component Categories -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <!-- Interactive Components -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :semibold) %> mb-4">
+          Interactive Components
+        </h3>
+        <div class="space-y-4">
+          <%= link_to design_system_buttons_path, class: "flex items-center justify-between p-3 rounded-lg hover:bg-neutral-50 transition-colors" do %>
+            <div>
+              <h4 class="<%= text_classes(weight: :medium) %>">Buttons</h4>
+              <p class="<%= text_classes(size: :sm, color: :muted) %>">Primary, secondary, outline, ghost, and magical variants</p>
+            </div>
+            <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          <% end %>
+
+          <%= link_to design_system_inputs_path, class: "flex items-center justify-between p-3 rounded-lg hover:bg-neutral-50 transition-colors" do %>
+            <div>
+              <h4 class="<%= text_classes(weight: :medium) %>">Form Inputs</h4>
+              <p class="<%= text_classes(size: :sm, color: :muted) %>">Text inputs, textareas, selects, checkboxes, and radio buttons</p>
+            </div>
+            <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Display Components -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :semibold) %> mb-4">
+          Display Components
+        </h3>
+        <div class="space-y-4">
+          <div class="p-3 rounded-lg bg-neutral-50">
+            <h4 class="<%= text_classes(weight: :medium) %>">Cards</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Flexible containers with multiple layouts and variants</p>
+          </div>
+
+          <div class="p-3 rounded-lg bg-neutral-50">
+            <h4 class="<%= text_classes(weight: :medium) %>">Badges</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Status indicators and labels with semantic colors</p>
+          </div>
+
+          <div class="p-3 rounded-lg bg-neutral-50">
+            <h4 class="<%= text_classes(weight: :medium) %>">Alerts</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Contextual feedback messages for user actions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete Design System Examples -->
+    <%= render "shared/design_system_examples" %>
+  </div>
+</div>
