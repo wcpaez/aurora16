@@ -1,0 +1,607 @@
+<%# Aurora16 Design System - Modal Examples %>
+
+<% content_for :title, "Modals - Aurora16 Design System" %>
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="<%= text_classes(variant: :heading, size: :"4xl", weight: :bold) %> mb-4">
+      Modal Components
+    </h1>
+    <p class="<%= text_classes(size: :lg, color: :muted) %> max-w-3xl">
+      Accessible modal dialogs using native HTML &lt;dialog&gt; elements with focus management,
+      keyboard navigation, and multiple size variants.
+    </p>
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex flex-wrap justify-center gap-4 mb-12">
+    <%= link_to "Overview", design_system_root_path,
+        class: button_classes(variant: :outline, size: :sm) %>
+    <%= link_to "Buttons", design_system_buttons_path,
+        class: button_classes(variant: :outline, size: :sm) %>
+    <%= link_to "Inputs", design_system_inputs_path,
+        class: button_classes(variant: :outline, size: :sm) %>
+    <%= link_to "Cards", design_system_cards_path,
+        class: button_classes(variant: :outline, size: :sm) %>
+    <%= link_to "Modals", design_system_modals_path,
+        class: button_classes(variant: :primary, size: :sm) %>
+    <%= link_to "All Components", design_system_components_path,
+        class: button_classes(variant: :outline, size: :sm) %>
+  </div>
+
+  <!-- Basic Modal Examples -->
+  <section class="mb-16">
+    <h2 class="<%= text_classes(variant: :heading, size: :"2xl", weight: :semibold) %> mb-8">
+      Basic Modals
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <!-- Extra Small Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Extra Small
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Minimal modal for quick alerts and simple confirmations.
+        </p>
+        <%= render "shared/button",
+            text: "Open XS Modal",
+            variant: :primary,
+            size: :sm,
+            onclick: "document.getElementById('modal-xs').showModal()" %>
+      </div>
+
+      <!-- Small Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Small Modal
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Compact modal for simple confirmations and alerts.
+        </p>
+        <%= render "shared/button",
+            text: "Open Small Modal",
+            variant: :secondary,
+            size: :sm,
+            onclick: "document.getElementById('modal-small').showModal()" %>
+      </div>
+
+      <!-- Medium Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Medium Modal
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Standard modal size for most use cases and forms.
+        </p>
+        <%= render "shared/button",
+            text: "Open Medium Modal",
+            variant: :outline,
+            size: :sm,
+            onclick: "document.getElementById('modal-medium').showModal()" %>
+      </div>
+
+      <!-- Large Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Large Modal
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Spacious modal for complex content and detailed forms.
+        </p>
+        <%= render "shared/button",
+            text: "Open Large Modal",
+            variant: :ghost,
+            size: :sm,
+            onclick: "document.getElementById('modal-large').showModal()" %>
+      </div>
+    </div>
+
+    <!-- Additional Size Variants -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <!-- Extra Large Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Extra Large
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Wide modal for data tables and complex layouts.
+        </p>
+        <%= render "shared/button",
+            text: "Open XL Modal",
+            variant: :success,
+            onclick: "document.getElementById('modal-xl').showModal()" %>
+      </div>
+
+      <!-- 2XL Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          2XL Modal
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Very wide modal for dashboards and detailed content.
+        </p>
+        <%= render "shared/button",
+            text: "Open 2XL Modal",
+            variant: :warning,
+            onclick: "document.getElementById('modal-2xl').showModal()" %>
+      </div>
+
+      <!-- Fullscreen Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Fullscreen
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Full viewport modal for immersive experiences.
+        </p>
+        <%= render "shared/button",
+            text: "Open Fullscreen",
+            variant: :magical,
+            onclick: "document.getElementById('modal-fullscreen').showModal()" %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advanced Modal Examples -->
+  <section class="mb-16">
+    <h2 class="<%= text_classes(variant: :heading, size: :"2xl", weight: :semibold) %> mb-8">
+      Advanced Modals
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <!-- Modal with Form -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Modal with Form
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Modal containing a form with validation and proper focus management.
+        </p>
+        <%= render "shared/button",
+            text: "Open Form Modal",
+            variant: :success,
+            onclick: "document.getElementById('modal-form').showModal()" %>
+      </div>
+
+      <!-- Fullscreen Modal -->
+      <div class="<%= card_classes(padding: :lg) %>">
+        <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+          Fullscreen Modal
+        </h3>
+        <p class="<%= text_classes(color: :muted) %> mb-6">
+          Full viewport modal for immersive content and complex interfaces.
+        </p>
+        <%= render "shared/button",
+            text: "Open Fullscreen",
+            variant: :magical,
+            onclick: "document.getElementById('modal-fullscreen').showModal()" %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessibility Features -->
+  <section class="mb-16">
+    <div class="<%= card_classes(variant: :primary, padding: :lg) %>">
+      <h2 class="<%= text_classes(variant: :heading, size: :"2xl", weight: :semibold) %> mb-6">
+        Accessibility Features
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Keyboard Navigation
+          </h3>
+          <ul class="<%= text_classes(color: :muted) %> space-y-2">
+            <li>• <strong>ESC</strong> - Close modal</li>
+            <li>• <strong>Tab</strong> - Navigate forward through focusable elements</li>
+            <li>• <strong>Shift+Tab</strong> - Navigate backward</li>
+            <li>• Focus trap keeps navigation within modal</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+            Screen Reader Support
+          </h3>
+          <ul class="<%= text_classes(color: :muted) %> space-y-2">
+            <li>• Proper ARIA labels and roles</li>
+            <li>• Semantic HTML structure</li>
+            <li>• Focus management</li>
+            <li>• Descriptive content association</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Modal Definitions -->
+
+<!-- Extra Small Modal -->
+<%= render "shared/modal",
+    id: "modal-xs",
+    size: :xs,
+    title: "Quick Alert" do %>
+  <p class="<%= text_classes(color: :muted) %> mb-4">
+    This is a minimal modal for quick notifications.
+  </p>
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "OK",
+        variant: :primary,
+        size: :sm,
+        onclick: "document.getElementById('modal-xs').close()" %>
+  <% end %>
+<% end %>
+
+<!-- Small Modal -->
+<%= render "shared/modal",
+    id: "modal-small",
+    size: :sm,
+    title: "Confirm Action" do %>
+  <p class="<%= text_classes(color: :muted) %> mb-6">
+    Are you sure you want to proceed with this action? This cannot be undone.
+  </p>
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "Cancel",
+        variant: :ghost,
+        onclick: "document.getElementById('modal-small').close()" %>
+    <%= render "shared/button",
+        text: "Confirm",
+        variant: :error %>
+  <% end %>
+<% end %>
+
+<!-- Medium Modal -->
+<%= render "shared/modal",
+    id: "modal-medium",
+    size: :md,
+    title: "User Profile Settings" do %>
+  <div class="space-y-6">
+    <p class="<%= text_classes(color: :muted) %>">
+      Update your profile information and preferences.
+    </p>
+
+    <div class="space-y-4">
+      <div>
+        <label class="<%= text_classes(weight: :medium) %> block mb-2">Full Name</label>
+        <input type="text"
+               class="<%= input_classes %>"
+               value="John Doe"
+               placeholder="Enter your full name">
+      </div>
+
+      <div>
+        <label class="<%= text_classes(weight: :medium) %> block mb-2">Email</label>
+        <input type="email"
+               class="<%= input_classes %>"
+               value="john@example.com"
+               placeholder="Enter your email">
+      </div>
+
+      <div>
+        <label class="<%= text_classes(weight: :medium) %> block mb-2">Bio</label>
+        <textarea class="<%= textarea_classes %>"
+                  rows="3"
+                  placeholder="Tell us about yourself"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "Cancel",
+        variant: :ghost,
+        onclick: "document.getElementById('modal-medium').close()" %>
+    <%= render "shared/button",
+        text: "Save Changes",
+        variant: :primary %>
+  <% end %>
+<% end %>
+
+<!-- Large Modal -->
+<%= render "shared/modal",
+    id: "modal-large",
+    size: :lg,
+    title: "Advanced Settings" do %>
+  <div class="space-y-8">
+    <div>
+      <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+        Notification Preferences
+      </h3>
+      <div class="space-y-4">
+        <div class="flex items-center">
+          <input type="checkbox"
+                 id="email-notifications"
+                 class="<%= checkbox_classes %> mr-3">
+          <label for="email-notifications" class="<%= text_classes %>">
+            Email notifications
+          </label>
+        </div>
+        <div class="flex items-center">
+          <input type="checkbox"
+                 id="push-notifications"
+                 class="<%= checkbox_classes %> mr-3"
+                 checked>
+          <label for="push-notifications" class="<%= text_classes %>">
+            Push notifications
+          </label>
+        </div>
+        <div class="flex items-center">
+          <input type="checkbox"
+                 id="sms-notifications"
+                 class="<%= checkbox_classes %> mr-3">
+          <label for="sms-notifications" class="<%= text_classes %>">
+            SMS notifications
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+        Privacy Settings
+      </h3>
+      <div class="space-y-4">
+        <div>
+          <label class="<%= text_classes(weight: :medium) %> block mb-2">Profile Visibility</label>
+          <select class="<%= select_classes %>">
+            <option>Public</option>
+            <option>Friends Only</option>
+            <option>Private</option>
+          </select>
+        </div>
+        <div class="flex items-center">
+          <input type="checkbox"
+                 id="search-indexing"
+                 class="<%= checkbox_classes %> mr-3">
+          <label for="search-indexing" class="<%= text_classes %>">
+            Allow search engine indexing
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "Reset to Defaults",
+        variant: :ghost %>
+    <%= render "shared/button",
+        text: "Cancel",
+        variant: :outline,
+        onclick: "document.getElementById('modal-large').close()" %>
+    <%= render "shared/button",
+        text: "Save Settings",
+        variant: :primary %>
+  <% end %>
+<% end %>
+
+<!-- Form Modal -->
+<%= render "shared/modal",
+    id: "modal-form",
+    size: :md,
+    title: "Create New Project" do %>
+  <form class="space-y-6">
+    <div>
+      <label class="<%= text_classes(weight: :medium) %> block mb-2">Project Name *</label>
+      <input type="text"
+             class="<%= input_classes %>"
+             placeholder="Enter project name"
+             required>
+    </div>
+
+    <div>
+      <label class="<%= text_classes(weight: :medium) %> block mb-2">Description</label>
+      <textarea class="<%= textarea_classes %>"
+                rows="4"
+                placeholder="Describe your project"></textarea>
+    </div>
+
+    <div>
+      <label class="<%= text_classes(weight: :medium) %> block mb-2">Category</label>
+      <select class="<%= select_classes %>" required>
+        <option value="">Select a category</option>
+        <option value="web">Web Development</option>
+        <option value="mobile">Mobile App</option>
+        <option value="design">Design</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="flex items-center">
+      <input type="checkbox"
+             id="project-public"
+             class="<%= checkbox_classes %> mr-3">
+      <label for="project-public" class="<%= text_classes %>">
+        Make this project public
+      </label>
+    </div>
+  </form>
+
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "Cancel",
+        variant: :ghost,
+        onclick: "document.getElementById('modal-form').close()" %>
+    <%= render "shared/button",
+        text: "Create Project",
+        variant: :success %>
+  <% end %>
+<% end %>
+
+<!-- Extra Large Modal -->
+<%= render "shared/modal",
+    id: "modal-xl",
+    size: :xl,
+    title: "Data Dashboard" do %>
+  <div class="space-y-6">
+    <p class="<%= text_classes(color: :muted) %>">
+      This extra large modal is perfect for displaying data tables, charts, and complex layouts.
+    </p>
+
+    <!-- Mock Data Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-neutral-200">
+        <thead class="bg-neutral-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Name</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Status</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Role</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">Email</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-neutral-200">
+          <tr>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">John Doe</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="<%= badge_classes(variant: :success) %>">Active</span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">Admin</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">john@example.com</td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">Jane Smith</td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="<%= badge_classes(variant: :warning) %>">Pending</span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">User</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">jane@example.com</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "Export Data",
+        variant: :outline %>
+    <%= render "shared/button",
+        text: "Close",
+        variant: :primary,
+        onclick: "document.getElementById('modal-xl').close()" %>
+  <% end %>
+<% end %>
+
+<!-- 2XL Modal -->
+<%= render "shared/modal",
+    id: "modal-2xl",
+    size: :"2xl",
+    title: "Advanced Analytics Dashboard" do %>
+  <div class="space-y-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Metric Cards -->
+      <div class="<%= card_classes(variant: :primary, padding: :md) %>">
+        <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-2">Total Users</h4>
+        <p class="<%= text_classes(size: :"2xl", weight: :bold) %>">12,345</p>
+        <p class="<%= text_classes(size: :sm, color: :muted) %>">+12% from last month</p>
+      </div>
+
+      <div class="<%= card_classes(variant: :success, padding: :md) %>">
+        <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-2">Revenue</h4>
+        <p class="<%= text_classes(size: :"2xl", weight: :bold) %>">$45,678</p>
+        <p class="<%= text_classes(size: :sm, color: :muted) %>">+8% from last month</p>
+      </div>
+
+      <div class="<%= card_classes(variant: :warning, padding: :md) %>">
+        <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-2">Conversion</h4>
+        <p class="<%= text_classes(size: :"2xl", weight: :bold) %>">3.2%</p>
+        <p class="<%= text_classes(size: :sm, color: :muted) %>">-2% from last month</p>
+      </div>
+    </div>
+
+    <!-- Chart Placeholder -->
+    <div class="<%= card_classes(padding: :lg) %>">
+      <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+        Performance Chart
+      </h4>
+      <div class="h-64 bg-neutral-100 rounded-lg flex items-center justify-center">
+        <p class="<%= text_classes(color: :muted) %>">Chart visualization would go here</p>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="<%= card_classes(padding: :lg) %>">
+      <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+        Recent Activity
+      </h4>
+      <div class="space-y-3">
+        <div class="flex items-center space-x-3">
+          <div class="w-2 h-2 bg-primary-500 rounded-full"></div>
+          <p class="<%= text_classes %>">User John Doe signed up</p>
+          <span class="<%= text_classes(size: :sm, color: :muted) %>">2 minutes ago</span>
+        </div>
+        <div class="flex items-center space-x-3">
+          <div class="w-2 h-2 bg-success-500 rounded-full"></div>
+          <p class="<%= text_classes %>">Payment of $299 received</p>
+          <span class="<%= text_classes(size: :sm, color: :muted) %>">5 minutes ago</span>
+        </div>
+        <div class="flex items-center space-x-3">
+          <div class="w-2 h-2 bg-warning-500 rounded-full"></div>
+          <p class="<%= text_classes %>">Server response time increased</p>
+          <span class="<%= text_classes(size: :sm, color: :muted) %>">10 minutes ago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "Download Report",
+        variant: :outline %>
+    <%= render "shared/button",
+        text: "Refresh Data",
+        variant: :secondary %>
+    <%= render "shared/button",
+        text: "Close",
+        variant: :primary,
+        onclick: "document.getElementById('modal-2xl').close()" %>
+  <% end %>
+<% end %>
+
+<!-- Fullscreen Modal -->
+<%= render "shared/modal",
+    id: "modal-fullscreen",
+    size: :full,
+    title: "Immersive Experience" do %>
+  <div class="h-full flex flex-col">
+    <div class="flex-1 flex items-center justify-center">
+      <div class="text-center max-w-2xl">
+        <div class="<%= magical_gradient(type: :aurora) %> w-32 h-32 rounded-full mx-auto mb-8 flex items-center justify-center">
+          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+
+        <h2 class="<%= text_classes(variant: :heading, size: :"3xl", weight: :bold) %> mb-6">
+          Welcome to Aurora16
+        </h2>
+
+        <p class="<%= text_classes(size: :lg, color: :muted) %> mb-8">
+          Experience the full power of our design system in this immersive fullscreen modal.
+          Perfect for onboarding flows, presentations, and complex interfaces.
+        </p>
+
+        <div class="flex justify-center gap-4">
+          <%= render "shared/button",
+              text: "Get Started",
+              variant: :magical,
+              size: :lg %>
+          <%= render "shared/button",
+              text: "Learn More",
+              variant: :outline,
+              size: :lg %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% content_for :footer_content do %>
+    <%= render "shared/button",
+        text: "Close",
+        variant: :ghost,
+        onclick: "document.getElementById('modal-fullscreen').close()" %>
+  <% end %>
+<% end %>

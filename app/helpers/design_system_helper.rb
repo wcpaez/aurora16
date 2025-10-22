@@ -285,4 +285,80 @@ module DesignSystemHelper
 
     effects[color] || effects[:primary]
   end
+
+  # Modal component classes with size variants and accessibility features
+  def modal_classes(size: :md, backdrop: true)
+    base_classes = "fixed inset-0 z-50 flex items-center justify-center p-4"
+
+    size_classes = {
+      xs: "max-w-xs",
+      sm: "max-w-sm",
+      md: "max-w-md",
+      lg: "max-w-lg",
+      xl: "max-w-xl",
+      "2xl": "max-w-2xl",
+      "3xl": "max-w-3xl",
+      "4xl": "max-w-4xl",
+      "5xl": "max-w-5xl",
+      "6xl": "max-w-6xl",
+      "7xl": "max-w-7xl",
+      full: "max-w-full w-full h-full"
+    }
+
+    # Responsive container classes based on size
+    responsive_classes = case size
+    when :xs, :sm
+      "max-w-[90vw] sm:max-w-sm"
+    when :md
+      "max-w-[90vw] sm:max-w-md"
+    when :lg
+      "max-w-[90vw] sm:max-w-lg"
+    when :xl
+      "max-w-[90vw] sm:max-w-xl"
+    when :"2xl"
+      "max-w-[95vw] sm:max-w-2xl"
+    when :"3xl"
+      "max-w-[95vw] sm:max-w-3xl"
+    when :"4xl", :"5xl", :"6xl", :"7xl"
+      "max-w-[98vw] sm:#{size_classes[size]}"
+    when :full
+      "max-w-full w-full h-full"
+    else
+      "max-w-[90vw] sm:max-w-md"
+    end
+
+    container_base = "relative bg-white rounded-xl shadow-xl border border-neutral-200 w-full overflow-hidden"
+    container_height = size == :full ? "h-full" : "max-h-[90vh]"
+
+    container_classes = [container_base, responsive_classes, container_height].join(" ")
+
+    {
+      overlay: base_classes,
+      backdrop: backdrop ? "fixed inset-0 bg-neutral-900/50 backdrop-blur-sm" : "",
+      container: container_classes
+    }
+  end
+
+  # Modal header classes
+  def modal_header_classes
+    "flex items-center justify-between p-6 border-b border-neutral-200"
+  end
+
+  # Modal body classes
+  def modal_body_classes(scrollable: true)
+    base_classes = "p-6"
+    scrollable_classes = scrollable ? "overflow-y-auto max-h-[60vh]" : ""
+
+    [ base_classes, scrollable_classes ].compact.join(" ")
+  end
+
+  # Modal footer classes
+  def modal_footer_classes
+    "flex items-center justify-end gap-3 p-6 border-t border-neutral-200 bg-neutral-50"
+  end
+
+  # Modal close button classes
+  def modal_close_classes
+    "text-neutral-400 hover:text-neutral-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg p-1 transition-colors duration-200"
+  end
 end

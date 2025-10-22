@@ -27,6 +27,8 @@
               class: "#{button_classes(variant: :ghost, size: :sm)}" %>
           <%= link_to "Cards", design_system_cards_path,
               class: "#{button_classes(variant: :ghost, size: :sm)}" %>
+          <%= link_to "Modals", design_system_modals_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)}" %>
           <%= link_to "Components", design_system_components_path,
               class: "#{button_classes(variant: :ghost, size: :sm)} bg-primary-50 text-primary-700" %>
         </nav>
@@ -69,6 +71,16 @@
             <div>
               <h4 class="<%= text_classes(weight: :medium) %>">Form Inputs</h4>
               <p class="<%= text_classes(size: :sm, color: :muted) %>">Text inputs, textareas, selects, checkboxes, and radio buttons</p>
+            </div>
+            <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          <% end %>
+
+          <%= link_to design_system_modals_path, class: "flex items-center justify-between p-3 rounded-lg hover:bg-neutral-50 transition-colors" do %>
+            <div>
+              <h4 class="<%= text_classes(weight: :medium) %>">Modals</h4>
+              <p class="<%= text_classes(size: :sm, color: :muted) %>">Accessible dialog components with multiple sizes and focus management</p>
             </div>
             <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>

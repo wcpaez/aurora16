@@ -75,20 +75,21 @@
     - Add animated card transitions
     - _Requirements: 7.1, 7.3, 7.5_
 
-- [ ] 6. Implement modal components
-  - [ ] 6.1 Create base modal structure
+- [x] 6. Implement modal components
+  - [x] 6.1 Create base modal structure
     - Implement modal overlay with proper z-index
     - Create modal container with centered positioning
     - Add backdrop blur and dark overlay
+    - Use native <dialog>
     - _Requirements: 4.4, 6.1, 6.2, 6.4, 6.5_
 
-  - [ ] 6.2 Add modal accessibility features
+  - [x] 6.2 Add modal accessibility features
     - Implement focus trap within modal
     - Add proper ARIA labels and roles
     - Create keyboard navigation (ESC to close)
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
-  - [ ] 6.3 Create modal size variants
+  - [x] 6.3 Create modal size variants
     - Implement small, medium, and large modal sizes
     - Create full-screen modal variant
     - Add responsive modal behavior

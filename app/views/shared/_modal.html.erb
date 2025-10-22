@@ -1,0 +1,96 @@
+<%#
+  Aurora16 Design System - Modal Component
+
+  A flexible modal component using native HTML <dialog> element with accessibility features
+
+  Parameters:
+  - id: Modal ID (required for targeting)
+  - size: :sm, :md, :lg, :xl, :2xl, :3xl, :full
+  - backdrop: boolean - show backdrop blur (default: true)
+  - title: Modal title text
+  - closable: boolean - show close button (default: true)
+  - class: additional CSS classes for the dialog element
+  - data: hash of data attributes
+  - header_content: block for custom header content
+  - footer_content: block for custom footer content
+  - content: main modal content (use yield or content block)
+%>
+
+<%
+  # Set default values
+  modal_id = local_assigns[:id] || "modal-#{SecureRandom.hex(4)}"
+  size = local_assigns[:size] || :md
+  backdrop = local_assigns.fetch(:backdrop, true)
+  title = local_assigns[:title]
+  closable = local_assigns.fetch(:closable, true)
+  additional_classes = local_assigns[:class] || ""
+  data_attributes = local_assigns[:data] || {}
+
+  # Generate modal classes
+  modal_css = modal_classes(size: size, backdrop: backdrop)
+
+  # Combine with additional classes
+  dialog_classes = ["modal-dialog", additional_classes].compact.join(" ")
+%>
+
+<dialog id="<%= modal_id %>"
+        class="<%= dialog_classes %>"
+        <%= data_attributes.map { |key, value| "data-#{key}=\"#{value}\"" }.join(" ").html_safe if data_attributes.any? %>
+        data-controller="modal"
+        data-modal-size-value="<%= size %>"
+        data-modal-backdrop-value="<%= backdrop %>"
+        aria-labelledby="<%= modal_id %>-title"
+        aria-describedby="<%= modal_id %>-description">
+
+  <!-- Backdrop -->
+  <% if backdrop %>
+    <div class="<%= modal_css[:backdrop] %>"
+         data-modal-target="backdrop"
+         data-action="click->modal#close"></div>
+  <% end %>
+
+  <!-- Modal Container -->
+  <div class="<%= modal_css[:container] %>"
+       data-modal-target="container"
+       role="document">
+
+    <!-- Header -->
+    <% if title || closable || local_assigns[:header_content] %>
+      <div class="<%= modal_header_classes %>">
+        <% if local_assigns[:header_content] %>
+          <%= yield :header_content %>
+        <% else %>
+          <% if title %>
+            <h2 id="<%= modal_id %>-title"
+                class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %>">
+              <%= title %>
+            </h2>
+          <% end %>
+
+          <% if closable %>
+            <button type="button"
+                    class="<%= modal_close_classes %>"
+                    data-action="click->modal#close"
+                    aria-label="Close modal">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Body -->
+    <div class="<%= modal_body_classes %>" id="<%= modal_id %>-description">
+      <%= yield %>
+    </div>
+
+    <!-- Footer -->
+    <% if local_assigns[:footer_content] %>
+      <div class="<%= modal_footer_classes %>">
+        <%= yield :footer_content %>
+      </div>
+    <% end %>
+  </div>
+</dialog>
