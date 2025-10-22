@@ -22,5 +22,6 @@ Rails.application.routes.draw do
   get "design-system/inputs", to: "design_system#inputs", as: :design_system_inputs
   get "design-system/cards", to: "design_system#cards", as: :design_system_cards
   get "design-system/modals", to: "design_system#modals", as: :design_system_modals
+  get "design-system/typography", to: "design_system#typography", as: :design_system_typography
   get "design-system/components", to: "design_system#components", as: :design_system_components
 end

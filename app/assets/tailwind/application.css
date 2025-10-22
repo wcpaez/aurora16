@@ -561,8 +561,172 @@
   }
 }
 
-/* Typography Plugin Styles */
+/* Typography System - Aurora16 Design System */
 @layer components {
+  /* Heading Styles with Proper Hierarchy */
+  .heading-1 {
+    @apply font-heading font-bold text-4xl lg:text-5xl leading-tight tracking-tight text-neutral-900;
+  }
+
+  .heading-2 {
+    @apply font-heading font-bold text-3xl lg:text-4xl leading-tight tracking-tight text-neutral-900;
+  }
+
+  .heading-3 {
+    @apply font-heading font-bold text-2xl lg:text-3xl leading-tight tracking-tight text-neutral-900;
+  }
+
+  .heading-4 {
+    @apply font-heading font-bold text-xl lg:text-2xl leading-tight tracking-tight text-neutral-900;
+  }
+
+  .heading-5 {
+    @apply font-heading font-bold text-lg lg:text-xl leading-tight tracking-tight text-neutral-900;
+  }
+
+  .heading-6 {
+    @apply font-heading font-bold text-base lg:text-lg leading-tight tracking-tight text-neutral-900;
+  }
+
+  /* Display Text for Hero Sections */
+  .display-sm {
+    @apply font-heading font-bold text-3xl lg:text-4xl leading-tight tracking-tight;
+  }
+
+  .display-md {
+    @apply font-heading font-bold text-4xl lg:text-5xl leading-tight tracking-tight;
+  }
+
+  .display-lg {
+    @apply font-heading font-bold text-5xl lg:text-6xl leading-none tracking-tight;
+  }
+
+  .display-xl {
+    @apply font-heading font-extrabold text-6xl lg:text-7xl leading-none tracking-tight;
+  }
+
+  .display-2xl {
+    @apply font-heading font-extrabold text-7xl lg:text-8xl leading-none tracking-tight;
+  }
+
+  /* Body Text Styles */
+  .body-xs {
+    @apply font-primary text-xs leading-relaxed text-neutral-700;
+  }
+
+  .body-sm {
+    @apply font-primary text-sm leading-relaxed text-neutral-700;
+  }
+
+  .body-base {
+    @apply font-primary text-base leading-relaxed text-neutral-700;
+  }
+
+  .body-lg {
+    @apply font-primary text-lg leading-relaxed text-neutral-700;
+  }
+
+  .body-xl {
+    @apply font-primary text-xl leading-relaxed text-neutral-700;
+  }
+
+  /* Lead Text for Introductions */
+  .lead {
+    @apply font-primary text-lg lg:text-xl leading-relaxed text-neutral-600 font-light;
+  }
+
+  /* Caption and Small Text */
+  .caption {
+    @apply font-primary text-sm leading-normal text-neutral-500;
+  }
+
+  .small {
+    @apply font-primary text-xs leading-normal text-neutral-500;
+  }
+
+  /* Code and Monospace Text */
+  .code-inline {
+    @apply font-mono text-sm bg-neutral-100 text-neutral-900 px-1.5 py-0.5 rounded font-medium;
+  }
+
+  .code-block {
+    @apply font-mono text-sm bg-neutral-800 text-neutral-200 p-4 rounded-lg overflow-x-auto;
+  }
+
+  /* Link Styles */
+  .link {
+    @apply text-primary-600 hover:text-primary-700 underline font-medium transition-colors duration-200;
+  }
+
+  .link-subtle {
+    @apply text-neutral-600 hover:text-primary-600 no-underline hover:underline transition-colors duration-200;
+  }
+
+  /* Text Color Variants */
+  .text-muted {
+    @apply text-neutral-600;
+  }
+
+  .text-subtle {
+    @apply text-neutral-500;
+  }
+
+  .text-primary-variant {
+    @apply text-primary-600;
+  }
+
+  .text-secondary-variant {
+    @apply text-secondary-600;
+  }
+
+  .text-success-variant {
+    @apply text-success-600;
+  }
+
+  .text-warning-variant {
+    @apply text-warning-600;
+  }
+
+  .text-error-variant {
+    @apply text-error-600;
+  }
+
+  /* Magical Text Effects */
+  .text-magical {
+    @apply text-aurora-gradient font-semibold;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  /* Typography Utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Responsive Typography */
+  .responsive-text-sm {
+    @apply text-sm md:text-base;
+  }
+
+  .responsive-text-base {
+    @apply text-base md:text-lg;
+  }
+
+  .responsive-text-lg {
+    @apply text-lg md:text-xl;
+  }
+
+  .responsive-text-xl {
+    @apply text-xl md:text-2xl;
+  }
+
+  /* Prose Styles for Rich Content */
   .prose {
     color: var(--color-neutral-700);
     max-width: 65ch;
@@ -570,130 +734,175 @@
   }
 
   .prose h1 {
-    color: var(--color-neutral-900);
-    font-weight: 800;
-    font-size: 2.25rem;
-    margin-top: 0;
-    margin-bottom: 0.8888889em;
-    line-height: 1.1111111;
-    font-family: var(--font-family-heading);
+    @apply heading-1 mt-0 mb-8;
   }
 
   .prose h2 {
-    color: var(--color-neutral-900);
-    font-weight: 700;
-    font-size: 1.5rem;
-    margin-top: 2em;
-    margin-bottom: 1em;
-    line-height: 1.3333333;
-    font-family: var(--font-family-heading);
+    @apply heading-2 mt-12 mb-6;
   }
 
   .prose h3 {
-    color: var(--color-neutral-900);
-    font-weight: 600;
-    font-size: 1.25rem;
-    margin-top: 1.6em;
-    margin-bottom: 0.6em;
-    line-height: 1.6;
-    font-family: var(--font-family-heading);
+    @apply heading-3 mt-8 mb-4;
   }
 
   .prose h4 {
-    color: var(--color-neutral-900);
-    font-weight: 600;
-    margin-top: 1.5em;
-    margin-bottom: 0.5em;
-    line-height: 1.5;
-    font-family: var(--font-family-heading);
+    @apply heading-4 mt-6 mb-3;
+  }
+
+  .prose h5 {
+    @apply heading-5 mt-6 mb-3;
+  }
+
+  .prose h6 {
+    @apply heading-6 mt-6 mb-3;
   }
 
   .prose p {
-    margin-top: 1.25em;
-    margin-bottom: 1.25em;
+    @apply body-base mb-6;
   }
 
   .prose a {
-    color: var(--color-primary-600);
-    text-decoration: underline;
-    font-weight: 500;
-    transition: color 150ms ease-in-out;
-  }
-
-  .prose a:hover {
-    color: var(--color-primary-700);
+    @apply link;
   }
 
   .prose strong {
-    color: var(--color-neutral-900);
-    font-weight: 600;
+    @apply font-semibold text-neutral-900;
+  }
+
+  .prose em {
+    @apply italic;
   }
 
   .prose code {
-    color: var(--color-neutral-900);
-    font-weight: 600;
-    font-size: 0.875em;
-    background-color: var(--color-neutral-100);
-    padding: 0.25em 0.375em;
-    border-radius: 0.25rem;
-    font-family: var(--font-family-mono);
+    @apply code-inline;
   }
 
   .prose pre {
-    color: var(--color-neutral-200);
-    background-color: var(--color-neutral-800);
-    overflow-x: auto;
-    font-weight: 400;
-    font-size: 0.875em;
-    line-height: 1.7142857;
-    margin-top: 1.7142857em;
-    margin-bottom: 1.7142857em;
-    border-radius: 0.375rem;
-    padding: 0.8571429em 1.1428571em;
-    font-family: var(--font-family-mono);
+    @apply code-block mb-6;
   }
 
   .prose pre code {
-    background-color: transparent;
-    border-width: 0;
-    border-radius: 0;
-    padding: 0;
-    font-weight: inherit;
-    color: inherit;
-    font-size: inherit;
-    font-family: inherit;
-    line-height: inherit;
+    @apply bg-transparent text-inherit p-0 rounded-none;
   }
 
   .prose blockquote {
-    font-weight: 500;
-    font-style: italic;
-    color: var(--color-neutral-900);
-    border-left-width: 0.25rem;
-    border-left-color: var(--color-neutral-200);
-    quotes: "\201C""\201D""\2018""\2019";
-    margin-top: 1.6em;
-    margin-bottom: 1.6em;
-    padding-left: 1em;
+    @apply border-l-4 border-neutral-200 pl-6 italic text-neutral-600 my-6;
   }
 
   .prose ul {
-    list-style-type: disc;
-    margin-top: 1.25em;
-    margin-bottom: 1.25em;
-    padding-left: 1.625em;
+    @apply list-disc pl-6 mb-6 space-y-2;
   }
 
   .prose ol {
-    list-style-type: decimal;
-    margin-top: 1.25em;
-    margin-bottom: 1.25em;
-    padding-left: 1.625em;
+    @apply list-decimal pl-6 mb-6 space-y-2;
   }
 
   .prose li {
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
+    @apply text-neutral-700;
+  }
+
+  .prose hr {
+    @apply border-neutral-200 my-8;
+  }
+
+  .prose table {
+    @apply w-full border-collapse border border-neutral-200 my-6;
+  }
+
+  .prose th {
+    @apply border border-neutral-200 px-4 py-2 bg-neutral-50 font-semibold text-left;
+  }
+
+  .prose td {
+    @apply border border-neutral-200 px-4 py-2;
+  }
+
+  /* Prose Size Variants */
+  .prose-sm {
+    @apply text-sm;
+  }
+
+  .prose-sm h1 {
+    @apply text-2xl;
+  }
+
+  .prose-sm h2 {
+    @apply text-xl;
+  }
+
+  .prose-sm h3 {
+    @apply text-lg;
+  }
+
+  .prose-lg {
+    @apply text-lg;
+  }
+
+  .prose-lg h1 {
+    @apply text-5xl;
+  }
+
+  .prose-lg h2 {
+    @apply text-4xl;
+  }
+
+  .prose-lg h3 {
+    @apply text-3xl;
+  }
+
+  /* Prose Color Variants */
+  .prose-neutral {
+    @apply text-neutral-600;
+  }
+
+  .prose-neutral h1,
+  .prose-neutral h2,
+  .prose-neutral h3,
+  .prose-neutral h4,
+  .prose-neutral h5,
+  .prose-neutral h6 {
+    @apply text-neutral-900;
+  }
+
+  .prose-invert {
+    @apply text-neutral-300;
+  }
+
+  .prose-invert h1,
+  .prose-invert h2,
+  .prose-invert h3,
+  .prose-invert h4,
+  .prose-invert h5,
+  .prose-invert h6 {
+    @apply text-white;
+  }
+
+  .prose-invert a {
+    @apply text-primary-400 hover:text-primary-300;
+  }
+
+  .prose-invert strong {
+    @apply text-white;
+  }
+
+  .prose-invert code {
+    @apply bg-neutral-700 text-neutral-200;
+  }
+
+  .prose-invert blockquote {
+    @apply border-neutral-600 text-neutral-400;
+  }
+
+  .prose-invert hr {
+    @apply border-neutral-600;
+  }
+
+  .prose-invert th {
+    @apply bg-neutral-700 border-neutral-600;
+  }
+
+  .prose-invert td {
+    @apply border-neutral-600;
   }
 }
 

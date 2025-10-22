@@ -28,6 +28,11 @@ class DesignSystemController < ApplicationController
     # This will render comprehensive modal examples
   end
 
+  # Typography examples and documentation
+  def typography
+    # This will render comprehensive typography examples
+  end
+
   # All components overview
   def components
     # This will render all design system components

@@ -1,0 +1,290 @@
+<%
+  content_for :title, "Typography - Aurora16 Design System"
+  content_for :description, "Typography system with headings, body text, and utility classes for the Aurora16 design system."
+%>
+
+<div class="min-h-screen bg-neutral-50 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Page Header -->
+    <div class="text-center mb-16">
+      <h1 class="<%= heading_classes(level: 1, magical: true) %>">Typography System</h1>
+      <p class="<%= paragraph_classes(size: :lg, color: :muted, spacing: :none) %> mt-4 max-w-3xl mx-auto">
+        A comprehensive typography system with semantic headings, readable body text, and utility classes for consistent text styling across the Aurora16 application.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Main Content -->
+      <div class="lg:col-span-2 space-y-12">
+
+        <!-- Heading Hierarchy -->
+        <section>
+          <h2 class="<%= heading_classes(level: 2, color: :primary) %> mb-8">Heading Hierarchy</h2>
+
+          <div class="space-y-6 bg-white rounded-xl p-8 shadow-sm border border-neutral-200">
+            <div>
+              <h1 class="<%= heading_classes(level: 1) %>">Heading 1 - Main Page Title</h1>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                <%= text_size_classes(size: :"4xl") %> lg:<%= text_size_classes(size: :"5xl") %> - Used for main page titles and hero sections
+              </p>
+            </div>
+
+            <div>
+              <h2 class="<%= heading_classes(level: 2) %>">Heading 2 - Section Title</h2>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                <%= text_size_classes(size: :"3xl") %> lg:<%= text_size_classes(size: :"4xl") %> - Used for major section headings
+              </p>
+            </div>
+
+            <div>
+              <h3 class="<%= heading_classes(level: 3) %>">Heading 3 - Subsection Title</h3>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                <%= text_size_classes(size: :"2xl") %> lg:<%= text_size_classes(size: :"3xl") %> - Used for subsection headings
+              </p>
+            </div>
+
+            <div>
+              <h4 class="<%= heading_classes(level: 4) %>">Heading 4 - Component Title</h4>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                <%= text_size_classes(size: :xl) %> lg:<%= text_size_classes(size: :"2xl") %> - Used for component and card titles
+              </p>
+            </div>
+
+            <div>
+              <h5 class="<%= heading_classes(level: 5) %>">Heading 5 - Small Section</h5>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                <%= text_size_classes(size: :lg) %> lg:<%= text_size_classes(size: :xl) %> - Used for small sections and labels
+              </p>
+            </div>
+
+            <div>
+              <h6 class="<%= heading_classes(level: 6) %>">Heading 6 - Smallest Heading</h6>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                <%= text_size_classes(size: :base) %> lg:<%= text_size_classes(size: :lg) %> - Used for the smallest headings
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Display Text -->
+        <section>
+          <h2 class="<%= heading_classes(level: 2, color: :primary) %> mb-8">Display Text</h2>
+
+          <div class="space-y-8 bg-white rounded-xl p-8 shadow-sm border border-neutral-200">
+            <div class="text-center">
+              <div class="<%= display_text_classes(size: :"2xl", magical: true, centered: true) %>">
+                Extra Large Display
+              </div>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-4">
+                Perfect for hero sections and landing pages
+              </p>
+            </div>
+
+            <div class="text-center">
+              <div class="<%= display_text_classes(size: :xl, centered: true) %>">
+                Large Display Text
+              </div>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-4">
+                Great for feature announcements
+              </p>
+            </div>
+
+            <div class="text-center">
+              <div class="<%= display_text_classes(size: :lg, centered: true) %>">
+                Medium Display Text
+              </div>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-4">
+                Ideal for section headers
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Body Text -->
+        <section>
+          <h2 class="<%= heading_classes(level: 2, color: :primary) %> mb-8">Body Text</h2>
+
+          <div class="space-y-6 bg-white rounded-xl p-8 shadow-sm border border-neutral-200">
+            <div>
+              <h4 class="<%= heading_classes(level: 4) %> mb-4">Paragraph Sizes</h4>
+
+              <div class="space-y-4">
+                <div>
+                  <p class="<%= paragraph_classes(size: :xl) %>">
+                    Extra large paragraph text (20px) - Perfect for lead paragraphs and important introductory content that needs to stand out and capture attention.
+                  </p>
+                  <span class="<%= text_classes(size: :xs, color: :muted) %>">XL Paragraph</span>
+                </div>
+
+                <div>
+                  <p class="<%= paragraph_classes(size: :lg) %>">
+                    Large paragraph text (18px) - Great for featured content, callouts, and sections that need emphasis while maintaining excellent readability.
+                  </p>
+                  <span class="<%= text_classes(size: :xs, color: :muted) %>">Large Paragraph</span>
+                </div>
+
+                <div>
+                  <p class="<%= paragraph_classes(size: :base) %>">
+                    Base paragraph text (16px) - The standard size for most body content, optimized for readability and comfortable reading across all devices and screen sizes.
+                  </p>
+                  <span class="<%= text_classes(size: :xs, color: :muted) %>">Base Paragraph</span>
+                </div>
+
+                <div>
+                  <p class="<%= paragraph_classes(size: :sm) %>">
+                    Small paragraph text (14px) - Used for secondary information, captions, and supporting details that complement the main content without overwhelming it.
+                  </p>
+                  <span class="<%= text_classes(size: :xs, color: :muted) %>">Small Paragraph</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Text Colors -->
+        <section>
+          <h2 class="<%= heading_classes(level: 2, color: :primary) %> mb-8">Text Colors</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Neutral Colors -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
+              <h4 class="<%= heading_classes(level: 4) %> mb-4">Neutral Colors</h4>
+              <div class="space-y-3">
+                <p class="<%= text_color_classes(color: :default, shade: 900) %>">Default text (neutral-900)</p>
+                <p class="<%= text_color_classes(color: :neutral, shade: 700) %>">Body text (neutral-700)</p>
+                <p class="<%= text_color_classes(color: :neutral, shade: 600) %>">Muted text (neutral-600)</p>
+                <p class="<%= text_color_classes(color: :neutral, shade: 500) %>">Subtle text (neutral-500)</p>
+                <p class="<%= text_color_classes(color: :neutral, shade: 400) %>">Placeholder text (neutral-400)</p>
+              </div>
+            </div>
+
+            <!-- Brand Colors -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
+              <h4 class="<%= heading_classes(level: 4) %> mb-4">Brand Colors</h4>
+              <div class="space-y-3">
+                <p class="<%= text_color_classes(color: :primary, shade: 600) %>">Primary text (primary-600)</p>
+                <p class="<%= text_color_classes(color: :secondary, shade: 600) %>">Secondary text (secondary-600)</p>
+                <p class="<%= text_color_classes(color: :success, shade: 600) %>">Success text (success-600)</p>
+                <p class="<%= text_color_classes(color: :warning, shade: 600) %>">Warning text (warning-600)</p>
+                <p class="<%= text_color_classes(color: :error, shade: 600) %>">Error text (error-600)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Text Weights -->
+        <section>
+          <h2 class="<%= heading_classes(level: 2, color: :primary) %> mb-8">Font Weights</h2>
+
+          <div class="bg-white rounded-xl p-8 shadow-sm border border-neutral-200">
+            <div class="space-y-4">
+              <p class="<%= text_weight_classes(weight: :light) %> text-lg">Light weight (300) - For elegant, minimal text</p>
+              <p class="<%= text_weight_classes(weight: :normal) %> text-lg">Normal weight (400) - Standard body text</p>
+              <p class="<%= text_weight_classes(weight: :medium) %> text-lg">Medium weight (500) - Slightly emphasized text</p>
+              <p class="<%= text_weight_classes(weight: :semibold) %> text-lg">Semibold weight (600) - For important content</p>
+              <p class="<%= text_weight_classes(weight: :bold) %> text-lg">Bold weight (700) - For headings and emphasis</p>
+              <p class="<%= text_weight_classes(weight: :extrabold) %> text-lg">Extra bold weight (800) - For strong emphasis</p>
+              <p class="<%= text_weight_classes(weight: :black) %> text-lg">Black weight (900) - For maximum impact</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Magical Typography -->
+        <section>
+          <h2 class="<%= heading_classes(level: 2, color: :primary) %> mb-8">Magical Typography</h2>
+
+          <div class="bg-white rounded-xl p-8 shadow-sm border border-neutral-200">
+            <div class="space-y-6 text-center">
+              <div>
+                <h3 class="<%= heading_classes(level: 3, magical: true) %>">Magical Gradient Heading</h3>
+                <p class="<%= text_classes(color: :muted) %> mt-2">Perfect for AI-themed sections and special announcements</p>
+              </div>
+
+              <div>
+                <p class="text-aurora-gradient text-xl font-semibold">Aurora gradient text effect</p>
+                <p class="<%= text_classes(color: :muted) %> mt-2">Subtle magical effect for special content</p>
+              </div>
+
+              <div>
+                <p class="text-magical-gradient text-2xl font-bold">Full magical gradient</p>
+                <p class="<%= text_classes(color: :muted) %> mt-2">Maximum magical impact for hero elements</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="sticky top-8 space-y-6">
+
+          <!-- Quick Reference -->
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
+            <h3 class="<%= heading_classes(level: 3) %> mb-4">Quick Reference</h3>
+
+            <div class="space-y-4 text-sm">
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">Helper Methods</h4>
+                <ul class="space-y-1 text-neutral-600">
+                  <li><code class="code-inline">heading_classes(level: 1)</code></li>
+                  <li><code class="code-inline">display_text_classes(size: :xl)</code></li>
+                  <li><code class="code-inline">paragraph_classes(size: :base)</code></li>
+                  <li><code class="code-inline">text_color_classes(color: :primary)</code></li>
+                  <li><code class="code-inline">text_weight_classes(weight: :bold)</code></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="font-semibold text-neutral-900 mb-2">CSS Classes</h4>
+                <ul class="space-y-1 text-neutral-600">
+                  <li><code class="code-inline">.heading-1</code> to <code class="code-inline">.heading-6</code></li>
+                  <li><code class="code-inline">.display-sm</code> to <code class="code-inline">.display-2xl</code></li>
+                  <li><code class="code-inline">.body-xs</code> to <code class="code-inline">.body-xl</code></li>
+                  <li><code class="code-inline">.text-magical</code></li>
+                  <li><code class="code-inline">.prose</code></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Font Families -->
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
+            <h3 class="<%= heading_classes(level: 3) %> mb-4">Font Families</h3>
+
+            <div class="space-y-4">
+              <div>
+                <p class="font-heading text-lg font-semibold">Plus Jakarta Sans</p>
+                <p class="text-sm text-neutral-600">Headings and display text</p>
+              </div>
+
+              <div>
+                <p class="font-primary text-lg">Inter</p>
+                <p class="text-sm text-neutral-600">Body text and UI elements</p>
+              </div>
+
+              <div>
+                <p class="font-mono text-lg">JetBrains Mono</p>
+                <p class="text-sm text-neutral-600">Code and technical content</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usage Guidelines -->
+          <div class="bg-primary-50 rounded-xl p-6 border border-primary-200">
+            <h3 class="<%= heading_classes(level: 3, color: :primary) %> mb-4">Usage Guidelines</h3>
+
+            <ul class="space-y-2 text-sm text-primary-700">
+              <li>• Use heading hierarchy consistently</li>
+              <li>• Maintain proper contrast ratios</li>
+              <li>• Apply magical effects sparingly</li>
+              <li>• Test readability on all devices</li>
+              <li>• Follow semantic HTML structure</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

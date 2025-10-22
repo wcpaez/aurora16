@@ -95,14 +95,14 @@
     - Add responsive modal behavior
     - _Requirements: 4.4, 6.1, 6.2_
 
-- [ ] 7. Create typography system
-  - [ ] 7.1 Implement heading styles
+- [x] 7. Create typography system
+  - [x] 7.1 Implement heading styles
     - Create h1-h6 heading classes with proper hierarchy
     - Add display text classes for hero sections
     - Implement proper line heights and spacing
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-  - [ ] 7.2 Create body text and utility classes
+  - [x] 7.2 Create body text and utility classes
     - Implement paragraph styles with optimal readability
     - Create text color utility classes
     - Add text size and weight utility classes

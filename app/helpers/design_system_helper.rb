@@ -179,6 +179,83 @@ module DesignSystemHelper
     [ base_classes, state_classes[state], disabled_classes ].compact.join(" ")
   end
 
+  # Heading component classes with proper hierarchy and spacing
+  def heading_classes(level: 1, variant: :default, color: :default, magical: false, display: false)
+    base_classes = "font-heading font-bold tracking-tight"
+
+    # Heading level styles with proper hierarchy
+    level_classes = {
+      1 => display ? "text-5xl lg:text-6xl leading-none" : "text-4xl lg:text-5xl leading-tight",
+      2 => display ? "text-4xl lg:text-5xl leading-none" : "text-3xl lg:text-4xl leading-tight",
+      3 => display ? "text-3xl lg:text-4xl leading-tight" : "text-2xl lg:text-3xl leading-tight",
+      4 => "text-xl lg:text-2xl leading-tight",
+      5 => "text-lg lg:text-xl leading-tight",
+      6 => "text-base lg:text-lg leading-tight"
+    }
+
+    # Color variants for headings
+    color_classes = {
+      default: "text-neutral-900",
+      muted: "text-neutral-700",
+      subtle: "text-neutral-600",
+      primary: "text-primary-600",
+      secondary: "text-secondary-600",
+      success: "text-success-600",
+      warning: "text-warning-600",
+      error: "text-error-600",
+      white: "text-white"
+    }
+
+    # Variant styles for different heading purposes
+    variant_classes = {
+      default: "",
+      hero: "text-center",
+      section: "border-b border-neutral-200 pb-2",
+      card: "mb-0"
+    }
+
+    # Magical gradient text effect
+    magical_classes = magical ? "text-aurora-gradient" : ""
+
+    # Display text gets extra styling
+    display_classes = display ? "font-extrabold" : ""
+
+    [ base_classes, level_classes[level], color_classes[color], variant_classes[variant], display_classes, magical_classes ].compact.join(" ")
+  end
+
+  # Display text classes for hero sections and large text
+  def display_text_classes(size: :xl, weight: :bold, color: :default, magical: false, centered: false)
+    base_classes = "font-heading tracking-tight"
+
+    size_classes = {
+      sm: "text-3xl lg:text-4xl leading-tight",
+      md: "text-4xl lg:text-5xl leading-tight",
+      lg: "text-5xl lg:text-6xl leading-none",
+      xl: "text-6xl lg:text-7xl leading-none",
+      "2xl": "text-7xl lg:text-8xl leading-none"
+    }
+
+    weight_classes = {
+      semibold: "font-semibold",
+      bold: "font-bold",
+      extrabold: "font-extrabold",
+      black: "font-black"
+    }
+
+    color_classes = {
+      default: "text-neutral-900",
+      muted: "text-neutral-700",
+      primary: "text-primary-600",
+      secondary: "text-secondary-600",
+      white: "text-white"
+    }
+
+    alignment_classes = centered ? "text-center" : ""
+    magical_classes = magical ? "text-aurora-gradient" : ""
+
+    [ base_classes, size_classes[size], weight_classes[weight], color_classes[color], alignment_classes, magical_classes ].compact.join(" ")
+  end
+
   # Text component classes with design system typography
   def text_classes(variant: :body, size: :base, weight: :normal, color: :default, magical: false)
     size_classes = {
@@ -224,6 +301,43 @@ module DesignSystemHelper
     [ variant_classes[variant], size_classes[size], weight_classes[weight], color_classes[color], magical_classes ].compact.join(" ")
   end
 
+  # Paragraph text classes with optimal readability
+  def paragraph_classes(size: :base, color: :default, leading: :relaxed, spacing: :normal)
+    base_classes = "font-primary"
+
+    size_classes = {
+      sm: "text-sm",
+      base: "text-base",
+      lg: "text-lg",
+      xl: "text-xl"
+    }
+
+    color_classes = {
+      default: "text-neutral-700",
+      muted: "text-neutral-600",
+      subtle: "text-neutral-500",
+      primary: "text-primary-700",
+      secondary: "text-secondary-700",
+      white: "text-white"
+    }
+
+    leading_classes = {
+      tight: "leading-tight",
+      snug: "leading-snug",
+      normal: "leading-normal",
+      relaxed: "leading-relaxed",
+      loose: "leading-loose"
+    }
+
+    spacing_classes = {
+      none: "",
+      normal: "mb-4",
+      large: "mb-6"
+    }
+
+    [ base_classes, size_classes[size], color_classes[color], leading_classes[leading], spacing_classes[spacing] ].compact.join(" ")
+  end
+
   # Badge component classes
   def badge_classes(variant: :default, size: :md)
     base_classes = "inline-flex items-center rounded-full font-medium"
@@ -260,6 +374,126 @@ module DesignSystemHelper
     }
 
     [ base_classes, variant_classes[variant] ].compact.join(" ")
+  end
+
+  # Text color utility classes
+  def text_color_classes(color: :default, shade: 600)
+    color_classes = {
+      default: "text-neutral-#{shade}",
+      primary: "text-primary-#{shade}",
+      secondary: "text-secondary-#{shade}",
+      neutral: "text-neutral-#{shade}",
+      success: "text-success-#{shade}",
+      warning: "text-warning-#{shade}",
+      error: "text-error-#{shade}",
+      info: "text-info-#{shade}",
+      white: "text-white",
+      black: "text-black"
+    }
+
+    color_classes[color] || color_classes[:default]
+  end
+
+  # Text size utility classes
+  def text_size_classes(size: :base)
+    size_classes = {
+      xs: "text-xs",
+      sm: "text-sm",
+      base: "text-base",
+      lg: "text-lg",
+      xl: "text-xl",
+      "2xl": "text-2xl",
+      "3xl": "text-3xl",
+      "4xl": "text-4xl",
+      "5xl": "text-5xl",
+      "6xl": "text-6xl",
+      "7xl": "text-7xl",
+      "8xl": "text-8xl",
+      "9xl": "text-9xl"
+    }
+
+    size_classes[size] || size_classes[:base]
+  end
+
+  # Text weight utility classes
+  def text_weight_classes(weight: :normal)
+    weight_classes = {
+      thin: "font-thin",
+      extralight: "font-extralight",
+      light: "font-light",
+      normal: "font-normal",
+      medium: "font-medium",
+      semibold: "font-semibold",
+      bold: "font-bold",
+      extrabold: "font-extrabold",
+      black: "font-black"
+    }
+
+    weight_classes[weight] || weight_classes[:normal]
+  end
+
+  # Text alignment utility classes
+  def text_align_classes(align: :left)
+    align_classes = {
+      left: "text-left",
+      center: "text-center",
+      right: "text-right",
+      justify: "text-justify"
+    }
+
+    align_classes[align] || align_classes[:left]
+  end
+
+  # Text decoration utility classes
+  def text_decoration_classes(decoration: :none)
+    decoration_classes = {
+      none: "no-underline",
+      underline: "underline",
+      overline: "overline",
+      line_through: "line-through"
+    }
+
+    decoration_classes[decoration] || decoration_classes[:none]
+  end
+
+  # Text transform utility classes
+  def text_transform_classes(transform: :none)
+    transform_classes = {
+      none: "normal-case",
+      uppercase: "uppercase",
+      lowercase: "lowercase",
+      capitalize: "capitalize"
+    }
+
+    transform_classes[transform] || transform_classes[:none]
+  end
+
+  # Line height utility classes
+  def line_height_classes(leading: :normal)
+    leading_classes = {
+      none: "leading-none",
+      tight: "leading-tight",
+      snug: "leading-snug",
+      normal: "leading-normal",
+      relaxed: "leading-relaxed",
+      loose: "leading-loose"
+    }
+
+    leading_classes[leading] || leading_classes[:normal]
+  end
+
+  # Letter spacing utility classes
+  def letter_spacing_classes(tracking: :normal)
+    tracking_classes = {
+      tighter: "tracking-tighter",
+      tight: "tracking-tight",
+      normal: "tracking-normal",
+      wide: "tracking-wide",
+      wider: "tracking-wider",
+      widest: "tracking-widest"
+    }
+
+    tracking_classes[tracking] || tracking_classes[:normal]
   end
 
   # Generate magical gradient background

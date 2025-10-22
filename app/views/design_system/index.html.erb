@@ -15,6 +15,8 @@
         <nav class="flex space-x-4">
           <%= link_to "Overview", design_system_root_path,
               class: "#{button_classes(variant: :ghost, size: :sm)} #{'bg-primary-50 text-primary-700' if request.path == design_system_root_path}" %>
+          <%= link_to "Typography", design_system_typography_path,
+              class: "#{button_classes(variant: :ghost, size: :sm)} #{'bg-primary-50 text-primary-700' if request.path == design_system_typography_path}" %>
           <%= link_to "Buttons", design_system_buttons_path,
               class: "#{button_classes(variant: :ghost, size: :sm)} #{'bg-primary-50 text-primary-700' if request.path == design_system_buttons_path}" %>
           <%= link_to "Inputs", design_system_inputs_path,
@@ -44,7 +46,24 @@
     </div>
 
     <!-- Quick Navigation Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+      <!-- Typography Card -->
+      <%= link_to design_system_typography_path, class: "#{card_classes(interactive: true)} group" do %>
+        <div class="p-6">
+          <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-200 transition-colors">
+            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">
+            Typography
+          </h3>
+          <p class="<%= text_classes(color: :muted) %>">
+            Heading hierarchy, body text, and utility classes for consistent text styling.
+          </p>
+        </div>
+      <% end %>
+
       <!-- Buttons Card -->
       <%= link_to design_system_buttons_path, class: "#{card_classes(interactive: true)} group" do %>
         <div class="p-6">
@@ -79,6 +98,23 @@
         </div>
       <% end %>
 
+      <!-- Cards Card -->
+      <%= link_to design_system_cards_path, class: "#{card_classes(interactive: true)} group" do %>
+        <div class="p-6">
+          <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-emerald-200 transition-colors">
+            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">
+            Cards
+          </h3>
+          <p class="<%= text_classes(color: :muted) %>">
+            Flexible card components with different layouts, variants, and interactive states.
+          </p>
+        </div>
+      <% end %>
+
       <!-- Modals Card -->
       <%= link_to design_system_modals_path, class: "#{card_classes(interactive: true)} group" do %>
         <div class="p-6">
@@ -92,23 +128,6 @@
           </h3>
           <p class="<%= text_classes(color: :muted) %>">
             Accessible dialog components with multiple sizes, focus management, and keyboard navigation.
-          </p>
-        </div>
-      <% end %>
-
-      <!-- Components Card -->
-      <%= link_to design_system_components_path, class: "#{card_classes(interactive: true)} group" do %>
-        <div class="p-6">
-          <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-success-200 transition-colors">
-            <svg class="w-6 h-6 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-            </svg>
-          </div>
-          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">
-            All Components
-          </h3>
-          <p class="<%= text_classes(color: :muted) %>">
-            Browse the complete component library including cards, badges, alerts, and more.
           </p>
         </div>
       <% end %>
