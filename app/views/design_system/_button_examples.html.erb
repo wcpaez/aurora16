@@ -11,16 +11,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Solid Primary</h3>
       <div class="flex flex-wrap gap-4 items-center">
-        <%= render "shared/button", text: "Primary Button", variant: :primary, size: :sm %>
-        <%= render "shared/button", text: "Primary Button", variant: :primary, size: :md %>
-        <%= render "shared/button", text: "Primary Button", variant: :primary, size: :lg %>
-        <%= render "shared/button", text: "Disabled", variant: :primary, disabled: true %>
+        <%= render "components/buttons/button", text: "Primary Button", variant: :primary, size: :sm %>
+        <%= render "components/buttons/button", text: "Primary Button", variant: :primary, size: :md %>
+        <%= render "components/buttons/button", text: "Primary Button", variant: :primary, size: :lg %>
+        <%= render "components/buttons/button", text: "Disabled", variant: :primary, disabled: true %>
       </div>
 
       <!-- Code Example -->
       <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Primary Button", variant: :primary %&gt;
+          &lt;%= render "components/buttons/button", text: "Primary Button", variant: :primary %&gt;
         </code>
       </div>
     </div>
@@ -29,16 +29,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Outline Primary</h3>
       <div class="flex flex-wrap gap-4 items-center">
-        <%= render "shared/button", text: "Outline Button", variant: :outline, size: :sm %>
-        <%= render "shared/button", text: "Outline Button", variant: :outline, size: :md %>
-        <%= render "shared/button", text: "Outline Button", variant: :outline, size: :lg %>
-        <%= render "shared/button", text: "Disabled", variant: :outline, disabled: true %>
+        <%= render "components/buttons/button", text: "Outline Button", variant: :outline, size: :sm %>
+        <%= render "components/buttons/button", text: "Outline Button", variant: :outline, size: :md %>
+        <%= render "components/buttons/button", text: "Outline Button", variant: :outline, size: :lg %>
+        <%= render "components/buttons/button", text: "Disabled", variant: :outline, disabled: true %>
       </div>
 
       <!-- Code Example -->
       <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Outline Button", variant: :outline %&gt;
+          &lt;%= render "components/buttons/button", text: "Outline Button", variant: :outline %&gt;
         </code>
       </div>
     </div>
@@ -50,7 +50,7 @@
         <!-- Normal State -->
         <div class="flex items-center gap-4">
           <span class="w-20 text-sm text-neutral-600">Normal:</span>
-          <%= render "shared/button", text: "Click Me", variant: :primary %>
+          <%= render "components/buttons/button", text: "Click Me", variant: :primary %>
         </div>
 
         <!-- Hover State (shown with hover classes) -->
@@ -72,7 +72,7 @@
         <!-- Disabled State -->
         <div class="flex items-center gap-4">
           <span class="w-20 text-sm text-neutral-600">Disabled:</span>
-          <%= render "shared/button", text: "Disabled", variant: :primary, disabled: true %>
+          <%= render "components/buttons/button", text: "Disabled", variant: :primary, disabled: true %>
         </div>
       </div>
     </div>
@@ -86,16 +86,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Solid Secondary (Cyan)</h3>
       <div class="flex flex-wrap gap-4 items-center">
-        <%= render "shared/button", text: "Secondary Button", variant: :secondary, size: :sm %>
-        <%= render "shared/button", text: "Secondary Button", variant: :secondary, size: :md %>
-        <%= render "shared/button", text: "Secondary Button", variant: :secondary, size: :lg %>
-        <%= render "shared/button", text: "Disabled", variant: :secondary, disabled: true %>
+        <%= render "components/buttons/button", text: "Secondary Button", variant: :secondary, size: :sm %>
+        <%= render "components/buttons/button", text: "Secondary Button", variant: :secondary, size: :md %>
+        <%= render "components/buttons/button", text: "Secondary Button", variant: :secondary, size: :lg %>
+        <%= render "components/buttons/button", text: "Disabled", variant: :secondary, disabled: true %>
       </div>
 
       <!-- Code Example -->
       <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Secondary Button", variant: :secondary %&gt;
+          &lt;%= render "components/buttons/button", text: "Secondary Button", variant: :secondary %&gt;
         </code>
       </div>
     </div>
@@ -104,16 +104,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Ghost/Text Buttons</h3>
       <div class="flex flex-wrap gap-4 items-center">
-        <%= render "shared/button", text: "Ghost Button", variant: :ghost, size: :sm %>
-        <%= render "shared/button", text: "Ghost Button", variant: :ghost, size: :md %>
-        <%= render "shared/button", text: "Ghost Button", variant: :ghost, size: :lg %>
-        <%= render "shared/button", text: "Disabled", variant: :ghost, disabled: true %>
+        <%= render "components/buttons/button", text: "Ghost Button", variant: :ghost, size: :sm %>
+        <%= render "components/buttons/button", text: "Ghost Button", variant: :ghost, size: :md %>
+        <%= render "components/buttons/button", text: "Ghost Button", variant: :ghost, size: :lg %>
+        <%= render "components/buttons/button", text: "Disabled", variant: :ghost, disabled: true %>
       </div>
 
       <!-- Code Example -->
       <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Ghost Button", variant: :ghost %&gt;
+          &lt;%= render "components/buttons/button", text: "Ghost Button", variant: :ghost %&gt;
         </code>
       </div>
     </div>
@@ -123,17 +123,17 @@
   <section>
     <h2 class="text-2xl font-heading font-bold text-neutral-900 mb-6">Size Variations</h2>
     <div class="flex flex-wrap gap-4 items-center">
-      <%= render "shared/button", text: "Extra Small", variant: :primary, size: :xs %>
-      <%= render "shared/button", text: "Small", variant: :primary, size: :sm %>
-      <%= render "shared/button", text: "Medium", variant: :primary, size: :md %>
-      <%= render "shared/button", text: "Large", variant: :primary, size: :lg %>
-      <%= render "shared/button", text: "Extra Large", variant: :primary, size: :xl %>
+      <%= render "components/buttons/button", text: "Extra Small", variant: :primary, size: :xs %>
+      <%= render "components/buttons/button", text: "Small", variant: :primary, size: :sm %>
+      <%= render "components/buttons/button", text: "Medium", variant: :primary, size: :md %>
+      <%= render "components/buttons/button", text: "Large", variant: :primary, size: :lg %>
+      <%= render "components/buttons/button", text: "Extra Large", variant: :primary, size: :xl %>
     </div>
 
     <!-- Code Example -->
     <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
       <code class="text-sm text-neutral-700">
-        &lt;%= render "shared/button", text: "Large Button", variant: :primary, size: :lg %&gt;
+        &lt;%= render "components/buttons/button", text: "Large Button", variant: :primary, size: :lg %&gt;
       </code>
     </div>
   </section>
@@ -146,16 +146,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Aurora Gradient</h3>
       <div class="flex flex-wrap gap-4 items-center">
-        <%= render "shared/button", text: "Magical Button", variant: :magical, size: :sm %>
-        <%= render "shared/button", text: "Magical Button", variant: :magical, size: :md %>
-        <%= render "shared/button", text: "Magical Button", variant: :magical, size: :lg %>
-        <%= render "shared/button", text: "With Pulse", variant: :magical, magical: true %>
+        <%= render "components/buttons/button", text: "Magical Button", variant: :magical, size: :sm %>
+        <%= render "components/buttons/button", text: "Magical Button", variant: :magical, size: :md %>
+        <%= render "components/buttons/button", text: "Magical Button", variant: :magical, size: :lg %>
+        <%= render "components/buttons/button", text: "With Pulse", variant: :magical, magical: true %>
       </div>
 
       <!-- Code Example -->
       <div class="mt-4 p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Magical Button", variant: :magical, magical: true %&gt;
+          &lt;%= render "components/buttons/button", text: "Magical Button", variant: :magical, magical: true %&gt;
         </code>
       </div>
     </div>
@@ -217,9 +217,9 @@
         <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-2">Keyboard Navigation</h3>
         <p class="text-neutral-600 mb-4">All buttons support keyboard navigation with Tab and Enter/Space keys.</p>
         <div class="flex gap-4">
-          <%= render "shared/button", text: "Tab to me", variant: :primary %>
-          <%= render "shared/button", text: "Then to me", variant: :secondary %>
-          <%= render "shared/button", text: "Finally here", variant: :outline %>
+          <%= render "components/buttons/button", text: "Tab to me", variant: :primary %>
+          <%= render "components/buttons/button", text: "Then to me", variant: :secondary %>
+          <%= render "components/buttons/button", text: "Finally here", variant: :outline %>
         </div>
       </div>
 
@@ -242,8 +242,8 @@
         <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-2">ARIA Labels</h3>
         <p class="text-neutral-600 mb-4">Buttons with additional context for screen readers.</p>
         <div class="flex gap-4">
-          <%= render "shared/button", text: "Save", variant: :primary, "aria-label": "Save document changes" %>
-          <%= render "shared/button", text: "Delete", variant: :error, "aria-label": "Delete this item permanently" %>
+          <%= render "components/buttons/button", text: "Save", variant: :primary, "aria-label": "Save document changes" %>
+          <%= render "components/buttons/button", text: "Delete", variant: :error, "aria-label": "Delete this item permanently" %>
         </div>
       </div>
     </div>

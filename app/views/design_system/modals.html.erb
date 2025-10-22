@@ -47,7 +47,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Minimal modal for quick alerts and simple confirmations.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open XS Modal",
             variant: :primary,
             size: :sm,
@@ -62,7 +62,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Compact modal for simple confirmations and alerts.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open Small Modal",
             variant: :secondary,
             size: :sm,
@@ -77,7 +77,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Standard modal size for most use cases and forms.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open Medium Modal",
             variant: :outline,
             size: :sm,
@@ -92,7 +92,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Spacious modal for complex content and detailed forms.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open Large Modal",
             variant: :ghost,
             size: :sm,
@@ -110,7 +110,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Wide modal for data tables and complex layouts.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open XL Modal",
             variant: :success,
             onclick: "document.getElementById('modal-xl').showModal()" %>
@@ -124,7 +124,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Very wide modal for dashboards and detailed content.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open 2XL Modal",
             variant: :warning,
             onclick: "document.getElementById('modal-2xl').showModal()" %>
@@ -138,7 +138,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Full viewport modal for immersive experiences.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open Fullscreen",
             variant: :magical,
             onclick: "document.getElementById('modal-fullscreen').showModal()" %>
@@ -161,7 +161,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Modal containing a form with validation and proper focus management.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open Form Modal",
             variant: :success,
             onclick: "document.getElementById('modal-form').showModal()" %>
@@ -175,7 +175,7 @@
         <p class="<%= text_classes(color: :muted) %> mb-6">
           Full viewport modal for immersive content and complex interfaces.
         </p>
-        <%= render "shared/button",
+        <%= render "components/buttons/button",
             text: "Open Fullscreen",
             variant: :magical,
             onclick: "document.getElementById('modal-fullscreen').showModal()" %>
@@ -220,7 +220,7 @@
 <!-- Modal Definitions -->
 
 <!-- Extra Small Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-xs",
     size: :xs,
     title: "Quick Alert" do %>
@@ -228,7 +228,7 @@
     This is a minimal modal for quick notifications.
   </p>
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "OK",
         variant: :primary,
         size: :sm,
@@ -237,7 +237,7 @@
 <% end %>
 
 <!-- Small Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-small",
     size: :sm,
     title: "Confirm Action" do %>
@@ -245,18 +245,18 @@
     Are you sure you want to proceed with this action? This cannot be undone.
   </p>
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Cancel",
         variant: :ghost,
         onclick: "document.getElementById('modal-small').close()" %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Confirm",
         variant: :error %>
   <% end %>
 <% end %>
 
 <!-- Medium Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-medium",
     size: :md,
     title: "User Profile Settings" do %>
@@ -292,18 +292,18 @@
   </div>
 
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Cancel",
         variant: :ghost,
         onclick: "document.getElementById('modal-medium').close()" %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Save Changes",
         variant: :primary %>
   <% end %>
 <% end %>
 
 <!-- Large Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-large",
     size: :lg,
     title: "Advanced Settings" do %>
@@ -367,21 +367,21 @@
   </div>
 
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Reset to Defaults",
         variant: :ghost %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Cancel",
         variant: :outline,
         onclick: "document.getElementById('modal-large').close()" %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Save Settings",
         variant: :primary %>
   <% end %>
 <% end %>
 
 <!-- Form Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-form",
     size: :md,
     title: "Create New Project" do %>
@@ -423,18 +423,18 @@
   </form>
 
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Cancel",
         variant: :ghost,
         onclick: "document.getElementById('modal-form').close()" %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Create Project",
         variant: :success %>
   <% end %>
 <% end %>
 
 <!-- Extra Large Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-xl",
     size: :xl,
     title: "Data Dashboard" do %>
@@ -477,10 +477,10 @@
   </div>
 
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Export Data",
         variant: :outline %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Close",
         variant: :primary,
         onclick: "document.getElementById('modal-xl').close()" %>
@@ -488,7 +488,7 @@
 <% end %>
 
 <!-- 2XL Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-2xl",
     size: :"2xl",
     title: "Advanced Analytics Dashboard" do %>
@@ -550,13 +550,13 @@
   </div>
 
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Download Report",
         variant: :outline %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Refresh Data",
         variant: :secondary %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Close",
         variant: :primary,
         onclick: "document.getElementById('modal-2xl').close()" %>
@@ -564,7 +564,7 @@
 <% end %>
 
 <!-- Fullscreen Modal -->
-<%= render "shared/modal",
+<%= render "components/modal",
     id: "modal-fullscreen",
     size: :full,
     title: "Immersive Experience" do %>
@@ -587,11 +587,11 @@
         </p>
 
         <div class="flex justify-center gap-4">
-          <%= render "shared/button",
+          <%= render "components/buttons/button",
               text: "Get Started",
               variant: :magical,
               size: :lg %>
-          <%= render "shared/button",
+          <%= render "components/buttons/button",
               text: "Learn More",
               variant: :outline,
               size: :lg %>
@@ -601,7 +601,7 @@
   </div>
 
   <% content_for :footer_content do %>
-    <%= render "shared/button",
+    <%= render "components/buttons/button",
         text: "Close",
         variant: :ghost,
         onclick: "document.getElementById('modal-fullscreen').close()" %>

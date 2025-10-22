@@ -36,7 +36,7 @@
 
     <!-- Card Examples -->
     <div class="bg-white rounded-2xl shadow-lg p-8">
-      <%= render 'shared/card_examples' %>
+      <%= render 'design_system/card_examples' %>
     </div>
 
     <!-- Usage Guidelines -->
@@ -89,7 +89,7 @@
         <div>
           <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Basic Card</h3>
           <div class="bg-neutral-900 rounded-lg p-4 overflow-x-auto">
-            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'shared/card', variant: :default, padding: :md, shadow: :md do %&gt;
+            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'components/cards/card', variant: :default, padding: :md, shadow: :md do %&gt;
   &lt;h3 class="text-lg font-semibold mb-2"&gt;Card Title&lt;/h3&gt;
   &lt;p class="text-neutral-600"&gt;Card content goes here.&lt;/p&gt;
 &lt;% end %&gt;</code></pre>
@@ -100,7 +100,7 @@
         <div>
           <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Interactive Card</h3>
           <div class="bg-neutral-900 rounded-lg p-4 overflow-x-auto">
-            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'shared/card',
+            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'components/cards/card',
     variant: :primary,
     padding: :lg,
     shadow: :md,
@@ -116,7 +116,7 @@
         <div>
           <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">Feature Card</h3>
           <div class="bg-neutral-900 rounded-lg p-4 overflow-x-auto">
-            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'shared/feature_card',
+            <pre class="text-neutral-200 text-sm"><code>&lt;%= render 'components/cards/feature_card',
     variant: :default,
     shadow: :md,
     interactive: true,

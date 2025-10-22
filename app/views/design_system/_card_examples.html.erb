@@ -7,7 +7,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- Default Card -->
-      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md do %>
+      <%= render 'components/cards/card', variant: :default, padding: :md, shadow: :md do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Default Card</h3>
         <p class="<%= text_classes(variant: :body, color: :muted) %>">
           This is a basic card with default styling, medium padding, and medium shadow.
@@ -15,7 +15,7 @@
       <% end %>
 
       <!-- Primary Card -->
-      <%= render 'shared/card', variant: :primary, padding: :md, shadow: :md do %>
+      <%= render 'components/cards/card', variant: :primary, padding: :md, shadow: :md do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Primary Card</h3>
         <p class="<%= text_classes(variant: :body, color: :muted) %>">
           A card with primary color theming for important content.
@@ -23,7 +23,7 @@
       <% end %>
 
       <!-- Secondary Card -->
-      <%= render 'shared/card', variant: :secondary, padding: :md, shadow: :md do %>
+      <%= render 'components/cards/card', variant: :secondary, padding: :md, shadow: :md do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Secondary Card</h3>
         <p class="<%= text_classes(variant: :body, color: :muted) %>">
           A card with secondary color theming for complementary content.
@@ -38,7 +38,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- Interactive Default -->
-      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, interactive: true do %>
+      <%= render 'components/cards/card', variant: :default, padding: :md, shadow: :md, interactive: true do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Interactive Card</h3>
         <p class="<%= text_classes(variant: :body, color: :muted) %>">
           Hover over this card to see the interactive effects.
@@ -46,7 +46,7 @@
       <% end %>
 
       <!-- Interactive with Magical Effects -->
-      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, interactive: true, magical: true, class: "card-glow-hover" do %>
+      <%= render 'components/cards/card', variant: :default, padding: :md, shadow: :md, interactive: true, magical: true, class: "card-glow-hover" do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Magical Interactive</h3>
         <p class="<%= text_classes(variant: :body, color: :muted) %>">
           This card has magical glow effects on hover.
@@ -54,7 +54,7 @@
       <% end %>
 
       <!-- Gradient Border Card -->
-      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, interactive: true, class: "card-gradient-border card-magical-hover" do %>
+      <%= render 'components/cards/card', variant: :default, padding: :md, shadow: :md, interactive: true, class: "card-gradient-border card-magical-hover" do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Gradient Border</h3>
         <p class="<%= text_classes(variant: :body, color: :muted) %>">
           A card with a beautiful gradient border effect.
@@ -69,7 +69,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Full Magical Card -->
-      <%= render 'shared/card', variant: :magical, padding: :lg, shadow: :xl, interactive: true, magical: true do %>
+      <%= render 'components/cards/card', variant: :magical, padding: :lg, shadow: :xl, interactive: true, magical: true do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold, color: :white) %> mb-2">Magical Card</h3>
         <p class="<%= text_classes(variant: :body, color: :white) %>">
           This card uses the full magical gradient background with white text.
@@ -77,7 +77,7 @@
       <% end %>
 
       <!-- Magical Border Card -->
-      <%= render 'shared/card', variant: :default, padding: :lg, shadow: :lg, interactive: true, class: "card-magical-gradient-border card-magical-hover" do %>
+      <%= render 'components/cards/card', variant: :default, padding: :lg, shadow: :lg, interactive: true, class: "card-magical-gradient-border card-magical-hover" do %>
         <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-2">Magical Border</h3>
         <p class="<%= text_classes(variant: :body, color: :muted) %>">
           A card with magical gradient border and hover effects.
@@ -102,7 +102,7 @@
         <%= link_to "Learn More", "#", class: button_classes(variant: :primary, size: :sm) %>
       <% end %>
 
-      <%= render 'shared/feature_card',
+      <%= render 'components/cards/feature_card',
           variant: :default,
           shadow: :md,
           interactive: true,
@@ -122,7 +122,7 @@
         <%= link_to "View Details", "#", class: button_classes(variant: :secondary, size: :sm) %>
       <% end %>
 
-      <%= render 'shared/feature_card',
+      <%= render 'components/cards/feature_card',
           variant: :default,
           shadow: :md,
           interactive: true,
@@ -142,7 +142,7 @@
         <%= link_to "Experience Magic", "#", class: button_classes(variant: :magical, size: :sm) %>
       <% end %>
 
-      <%= render 'shared/feature_card',
+      <%= render 'components/cards/feature_card',
           variant: :magical,
           shadow: :xl,
           interactive: true,
@@ -160,7 +160,7 @@
 
     <div class="space-y-6">
       <!-- Horizontal Layout -->
-      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, layout: :horizontal do %>
+      <%= render 'components/cards/card', variant: :default, padding: :md, shadow: :md, layout: :horizontal do %>
         <div class="flex-shrink-0">
           <div class="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center">
             <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -177,7 +177,7 @@
       <% end %>
 
       <!-- Vertical Layout -->
-      <%= render 'shared/card', variant: :default, padding: :md, shadow: :md, layout: :vertical do %>
+      <%= render 'components/cards/card', variant: :default, padding: :md, shadow: :md, layout: :vertical do %>
         <div class="text-center">
           <div class="w-16 h-16 bg-secondary-100 rounded-lg flex items-center justify-center mx-auto mb-4">
             <svg class="w-8 h-8 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

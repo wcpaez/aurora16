@@ -19,14 +19,14 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Default State</h4>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "text",
             name: "default_input",
             label: "Default Input",
             placeholder: "Enter some text",
             help_text: "This is a helpful message" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "email",
             name: "email_input",
             label: "Email Address",
@@ -38,7 +38,7 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium, color: :success) %>">Success State</h4>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "text",
             name: "success_input",
             label: "Valid Input",
@@ -46,7 +46,7 @@
             state: :success,
             success_message: "Looks good!" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "email",
             name: "success_email",
             label: "Email Address",
@@ -59,7 +59,7 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium, color: :warning) %>">Warning State</h4>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "password",
             name: "warning_password",
             label: "Password",
@@ -67,7 +67,7 @@
             state: :warning,
             warning_message: "Password is too weak. Consider using a stronger password." %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "text",
             name: "warning_input",
             label: "Username",
@@ -80,7 +80,7 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium, color: :error) %>">Error State</h4>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "email",
             name: "error_email",
             label: "Email Address",
@@ -89,7 +89,7 @@
             error_message: "Please enter a valid email address",
             required: true %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "text",
             name: "error_required",
             label: "Required Field",
@@ -106,21 +106,21 @@
     <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Input Sizes</h3>
 
     <div class="space-y-4">
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "text",
           name: "small_input",
           label: "Small Input",
           placeholder: "Small size input",
           size: :sm %>
 
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "text",
           name: "medium_input",
           label: "Medium Input (Default)",
           placeholder: "Medium size input",
           size: :md %>
 
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "text",
           name: "large_input",
           label: "Large Input",
@@ -134,7 +134,7 @@
     <h3 class="<%= text_classes(variant: :heading, size: :xl, weight: :medium) %>">Disabled State</h3>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "text",
           name: "disabled_input",
           label: "Disabled Input",
@@ -142,7 +142,7 @@
           disabled: true,
           help_text: "This field cannot be edited" %>
 
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "email",
           name: "disabled_email",
           label: "Disabled Email",
@@ -157,25 +157,25 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="space-y-4">
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "text",
             name: "text_input",
             label: "Text Input",
             placeholder: "Enter text" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "email",
             name: "email_type",
             label: "Email Input",
             placeholder: "Enter email address" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "password",
             name: "password_type",
             label: "Password Input",
             placeholder: "Enter password" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "tel",
             name: "phone_type",
             label: "Phone Input",
@@ -183,24 +183,24 @@
       </div>
 
       <div class="space-y-4">
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "url",
             name: "url_type",
             label: "URL Input",
             placeholder: "https://example.com" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "number",
             name: "number_type",
             label: "Number Input",
             placeholder: "Enter number" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "date",
             name: "date_type",
             label: "Date Input" %>
 
-        <%= render "shared/input",
+        <%= render "components/forms/input",
             type: "search",
             name: "search_type",
             label: "Search Input",
@@ -215,7 +215,7 @@
 
     <div class="<%= card_classes(padding: :lg) %>">
       <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Basic Usage</h4>
-      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/input",
+      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "components/forms/input",
     type: "email",
     name: "user_email",
     label: "Email Address",
@@ -225,7 +225,7 @@
 
     <div class="<%= card_classes(padding: :lg) %>">
       <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">With Validation State</h4>
-      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/input",
+      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "components/forms/input",
     type: "password",
     name: "user_password",
     label: "Password",
@@ -236,7 +236,7 @@
 
     <div class="<%= card_classes(padding: :lg) %>">
       <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Success State with Custom Message</h4>
-      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/input",
+      <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "components/forms/input",
     type: "text",
     name: "username",
     label: "Username",
@@ -255,13 +255,13 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Textarea</h4>
 
-        <%= render "shared/textarea",
+        <%= render "components/forms/textarea",
             name: "message",
             label: "Message",
             placeholder: "Enter your message here...",
             rows: 3 %>
 
-        <%= render "shared/textarea",
+        <%= render "components/forms/textarea",
             name: "description",
             label: "Description (Error State)",
             placeholder: "Describe the issue...",
@@ -269,7 +269,7 @@
             state: :error,
             error_message: "Description must be at least 10 characters long" %>
 
-        <%= render "shared/textarea",
+        <%= render "components/forms/textarea",
             name: "feedback",
             label: "Feedback (Success State)",
             value: "This is excellent feedback that meets all requirements.",
@@ -282,7 +282,7 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Select Dropdown</h4>
 
-        <%= render "shared/select",
+        <%= render "components/forms/select",
             name: "country",
             label: "Country",
             prompt: "Select a country",
@@ -294,7 +294,7 @@
               ["Germany", "de"]
             ] %>
 
-        <%= render "shared/select",
+        <%= render "components/forms/select",
             name: "priority",
             label: "Priority (Error State)",
             prompt: "Choose priority level",
@@ -307,7 +307,7 @@
             state: :error,
             error_message: "Please select a priority level" %>
 
-        <%= render "shared/select",
+        <%= render "components/forms/select",
             name: "category",
             label: "Category (Success State)",
             selected_value: "design",
@@ -332,20 +332,20 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Checkboxes</h4>
 
-        <%= render "shared/checkbox",
+        <%= render "components/forms/checkbox",
             name: "terms",
             label: "I agree to the terms and conditions",
             value: "1",
             required: true %>
 
-        <%= render "shared/checkbox",
+        <%= render "components/forms/checkbox",
             name: "newsletter",
             label: "Subscribe to newsletter",
             description: "Get updates about new features and releases",
             value: "1",
             checked: true %>
 
-        <%= render "shared/checkbox",
+        <%= render "components/forms/checkbox",
             name: "privacy_error",
             label: "I have read the privacy policy",
             value: "1",
@@ -353,7 +353,7 @@
             error_message: "You must accept the privacy policy to continue",
             required: true %>
 
-        <%= render "shared/checkbox",
+        <%= render "components/forms/checkbox",
             name: "notifications",
             label: "Enable notifications",
             description: "Receive push notifications for important updates",
@@ -367,7 +367,7 @@
       <div class="space-y-4">
         <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %>">Radio Buttons</h4>
 
-        <%= render "shared/radio_group",
+        <%= render "components/forms/radio_group",
             name: "size",
             label: "Choose Size",
             options: [
@@ -377,7 +377,7 @@
             ],
             selected_value: "medium" %>
 
-        <%= render "shared/radio_group",
+        <%= render "components/forms/radio_group",
             name: "theme",
             label: "Theme Preference (Error State)",
             options: [
@@ -389,7 +389,7 @@
             error_message: "Please select a theme preference",
             required: true %>
 
-        <%= render "shared/radio_group",
+        <%= render "components/forms/radio_group",
             name: "plan",
             label: "Subscription Plan (Horizontal Layout)",
             layout: :horizontal,
@@ -412,7 +412,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="<%= card_classes(padding: :lg) %>">
         <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Textarea</h4>
-        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/textarea",
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "components/forms/textarea",
     name: "message",
     label: "Message",
     placeholder: "Enter your message",
@@ -421,7 +421,7 @@
 
       <div class="<%= card_classes(padding: :lg) %>">
         <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Select Dropdown</h4>
-        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/select",
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "components/forms/select",
     name: "country",
     label: "Country",
     prompt: "Select a country",
@@ -430,7 +430,7 @@
 
       <div class="<%= card_classes(padding: :lg) %>">
         <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Checkbox</h4>
-        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/checkbox",
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "components/forms/checkbox",
     name: "terms",
     label: "I agree to terms",
     value: "1",
@@ -439,7 +439,7 @@
 
       <div class="<%= card_classes(padding: :lg) %>">
         <h4 class="<%= text_classes(variant: :heading, weight: :medium) %> mb-4">Radio Group</h4>
-        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "shared/radio_group",
+        <pre class="<%= text_classes(variant: :mono, size: :sm) %> bg-neutral-100 p-4 rounded-lg overflow-x-auto"><code>&lt;%= render "components/forms/radio_group",
     name: "size",
     label: "Choose Size",
     options: [

@@ -11,16 +11,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Aurora Gradient</h3>
       <div class="flex flex-wrap gap-4 items-center mb-4">
-        <%= render "shared/button", text: "Aurora Small", variant: :magical, size: :sm %>
-        <%= render "shared/button", text: "Aurora Medium", variant: :magical, size: :md %>
-        <%= render "shared/button", text: "Aurora Large", variant: :magical, size: :lg %>
-        <%= render "shared/button", text: "Disabled", variant: :magical, disabled: true %>
+        <%= render "components/buttons/button", text: "Aurora Small", variant: :magical, size: :sm %>
+        <%= render "components/buttons/button", text: "Aurora Medium", variant: :magical, size: :md %>
+        <%= render "components/buttons/button", text: "Aurora Large", variant: :magical, size: :lg %>
+        <%= render "components/buttons/button", text: "Disabled", variant: :magical, disabled: true %>
       </div>
 
       <!-- Code Example -->
       <div class="p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Aurora Button", variant: :magical %&gt;
+          &lt;%= render "components/buttons/button", text: "Aurora Button", variant: :magical %&gt;
         </code>
       </div>
     </div>

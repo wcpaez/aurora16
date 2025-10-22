@@ -11,16 +11,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Blanco Sólido</h3>
       <div class="flex flex-wrap gap-4 items-center mb-4">
-        <%= render "shared/button", text: "Pequeño", variant: :white, size: :sm %>
-        <%= render "shared/button", text: "Mediano", variant: :white, size: :md %>
-        <%= render "shared/button", text: "Grande", variant: :white, size: :lg %>
-        <%= render "shared/button", text: "Deshabilitado", variant: :white, disabled: true %>
+        <%= render "components/buttons/button", text: "Pequeño", variant: :white, size: :sm %>
+        <%= render "components/buttons/button", text: "Mediano", variant: :white, size: :md %>
+        <%= render "components/buttons/button", text: "Grande", variant: :white, size: :lg %>
+        <%= render "components/buttons/button", text: "Deshabilitado", variant: :white, disabled: true %>
       </div>
 
       <!-- Ejemplo de código -->
       <div class="p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Botón Blanco", variant: :white %&gt;
+          &lt;%= render "components/buttons/button", text: "Botón Blanco", variant: :white %&gt;
         </code>
       </div>
     </div>
@@ -30,17 +30,17 @@
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Blanco con Borde (para fondos oscuros)</h3>
       <div class="bg-neutral-900 p-6 rounded-lg">
         <div class="flex flex-wrap gap-4 items-center mb-4">
-          <%= render "shared/button", text: "Pequeño", variant: :white_outline, size: :sm %>
-          <%= render "shared/button", text: "Mediano", variant: :white_outline, size: :md %>
-          <%= render "shared/button", text: "Grande", variant: :white_outline, size: :lg %>
-          <%= render "shared/button", text: "Deshabilitado", variant: :white_outline, disabled: true %>
+          <%= render "components/buttons/button", text: "Pequeño", variant: :white_outline, size: :sm %>
+          <%= render "components/buttons/button", text: "Mediano", variant: :white_outline, size: :md %>
+          <%= render "components/buttons/button", text: "Grande", variant: :white_outline, size: :lg %>
+          <%= render "components/buttons/button", text: "Deshabilitado", variant: :white_outline, disabled: true %>
         </div>
       </div>
 
       <!-- Ejemplo de código -->
       <div class="p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Botón Blanco Borde", variant: :white_outline %&gt;
+          &lt;%= render "components/buttons/button", text: "Botón Blanco Borde", variant: :white_outline %&gt;
         </code>
       </div>
     </div>
@@ -54,16 +54,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Negro Sólido</h3>
       <div class="flex flex-wrap gap-4 items-center mb-4">
-        <%= render "shared/button", text: "Pequeño", variant: :black, size: :sm %>
-        <%= render "shared/button", text: "Mediano", variant: :black, size: :md %>
-        <%= render "shared/button", text: "Grande", variant: :black, size: :lg %>
-        <%= render "shared/button", text: "Deshabilitado", variant: :black, disabled: true %>
+        <%= render "components/buttons/button", text: "Pequeño", variant: :black, size: :sm %>
+        <%= render "components/buttons/button", text: "Mediano", variant: :black, size: :md %>
+        <%= render "components/buttons/button", text: "Grande", variant: :black, size: :lg %>
+        <%= render "components/buttons/button", text: "Deshabilitado", variant: :black, disabled: true %>
       </div>
 
       <!-- Ejemplo de código -->
       <div class="p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Botón Negro", variant: :black %&gt;
+          &lt;%= render "components/buttons/button", text: "Botón Negro", variant: :black %&gt;
         </code>
       </div>
     </div>
@@ -72,16 +72,16 @@
     <div class="mb-8">
       <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Botón Negro con Borde</h3>
       <div class="flex flex-wrap gap-4 items-center mb-4">
-        <%= render "shared/button", text: "Pequeño", variant: :black_outline, size: :sm %>
-        <%= render "shared/button", text: "Mediano", variant: :black_outline, size: :md %>
-        <%= render "shared/button", text: "Grande", variant: :black_outline, size: :lg %>
-        <%= render "shared/button", text: "Deshabilitado", variant: :black_outline, disabled: true %>
+        <%= render "components/buttons/button", text: "Pequeño", variant: :black_outline, size: :sm %>
+        <%= render "components/buttons/button", text: "Mediano", variant: :black_outline, size: :md %>
+        <%= render "components/buttons/button", text: "Grande", variant: :black_outline, size: :lg %>
+        <%= render "components/buttons/button", text: "Deshabilitado", variant: :black_outline, disabled: true %>
       </div>
 
       <!-- Ejemplo de código -->
       <div class="p-4 bg-neutral-100 rounded-lg">
         <code class="text-sm text-neutral-700">
-          &lt;%= render "shared/button", text: "Botón Negro Borde", variant: :black_outline %&gt;
+          &lt;%= render "components/buttons/button", text: "Botón Negro Borde", variant: :black_outline %&gt;
         </code>
       </div>
     </div>
@@ -98,7 +98,7 @@
         <div class="space-y-4">
           <div class="flex items-center gap-4">
             <span class="w-20 text-sm text-neutral-600">Normal:</span>
-            <%= render "shared/button", text: "Blanco", variant: :white %>
+            <%= render "components/buttons/button", text: "Blanco", variant: :white %>
           </div>
 
           <div class="flex items-center gap-4">
@@ -117,7 +117,7 @@
 
           <div class="flex items-center gap-4">
             <span class="w-20 text-sm text-neutral-600">Disabled:</span>
-            <%= render "shared/button", text: "Deshabilitado", variant: :white, disabled: true %>
+            <%= render "components/buttons/button", text: "Deshabilitado", variant: :white, disabled: true %>
           </div>
         </div>
       </div>
@@ -128,7 +128,7 @@
         <div class="space-y-4">
           <div class="flex items-center gap-4">
             <span class="w-20 text-sm text-neutral-600">Normal:</span>
-            <%= render "shared/button", text: "Negro", variant: :black %>
+            <%= render "components/buttons/button", text: "Negro", variant: :black %>
           </div>
 
           <div class="flex items-center gap-4">
@@ -147,7 +147,7 @@
 
           <div class="flex items-center gap-4">
             <span class="w-20 text-sm text-neutral-600">Disabled:</span>
-            <%= render "shared/button", text: "Deshabilitado", variant: :black, disabled: true %>
+            <%= render "components/buttons/button", text: "Deshabilitado", variant: :black, disabled: true %>
           </div>
         </div>
       </div>
@@ -164,8 +164,8 @@
       <div class="<%= card_classes(padding: :lg) %>">
         <h4 class="text-lg font-medium text-neutral-800 mb-4">Acciones de Formulario</h4>
         <div class="flex gap-3 justify-end">
-          <%= render "shared/button", text: "Cancelar", variant: :white %>
-          <%= render "shared/button", text: "Guardar", variant: :black %>
+          <%= render "components/buttons/button", text: "Cancelar", variant: :white %>
+          <%= render "components/buttons/button", text: "Guardar", variant: :black %>
         </div>
       </div>
     </div>
@@ -176,8 +176,8 @@
       <div class="bg-neutral-900 p-8 rounded-lg">
         <h4 class="text-lg font-medium text-white mb-4">Llamada a la Acción</h4>
         <div class="flex gap-3 justify-center">
-          <%= render "shared/button", text: "Más Información", variant: :white_outline %>
-          <%= render "shared/button", text: "Comenzar", variant: :white %>
+          <%= render "components/buttons/button", text: "Más Información", variant: :white_outline %>
+          <%= render "components/buttons/button", text: "Comenzar", variant: :white %>
         </div>
       </div>
     </div>
@@ -189,8 +189,8 @@
         <h4 class="text-2xl font-heading font-bold text-white mb-4">¡Únete a Nosotros!</h4>
         <p class="text-white opacity-90 mb-6">Descubre todas las funcionalidades de nuestra plataforma</p>
         <div class="flex gap-3 justify-center">
-          <%= render "shared/button", text: "Explorar", variant: :white_outline %>
-          <%= render "shared/button", text: "Registrarse", variant: :white %>
+          <%= render "components/buttons/button", text: "Explorar", variant: :white_outline %>
+          <%= render "components/buttons/button", text: "Registrarse", variant: :white %>
         </div>
       </div>
     </div>
@@ -202,8 +202,8 @@
         <h4 class="text-lg font-medium text-neutral-800 mb-2">Confirmar Acción</h4>
         <p class="text-neutral-600 mb-6">¿Estás seguro de que quieres continuar con esta acción?</p>
         <div class="flex gap-3 justify-end">
-          <%= render "shared/button", text: "Cancelar", variant: :white %>
-          <%= render "shared/button", text: "Confirmar", variant: :black %>
+          <%= render "components/buttons/button", text: "Cancelar", variant: :white %>
+          <%= render "components/buttons/button", text: "Confirmar", variant: :black %>
         </div>
       </div>
     </div>
@@ -218,10 +218,10 @@
       <div>
         <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Jerarquía de Acciones</h3>
         <div class="flex gap-3 flex-wrap">
-          <%= render "shared/button", text: "Acción Principal", variant: :primary %>
-          <%= render "shared/button", text: "Acción Secundaria", variant: :black %>
-          <%= render "shared/button", text: "Acción Terciaria", variant: :white %>
-          <%= render "shared/button", text: "Cancelar", variant: :ghost %>
+          <%= render "components/buttons/button", text: "Acción Principal", variant: :primary %>
+          <%= render "components/buttons/button", text: "Acción Secundaria", variant: :black %>
+          <%= render "components/buttons/button", text: "Acción Terciaria", variant: :white %>
+          <%= render "components/buttons/button", text: "Cancelar", variant: :ghost %>
         </div>
       </div>
 
@@ -229,10 +229,10 @@
       <div>
         <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Navegación</h3>
         <div class="flex gap-3 justify-between">
-          <%= render "shared/button", text: "← Anterior", variant: :white %>
+          <%= render "components/buttons/button", text: "← Anterior", variant: :white %>
           <div class="flex gap-2">
-            <%= render "shared/button", text: "Guardar Borrador", variant: :white %>
-            <%= render "shared/button", text: "Continuar →", variant: :black %>
+            <%= render "components/buttons/button", text: "Guardar Borrador", variant: :white %>
+            <%= render "components/buttons/button", text: "Continuar →", variant: :black %>
           </div>
         </div>
       </div>
@@ -241,8 +241,8 @@
       <div>
         <h3 class="text-lg font-heading font-semibold text-neutral-800 mb-4">Acciones Destructivas</h3>
         <div class="flex gap-3">
-          <%= render "shared/button", text: "Cancelar", variant: :white %>
-          <%= render "shared/button", text: "Eliminar", variant: :error %>
+          <%= render "components/buttons/button", text: "Cancelar", variant: :white %>
+          <%= render "components/buttons/button", text: "Eliminar", variant: :error %>
         </div>
       </div>
     </div>
@@ -314,11 +314,11 @@
           <p class="text-neutral-600 mb-3">Todos los botones cumplen con WCAG 2.1 AA para contraste de color:</p>
           <div class="flex gap-4 flex-wrap">
             <div class="flex items-center gap-2">
-              <%= render "shared/button", text: "Blanco", variant: :white %>
+              <%= render "components/buttons/button", text: "Blanco", variant: :white %>
               <span class="text-sm text-neutral-600">Ratio: 21:1</span>
             </div>
             <div class="flex items-center gap-2">
-              <%= render "shared/button", text: "Negro", variant: :black %>
+              <%= render "components/buttons/button", text: "Negro", variant: :black %>
               <span class="text-sm text-neutral-600">Ratio: 21:1</span>
             </div>
           </div>
@@ -340,8 +340,8 @@
         <div>
           <h4 class="font-medium text-neutral-800 mb-2">Etiquetas ARIA</h4>
           <div class="flex gap-4">
-            <%= render "shared/button", text: "Guardar", variant: :white, "aria-label": "Guardar documento actual" %>
-            <%= render "shared/button", text: "Eliminar", variant: :black, "aria-label": "Eliminar elemento seleccionado" %>
+            <%= render "components/buttons/button", text: "Guardar", variant: :white, "aria-label": "Guardar documento actual" %>
+            <%= render "components/buttons/button", text: "Eliminar", variant: :black, "aria-label": "Eliminar elemento seleccionado" %>
           </div>
         </div>
       </div>

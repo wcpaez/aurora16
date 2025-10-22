@@ -52,7 +52,7 @@
     </div>
 
     <!-- Input Examples -->
-    <%= render "shared/input_examples" %>
+    <%= render "design_system/input_examples" %>
 
     <!-- Form Patterns -->
     <div class="mt-12">
@@ -67,27 +67,27 @@
             Login Form
           </h4>
           <form class="space-y-4">
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "email",
                 name: "login_email",
                 label: "Email Address",
                 placeholder: "Enter your email",
                 required: true %>
 
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "password",
                 name: "login_password",
                 label: "Password",
                 placeholder: "Enter your password",
                 required: true %>
 
-            <%= render "shared/checkbox",
+            <%= render "components/forms/checkbox",
                 name: "remember_me",
                 label: "Remember me",
                 value: "1" %>
 
             <div class="pt-4">
-              <%= render "shared/button", text: "Sign In", variant: :primary, size: :md %>
+              <%= render "components/buttons/button", text: "Sign In", variant: :primary, size: :md %>
             </div>
           </form>
         </div>
@@ -98,21 +98,21 @@
             Contact Form
           </h4>
           <form class="space-y-4">
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "text",
                 name: "contact_name",
                 label: "Full Name",
                 placeholder: "Enter your full name",
                 required: true %>
 
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "email",
                 name: "contact_email",
                 label: "Email Address",
                 placeholder: "Enter your email",
                 required: true %>
 
-            <%= render "shared/select",
+            <%= render "components/forms/select",
                 name: "contact_subject",
                 label: "Subject",
                 prompt: "Select a subject",
@@ -124,7 +124,7 @@
                 ],
                 required: true %>
 
-            <%= render "shared/textarea",
+            <%= render "components/forms/textarea",
                 name: "contact_message",
                 label: "Message",
                 placeholder: "Enter your message...",
@@ -132,7 +132,7 @@
                 required: true %>
 
             <div class="pt-4">
-              <%= render "shared/button", text: "Send Message", variant: :primary, size: :md %>
+              <%= render "components/buttons/button", text: "Send Message", variant: :primary, size: :md %>
             </div>
           </form>
         </div>
@@ -143,28 +143,28 @@
             Registration Form
           </h4>
           <form class="space-y-4">
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "text",
                 name: "reg_name",
                 label: "Full Name",
                 placeholder: "Enter your full name",
                 required: true %>
 
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "email",
                 name: "reg_email",
                 label: "Email Address",
                 placeholder: "Enter your email",
                 required: true %>
 
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "password",
                 name: "reg_password",
                 label: "Password",
                 placeholder: "Create a password",
                 required: true %>
 
-            <%= render "shared/radio_group",
+            <%= render "components/forms/radio_group",
                 name: "account_type",
                 label: "Account Type",
                 layout: :horizontal,
@@ -175,14 +175,14 @@
                 selected_value: "personal",
                 required: true %>
 
-            <%= render "shared/checkbox",
+            <%= render "components/forms/checkbox",
                 name: "reg_terms",
                 label: "I agree to the Terms of Service and Privacy Policy",
                 value: "1",
                 required: true %>
 
             <div class="pt-4">
-              <%= render "shared/button", text: "Create Account", variant: :primary, size: :md %>
+              <%= render "components/buttons/button", text: "Create Account", variant: :primary, size: :md %>
             </div>
           </form>
         </div>
@@ -193,7 +193,7 @@
             Settings Form
           </h4>
           <form class="space-y-4">
-            <%= render "shared/input",
+            <%= render "components/forms/input",
                 type: "text",
                 name: "settings_username",
                 label: "Username",
@@ -201,7 +201,7 @@
                 state: :success,
                 success_message: "Username is available" %>
 
-            <%= render "shared/select",
+            <%= render "components/forms/select",
                 name: "settings_timezone",
                 label: "Timezone",
                 selected_value: "utc",
@@ -212,7 +212,7 @@
                   ["Central Time", "cst"]
                 ] %>
 
-            <%= render "shared/radio_group",
+            <%= render "components/forms/radio_group",
                 name: "email_frequency",
                 label: "Email Notifications",
                 options: [
@@ -222,7 +222,7 @@
                 ],
                 selected_value: "weekly" %>
 
-            <%= render "shared/checkbox",
+            <%= render "components/forms/checkbox",
                 name: "settings_newsletter",
                 label: "Subscribe to newsletter",
                 description: "Get updates about new features and releases",
@@ -230,8 +230,8 @@
                 checked: true %>
 
             <div class="pt-4 flex space-x-3">
-              <%= render "shared/button", text: "Save Changes", variant: :primary, size: :md %>
-              <%= render "shared/button", text: "Cancel", variant: :outline, size: :md %>
+              <%= render "components/buttons/button", text: "Save Changes", variant: :primary, size: :md %>
+              <%= render "components/buttons/button", text: "Cancel", variant: :outline, size: :md %>
             </div>
           </form>
         </div>

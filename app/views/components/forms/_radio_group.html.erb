@@ -1,7 +1,7 @@
 <%# Aurora16 Design System - Radio Group Component %>
 <%#
   Usage:
-  render "shared/radio_group",
+  render "components/forms/radio_group",
       name: "size",
       label: "Choose Size",
       options: [
@@ -79,7 +79,7 @@
         option_id = "#{name}_#{option_value}"
       %>
 
-      <%= render "shared/radio",
+      <%= render "components/forms/radio",
           name: name,
           id: option_id,
           value: option_value,

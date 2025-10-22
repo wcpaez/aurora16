@@ -109,31 +109,31 @@
 
     <div class="space-y-4">
       <div class="flex flex-wrap gap-4">
-        <%= render "shared/button", text: "Primary Button", variant: :primary %>
-        <%= render "shared/button", text: "Secondary Button", variant: :secondary %>
-        <%= render "shared/button", text: "Outline Button", variant: :outline %>
-        <%= render "shared/button", text: "Ghost Button", variant: :ghost %>
-        <%= render "shared/button", text: "Magical Button", variant: :magical, magical: true %>
+        <%= render "components/buttons/button", text: "Primary Button", variant: :primary %>
+        <%= render "components/buttons/button", text: "Secondary Button", variant: :secondary %>
+        <%= render "components/buttons/button", text: "Outline Button", variant: :outline %>
+        <%= render "components/buttons/button", text: "Ghost Button", variant: :ghost %>
+        <%= render "components/buttons/button", text: "Magical Button", variant: :magical, magical: true %>
       </div>
 
       <div class="flex flex-wrap gap-4">
-        <%= render "shared/button", text: "Success", variant: :success %>
-        <%= render "shared/button", text: "Warning", variant: :warning %>
-        <%= render "shared/button", text: "Error", variant: :error %>
+        <%= render "components/buttons/button", text: "Success", variant: :success %>
+        <%= render "components/buttons/button", text: "Warning", variant: :warning %>
+        <%= render "components/buttons/button", text: "Error", variant: :error %>
       </div>
 
       <div class="flex flex-wrap gap-4 items-center">
-        <%= render "shared/button", text: "Extra Small", variant: :primary, size: :xs %>
-        <%= render "shared/button", text: "Small", variant: :primary, size: :sm %>
-        <%= render "shared/button", text: "Medium", variant: :primary, size: :md %>
-        <%= render "shared/button", text: "Large", variant: :primary, size: :lg %>
-        <%= render "shared/button", text: "Extra Large", variant: :primary, size: :xl %>
+        <%= render "components/buttons/button", text: "Extra Small", variant: :primary, size: :xs %>
+        <%= render "components/buttons/button", text: "Small", variant: :primary, size: :sm %>
+        <%= render "components/buttons/button", text: "Medium", variant: :primary, size: :md %>
+        <%= render "components/buttons/button", text: "Large", variant: :primary, size: :lg %>
+        <%= render "components/buttons/button", text: "Extra Large", variant: :primary, size: :xl %>
       </div>
     </div>
 
     <!-- Comprehensive Button Examples (Hidden by default) -->
     <div id="button-examples" class="hidden">
-      <%= render "shared/button_examples" %>
+      <%= render "design_system/button_examples" %>
     </div>
   </section>
 
@@ -147,19 +147,19 @@
     </div>
 
     <div class="max-w-md space-y-4">
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "email",
           name: "demo_email",
           label: "Email Address",
           placeholder: "Enter your email" %>
 
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "password",
           name: "demo_password",
           label: "Password",
           placeholder: "Enter your password" %>
 
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "text",
           name: "demo_error",
           label: "Error State Example",
@@ -167,7 +167,7 @@
           state: :error,
           error_message: "This field is required" %>
 
-      <%= render "shared/input",
+      <%= render "components/forms/input",
           type: "text",
           name: "demo_success",
           label: "Success State Example",
@@ -178,7 +178,7 @@
 
     <!-- Comprehensive Input Examples (Hidden by default) -->
     <div id="input-examples" class="hidden">
-      <%= render "shared/input_examples" %>
+      <%= render "design_system/input_examples" %>
     </div>
   </section>
 

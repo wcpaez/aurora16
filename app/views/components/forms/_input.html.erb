@@ -1,17 +1,18 @@
-<%# Aurora16 Design System - Select Component %>
+<%# Aurora16 Design System - Input Component %>
 <%#
   Usage:
-  render "shared/select", name: "country", label: "Country", options: [["United States", "us"], ["Canada", "ca"]]
-  render "shared/select", name: "category", options: options_for_select([["Option 1", "1"], ["Option 2", "2"]]), state: :error
+  render "components/forms/input", type: "text", name: "email", placeholder: "Enter your email"
+  render "components/forms/input", type: "password", name: "password", state: :error, error_message: "Password is required"
+  render "components/forms/input", type: "email", name: "email", state: :success, help_text: "Looks good!"
 %>
 
 <%
   # Default values
+  type = local_assigns[:type] || "text"
   name = local_assigns[:name] || ""
   id = local_assigns[:id] || name
-  selected_value = local_assigns[:selected_value] || local_assigns[:value] || ""
-  options = local_assigns[:options] || []
-  prompt = local_assigns[:prompt]
+  value = local_assigns[:value] || ""
+  placeholder = local_assigns[:placeholder] || ""
   state = local_assigns[:state] || :default
   size = local_assigns[:size] || :md
   disabled = local_assigns[:disabled] || false
@@ -23,11 +24,11 @@
   warning_message = local_assigns[:warning_message]
   additional_classes = local_assigns[:additional_classes] || ""
 
-  # Generate select classes
-  select_class = select_classes(state: state, size: size, disabled: disabled)
-  select_class += " #{additional_classes}" unless additional_classes.empty?
+  # Generate input classes
+  input_class = input_classes(state: state, size: size, disabled: disabled)
+  input_class += " #{additional_classes}" unless additional_classes.empty?
 
-  # Determine message based on state
+  # Determine message and icon based on state
   message = case state
   when :error
     error_message
@@ -63,45 +64,22 @@
   <% end %>
 
   <div class="relative">
-    <select
+    <input
+      type="<%= type %>"
       name="<%= name %>"
       id="<%= id %>"
-      class="<%= select_class %>"
+      value="<%= value %>"
+      placeholder="<%= placeholder %>"
+      class="<%= input_class %>"
       <% if disabled %>disabled<% end %>
       <% if required %>required<% end %>
       <% if state == :error %>aria-invalid="true"<% end %>
       <% if message %>aria-describedby="<%= id %>-message"<% end %>
-    >
-      <% if prompt %>
-        <option value=""><%= prompt %></option>
-      <% end %>
+    />
 
-      <% if options.is_a?(String) %>
-        <%# If options is already HTML (from options_for_select helper) %>
-        <%= options.html_safe %>
-      <% else %>
-        <%# If options is an array of arrays %>
-        <% options.each do |option| %>
-          <% if option.is_a?(Array) %>
-            <% text, value = option %>
-            <option value="<%= value %>" <%= 'selected' if value.to_s == selected_value.to_s %>><%= text %></option>
-          <% else %>
-            <option value="<%= option %>" <%= 'selected' if option.to_s == selected_value.to_s %>><%= option %></option>
-          <% end %>
-        <% end %>
-      <% end %>
-    </select>
-
-    <%# Custom dropdown arrow %>
-    <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
-      <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-      </svg>
-    </div>
-
-    <%# State icons (positioned to the left of the arrow) %>
+    <%# State icons %>
     <% if state != :default %>
-      <div class="absolute inset-y-0 right-8 flex items-center pointer-events-none">
+      <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
         <% case state %>
         <% when :success %>
           <svg class="w-5 h-5 text-success-500" fill="currentColor" viewBox="0 0 20 20">
