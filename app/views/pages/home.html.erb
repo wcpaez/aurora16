@@ -78,50 +78,12 @@
         <%# Right column - Image/Visual (1/3 width) %>
         <div class="lg:col-span-1 relative">
           <div class="relative">
-            <%# Main IDE mockup image placeholder %>
-            <div class="bg-neutral-800 rounded-lg shadow-2xl border border-neutral-700 overflow-hidden glow-primary">
-              <%# IDE window header %>
-              <div class="bg-neutral-900 px-4 py-3 border-b border-neutral-700 flex items-center space-x-2">
-                <div class="flex space-x-2">
-                  <div class="w-3 h-3 bg-error-500 rounded-full"></div>
-                  <div class="w-3 h-3 bg-warning-500 rounded-full"></div>
-                  <div class="w-3 h-3 bg-success-500 rounded-full"></div>
-                </div>
-                <div class="flex-1 text-center">
-                  <span class="text-neutral-400 text-sm font-mono">Aurora16 IDE</span>
-                </div>
-              </div>
-
-              <%# IDE content area %>
-              <div class="p-6 h-80 bg-gradient-to-br from-neutral-800 to-neutral-900">
-                <%# Code editor mockup %>
-                <div class="space-y-3">
-                  <div class="flex items-center space-x-2">
-                    <div class="w-2 h-2 bg-primary-400 rounded-full animate-pulse"></div>
-                    <div class="h-3 bg-neutral-600 rounded w-32"></div>
-                  </div>
-                  <div class="space-y-2 ml-4">
-                    <div class="h-2 bg-secondary-500 rounded w-24"></div>
-                    <div class="h-2 bg-neutral-600 rounded w-40"></div>
-                    <div class="h-2 bg-success-500 rounded w-28"></div>
-                  </div>
-                  <div class="flex items-center space-x-2 mt-4">
-                    <div class="w-2 h-2 bg-secondary-400 rounded-full animate-pulse"></div>
-                    <div class="h-3 bg-neutral-600 rounded w-28"></div>
-                  </div>
-                  <div class="space-y-2 ml-4">
-                    <div class="h-2 bg-primary-500 rounded w-36"></div>
-                    <div class="h-2 bg-neutral-600 rounded w-32"></div>
-                  </div>
-                </div>
-
-                <%# AI assistant indicator %>
-                <div class="absolute bottom-4 right-4 bg-aurora-gradient rounded-full p-3 glow-magical animate-float">
-                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                  </svg>
-                </div>
-              </div>
+            <%# Hero image - Person working on tablet with Peru flag %>
+            <div class="rounded-lg shadow-2xl overflow-hidden glow-primary">
+              <%= image_tag 'hero.png',
+                  alt: 'Persona trabajando en tablet - Aurora16',
+                  class: 'w-full h-auto object-cover',
+                  loading: 'eager' %>
             </div>
 
             <%# Floating elements for visual interest %>
