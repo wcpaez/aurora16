@@ -4,7 +4,7 @@ module ApplicationHelper
     # Sin transiciones ni animaciones - solo altura con ancho automático
     size_classes = {
       sm: "h-10 w-auto",
-      md: "h-11 w-auto",
+      md: "h-12 w-auto",
       lg: "h-16 w-auto",
       xl: "h-20 w-auto",
       hero: "h-24 md:h-32 w-auto"
