@@ -8,9 +8,26 @@
 ## Frontend Stack
 - **Asset Pipeline**: Propshaft (modern Rails asset pipeline)
 - **JavaScript**: Import maps with ESM modules
-- **CSS**: Standard Rails asset pipeline
+- **CSS**: Tailwind CSS 4.3 with custom design system
 - **Hotwire**: Turbo Rails + Stimulus for SPA-like experience
 - **PWA**: Service worker and manifest support
+
+## Design System (Aurora16)
+- **Design Tokens**: Defined in `config/design_tokens.rb` and `app/assets/tailwind/application.css`
+- **Helper Methods**: `app/helpers/design_system_helper.rb` provides utility methods for components
+- **Color Palette**: 
+  - Primary: Aurora Purple (#8627e5)
+  - Secondary: Cyan (#06b6d4)
+  - Semantic colors: success, warning, error, info
+  - Neutral: Pure grayscale (50-950)
+- **Typography**:
+  - Primary: Inter (body text)
+  - Heading: Plus Jakarta Sans (headings)
+  - Mono: JetBrains Mono, Fira Code (code)
+- **Components**: Buttons, Cards, Inputs, Modals, Badges, Alerts
+- **Magical Effects**: Gradients (aurora, cosmic, learning, magical), glows, animations
+- **Spacing**: 8px grid system
+- **Accessibility**: WCAG compliant, reduced motion support
 
 ## Background Processing & Infrastructure
 - **Job Queue**: Solid Queue (database-backed)

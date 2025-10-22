@@ -60,7 +60,30 @@ bin/                # Executable scripts (rails, kamal, etc)
 ### Asset Pipeline
 - Propshaft handles asset compilation
 - Place images in `app/assets/images/`
-- CSS in `app/assets/stylesheets/`
+- CSS in `app/assets/tailwind/` (Tailwind CSS with custom tokens)
+- Design tokens defined in `config/design_tokens.rb`
+
+### Design System Structure
+```
+app/
+├── helpers/
+│   └── design_system_helper.rb    # Component utility methods
+├── views/
+│   ├── components/                # Reusable UI components
+│   │   ├── buttons/
+│   │   ├── cards/
+│   │   ├── forms/
+│   │   └── _modal.html.erb
+│   └── design_system/             # Design system documentation
+│       ├── index.html.erb
+│       ├── buttons.html.erb
+│       ├── inputs.html.erb
+│       ├── cards.html.erb
+│       └── typography.html.erb
+config/
+├── design_tokens.rb               # Design token definitions
+└── tailwind.config.js             # Tailwind configuration
+```
 
 ### Environment Variables
 - Use `.env` for local development (gitignored)
