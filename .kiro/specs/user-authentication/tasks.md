@@ -1,19 +1,19 @@
 # Implementation Plan
 
-- [ ] 1. Install and configure Devise gem
+- [x] 1. Install and configure Devise gem
   - Add devise gem to Gemfile and run bundle install
   - Run devise installation generator
   - Configure devise initializer with email settings and password requirements
   - _Requirements: 1.1, 1.2, 2.1, 9.1, 9.3_
 
-- [ ] 2. Generate and configure User model with Devise
+- [x] 2. Generate and configure User model with Devise
   - Run devise User model generator with confirmable and omniauthable modules
   - Add provider and uid fields for OAuth to migration
   - Run migration to create users table
   - Configure User model with devise modules (database_authenticatable, registerable, recoverable, rememberable, validatable, confirmable, omniauthable)
   - _Requirements: 1.1, 2.1, 3.1, 9.1, 9.2_
 
-- [ ] 3. Add OAuth user creation method to User model
+- [-] 3. Add OAuth user creation method to User model
   - Implement `self.from_omniauth(auth)` class method in User model
   - Handle user creation or retrieval based on provider and uid
   - Skip email confirmation for OAuth users
