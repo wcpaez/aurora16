@@ -1,35 +1,23 @@
 module ApplicationHelper
   # Logo component helper methods
   def logo_classes(variant: :default, size: :md, device: :desktop)
-    base_classes = "transition-all duration-200"
-
-    # Different size classes for desktop vs mobile
-    if device == :mobile
-      size_classes = {
-        sm: "h-8 w-8",
-        md: "h-12 w-12",
-        lg: "h-16 w-16",
-        xl: "h-20 w-20",
-        hero: "h-20 w-20"
-      }
-    else
-      size_classes = {
-        sm: "h-8",
-        md: "h-12",
-        lg: "h-16",
-        xl: "h-20",
-        hero: "h-24 md:h-32"
-      }
-    end
+    # Sin transiciones ni animaciones - solo altura con ancho automático
+    size_classes = {
+      sm: "h-10 w-auto",
+      md: "h-11 w-auto",
+      lg: "h-16 w-auto",
+      xl: "h-20 w-auto",
+      hero: "h-24 md:h-32 w-auto"
+    }
 
     variant_classes = {
       default: "",
       hero: "filter drop-shadow-2xl",
-      navigation: "hover:scale-105",
-      footer: "opacity-90 hover:opacity-100 transition-opacity"
+      navigation: "",
+      footer: ""
     }
 
-    [ base_classes, size_classes[size], variant_classes[variant] ].compact.join(" ")
+    [ size_classes[size], variant_classes[variant] ].compact.join(" ")
   end
 
   # Generate logo alt text based on context

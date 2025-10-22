@@ -2,8 +2,8 @@
 <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-neutral-800 transition-all duration-300"
      data-controller="navigation"
      data-navigation-transparent-value="false">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="flex items-center justify-between h-16">
+  <div class="w-full px-6">
+    <div class="flex items-center h-20">
       <%# Logo section %>
       <div class="flex-shrink-0">
         <%= link_to root_path, class: "block focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black rounded-lg" do %>
@@ -11,8 +11,8 @@
         <% end %>
       </div>
 
-      <%# Desktop navigation links %>
-      <div class="hidden md:flex items-center space-x-8">
+      <%# Desktop navigation links and CTA button - aligned to the right %>
+      <div class="hidden md:flex items-center space-x-8 ml-auto">
         <%= link_to t('navigation.features'), '#features',
             class: "text-neutral-300 hover:text-white transition-colors duration-200 font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black rounded-md px-2 py-1",
             data: {
@@ -31,17 +31,13 @@
               'navigation-target': 'navLink',
               'action': 'click->navigation#smoothScroll'
             } %>
-      </div>
-
-      <%# Desktop CTA button %>
-      <div class="hidden md:flex items-center space-x-4">
         <%= link_to t('navigation.get_started'), '#get-started',
-            class: button_classes(variant: :primary, size: :sm),
+            class: button_classes(variant: :white, size: :sm),
             data: { 'action': 'click->navigation#smoothScroll' } %>
       </div>
 
       <%# Mobile menu button %>
-      <button class="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black"
+      <button class="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black ml-auto"
               data-action="click->navigation#toggleMobile"
               data-navigation-target="mobileMenuButton"
               aria-label="<%= t('navigation.toggle_menu', default: 'Toggle menu') %>">
@@ -82,7 +78,7 @@
         <%# Mobile CTA button %>
         <div class="pt-4 px-2">
           <%= link_to t('navigation.get_started'), '#get-started',
-              class: button_classes(variant: :primary, size: :sm) + ' w-full justify-center',
+              class: button_classes(variant: :white, size: :sm) + ' w-full justify-center',
               data: { 'action': 'click->navigation#handleMobileNavClick' } %>
         </div>
       </div>
