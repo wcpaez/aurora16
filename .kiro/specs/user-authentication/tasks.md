@@ -61,14 +61,14 @@
   - Ensure responsive design for mobile, tablet, and desktop
   - _Requirements: 7.1, 7.2, 7.5_
 
-- [ ] 10. Add Google OAuth button to authentication forms
+- [x] 10. Add Google OAuth button to authentication forms
   - Create Google sign-in button partial with Aurora16 magical variant
   - Add button to registration form
   - Add button to login form
   - Style button according to design system
   - _Requirements: 3.1, 7.3_
 
-- [ ] 11. Implement form validation and error display
+- [x] 11. Implement form validation and error display
   - Add inline error messages using Aurora16 error state
   - Display validation errors for email, password, and password confirmation
   - Show flash messages with Aurora16 card variants (success, error)
@@ -81,7 +81,7 @@
   - Configure Devise remember_me duration in initializer
   - _Requirements: 8.1, 8.2_
 
-- [ ] 13. Update navigation bar with authentication links
+- [-] 13. Update navigation bar with authentication links
   - Add conditional logic to show "Ingresa" button when not authenticated
   - Show user email and "Cerrar Sesión" button when authenticated
   - Style buttons using Aurora16 Design System

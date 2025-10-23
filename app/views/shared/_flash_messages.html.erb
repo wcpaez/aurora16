@@ -1,0 +1,68 @@
+<%# Flash Messages Component %>
+<%# Displays flash messages with Aurora16 Design System styling %>
+<%# Supports: notice, alert, success, error, warning, info %>
+
+<% if flash.any? %>
+  <div class="fixed top-4 right-4 z-50 space-y-3 max-w-md" data-controller="flash" data-flash-auto-dismiss-value="true">
+    <% flash.each do |type, message| %>
+      <%
+        # Map flash types to card variants
+        variant = case type.to_sym
+                  when :notice, :success
+                    :success
+                  when :alert, :error
+                    :error
+                  when :warning
+                    :warning
+                  when :info
+                    :primary
+                  else
+                    :default
+                  end
+
+        # Icon based on type
+        icon_path = case type.to_sym
+                    when :notice, :success
+                      "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    when :alert, :error
+                      "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    when :warning
+                      "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    else
+                      "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    end
+      %>
+
+      <div class="<%= card_classes(variant: variant, padding: :md, shadow: :lg) %> animate-slide-in-right"
+           data-flash-target="message"
+           role="alert"
+           aria-live="polite">
+        <div class="flex items-start">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 <%= variant == :success ? 'text-success-600' : variant == :error ? 'text-error-600' : variant == :warning ? 'text-warning-600' : 'text-primary-600' %>"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= icon_path %>" />
+            </svg>
+          </div>
+          <div class="ml-3 flex-1">
+            <p class="<%= text_classes(size: :sm, weight: :medium) %> <%= variant == :success ? 'text-success-800' : variant == :error ? 'text-error-800' : variant == :warning ? 'text-warning-800' : 'text-primary-800' %>">
+              <%= message %>
+            </p>
+          </div>
+          <div class="ml-4 flex-shrink-0 flex">
+            <button type="button"
+                    class="inline-flex <%= variant == :success ? 'text-success-600 hover:text-success-800' : variant == :error ? 'text-error-600 hover:text-error-800' : variant == :warning ? 'text-warning-600 hover:text-warning-800' : 'text-primary-600 hover:text-primary-800' %> focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 rounded-md"
+                    data-action="click->flash#dismiss"
+                    aria-label="Cerrar">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

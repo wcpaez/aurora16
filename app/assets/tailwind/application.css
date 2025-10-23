@@ -263,6 +263,22 @@
       transform: translateY(0);
     }
   }
+
+  /* Flash Message Slide In Animation */
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out;
+  }
+
+  @keyframes slide-in-right {
+    0% {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
 }
 
 /* Accessibility - Respect Reduced Motion Preferences */

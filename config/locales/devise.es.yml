@@ -1,0 +1,81 @@
+# Traducciones en español para Devise
+es:
+  devise:
+    confirmations:
+      confirmed: "Tu dirección de correo electrónico ha sido confirmada exitosamente."
+      send_instructions: "Recibirás un correo con instrucciones sobre cómo confirmar tu dirección de correo electrónico en unos minutos."
+      send_paranoid_instructions: "Si tu dirección de correo electrónico existe en nuestra base de datos, recibirás un correo con instrucciones sobre cómo confirmarla en unos minutos."
+    failure:
+      already_authenticated: "Ya has iniciado sesión."
+      inactive: "Tu cuenta aún no ha sido activada."
+      invalid: "Correo electrónico o contraseña inválidos."
+      locked: "Tu cuenta está bloqueada."
+      last_attempt: "Tienes un intento más antes de que tu cuenta sea bloqueada."
+      not_found_in_database: "Correo electrónico o contraseña inválidos."
+      timeout: "Tu sesión ha expirado. Por favor, inicia sesión nuevamente para continuar."
+      unauthenticated: "Necesitas iniciar sesión o registrarte para continuar."
+      unconfirmed: "Debes confirmar tu dirección de correo electrónico antes de continuar."
+    mailer:
+      confirmation_instructions:
+        subject: "Instrucciones de confirmación"
+        greeting: "¡Bienvenido a Aurora16, %{email}!"
+        instruction: "Puedes confirmar tu cuenta haciendo clic en el siguiente enlace:"
+        action: "Confirmar mi cuenta"
+      reset_password_instructions:
+        subject: "Instrucciones para restablecer tu contraseña"
+        greeting: "Hola %{email}!"
+        instruction: "Alguien ha solicitado un enlace para cambiar tu contraseña. Puedes hacerlo a través del siguiente enlace:"
+        action: "Cambiar mi contraseña"
+        instruction_2: "Si no solicitaste esto, por favor ignora este correo."
+        instruction_3: "Tu contraseña no cambiará hasta que accedas al enlace anterior y establezcas una nueva."
+      unlock_instructions:
+        subject: "Instrucciones para desbloquear tu cuenta"
+        greeting: "Hola %{email}!"
+        message: "Tu cuenta ha sido bloqueada debido a un número excesivo de intentos de inicio de sesión fallidos."
+        instruction: "Haz clic en el siguiente enlace para desbloquear tu cuenta:"
+        action: "Desbloquear mi cuenta"
+      email_changed:
+        subject: "Correo electrónico cambiado"
+        greeting: "Hola %{email}!"
+        message: "Te contactamos para notificarte que tu correo electrónico ha sido cambiado a %{email}."
+        message_unconfirmed: "Te contactamos para notificarte que tu correo electrónico está siendo cambiado a %{email}."
+      password_change:
+        subject: "Contraseña cambiada"
+        greeting: "Hola %{email}!"
+        message: "Te contactamos para notificarte que tu contraseña ha sido cambiada."
+    omniauth_callbacks:
+      failure: "No se pudo autenticar desde %{kind} porque \"%{reason}\"."
+      success: "Autenticación exitosa desde la cuenta de %{kind}."
+    passwords:
+      no_token: "No puedes acceder a esta página sin venir desde un correo de restablecimiento de contraseña. Si vienes desde un correo de restablecimiento de contraseña, por favor asegúrate de usar la URL completa proporcionada."
+      send_instructions: "Recibirás un correo con instrucciones sobre cómo restablecer tu contraseña en unos minutos."
+      send_paranoid_instructions: "Si tu dirección de correo electrónico existe en nuestra base de datos, recibirás un enlace de recuperación de contraseña en tu correo en unos minutos."
+      updated: "Tu contraseña ha sido cambiada exitosamente. Has iniciado sesión."
+      updated_not_active: "Tu contraseña ha sido cambiada exitosamente."
+    registrations:
+      destroyed: "¡Adiós! Tu cuenta ha sido cancelada exitosamente. Esperamos verte de nuevo pronto."
+      signed_up: "¡Bienvenido! Te has registrado exitosamente."
+      signed_up_but_inactive: "Te has registrado exitosamente. Sin embargo, no pudimos iniciar tu sesión porque tu cuenta aún no ha sido activada."
+      signed_up_but_locked: "Te has registrado exitosamente. Sin embargo, no pudimos iniciar tu sesión porque tu cuenta está bloqueada."
+      signed_up_but_unconfirmed: "Se ha enviado un mensaje con un enlace de confirmación a tu dirección de correo electrónico. Por favor, sigue el enlace para activar tu cuenta."
+      update_needs_confirmation: "Actualizaste tu cuenta exitosamente, pero necesitamos verificar tu nueva dirección de correo electrónico. Por favor, revisa tu correo y sigue el enlace de confirmación para confirmar tu nueva dirección."
+      updated: "Tu cuenta ha sido actualizada exitosamente."
+      updated_but_not_signed_in: "Tu cuenta ha sido actualizada exitosamente, pero como tu contraseña fue cambiada, necesitas iniciar sesión nuevamente."
+    sessions:
+      signed_in: "Has iniciado sesión exitosamente."
+      signed_out: "Has cerrado sesión exitosamente."
+      already_signed_out: "Has cerrado sesión exitosamente."
+    unlocks:
+      send_instructions: "Recibirás un correo con instrucciones sobre cómo desbloquear tu cuenta en unos minutos."
+      send_paranoid_instructions: "Si tu cuenta existe, recibirás un correo con instrucciones sobre cómo desbloquearla en unos minutos."
+      unlocked: "Tu cuenta ha sido desbloqueada exitosamente. Por favor, inicia sesión para continuar."
+  errors:
+    messages:
+      already_confirmed: "ya fue confirmado, por favor intenta iniciar sesión"
+      confirmation_period_expired: "necesita ser confirmado dentro de %{period}, por favor solicita uno nuevo"
+      expired: "ha expirado, por favor solicita uno nuevo"
+      not_found: "no encontrado"
+      not_locked: "no estaba bloqueado"
+      not_saved:
+        one: "1 error impidió que este %{resource} se guardara:"
+        other: "%{count} errores impidieron que este %{resource} se guardara:"
