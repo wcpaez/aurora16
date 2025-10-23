@@ -10,7 +10,12 @@
   mobile_logo = logo_file_for_context(context: context, device: :mobile)
 %>
 
-<div class="logo-container" data-controller="responsive-logo" data-responsive-logo-context-value="<%= context %>">
+<%
+  # Add centering classes for auth context
+  container_classes = context == :auth ? "logo-container flex justify-center" : "logo-container"
+%>
+
+<div class="<%= container_classes %>" data-controller="responsive-logo" data-responsive-logo-context-value="<%= context %>">
   <%# Desktop logo %>
   <div class="hidden md:block" data-responsive-logo-target="desktop">
     <%= image_tag desktop_logo,
