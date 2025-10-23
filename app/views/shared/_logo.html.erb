@@ -7,7 +7,8 @@
   loading = local_assigns[:loading] || 'eager'
 
   desktop_logo = logo_file_for_context(context: context, device: :desktop)
-  mobile_logo = logo_file_for_context(context: context, device: :mobile)
+  # For auth context, use desktop logo on mobile too
+  mobile_logo = context == :auth ? desktop_logo : logo_file_for_context(context: context, device: :mobile)
 %>
 
 <%
@@ -28,11 +29,11 @@
         } %>
   </div>
 
-  <%# Mobile logo %>
+  <%# Mobile logo (uses desktop logo for auth context) %>
   <div class="block md:hidden" data-responsive-logo-target="mobile">
     <%= image_tag mobile_logo,
         alt: logo_alt_text(context: context),
-        class: "#{logo_classes(variant: variant, size: mobile_size, device: :mobile)}",
+        class: "#{logo_classes(variant: variant, size: mobile_size, device: context == :auth ? :desktop : :mobile)}",
         loading: loading,
         data: {
           'responsive-logo-target': 'mobileImage',
