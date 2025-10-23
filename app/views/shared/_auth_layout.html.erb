@@ -12,31 +12,32 @@
 %>
 
 <div class="min-h-screen bg-gradient-to-b from-black via-neutral-900 to-purple-900 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-md w-full space-y-8">
+  <div class="max-w-md w-full space-y-6">
     <% if show_logo %>
       <%# Logo %>
       <div class="text-center">
         <%= link_to root_path do %>
-          <%= render 'shared/logo', context: :auth, size: :lg %>
+          <%= render 'shared/logo', context: :auth, size: :md %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if local_assigns[:title].present? %>
+      <%# Title outside the card %>
+      <div class="text-center">
+        <h2 class="<%= heading_classes(level: 2, color: :default) %> text-white">
+          <%= title %>
+        </h2>
+        <% if subtitle.present? %>
+          <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2 text-neutral-300">
+            <%= subtitle %>
+          </p>
         <% end %>
       </div>
     <% end %>
 
     <%# Authentication Card %>
     <div class="<%= card_classes(variant: :default, padding: card_padding, shadow: card_shadow) %> backdrop-blur-sm bg-white/95">
-      <% if local_assigns[:title].present? %>
-        <div class="text-center mb-8">
-          <h2 class="<%= heading_classes(level: 2, color: :default) %>">
-            <%= title %>
-          </h2>
-          <% if subtitle.present? %>
-            <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-              <%= subtitle %>
-            </p>
-          <% end %>
-        </div>
-      <% end %>
-
       <%# Content block - form and other content %>
       <%= yield %>
     </div>

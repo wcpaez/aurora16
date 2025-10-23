@@ -7,8 +7,7 @@
 ) %>
 
 <%= render 'shared/auth_layout',
-    title: 'Recuperar tu contraseña',
-    subtitle: 'Te enviaremos un enlace para restablecer tu contraseña' do %>
+    title: '¿Olvidaste tu contraseña?' do %>
 
   <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-5" }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
