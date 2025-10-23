@@ -31,9 +31,19 @@
               'navigation-target': 'navLink',
               'action': 'click->navigation#smoothScroll'
             } %>
-        <%= link_to t('navigation.get_started'), '#get-started',
-            class: button_classes(variant: :white, size: :md) + ' uppercase',
-            data: { 'action': 'click->navigation#smoothScroll' } %>
+
+        <%# Authentication links %>
+        <% if user_signed_in? %>
+          <span class="text-white text-sm px-3 py-2">
+            <%= current_user.email %>
+          </span>
+          <%= button_to t('navigation.sign_out'), destroy_user_session_path, method: :delete,
+              class: button_classes(variant: :white, size: :md) + ' uppercase',
+              form: { data: { turbo: 'false' } } %>
+        <% else %>
+          <%= link_to t('navigation.sign_in'), new_user_session_path,
+              class: button_classes(variant: :white, size: :md) + ' uppercase' %>
+        <% end %>
       </div>
 
       <%# Mobile menu button %>
@@ -75,11 +85,19 @@
               'action': 'click->navigation#handleMobileNavClick'
             } %>
 
-        <%# Mobile CTA button %>
-        <div class="pt-4 px-2">
-          <%= link_to t('navigation.get_started'), '#get-started',
-              class: button_classes(variant: :white, size: :sm) + ' w-full justify-center',
-              data: { 'action': 'click->navigation#handleMobileNavClick' } %>
+        <%# Mobile authentication links %>
+        <div class="pt-4 px-2 space-y-2">
+          <% if user_signed_in? %>
+            <div class="px-4 py-2 text-neutral-300 text-sm">
+              <%= current_user.email %>
+            </div>
+            <%= button_to t('navigation.sign_out'), destroy_user_session_path, method: :delete,
+                class: button_classes(variant: :white, size: :sm) + ' w-full justify-center',
+                form: { data: { turbo: 'false' } } %>
+          <% else %>
+            <%= link_to t('navigation.sign_in'), new_user_session_path,
+                class: button_classes(variant: :white, size: :sm) + ' w-full justify-center' %>
+          <% end %>
         </div>
       </div>
     </div>

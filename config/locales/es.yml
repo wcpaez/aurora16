@@ -45,6 +45,9 @@ es:
     get_started: "Comenzar"
     toggle_menu: "Alternar menú"
     home: "Inicio"
+    sign_in: "Ingresa"
+    sign_out: "Cerrar Sesión"
+    my_account: "Mi Cuenta"
 
   # SEO meta tags
   seo:

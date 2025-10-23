@@ -81,14 +81,14 @@
   - Configure Devise remember_me duration in initializer
   - _Requirements: 8.1, 8.2_
 
-- [-] 13. Update navigation bar with authentication links
+- [x] 13. Update navigation bar with authentication links
   - Add conditional logic to show "Ingresa" button when not authenticated
   - Show user email and "Cerrar Sesión" button when authenticated
   - Style buttons using Aurora16 Design System
   - Update mobile navigation with same authentication links
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-- [ ] 14. Update hero section with authentication CTAs
+- [-] 14. Update hero section with authentication CTAs
   - Change "Empieza Ahora" button to link to registration page when not authenticated
   - Change "Empieza Ahora" button to link to root when authenticated
   - Add secondary "Ingresa" link for existing users

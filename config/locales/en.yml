@@ -45,6 +45,9 @@ en:
     get_started: "Get Started"
     toggle_menu: "Toggle menu"
     home: "Home"
+    sign_in: "Sign In"
+    sign_out: "Sign Out"
+    my_account: "My Account"
 
   # SEO meta tags
   seo:
