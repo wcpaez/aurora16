@@ -24,16 +24,18 @@
 
     <%# Authentication Card %>
     <div class="<%= card_classes(variant: :default, padding: card_padding, shadow: card_shadow) %> backdrop-blur-sm bg-white/95">
-      <div class="text-center mb-8">
-        <h2 class="<%= heading_classes(level: 2, color: :default) %>">
-          <%= title %>
-        </h2>
-        <% if subtitle.present? %>
-          <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-            <%= subtitle %>
-          </p>
-        <% end %>
-      </div>
+      <% if local_assigns[:title].present? %>
+        <div class="text-center mb-8">
+          <h2 class="<%= heading_classes(level: 2, color: :default) %>">
+            <%= title %>
+          </h2>
+          <% if subtitle.present? %>
+            <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+              <%= subtitle %>
+            </p>
+          <% end %>
+        </div>
+      <% end %>
 
       <%# Content block - form and other content %>
       <%= yield %>
