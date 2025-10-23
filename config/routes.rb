@@ -30,8 +30,14 @@ Rails.application.routes.draw do
   get "design-system/typography", to: "design_system#typography", as: :design_system_typography
   get "design-system/components", to: "design_system#components", as: :design_system_components
 
+  # App namespace for authenticated users
+  namespace :app do
+    root to: "dashboard#index"
+    # Add more app routes here
+  end
+
   # Authenticated root route (for logged-in users)
   authenticated :user do
-    root to: "pages#home", as: :authenticated_root
+    root to: "app/dashboard#index", as: :authenticated_root
   end
 end

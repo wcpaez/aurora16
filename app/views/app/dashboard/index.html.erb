@@ -1,0 +1,43 @@
+<div class="container mx-auto px-6 py-8">
+  <div class="mb-8">
+    <h1 class="text-4xl font-heading font-bold text-neutral-900 mb-2">
+      Welcome to Aurora16
+    </h1>
+    <p class="text-lg text-neutral-600">
+      Start creating magical syllabi and learning sessions
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <%# Quick actions cards %>
+    <div class="<%= card_classes(variant: :primary, padding: :lg, shadow: :md) %>">
+      <h3 class="text-xl font-heading font-semibold text-white mb-2">
+        Create Syllabus
+      </h3>
+      <p class="text-primary-100 mb-4">
+        Generate a complete educational syllabus with AI
+      </p>
+      <%= link_to "Get Started", "#", class: button_classes(variant: :white, size: :sm) %>
+    </div>
+
+    <div class="<%= card_classes(variant: :secondary, padding: :lg, shadow: :md) %>">
+      <h3 class="text-xl font-heading font-semibold text-white mb-2">
+        New Session
+      </h3>
+      <p class="text-secondary-100 mb-4">
+        Create a personalized learning session
+      </p>
+      <%= link_to "Get Started", "#", class: button_classes(variant: :white, size: :sm) %>
+    </div>
+
+    <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
+      <h3 class="text-xl font-heading font-semibold text-neutral-900 mb-2">
+        My Content
+      </h3>
+      <p class="text-neutral-600 mb-4">
+        View and manage your syllabi and sessions
+      </p>
+      <%= link_to "View All", "#", class: button_classes(variant: :primary, size: :sm) %>
+    </div>
+  </div>
+</div>

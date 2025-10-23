@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <%# Google Fonts - Magical Typography %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= yield :structured_data %>
+  </head>
+
+  <body class="bg-neutral-50">
+    <%# App navigation for authenticated users %>
+    <%= render 'app/shared/navigation' %>
+
+    <%# Flash messages %>
+    <%= render 'shared/flash_messages' %>
+
+    <main class="pt-20">
+      <%= yield %>
+    </main>
+  </body>
+</html>
