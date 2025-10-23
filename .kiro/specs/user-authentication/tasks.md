@@ -88,7 +88,7 @@
   - Update mobile navigation with same authentication links
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-- [-] 14. Update hero section with authentication CTAs
+- [x] 14. Update hero section with authentication CTAs
   - Change "Empieza Ahora" button to link to registration page when not authenticated
   - Change "Empieza Ahora" button to link to root when authenticated
   - Add secondary "Ingresa" link for existing users

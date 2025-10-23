@@ -65,12 +65,17 @@
             Potencia tu planificación educativa con inteligencia artificial. Genera sílabos completos y sesiones de aprendizaje personalizadas de forma automática.
           </p>
 
-          <%# CTA buttons %>
+          <%# CTA buttons - conditional based on authentication %>
           <div class="flex flex-col sm:flex-row gap-4">
-            <%= link_to t('landing.hero.primary_cta'), '#',
-                class: button_classes(variant: :primary, size: :lg, magical: true) + ' animate-magical-pulse' %>
-            <%= link_to t('landing.hero.secondary_cta'), '#',
-                class: button_classes(variant: :outline, size: :lg) + ' text-white border-white hover:bg-white hover:text-primary-600 transition-magical' %>
+            <% if user_signed_in? %>
+              <%= link_to "Empieza Ahora", root_path,
+                  class: button_classes(variant: :primary, size: :lg, magical: true) + ' animate-magical-pulse' %>
+            <% else %>
+              <%= link_to "Empieza Ahora", new_user_registration_path,
+                  class: button_classes(variant: :primary, size: :lg, magical: true) + ' animate-magical-pulse' %>
+              <%= link_to "Ingresa", new_user_session_path,
+                  class: button_classes(variant: :outline, size: :lg) + ' text-white border-white hover:bg-white hover:text-primary-600 transition-magical' %>
+            <% end %>
           </div>
         </div>
 
