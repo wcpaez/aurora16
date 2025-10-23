@@ -40,7 +40,7 @@
   - Keep public root route to pages#home
   - _Requirements: 2.1, 3.1, 5.1, 6.1_
 
-- [ ] 7. Customize redirect paths in ApplicationController
+- [x] 7. Customize redirect paths in ApplicationController
   - Override after_sign_in_path_for to redirect to root_path
   - Override after_sign_out_path_for to redirect to root_path
   - Override after_sign_up_path_for to redirect to root_path
