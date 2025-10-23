@@ -1,3 +1,11 @@
+<%# Set SEO meta tags for sign up page %>
+<% seo_meta_tags(
+  title: t('seo.auth.sign_up.title'),
+  description: t('seo.auth.sign_up.description'),
+  keywords: t('seo.default.keywords'),
+  type: 'website'
+) %>
+
 <%= render 'shared/auth_layout',
     title: 'Crea tu cuenta',
     subtitle: 'Únete a Aurora16 y comienza a crear contenido educativo' do %>

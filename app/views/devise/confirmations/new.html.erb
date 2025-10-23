@@ -1,3 +1,11 @@
+<%# Set SEO meta tags for confirmation page %>
+<% seo_meta_tags(
+  title: t('seo.auth.confirmation.title'),
+  description: t('seo.auth.confirmation.description'),
+  keywords: t('seo.default.keywords'),
+  type: 'website'
+) %>
+
 <%= render 'shared/auth_layout',
     title: 'Reenviar confirmación',
     subtitle: 'Te enviaremos nuevamente el correo de confirmación' do %>

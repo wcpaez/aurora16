@@ -1,3 +1,11 @@
+<%# Set SEO meta tags for sign in page %>
+<% seo_meta_tags(
+  title: t('seo.auth.sign_in.title'),
+  description: t('seo.auth.sign_in.description'),
+  keywords: t('seo.default.keywords'),
+  type: 'website'
+) %>
+
 <%= render 'shared/auth_layout', title: "Ingresa", subtitle: 'Accede a tu cuenta de Aurora16' do %>
 
   <%# Google OAuth Button - Primary Option %>

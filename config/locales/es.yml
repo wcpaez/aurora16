@@ -49,9 +49,28 @@ es:
   # SEO meta tags
   seo:
     default:
-      title: "Aurora16 - IDE con IA para Desarrollo Web Moderno"
-      description: "Plataforma de desarrollo web con inteligencia artificial que acelera tu flujo de trabajo desde prototipo hasta producción."
-      keywords: "desarrollo web, inteligencia artificial, IDE, Rails, prototipo, producción"
+      title: "Aurora16 - Crea Sílabos y Sesiones de Aprendizaje con IA"
+      description: "Plataforma educativa con inteligencia artificial para generar sílabos y sesiones de aprendizaje personalizadas. Optimiza tu planificación académica."
+      keywords: "educación, inteligencia artificial, sílabos, sesiones de aprendizaje, planificación académica, profesores, IA educativa"
+    auth:
+      sign_in:
+        title: "Iniciar Sesión - Aurora16"
+        description: "Accede a tu cuenta de Aurora16 para crear sílabos y sesiones de aprendizaje con inteligencia artificial."
+      sign_up:
+        title: "Crear Cuenta - Aurora16"
+        description: "Regístrate en Aurora16 y comienza a generar contenido educativo con inteligencia artificial."
+      forgot_password:
+        title: "Recuperar Contraseña - Aurora16"
+        description: "Recupera el acceso a tu cuenta de Aurora16."
+      reset_password:
+        title: "Restablecer Contraseña - Aurora16"
+        description: "Establece una nueva contraseña para tu cuenta de Aurora16."
+      confirmation:
+        title: "Confirmar Cuenta - Aurora16"
+        description: "Reenvía las instrucciones de confirmación para tu cuenta de Aurora16."
+      unlock:
+        title: "Desbloquear Cuenta - Aurora16"
+        description: "Desbloquea tu cuenta de Aurora16 después de múltiples intentos fallidos de inicio de sesión."
 
   # Static pages
   static_pages:

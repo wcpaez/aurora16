@@ -1,3 +1,11 @@
+<%# Set SEO meta tags for unlock account page %>
+<% seo_meta_tags(
+  title: t('seo.auth.unlock.title'),
+  description: t('seo.auth.unlock.description'),
+  keywords: t('seo.default.keywords'),
+  type: 'website'
+) %>
+
 <%= render 'shared/auth_layout',
     title: 'Desbloquear cuenta',
     subtitle: 'Te enviaremos instrucciones para desbloquear tu cuenta' do %>

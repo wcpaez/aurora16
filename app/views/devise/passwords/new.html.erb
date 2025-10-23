@@ -1,3 +1,11 @@
+<%# Set SEO meta tags for forgot password page %>
+<% seo_meta_tags(
+  title: t('seo.auth.forgot_password.title'),
+  description: t('seo.auth.forgot_password.description'),
+  keywords: t('seo.default.keywords'),
+  type: 'website'
+) %>
+
 <%= render 'shared/auth_layout',
     title: 'Recupera tu contraseña',
     subtitle: 'Te enviaremos un enlace para restablecer tu contraseña' do %>

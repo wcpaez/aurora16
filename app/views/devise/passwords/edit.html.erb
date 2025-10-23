@@ -1,3 +1,11 @@
+<%# Set SEO meta tags for reset password page %>
+<% seo_meta_tags(
+  title: t('seo.auth.reset_password.title'),
+  description: t('seo.auth.reset_password.description'),
+  keywords: t('seo.default.keywords'),
+  type: 'website'
+) %>
+
 <%= render 'shared/auth_layout',
     title: 'Establece nueva contraseña',
     subtitle: 'Ingresa tu nueva contraseña para tu cuenta' do %>
