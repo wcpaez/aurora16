@@ -1,13 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <style>
-      /* Email styles need to be inline */
-    </style>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
+  <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; background-color: #f9fafb;">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f9fafb;">
+      <tr>
+        <td style="padding: 20px 0;">
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
 
-  <body>
-    <%= yield %>
+            <!-- Header -->
+            <tr>
+              <td style="background: linear-gradient(135deg, #8627e5 0%, #7020c7 100%); padding: 40px 20px; text-align: center;">
+                <%= image_tag "logo-desktop.png", alt: "Aurora16", style: "max-width: 200px; height: auto; margin: 0 auto 12px auto; display: block;" %>
+                <p style="color: #e9d5ff; font-size: 13px; margin: 8px 0 0 0; font-weight: 400;">Generación de sílabos y sesiones de aprendizaje con IA</p>
+              </td>
+            </tr>
+
+            <!-- Main content -->
+            <tr>
+              <td style="padding: 40px 30px;">
+                <%= yield %>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%); padding: 32px 30px; text-align: center; border-top: 3px solid #e5e7eb;">
+                <p style="font-size: 13px; color: #6b7280; margin: 0 0 8px 0; line-height: 1.5;">
+                  <strong>Aurora16</strong> · Sílabos y sesiones de aprendizaje con IA
+                </p>
+                <p style="font-size: 13px; color: #6b7280; margin: 0; line-height: 1.5;">
+                  <a href="<%= root_url %>" style="color: #8627e5; text-decoration: none; font-weight: 600;">Visitar Aurora16</a>
+                </p>
+              </td>
+            </tr>
+
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>

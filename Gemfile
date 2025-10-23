@@ -63,6 +63,9 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Preview email in the browser instead of sending [https://github.com/fgrehm/letter_opener_web]
+  gem "letter_opener_web"
 end
 
 gem "tailwindcss-rails", "~> 4.3"

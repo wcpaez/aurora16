@@ -1,5 +1,28 @@
-<p>Welcome <%= @email %>!</p>
+<h1 class="email-title">Confirma tu cuenta</h1>
 
-<p>You can confirm your account email through the link below:</p>
+<p class="email-text">
+  Hola,
+</p>
 
-<p><%= link_to 'Confirm my account', confirmation_url(@resource, confirmation_token: @token) %></p>
+<p class="email-text">
+  Gracias por registrarte en Aurora16. Para comenzar a usar la plataforma, confirma tu dirección de correo electrónico haciendo clic en el botón de abajo.
+</p>
+
+<div class="email-button-container">
+  <%= link_to 'Confirmar mi cuenta', confirmation_url(@resource, confirmation_token: @token), class: 'email-button' %>
+</div>
+
+<div class="email-info-box">
+  <p class="email-info-text">
+    Este enlace expirará en 3 días. Si no confirmas tu cuenta dentro de este período, necesitarás solicitar un nuevo correo de confirmación.
+  </p>
+</div>
+
+<p class="email-text" style="margin-top: 24px;">
+  Si no creaste esta cuenta, puedes ignorar este correo.
+</p>
+
+<p class="email-text">
+  Saludos,<br>
+  <strong>El equipo de Aurora16</strong>
+</p>

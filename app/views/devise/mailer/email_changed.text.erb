@@ -1,0 +1,17 @@
+Cambio de correo electrónico
+========================================
+
+Hola,
+
+<% if @resource.try(:unconfirmed_email?) %>
+Tu dirección de correo electrónico está siendo cambiada a <%= @resource.unconfirmed_email %>.
+
+Recibirás un correo de confirmación en tu nueva dirección. Debes confirmarla para completar el cambio.
+<% else %>
+Tu dirección de correo electrónico ha sido cambiada exitosamente a <%= @resource.email %>.
+<% end %>
+
+Si no realizaste este cambio, contacta a nuestro equipo de soporte de inmediato.
+
+Saludos,
+El equipo de Aurora16

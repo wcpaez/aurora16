@@ -95,13 +95,13 @@
   - Style buttons using magical variant
   - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
-- [ ] 15. Configure email delivery for development and production
+- [x] 15. Configure email delivery for development and production
   - Configure Action Mailer settings for development (letter_opener or console)
   - Add SMTP configuration for production in environment file
   - Set mailer default from address in devise initializer
   - _Requirements: 1.2, 4.2_
 
-- [ ] 16. Customize Devise email templates
+- [x] 16. Customize Devise email templates
   - Customize confirmation email template with Aurora16 branding
   - Customize password reset email template with Aurora16 branding
   - Add Aurora16 logo to email templates

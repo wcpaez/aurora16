@@ -1,0 +1,15 @@
+Confirma tu cuenta
+========================================
+
+Hola,
+
+Gracias por registrarte en Aurora16. Para comenzar a usar la plataforma, confirma tu dirección de correo electrónico visitando este enlace:
+
+<%= confirmation_url(@resource, confirmation_token: @token) %>
+
+Este enlace expirará en 3 días. Si no confirmas tu cuenta dentro de este período, necesitarás solicitar un nuevo correo de confirmación.
+
+Si no creaste esta cuenta, puedes ignorar este correo.
+
+Saludos,
+El equipo de Aurora16
