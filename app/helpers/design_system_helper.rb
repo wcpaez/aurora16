@@ -5,7 +5,7 @@
 module DesignSystemHelper
   # Button component with design system variants
   def button_classes(variant: :primary, size: :md, disabled: false, magical: false, special_action: false)
-    base_classes = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2"
+    base_classes = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
 
     variant_classes = {
       primary: "bg-primary-500 hover:bg-primary-600 text-white focus:ring-primary-500",
@@ -564,7 +564,7 @@ module DesignSystemHelper
     container_base = "relative bg-white rounded-xl shadow-xl border border-neutral-200 w-full overflow-hidden"
     container_height = size == :full ? "h-full" : "max-h-[90vh]"
 
-    container_classes = [container_base, responsive_classes, container_height].join(" ")
+    container_classes = [ container_base, responsive_classes, container_height ].join(" ")
 
     {
       overlay: base_classes,

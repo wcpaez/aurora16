@@ -7,22 +7,29 @@
 ) %>
 
 <%= render 'shared/auth_layout',
-    title: 'Recupera tu contraseña',
+    title: 'Recuperar tu contraseña',
     subtitle: 'Te enviaremos un enlace para restablecer tu contraseña' do %>
 
-  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-6" }) do |f| %>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-5" }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
 
-    <%# Email Field %>
-    <div>
-      <%= f.label :email, "Correo electrónico", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-2" %>
-      <%= f.email_field :email,
-          autofocus: true,
-          autocomplete: "email",
-          placeholder: "tu@email.com",
-          class: input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md),
-          'aria-invalid': resource.errors[:email].any?,
-          'aria-describedby': resource.errors[:email].any? ? 'email-error' : 'email-hint' %>
+    <%# Email Field with Icon %>
+    <div class="group">
+      <%= f.label :email, "Correo electrónico", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-1.5" %>
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <svg class="h-4 w-4 text-neutral-400 group-focus-within:text-primary-500 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+          </svg>
+        </div>
+        <%= f.email_field :email,
+            autofocus: true,
+            autocomplete: "email",
+            placeholder: "tu@email.com",
+            class: "#{input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md)} pl-9 focus:shadow-md focus:shadow-primary-500/10 transition-shadow duration-200",
+            'aria-invalid': resource.errors[:email].any?,
+            'aria-describedby': resource.errors[:email].any? ? 'email-error' : 'email-hint' %>
+      </div>
       <% if resource.errors[:email].any? %>
         <p id="email-error" class="text-sm text-error-600 mt-1">
           <%= resource.errors[:email].first %>
@@ -35,8 +42,8 @@
     </div>
 
     <%# Submit Button %>
-    <div>
-      <%= f.submit "Enviar instrucciones", class: "w-full #{button_classes(variant: :primary, size: :lg)}" %>
+    <div class="pt-1">
+      <%= f.submit "Enviar instrucciones", class: "w-full #{button_classes(variant: :primary, size: :md)} hover:shadow-md hover:shadow-primary-500/20 transform hover:-translate-y-0.5 transition-all duration-200" %>
     </div>
 
     <%# Info Message %>
