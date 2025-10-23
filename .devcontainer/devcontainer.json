@@ -20,7 +20,7 @@
   "remoteEnv": {
     "RAILS_ENV": "development",
     "NODE_ENV": "development",
-    "KAMAL_REGISTRY_PASSWORD": "${localEnv:KAMAL_REGISTRY_PASSWORD}",
+    "KAMAL_REGISTRY_PASSWORD": "${localEnv:KAMAL_GITHUB_REGISTRY_PASSWORD}"
   },
   "customizations": {
     "vscode": {
