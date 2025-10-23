@@ -52,7 +52,7 @@ accessories:
         POSTGRES_USER: aurora16
       secret:
         - POSTGRES_PASSWORD
-    directories:
-      - postgres-data:/var/lib/postgresql/data
+    volumes:
+      - aurora16-postgres-data:/var/lib/postgresql
     files:
       - config/initdb-multi.sql:/docker-entrypoint-initdb.d/10-init.sql
