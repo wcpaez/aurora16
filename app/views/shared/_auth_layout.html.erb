@@ -1,0 +1,42 @@
+<%# Aurora16 Authentication Layout Wrapper %>
+<%# Provides a consistent centered layout for authentication pages. %>
+<%# Usage example: render 'shared/auth_layout', title: 'Inicia sesión', subtitle: 'Accede a tu cuenta de Aurora16' %>
+<%# Parameters: title, subtitle, show_logo, card_padding, card_shadow %>
+
+<%
+  # Set defaults for optional parameters
+  show_logo = local_assigns.fetch(:show_logo, true)
+  card_padding = local_assigns.fetch(:card_padding, :xl)
+  card_shadow = local_assigns.fetch(:card_shadow, :xl)
+  subtitle = local_assigns[:subtitle]
+%>
+
+<div class="min-h-screen bg-gradient-to-b from-black via-neutral-900 to-purple-900 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <% if show_logo %>
+      <%# Logo %>
+      <div class="text-center">
+        <%= link_to root_path do %>
+          <%= render 'shared/logo', context: :auth, size: :lg %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%# Authentication Card %>
+    <div class="<%= card_classes(variant: :default, padding: card_padding, shadow: card_shadow) %> backdrop-blur-sm bg-white/95">
+      <div class="text-center mb-8">
+        <h2 class="<%= heading_classes(level: 2, color: :default) %>">
+          <%= title %>
+        </h2>
+        <% if subtitle.present? %>
+          <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+            <%= subtitle %>
+          </p>
+        <% end %>
+      </div>
+
+      <%# Content block - form and other content %>
+      <%= yield %>
+    </div>
+  </div>
+</div>

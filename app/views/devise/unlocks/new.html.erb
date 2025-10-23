@@ -1,0 +1,54 @@
+<%= render 'shared/auth_layout',
+    title: 'Desbloquear cuenta',
+    subtitle: 'Te enviaremos instrucciones para desbloquear tu cuenta' do %>
+
+  <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post, class: "space-y-6" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <%# Email Field %>
+    <div>
+      <%= f.label :email, "Correo electrónico", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-2" %>
+      <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          placeholder: "tu@email.com",
+          class: input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md),
+          'aria-invalid': resource.errors[:email].any?,
+          'aria-describedby': resource.errors[:email].any? ? 'email-error' : 'email-hint' %>
+      <% if resource.errors[:email].any? %>
+        <p id="email-error" class="text-sm text-error-600 mt-1">
+          <%= resource.errors[:email].first %>
+        </p>
+      <% else %>
+        <p id="email-hint" class="text-sm text-neutral-500 mt-1">
+          Ingresa el correo asociado a tu cuenta
+        </p>
+      <% end %>
+    </div>
+
+    <%# Submit Button %>
+    <div>
+      <%= f.submit "Reenviar instrucciones", class: "w-full #{button_classes(variant: :primary, size: :lg)}" %>
+    </div>
+
+    <%# Info Message %>
+    <div class="<%= card_classes(variant: :warning, padding: :md) %> bg-warning-50/50">
+      <div class="flex items-start">
+        <svg class="w-5 h-5 text-warning-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+        <p class="text-sm text-warning-700">
+          Tu cuenta fue bloqueada después de varios intentos fallidos de inicio de sesión. Recibirás un correo con instrucciones para desbloquearla.
+        </p>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Back to Sign In Link %>
+  <div class="mt-6 text-center border-t border-neutral-200 pt-6">
+    <p class="<%= text_classes(size: :sm, color: :muted) %>">
+      ¿Ya desbloqueaste tu cuenta?
+      <%= link_to "Inicia sesión", new_session_path(resource_name), class: "#{text_classes(size: :sm, color: :primary, weight: :semibold)} hover:text-primary-700 ml-1" %>
+    </p>
+  </div>
+<% end %>

@@ -46,7 +46,7 @@
   - Override after_sign_up_path_for to redirect to root_path
   - _Requirements: 2.2, 3.4, 5.4, 6.2_
 
-- [ ] 8. Generate and customize Devise views
+- [X] 8. Generate and customize Devise views
   - Run devise views generator
   - Customize registration form (new.html.erb) with Aurora16 Design System
   - Customize login form (new.html.erb) with Aurora16 Design System
@@ -54,7 +54,7 @@
   - Customize password reset form (edit.html.erb) with Aurora16 Design System
   - _Requirements: 1.1, 2.1, 4.1, 4.3, 7.1, 7.2, 7.3, 7.4, 7.5_
 
-- [ ] 9. Create centered authentication layout
+- [x] 9. Create centered authentication layout
   - Create shared partial for authentication card wrapper
   - Implement gradient background with Aurora16 colors
   - Add logo at top of authentication forms
