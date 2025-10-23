@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
-  devise_for :users
+  # Devise routes with OmniAuth callbacks
+  devise_for :users, controllers: {
+    omniauth_callbacks: "users/omniauth_callbacks"
+  }
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -14,9 +18,6 @@ Rails.application.routes.draw do
   get "/terms", to: "high_voltage/pages#show", id: "terms", as: :terms
   get "/privacy", to: "high_voltage/pages#show", id: "privacy", as: :privacy
 
-  # Landing page routes
-  get "home", to: "pages#home"
-
   # Design system routes
   get "design-system", to: "design_system#index", as: :design_system_root
   get "design-system/buttons", to: "design_system#buttons", as: :design_system_buttons
@@ -25,4 +26,9 @@ Rails.application.routes.draw do
   get "design-system/modals", to: "design_system#modals", as: :design_system_modals
   get "design-system/typography", to: "design_system#typography", as: :design_system_typography
   get "design-system/components", to: "design_system#components", as: :design_system_components
+
+  # Authenticated root route (for logged-in users)
+  authenticated :user do
+    root to: "pages#home", as: :authenticated_root
+  end
 end
