@@ -55,20 +55,20 @@
   - Add has_many :academic_programs association with dependent: :restrict_with_error
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.8_
 
-- [ ] 5. Implement AcademicProgram model and validations
+- [x] 5. Implement AcademicProgram model and validations
   - Create AcademicProgram model with belongs_to :organization
   - Add validations: name, code, organization presence; code uniqueness
   - Add has_many :curriculum_plans association with dependent: :restrict_with_error
   - Add scopes: active, by_organization
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 6. Implement CurriculumPlan model with complex validations
-  - [ ] 6.1 Create CurriculumPlan model with associations
+- [x] 6. Implement CurriculumPlan model with complex validations
+  - [x] 6.1 Create CurriculumPlan model with associations
     - Add belongs_to :academic_program
     - Add has_many :modular_certifications and :didactic_units with dependent: :restrict_with_error
     - _Requirements: 3.1, 3.6_
 
-  - [ ] 6.2 Add validations and business logic
+  - [x] 6.2 Add validations and business logic
     - Add presence validations for name, duration_years, total_credits, active_from, active_until
     - Add numericality validations for duration_years and total_credits
     - Add custom validation for date coherence (active_from < active_until)
