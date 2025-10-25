@@ -38,13 +38,13 @@
     - Add foreign key constraints to modular_certifications and curriculum_plans
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 3. Create Active Storage configuration for organization logos
-  - [ ] 3.1 Install and configure Active Storage
+- [x] 3. Create Active Storage configuration for organization logos
+  - [x] 3.1 Install and configure Active Storage
     - Run Active Storage installation if not already installed
     - Configure storage backends (local for development, S3-compatible for production)
     - _Requirements: 1.3_
 
-  - [ ] 3.2 Define logo variants
+  - [x] 3.2 Define logo variants
     - Configure image variants in Active Storage (thumbnail: 200x200, medium: 400x400, large: 800x800)
     - _Requirements: 1.5_
 
