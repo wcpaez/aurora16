@@ -6,32 +6,32 @@
   - Create `App::CurriculumManagement::BaseController` with admin authorization
   - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-- [ ] 2. Create database schema for curriculum management
-  - [ ] 2.1 Create organizations table migration
+- [x] 2. Create database schema for curriculum management
+  - [x] 2.1 Create organizations table migration
     - Create migration with name, description, timestamps
     - Add unique index on name
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 2.2 Create academic_programs table migration
+  - [x] 2.2 Create academic_programs table migration
     - Create migration with name, code, description, active, organization_id
     - Add unique index on code
     - Add composite index on organization_id and active
     - Add foreign key constraint to organizations
     - _Requirements: 2.1, 2.2, 2.4_
 
-  - [ ] 2.3 Create curriculum_plans table migration
+  - [x] 2.3 Create curriculum_plans table migration
     - Create migration with name, duration_years, total_credits, active_from, active_until, active, approved_by, approval_date, academic_program_id
     - Add composite index on academic_program_id and active
     - Add foreign key constraint to academic_programs
     - _Requirements: 3.1, 3.2, 3.3, 3.5_
 
-  - [ ] 2.4 Create modular_certifications table migration
+  - [x] 2.4 Create modular_certifications table migration
     - Create migration with name, position, duration_hours, competencies, curriculum_plan_id
     - Add unique composite index on curriculum_plan_id and position
     - Add foreign key constraint to curriculum_plans
     - _Requirements: 4.1, 4.2, 4.4_
 
-  - [ ] 2.5 Create didactic_units table migration
+  - [x] 2.5 Create didactic_units table migration
     - Create migration with name, code, credits, total_hours, recommended_semester, learning_outcomes, modular_certification_id, curriculum_plan_id
     - Add unique composite index on curriculum_plan_id and code
     - Add index on modular_certification_id

@@ -10,9 +10,74 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_10_25_002321) do
+ActiveRecord::Schema[8.1].define(version: 2025_10_25_014702) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "academic_programs", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.string "code", null: false
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "name", null: false
+    t.bigint "organization_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_academic_programs_on_code", unique: true
+    t.index ["organization_id", "active"], name: "index_academic_programs_on_organization_id_and_active"
+    t.index ["organization_id"], name: "index_academic_programs_on_organization_id"
+  end
+
+  create_table "curriculum_plans", force: :cascade do |t|
+    t.bigint "academic_program_id", null: false
+    t.boolean "active", default: false, null: false
+    t.date "active_from", null: false
+    t.date "active_until", null: false
+    t.date "approval_date"
+    t.string "approved_by"
+    t.datetime "created_at", null: false
+    t.integer "duration_years", null: false
+    t.string "name", null: false
+    t.integer "total_credits", null: false
+    t.datetime "updated_at", null: false
+    t.index ["academic_program_id", "active"], name: "index_curriculum_plans_on_academic_program_id_and_active"
+    t.index ["academic_program_id"], name: "index_curriculum_plans_on_academic_program_id"
+  end
+
+  create_table "didactic_units", force: :cascade do |t|
+    t.string "code", null: false
+    t.datetime "created_at", null: false
+    t.integer "credits"
+    t.bigint "curriculum_plan_id", null: false
+    t.text "learning_outcomes"
+    t.bigint "modular_certification_id", null: false
+    t.string "name", null: false
+    t.integer "recommended_semester"
+    t.integer "total_hours"
+    t.datetime "updated_at", null: false
+    t.index ["curriculum_plan_id", "code"], name: "index_didactic_units_on_curriculum_plan_id_and_code", unique: true
+    t.index ["curriculum_plan_id"], name: "index_didactic_units_on_curriculum_plan_id"
+    t.index ["modular_certification_id"], name: "index_didactic_units_on_modular_certification_id"
+  end
+
+  create_table "modular_certifications", force: :cascade do |t|
+    t.text "competencies"
+    t.datetime "created_at", null: false
+    t.bigint "curriculum_plan_id", null: false
+    t.integer "duration_hours"
+    t.string "name", null: false
+    t.integer "position", null: false
+    t.datetime "updated_at", null: false
+    t.index ["curriculum_plan_id", "position"], name: "idx_on_curriculum_plan_id_position_93f1780ba1", unique: true
+    t.index ["curriculum_plan_id"], name: "index_modular_certifications_on_curriculum_plan_id"
+  end
+
+  create_table "organizations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "name", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_organizations_on_name", unique: true
+  end
 
   create_table "users", force: :cascade do |t|
     t.boolean "admin", default: false, null: false
@@ -34,4 +99,10 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_25_002321) do
     t.index ["provider", "uid"], name: "index_users_on_provider_and_uid", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "academic_programs", "organizations"
+  add_foreign_key "curriculum_plans", "academic_programs"
+  add_foreign_key "didactic_units", "curriculum_plans"
+  add_foreign_key "didactic_units", "modular_certifications"
+  add_foreign_key "modular_certifications", "curriculum_plans"
 end
