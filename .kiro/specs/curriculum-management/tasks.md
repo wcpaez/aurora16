@@ -48,7 +48,7 @@
     - Configure image variants in Active Storage (thumbnail: 200x200, medium: 400x400, large: 800x800)
     - _Requirements: 1.5_
 
-- [ ] 4. Implement Organization model and validations
+- [x] 4. Implement Organization model and validations
   - Create Organization model with has_one_attached :logo
   - Add validations: name presence and uniqueness
   - Add logo validations: content_type and size (max 5MB)
