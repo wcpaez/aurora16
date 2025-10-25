@@ -33,7 +33,11 @@ Rails.application.routes.draw do
   # App namespace for authenticated users
   namespace :app do
     root to: "dashboard#index"
-    # Add more app routes here
+
+    # Curriculum Management
+    namespace :curriculum_management do
+      resources :organizations
+    end
   end
 
   # Authenticated root route (for logged-in users)

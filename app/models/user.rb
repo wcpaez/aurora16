@@ -3,7 +3,7 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
-         :confirmable, :omniaathable, omniauth_providers: [ :google_oauth2 ]
+         :confirmable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
   # Scopes
   scope :admins, -> { where(admin: true) }

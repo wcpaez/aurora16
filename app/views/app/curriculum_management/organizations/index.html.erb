@@ -1,0 +1,51 @@
+<%# Organizations Index View %>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <%# Header %>
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="<%= text_classes(variant: :heading, size: :'3xl', weight: :bold, color: :default) %>">
+        Organizaciones
+      </h1>
+      <p class="<%= text_classes(size: :base, color: :muted) %> mt-2">
+        Gestiona las instituciones educativas del sistema
+      </p>
+    </div>
+
+    <% if current_user.admin? %>
+      <%= link_to new_app_curriculum_management_organization_path,
+                  class: button_classes(variant: :primary, size: :md) do %>
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Nueva Organización
+      <% end %>
+    <% end %>
+  </div>
+
+  <%# Organizations List %>
+  <% if @organizations.any? %>
+    <div class="space-y-4">
+      <% @organizations.each do |organization| %>
+        <%= render "organization_card", organization: organization %>
+      <% end %>
+    </div>
+  <% else %>
+    <%# Empty State %>
+    <div class="<%= card_classes(variant: :default, padding: :xl, shadow: :sm) %> text-center">
+      <svg class="mx-auto h-12 w-12 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+      </svg>
+      <h3 class="<%= text_classes(size: :lg, weight: :semibold, color: :default) %> mt-4">
+        No hay organizaciones
+      </h3>
+      <p class="<%= text_classes(size: :base, color: :muted) %> mt-2">
+        Comienza creando tu primera organización educativa.
+      </p>
+      <% if current_user.admin? %>
+        <%= link_to "Crear Organización",
+                    new_app_curriculum_management_organization_path,
+                    class: "#{button_classes(variant: :primary, size: :md)} mt-6 inline-flex" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

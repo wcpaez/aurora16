@@ -3,7 +3,7 @@
 module App
   module CurriculumManagement
     class BaseController < App::BaseController
-      before_action :require_admin!, except: [ :index, :show ]
+      before_action :require_admin!
       before_action :log_admin_action, only: [ :create, :update, :destroy ]
 
       private
@@ -11,7 +11,7 @@ module App
       def require_admin!
         unless current_user.admin?
           flash[:error] = "Acceso denegado. Se requieren privilegios de administrador."
-          redirect_to app_dashboard_path
+          redirect_to app_root_path
         end
       end
 

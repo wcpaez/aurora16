@@ -90,14 +90,14 @@
   - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
 - [ ] 9. Create Organizations controller and views
-  - [ ] 9.1 Create OrganizationsController with CRUD actions
+  - [x] 9.1 Create OrganizationsController with CRUD actions
     - Create controller inheriting from CurriculumManagement::BaseController
     - Implement index, show, new, create, edit, update, destroy actions
     - Add strong parameters for organization attributes including logo
     - Handle deletion errors for organizations with associated programs
     - _Requirements: 1.2, 1.6, 1.7, 1.8, 7.1, 7.2_
 
-  - [ ] 9.2 Create organization views
+  - [x] 9.2 Create organization views
     - Create index view with organization cards showing thumbnail logos
     - Create show view with large logo and organization details
     - Create form partial with logo upload (drag-and-drop using Stimulus)
