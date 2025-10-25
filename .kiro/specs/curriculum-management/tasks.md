@@ -77,7 +77,7 @@
     - Add scopes: active, historical, for_program
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
-- [ ] 7. Implement ModularCertification model
+- [x] 7. Implement ModularCertification model
   - Create ModularCertification model with belongs_to :curriculum_plan
   - Add has_many :didactic_units association with dependent: :restrict_with_error
   - Add validations: name presence, position presence and uniqueness scoped to curriculum_plan_id
