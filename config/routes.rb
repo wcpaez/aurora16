@@ -41,6 +41,9 @@ Rails.application.routes.draw do
       resources :curriculum_plans do
         resources :modular_certifications, except: [ :index, :show ]
       end
+      resources :modular_certifications, only: [] do
+        resources :didactic_units, except: [ :index, :show ]
+      end
     end
   end
 

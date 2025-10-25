@@ -51,72 +51,7 @@
   <% if module_cert.didactic_units.any? %>
     <div class="divide-y divide-neutral-200">
       <% module_cert.didactic_units.each do |unit| %>
-        <div class="px-6 py-4 hover:bg-neutral-50 transition-colors">
-          <div class="flex items-start justify-between">
-            <div class="flex-1">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-mono font-medium bg-neutral-100 text-neutral-700">
-                  <%= unit.code %>
-                </span>
-                <h4 class="<%= text_classes(size: :base, weight: :medium, color: :default) %>">
-                  <%= unit.name %>
-                </h4>
-              </div>
-
-              <div class="flex items-center gap-4 mt-2 text-sm text-neutral-600">
-                <% if unit.credits.present? %>
-                  <span class="flex items-center">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <%= unit.credits %> créditos
-                  </span>
-                <% end %>
-
-                <% if unit.total_hours.present? %>
-                  <span class="flex items-center">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <%= unit.total_hours %> horas
-                  </span>
-                <% end %>
-
-                <% if unit.recommended_semester.present? %>
-                  <span class="flex items-center">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                    </svg>
-                    Semestre <%= unit.recommended_semester %>
-                  </span>
-                <% end %>
-              </div>
-
-              <% if unit.learning_outcomes.present? %>
-                <div class="mt-2">
-                  <p class="<%= text_classes(size: :xs, weight: :medium, color: :muted) %> mb-1">
-                    Resultados de aprendizaje:
-                  </p>
-                  <p class="<%= text_classes(size: :sm, color: :default) %> line-clamp-2">
-                    <%= unit.learning_outcomes %>
-                  </p>
-                </div>
-              <% end %>
-            </div>
-
-            <% if current_user.admin? %>
-              <div class="flex gap-2 ml-4">
-                <%= link_to "#",
-                            class: "text-neutral-400 hover:text-primary-600 transition-colors",
-                            title: "Editar unidad" do %>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                  </svg>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-        </div>
+        <%= render "app/curriculum_management/didactic_units/unit_card", unit: unit %>
       <% end %>
     </div>
   <% else %>
@@ -128,7 +63,8 @@
         Este módulo no tiene unidades didácticas
       </p>
       <% if current_user.admin? %>
-        <%= link_to "Agregar Unidad", "#",
+        <%= link_to "Agregar Unidad",
+                    new_app_curriculum_management_modular_certification_didactic_unit_path(module_cert),
                     class: "#{button_classes(variant: :outline, size: :sm)} mt-3 inline-flex" %>
       <% end %>
     </div>

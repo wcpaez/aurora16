@@ -150,14 +150,14 @@
     - Use Aurora16 design system components
     - _Requirements: 6.2, 6.3_
 
-- [ ] 13. Create DidacticUnits controller and views
-  - [ ] 13.1 Create DidacticUnitsController with CRUD actions
+- [x] 13. Create DidacticUnits controller and views
+  - [x] 13.1 Create DidacticUnitsController with CRUD actions
     - Create controller with new, create, edit, update, destroy actions (nested under modules)
     - Add strong parameters for unit attributes
     - Implement filtering by module
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 6.5, 7.1, 7.2_
 
-  - [ ] 13.2 Create didactic unit views
+  - [x] 13.2 Create didactic unit views
     - Create form partial with code, semester, and learning outcomes fields
     - Create unit card partial for hierarchical display
     - Use Aurora16 design system components
