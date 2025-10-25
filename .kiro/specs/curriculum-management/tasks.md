@@ -136,15 +136,15 @@
     - Use Aurora16 design system components
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
-- [ ] 12. Create ModularCertifications controller and views
-  - [ ] 12.1 Create ModularCertificationsController with CRUD actions
+- [x] 12. Create ModularCertifications controller and views
+  - [x] 12.1 Create ModularCertificationsController with CRUD actions
     - Create controller with new, create, edit, update, destroy actions (nested under plans)
     - Add strong parameters for module attributes
     - Handle deletion errors for modules with associated units
     - Implement position management for ordering
     - _Requirements: 4.1, 4.2, 4.3, 4.5, 7.1, 7.2_
 
-  - [ ] 12.2 Create modular certification views
+  - [x] 12.2 Create modular certification views
     - Create form partial with position input and competencies textarea
     - Create module card partial for hierarchical display
     - Use Aurora16 design system components

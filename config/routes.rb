@@ -38,7 +38,9 @@ Rails.application.routes.draw do
     namespace :curriculum_management do
       resources :organizations
       resources :academic_programs
-      resources :curriculum_plans
+      resources :curriculum_plans do
+        resources :modular_certifications, except: [ :index, :show ]
+      end
     end
   end
 

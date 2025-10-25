@@ -148,7 +148,7 @@
         Estructura Curricular
       </h2>
       <% if current_user.admin? %>
-        <%= link_to "#",
+        <%= link_to new_app_curriculum_management_curriculum_plan_modular_certification_path(@curriculum_plan),
                     class: button_classes(variant: :primary, size: :sm) do %>
           <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -195,8 +195,9 @@
 
                 <% if current_user.admin? %>
                   <div class="flex gap-2 ml-4">
-                    <%= link_to "#",
-                                class: "text-neutral-400 hover:text-primary-600 transition-colors" do %>
+                    <%= link_to edit_app_curriculum_management_curriculum_plan_modular_certification_path(@curriculum_plan, module_cert),
+                                class: "text-neutral-400 hover:text-primary-600 transition-colors",
+                                title: "Editar módulo" do %>
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                       </svg>
@@ -307,7 +308,7 @@
           Comienza agregando módulos formativos a este plan de estudios.
         </p>
         <% if current_user.admin? %>
-          <%= link_to "Agregar Módulo", "#",
+          <%= link_to "Agregar Módulo", new_app_curriculum_management_curriculum_plan_modular_certification_path(@curriculum_plan),
                       class: "#{button_classes(variant: :primary, size: :md)} mt-6 inline-flex" %>
         <% end %>
       </div>
