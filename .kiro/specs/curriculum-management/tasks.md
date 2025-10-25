@@ -163,7 +163,7 @@
     - Use Aurora16 design system components
     - _Requirements: 6.3_
 
-- [ ] 14. Implement logo upload with Stimulus controller
+- [x] 14. Implement logo upload with Stimulus controller
   - Create Stimulus controller for drag-and-drop logo upload
   - Add file preview before upload
   - Add file validation feedback (size, format)

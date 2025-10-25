@@ -65,8 +65,8 @@
 
     <%# Drag & Drop Zone %>
     <div data-logo-upload-target="dropzone"
-         class="border-2 border-dashed border-neutral-300 rounded-lg p-6 text-center hover:border-primary-400 transition-colors cursor-pointer"
-         onclick="this.querySelector('input[type=file]').click()">
+         data-action="click->logo-upload#triggerFileInput"
+         class="border-2 border-dashed border-neutral-300 rounded-lg p-6 text-center hover:border-primary-400 transition-colors cursor-pointer">
 
       <%# Hidden File Input %>
       <%= form.file_field :logo,
