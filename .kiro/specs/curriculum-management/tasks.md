@@ -84,7 +84,7 @@
   - Add default_scope to order by position ascending
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-- [ ] 8. Implement DidacticUnit model
+- [x] 8. Implement DidacticUnit model
   - Create DidacticUnit model with belongs_to :modular_certification and :curriculum_plan
   - Add validations: name presence, code presence and uniqueness scoped to curriculum_plan_id
   - _Requirements: 5.1, 5.2, 5.3, 5.4_
