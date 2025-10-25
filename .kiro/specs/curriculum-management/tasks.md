@@ -170,7 +170,7 @@
   - Integrate with organization form
   - _Requirements: 1.3, 1.4, 1.5_
 
-- [ ] 15. Add curriculum management routes
+- [x] 15. Add curriculum management routes
   - Add namespace for app/curriculum_management
   - Add nested resources for the hierarchy (organizations > programs > plans > modules > units)
   - Configure routes for logo variants
@@ -182,7 +182,7 @@
   - Store logs in Rails logger with structured format
   - _Requirements: 7.4, 7.5_
 
-- [ ] 17. Add navigation links to curriculum management
+- [x] 17. Add navigation links to curriculum management
   - Add curriculum management section to app navigation
   - Add breadcrumbs for hierarchical navigation
   - Ensure links are only visible to admin users

@@ -1,24 +1,12 @@
 <%# Curriculum Plan Show View with Hierarchical Structure %>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <%# Breadcrumb %>
-  <nav class="flex mb-6" aria-label="Breadcrumb">
-    <ol class="inline-flex items-center space-x-1 md:space-x-3">
-      <li class="inline-flex items-center">
-        <%= link_to app_curriculum_management_curriculum_plans_path,
-                    class: "text-neutral-600 hover:text-primary-600 transition-colors" do %>
-          Planes de Estudio
-        <% end %>
-      </li>
-      <li>
-        <div class="flex items-center">
-          <svg class="w-4 h-4 text-neutral-400 mx-2" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
-          </svg>
-          <span class="text-neutral-900 font-medium"><%= @curriculum_plan.name %></span>
-        </div>
-      </li>
-    </ol>
-  </nav>
+  <%# Breadcrumbs %>
+  <%= render_breadcrumbs([
+    breadcrumb_item("Dashboard", app_root_path),
+    breadcrumb_item("Gestión Curricular", nil),
+    breadcrumb_item("Planes de Estudio", app_curriculum_management_curriculum_plans_path),
+    breadcrumb_item(@curriculum_plan.name, nil, active: true)
+  ]) %>
 
   <%# Header with Actions %>
   <div class="flex items-start justify-between mb-8">

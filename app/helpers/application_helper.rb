@@ -48,4 +48,19 @@ module ApplicationHelper
       device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
     end
   end
+
+  # Breadcrumb helper methods
+  def breadcrumb_item(text, url = nil, active: false)
+    {
+      text: text,
+      url: url,
+      active: active
+    }
+  end
+
+  def render_breadcrumbs(items)
+    return if items.blank?
+
+    render partial: "shared/breadcrumbs", locals: { items: items }
+  end
 end

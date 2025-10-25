@@ -1,5 +1,12 @@
 <%# Organizations Index View %>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <%# Breadcrumbs %>
+  <%= render_breadcrumbs([
+    breadcrumb_item("Dashboard", app_root_path),
+    breadcrumb_item("Gestión Curricular", nil),
+    breadcrumb_item("Organizaciones", nil, active: true)
+  ]) %>
+
   <%# Header %>
   <div class="flex items-center justify-between mb-8">
     <div>

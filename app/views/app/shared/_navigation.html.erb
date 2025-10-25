@@ -17,6 +17,30 @@
             class: "text-neutral-700 hover:text-primary-600 transition-colors duration-200 font-medium" %>
         <%= link_to "Sessions", "#",
             class: "text-neutral-700 hover:text-primary-600 transition-colors duration-200 font-medium" %>
+
+        <%# Curriculum Management - Admin only %>
+        <% if current_user.admin? %>
+          <div class="relative group">
+            <button class="text-neutral-700 hover:text-primary-600 transition-colors duration-200 font-medium flex items-center space-x-1">
+              <span>Curriculum</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+
+            <%# Dropdown menu %>
+            <div class="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-neutral-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div class="py-2">
+                <%= link_to "Organizations", app_curriculum_management_organizations_path,
+                    class: "block px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600 transition-colors duration-150" %>
+                <%= link_to "Academic Programs", app_curriculum_management_academic_programs_path,
+                    class: "block px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600 transition-colors duration-150" %>
+                <%= link_to "Curriculum Plans", app_curriculum_management_curriculum_plans_path,
+                    class: "block px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600 transition-colors duration-150" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
       </div>
 
       <%# User menu %>
