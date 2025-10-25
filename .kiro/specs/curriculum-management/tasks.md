@@ -188,11 +188,10 @@
   - Ensure links are only visible to admin users
   - _Requirements: 7.1_
 
-- [ ] 18. Create seed data for development
+- [x] 18. Create seed data for development
   - Create sample organizations with logos
   - Create sample academic programs
   - Create sample curriculum plans with modules and units
-  - Create at least one admin user for testing
   - _Requirements: All (for testing)_
 
 - [ ]* 19. Write model tests
