@@ -1,0 +1,211 @@
+<%# Academic Program Show View %>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <%# Breadcrumb %>
+  <nav class="flex mb-6" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+      <li class="inline-flex items-center">
+        <%= link_to app_curriculum_management_academic_programs_path,
+                    class: "text-neutral-600 hover:text-primary-600 transition-colors" do %>
+          Programas Académicos
+        <% end %>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <svg class="w-4 h-4 text-neutral-400 mx-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+          </svg>
+          <span class="text-neutral-900 font-medium"><%= @academic_program.name %></span>
+        </div>
+      </li>
+    </ol>
+  </nav>
+
+  <%# Header with Actions %>
+  <div class="flex items-start justify-between mb-8">
+    <div class="flex-1">
+      <div class="flex items-center gap-3 mb-2">
+        <h1 class="<%= text_classes(variant: :heading, size: :'3xl', weight: :bold, color: :default) %>">
+          <%= @academic_program.name %>
+        </h1>
+        <% if @academic_program.active %>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-success-100 text-success-800">
+            Activo
+          </span>
+        <% else %>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-neutral-100 text-neutral-800">
+            Inactivo
+          </span>
+        <% end %>
+      </div>
+      <p class="<%= text_classes(size: :base, color: :muted) %>">
+        Código: <%= @academic_program.code %>
+      </p>
+    </div>
+
+    <% if current_user.admin? %>
+      <div class="flex gap-2">
+        <%= link_to edit_app_curriculum_management_academic_program_path(@academic_program),
+                    class: button_classes(variant: :outline, size: :md) do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+          Editar
+        <% end %>
+
+        <%= button_to app_curriculum_management_academic_program_path(@academic_program),
+                      method: :delete,
+                      form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar este programa académico?" } },
+                      class: button_classes(variant: :error, size: :md) do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+          </svg>
+          Eliminar
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Program Details %>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    <%# Main Information Card %>
+    <div class="lg:col-span-2">
+      <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
+        <h2 class="<%= text_classes(variant: :heading, size: :xl, weight: :semibold, color: :default) %> mb-4">
+          Información del Programa
+        </h2>
+
+        <dl class="space-y-4">
+          <div>
+            <dt class="<%= text_classes(size: :sm, weight: :medium, color: :muted) %>">
+              Organización
+            </dt>
+            <dd class="<%= text_classes(size: :base, color: :default) %> mt-1">
+              <%= link_to @academic_program.organization.name,
+                          app_curriculum_management_organization_path(@academic_program.organization),
+                          class: "text-primary-600 hover:text-primary-700 transition-colors" %>
+            </dd>
+          </div>
+
+          <% if @academic_program.description.present? %>
+            <div>
+              <dt class="<%= text_classes(size: :sm, weight: :medium, color: :muted) %>">
+                Descripción
+              </dt>
+              <dd class="<%= text_classes(size: :base, color: :default) %> mt-1">
+                <%= @academic_program.description %>
+              </dd>
+            </div>
+          <% end %>
+
+          <div>
+            <dt class="<%= text_classes(size: :sm, weight: :medium, color: :muted) %>">
+              Estado
+            </dt>
+            <dd class="<%= text_classes(size: :base, color: :default) %> mt-1">
+              <%= @academic_program.active ? "Activo" : "Inactivo" %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="<%= text_classes(size: :sm, weight: :medium, color: :muted) %>">
+              Fecha de creación
+            </dt>
+            <dd class="<%= text_classes(size: :base, color: :default) %> mt-1">
+              <%= l(@academic_program.created_at, format: :long) %>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <%# Statistics Card %>
+    <div>
+      <div class="<%= card_classes(variant: :primary, padding: :lg, shadow: :md) %>">
+        <h3 class="<%= text_classes(size: :lg, weight: :semibold, color: :default) %> mb-4">
+          Estadísticas
+        </h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="<%= text_classes(size: :sm, color: :muted) %>">
+              Planes de Estudio
+            </span>
+            <span class="<%= text_classes(size: :'2xl', weight: :bold, color: :default) %>">
+              <%= @curriculum_plans.count %>
+            </span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="<%= text_classes(size: :sm, color: :muted) %>">
+              Planes Activos
+            </span>
+            <span class="<%= text_classes(size: :'2xl', weight: :bold, color: :default) %>">
+              <%= @curriculum_plans.select(&:active).count %>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Curriculum Plans Section %>
+  <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="<%= text_classes(variant: :heading, size: :xl, weight: :semibold, color: :default) %>">
+        Planes de Estudio
+      </h2>
+      <% if current_user.admin? %>
+        <%= link_to "#",
+                    class: button_classes(variant: :primary, size: :sm) do %>
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Nuevo Plan
+        <% end %>
+      <% end %>
+    </div>
+
+    <% if @curriculum_plans.any? %>
+      <div class="space-y-4">
+        <% @curriculum_plans.each do |plan| %>
+          <div class="border border-neutral-200 rounded-lg p-4 hover:border-primary-300 transition-colors">
+            <div class="flex items-start justify-between">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-2">
+                  <h3 class="<%= text_classes(size: :lg, weight: :semibold, color: :default) %>">
+                    <%= plan.name %>
+                  </h3>
+                  <% if plan.active %>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-success-100 text-success-800">
+                      Activo
+                    </span>
+                  <% end %>
+                </div>
+                <div class="flex items-center gap-4 text-sm text-neutral-600">
+                  <span><%= plan.duration_years %> años</span>
+                  <span>•</span>
+                  <span><%= plan.total_credits %> créditos</span>
+                  <span>•</span>
+                  <span>Vigencia: <%= l(plan.active_from, format: :short) %> - <%= l(plan.active_until, format: :short) %></span>
+                </div>
+              </div>
+              <svg class="w-5 h-5 text-neutral-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-8">
+        <svg class="mx-auto h-12 w-12 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        <h3 class="<%= text_classes(size: :base, weight: :medium, color: :default) %> mt-2">
+          No hay planes de estudio
+        </h3>
+        <p class="<%= text_classes(size: :sm, color: :muted) %> mt-1">
+          Este programa aún no tiene planes de estudio asociados.
+        </p>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -37,6 +37,7 @@ Rails.application.routes.draw do
     # Curriculum Management
     namespace :curriculum_management do
       resources :organizations
+      resources :academic_programs
     end
   end
 

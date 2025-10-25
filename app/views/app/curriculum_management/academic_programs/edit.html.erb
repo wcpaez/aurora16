@@ -1,0 +1,47 @@
+<%# Edit Academic Program View %>
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <%# Breadcrumb %>
+  <nav class="flex mb-6" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+      <li class="inline-flex items-center">
+        <%= link_to app_curriculum_management_academic_programs_path,
+                    class: "text-neutral-600 hover:text-primary-600 transition-colors" do %>
+          Programas Académicos
+        <% end %>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <svg class="w-4 h-4 text-neutral-400 mx-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+          </svg>
+          <%= link_to @academic_program.name,
+                      app_curriculum_management_academic_program_path(@academic_program),
+                      class: "text-neutral-600 hover:text-primary-600 transition-colors" %>
+        </div>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <svg class="w-4 h-4 text-neutral-400 mx-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+          </svg>
+          <span class="text-neutral-900 font-medium">Editar</span>
+        </div>
+      </li>
+    </ol>
+  </nav>
+
+  <%# Header %>
+  <div class="mb-8">
+    <h1 class="<%= text_classes(variant: :heading, size: :'3xl', weight: :bold, color: :default) %>">
+      Editar Programa Académico
+    </h1>
+    <p class="<%= text_classes(size: :base, color: :muted) %> mt-2">
+      Actualiza la información de <%= @academic_program.name %>
+    </p>
+  </div>
+
+  <%# Form Card %>
+  <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
+    <%= render "form", academic_program: @academic_program %>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<%# Academic Program Form Partial %>
+<%= form_with(model: academic_program,
+              url: academic_program.persisted? ?
+                   app_curriculum_management_academic_program_path(academic_program) :
+                   app_curriculum_management_academic_programs_path,
+              method: academic_program.persisted? ? :patch : :post,
+              local: true,
+              class: "space-y-6") do |f| %>
+
+  <%# Error Messages %>
+  <% if academic_program.errors.any? %>
+    <div class="rounded-md bg-error-50 border border-error-200 p-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-error-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-error-800">
+            <%= pluralize(academic_program.errors.count, "error") %> impidió guardar este programa:
+          </h3>
+          <div class="mt-2 text-sm text-error-700">
+            <ul class="list-disc list-inside space-y-1">
+              <% academic_program.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Organization Selection %>
+  <div>
+    <%= f.label :organization_id, "Organización", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+    <%= f.select :organization_id,
+                 options_from_collection_for_select(@organizations, :id, :name, academic_program.organization_id),
+                 { prompt: "Selecciona una organización" },
+                 class: input_classes(state: academic_program.errors[:organization_id].any? ? :error : :default, size: :md),
+                 required: true %>
+    <% if academic_program.errors[:organization_id].any? %>
+      <p class="mt-1 text-sm text-error-600">
+        <%= academic_program.errors[:organization_id].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <%# Program Name %>
+  <div>
+    <%= f.label :name, "Nombre del Programa", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+    <%= f.text_field :name,
+                     class: input_classes(state: academic_program.errors[:name].any? ? :error : :default, size: :md),
+                     placeholder: "Ej: Desarrollo de Software",
+                     required: true %>
+    <% if academic_program.errors[:name].any? %>
+      <p class="mt-1 text-sm text-error-600">
+        <%= academic_program.errors[:name].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <%# Program Code %>
+  <div>
+    <%= f.label :code, "Código del Programa", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+    <%= f.text_field :code,
+                     class: input_classes(state: academic_program.errors[:code].any? ? :error : :default, size: :md),
+                     placeholder: "Ej: DS-2024",
+                     required: true %>
+    <p class="mt-1 text-sm text-neutral-500">
+      Código único que identifica este programa académico
+    </p>
+    <% if academic_program.errors[:code].any? %>
+      <p class="mt-1 text-sm text-error-600">
+        <%= academic_program.errors[:code].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <%# Description %>
+  <div>
+    <%= f.label :description, "Descripción", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+    <%= f.text_area :description,
+                    rows: 4,
+                    class: input_classes(state: academic_program.errors[:description].any? ? :error : :default, size: :md),
+                    placeholder: "Describe el programa académico..." %>
+    <% if academic_program.errors[:description].any? %>
+      <p class="mt-1 text-sm text-error-600">
+        <%= academic_program.errors[:description].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <%# Active Status %>
+  <div class="flex items-start">
+    <div class="flex items-center h-5">
+      <%= f.check_box :active,
+                      class: "h-4 w-4 text-primary-600 focus:ring-primary-500 border-neutral-300 rounded" %>
+    </div>
+    <div class="ml-3">
+      <%= f.label :active, "Programa Activo", class: "text-sm font-medium text-neutral-700" %>
+      <p class="text-sm text-neutral-500">
+        Los programas activos están disponibles para crear planes de estudio
+      </p>
+    </div>
+  </div>
+
+  <%# Form Actions %>
+  <div class="flex items-center justify-end gap-3 pt-6 border-t border-neutral-200">
+    <%= link_to "Cancelar",
+                academic_program.persisted? ?
+                  app_curriculum_management_academic_program_path(academic_program) :
+                  app_curriculum_management_academic_programs_path,
+                class: button_classes(variant: :outline, size: :md) %>
+
+    <%= f.submit academic_program.persisted? ? "Actualizar Programa" : "Crear Programa",
+                 class: button_classes(variant: :primary, size: :md) %>
+  </div>
+<% end %>

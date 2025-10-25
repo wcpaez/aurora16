@@ -105,15 +105,15 @@
     - Use Aurora16 design system components (cards, buttons, inputs)
     - _Requirements: 1.3, 1.5, 1.7_
 
-- [ ] 10. Create AcademicPrograms controller and views
-  - [ ] 10.1 Create AcademicProgramsController with CRUD actions
+- [x] 10. Create AcademicPrograms controller and views
+  - [x] 10.1 Create AcademicProgramsController with CRUD actions
     - Create controller with index, show, new, create, edit, update, destroy actions
     - Add strong parameters for program attributes
     - Handle deletion errors for programs with associated plans
     - Group programs by organization in index view
     - _Requirements: 2.1, 2.3, 2.4, 2.5, 7.1, 7.2_
 
-  - [ ] 10.2 Create academic program views
+  - [x] 10.2 Create academic program views
     - Create index view grouped by organization
     - Create show view with program details and associated plans
     - Create form partial with organization selection
