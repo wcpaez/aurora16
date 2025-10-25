@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] 1. Add admin field to User model and create base controller
+- [x] 1. Add admin field to User model and create base controller
   - Add migration to add `admin` boolean field to users table (default: false)
   - Update User model with admin scope and helper methods
   - Create `App::CurriculumManagement::BaseController` with admin authorization
