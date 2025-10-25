@@ -1,0 +1,84 @@
+<%# Statistics Partial for Curriculum Plan %>
+<div class="<%= card_classes(variant: :primary, padding: :lg, shadow: :md) %>">
+  <h3 class="<%= text_classes(size: :lg, weight: :semibold, color: :default) %> mb-6">
+    Estadísticas del Plan
+  </h3>
+
+  <div class="space-y-6">
+    <%# Total Modules %>
+    <div class="flex items-center justify-between">
+      <div class="flex items-center">
+        <div class="flex-shrink-0 w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center mr-3">
+          <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="<%= text_classes(size: :sm, color: :muted) %>">
+            Módulos Formativos
+          </p>
+          <p class="<%= text_classes(size: :'2xl', weight: :bold, color: :default) %>">
+            <%= total_modules %>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <%# Total Units %>
+    <div class="flex items-center justify-between">
+      <div class="flex items-center">
+        <div class="flex-shrink-0 w-10 h-10 bg-secondary-100 rounded-lg flex items-center justify-center mr-3">
+          <svg class="w-5 h-5 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="<%= text_classes(size: :sm, color: :muted) %>">
+            Unidades Didácticas
+          </p>
+          <p class="<%= text_classes(size: :'2xl', weight: :bold, color: :default) %>">
+            <%= total_units %>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <%# Duration %>
+    <div class="flex items-center justify-between pt-6 border-t border-neutral-200">
+      <div class="flex items-center">
+        <div class="flex-shrink-0 w-10 h-10 bg-success-100 rounded-lg flex items-center justify-center mr-3">
+          <svg class="w-5 h-5 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="<%= text_classes(size: :sm, color: :muted) %>">
+            Duración
+          </p>
+          <p class="<%= text_classes(size: :xl, weight: :semibold, color: :default) %>">
+            <%= curriculum_plan.duration_years %> años
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <%# Total Credits %>
+    <div class="flex items-center justify-between">
+      <div class="flex items-center">
+        <div class="flex-shrink-0 w-10 h-10 bg-warning-100 rounded-lg flex items-center justify-center mr-3">
+          <svg class="w-5 h-5 text-warning-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="<%= text_classes(size: :sm, color: :muted) %>">
+            Créditos Totales
+          </p>
+          <p class="<%= text_classes(size: :xl, weight: :semibold, color: :default) %>">
+            <%= curriculum_plan.total_credits %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

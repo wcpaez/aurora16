@@ -113,13 +113,10 @@ class CurriculumPlan < ApplicationRecord
   validates :active_from, presence: true
   validates :active_until, presence: true
   validate :validate_date_coherence
-  validate :validate_single_active_plan, if: :active?
 
   scope :active, -> { where(active: true) }
   scope :historical, -> { where(active: false) }
   scope :for_program, ->(program_id) { where(academic_program_id: program_id) }
-
-  before_save :deactivate_other_plans, if: :active_changed_to_true?
 
   private
 
@@ -127,25 +124,6 @@ class CurriculumPlan < ApplicationRecord
     if active_from.present? && active_until.present? && active_from >= active_until
       errors.add(:active_until, "debe ser posterior a active_from")
     end
-  end
-
-  def validate_single_active_plan
-    existing = CurriculumPlan.active
-                             .where(academic_program_id: academic_program_id)
-                             .where.not(id: id)
-    if existing.exists?
-      errors.add(:active, "solo un plan puede estar activo por programa")
-    end
-  end
-
-  def active_changed_to_true?
-    active? && active_changed?
-  end
-
-  def deactivate_other_plans
-    CurriculumPlan.where(academic_program_id: academic_program_id)
-                  .where.not(id: id)
-                  .update_all(active: false)
   end
 end
 ```
@@ -164,7 +142,7 @@ end
 
 **Justificación del Diseño**:
 - La validación de fechas asegura coherencia temporal
-- La desactivación automática de otros planes mantiene la restricción de un solo plan activo
+- Se permite múltiples planes activos por programa para flexibilidad en la gestión curricular
 - Tanto modular_certifications como didactic_units referencian el plan para consultas más fáciles
 - Los planes históricos se preservan para trazabilidad de auditoría
 

@@ -120,15 +120,15 @@
     - Use Aurora16 design system components
     - _Requirements: 2.3_
 
-- [ ] 11. Create CurriculumPlans controller and views
-  - [ ] 11.1 Create CurriculumPlansController with CRUD actions
+- [x] 11. Create CurriculumPlans controller and views
+  - [x] 11.1 Create CurriculumPlansController with CRUD actions
     - Create controller with index, show, new, create, edit, update, destroy actions
     - Add strong parameters for plan attributes including approval fields
     - Implement hierarchical show view with modules and units
     - Calculate and display statistics (total modules, total units)
     - _Requirements: 3.1, 3.6, 6.1, 6.2, 6.4, 7.1, 7.2_
 
-  - [ ] 11.2 Create curriculum plan views
+  - [x] 11.2 Create curriculum plan views
     - Create index view showing active and historical plans
     - Create hierarchical show view with collapsible tree structure
     - Create form partial with date pickers and approval fields

@@ -1,0 +1,203 @@
+<%# Curriculum Plan Form Partial %>
+<%= form_with(model: curriculum_plan,
+              url: curriculum_plan.persisted? ?
+                   app_curriculum_management_curriculum_plan_path(curriculum_plan) :
+                   app_curriculum_management_curriculum_plans_path,
+              method: curriculum_plan.persisted? ? :patch : :post,
+              local: true,
+              class: "space-y-6") do |f| %>
+
+  <%# Error Messages %>
+  <% if curriculum_plan.errors.any? %>
+    <div class="rounded-md bg-error-50 border border-error-200 p-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-error-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-error-800">
+            <%= pluralize(curriculum_plan.errors.count, "error") %> impidió guardar este plan:
+          </h3>
+          <div class="mt-2 text-sm text-error-700">
+            <ul class="list-disc list-inside space-y-1">
+              <% curriculum_plan.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Academic Program Selection %>
+  <div>
+    <%= f.label :academic_program_id, "Programa Académico", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+    <%= f.select :academic_program_id,
+                 options_from_collection_for_select(@academic_programs, :id, :name, curriculum_plan.academic_program_id),
+                 { prompt: "Selecciona un programa académico" },
+                 class: input_classes(state: curriculum_plan.errors[:academic_program_id].any? ? :error : :default, size: :md),
+                 required: true %>
+    <% if curriculum_plan.errors[:academic_program_id].any? %>
+      <p class="mt-1 text-sm text-error-600">
+        <%= curriculum_plan.errors[:academic_program_id].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <%# Plan Name %>
+  <div>
+    <%= f.label :name, "Nombre del Plan", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+    <%= f.text_field :name,
+                     class: input_classes(state: curriculum_plan.errors[:name].any? ? :error : :default, size: :md),
+                     placeholder: "Ej: Plan de Estudios 2024",
+                     required: true %>
+    <% if curriculum_plan.errors[:name].any? %>
+      <p class="mt-1 text-sm text-error-600">
+        <%= curriculum_plan.errors[:name].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <%# Duration and Credits Grid %>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <%# Duration Years %>
+    <div>
+      <%= f.label :duration_years, "Duración (años)", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+      <%= f.number_field :duration_years,
+                         min: 1,
+                         class: input_classes(state: curriculum_plan.errors[:duration_years].any? ? :error : :default, size: :md),
+                         placeholder: "Ej: 3",
+                         required: true %>
+      <% if curriculum_plan.errors[:duration_years].any? %>
+        <p class="mt-1 text-sm text-error-600">
+          <%= curriculum_plan.errors[:duration_years].first %>
+        </p>
+      <% end %>
+    </div>
+
+    <%# Total Credits %>
+    <div>
+      <%= f.label :total_credits, "Créditos Totales", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+      <%= f.number_field :total_credits,
+                         min: 1,
+                         class: input_classes(state: curriculum_plan.errors[:total_credits].any? ? :error : :default, size: :md),
+                         placeholder: "Ej: 120",
+                         required: true %>
+      <% if curriculum_plan.errors[:total_credits].any? %>
+        <p class="mt-1 text-sm text-error-600">
+          <%= curriculum_plan.errors[:total_credits].first %>
+        </p>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Validity Period %>
+  <div class="<%= card_classes(variant: :default, padding: :md, shadow: :sm) %> bg-neutral-50">
+    <h3 class="<%= text_classes(size: :base, weight: :semibold, color: :default) %> mb-4">
+      Periodo de Vigencia
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <%# Active From %>
+      <div>
+        <%= f.label :active_from, "Fecha de Inicio", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+        <%= f.date_field :active_from,
+                         class: input_classes(state: curriculum_plan.errors[:active_from].any? ? :error : :default, size: :md),
+                         required: true %>
+        <p class="mt-1 text-sm text-neutral-500">
+          Fecha en que el plan entra en vigencia
+        </p>
+        <% if curriculum_plan.errors[:active_from].any? %>
+          <p class="mt-1 text-sm text-error-600">
+            <%= curriculum_plan.errors[:active_from].first %>
+          </p>
+        <% end %>
+      </div>
+
+      <%# Active Until %>
+      <div>
+        <%= f.label :active_until, "Fecha de Fin", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+        <%= f.date_field :active_until,
+                         class: input_classes(state: curriculum_plan.errors[:active_until].any? ? :error : :default, size: :md),
+                         required: true %>
+        <p class="mt-1 text-sm text-neutral-500">
+          Fecha en que el plan deja de estar vigente
+        </p>
+        <% if curriculum_plan.errors[:active_until].any? %>
+          <p class="mt-1 text-sm text-error-600">
+            <%= curriculum_plan.errors[:active_until].first %>
+          </p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <%# Approval Information %>
+  <div class="<%= card_classes(variant: :default, padding: :md, shadow: :sm) %> bg-neutral-50">
+    <h3 class="<%= text_classes(size: :base, weight: :semibold, color: :default) %> mb-4">
+      Información de Aprobación (Opcional)
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <%# Approved By %>
+      <div>
+        <%= f.label :approved_by, "Aprobado por", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+        <%= f.text_field :approved_by,
+                         class: input_classes(state: curriculum_plan.errors[:approved_by].any? ? :error : :default, size: :md),
+                         placeholder: "Nombre del aprobador" %>
+        <p class="mt-1 text-sm text-neutral-500">
+          Persona o entidad que aprobó el plan
+        </p>
+        <% if curriculum_plan.errors[:approved_by].any? %>
+          <p class="mt-1 text-sm text-error-600">
+            <%= curriculum_plan.errors[:approved_by].first %>
+          </p>
+        <% end %>
+      </div>
+
+      <%# Approval Date %>
+      <div>
+        <%= f.label :approval_date, "Fecha de Aprobación", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+        <%= f.date_field :approval_date,
+                         class: input_classes(state: curriculum_plan.errors[:approval_date].any? ? :error : :default, size: :md) %>
+        <p class="mt-1 text-sm text-neutral-500">
+          Fecha en que se aprobó oficialmente
+        </p>
+        <% if curriculum_plan.errors[:approval_date].any? %>
+          <p class="mt-1 text-sm text-error-600">
+            <%= curriculum_plan.errors[:approval_date].first %>
+          </p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <%# Active Status %>
+  <div class="flex items-start">
+    <div class="flex items-center h-5">
+      <%= f.check_box :active,
+                      class: "h-4 w-4 text-primary-600 focus:ring-primary-500 border-neutral-300 rounded" %>
+    </div>
+    <div class="ml-3">
+      <%= f.label :active, "Plan Activo", class: "text-sm font-medium text-neutral-700" %>
+      <p class="text-sm text-neutral-500">
+        Marca este plan como activo para indicar que está en vigencia actual.
+      </p>
+    </div>
+  </div>
+
+  <%# Form Actions %>
+  <div class="flex items-center justify-end gap-3 pt-6 border-t border-neutral-200">
+    <%= link_to "Cancelar",
+                curriculum_plan.persisted? ?
+                  app_curriculum_management_curriculum_plan_path(curriculum_plan) :
+                  app_curriculum_management_curriculum_plans_path,
+                class: button_classes(variant: :outline, size: :md) %>
+
+    <%= f.submit curriculum_plan.persisted? ? "Actualizar Plan" : "Crear Plan",
+                 class: button_classes(variant: :primary, size: :md) %>
+  </div>
+<% end %>

@@ -51,10 +51,10 @@ El sistema de Gestión Curricular (Curriculum Management) permite a administrado
 
 1. Cuando Admin_User crea un plan de estudio, el sistema debe requerir nombre, duración en años, créditos totales, fechas de vigencia y programa académico asociado
 2. El sistema debe validar que las fechas de vigencia (active_from, active_until) sean coherentes (active_from < active_until)
-3. Cuando Admin_User marca un plan como activo, el sistema debe desactivar automáticamente otros planes activos del mismo programa
-4. El sistema debe permitir múltiples planes históricos por programa académico
+3. El sistema debe permitir a Admin_User marcar planes como activos o históricos
+4. El sistema debe permitir múltiples planes (activos o históricos) por programa académico
 5. El sistema debe almacenar información de aprobación oficial (approved_by, approval_date)
-6. Cuando Admin_User consulta un programa académico, el sistema debe mostrar el plan activo y planes históricos
+6. Cuando Admin_User consulta un programa académico, el sistema debe mostrar planes activos y planes históricos
 
 ### Requirement 4: Gestión de Módulos Formativos
 
