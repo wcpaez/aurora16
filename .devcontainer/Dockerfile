@@ -5,9 +5,9 @@ FROM ghcr.io/rails/devcontainer/images/ruby:${RUBY_VERSION}
 USER root
 
 # Instala solo lo que la imagen base NO trae
-# (Node 22 + habilitar Corepack para Yarn/PNPM)
+# (Node 22 + habilitar Corepack para Yarn/PNPM + libvips para image_processing)
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
-  && apt-get install -y --no-install-recommends nodejs \
+  && apt-get install -y --no-install-recommends nodejs libvips \
   && rm -rf /var/lib/apt/lists/* \
   && corepack enable \
   && corepack prepare yarn@4.5.1 --activate
