@@ -20,7 +20,7 @@ module App
 
       # GET /app/curriculum_management/academic_programs/new
       def new
-        @academic_program = AcademicProgram.new
+        @academic_program = AcademicProgram.new(organization_id: params[:organization_id])
         @organizations = Organization.order(:name)
       end
 

@@ -70,7 +70,7 @@
         Programas Académicos
       </h2>
       <% if current_user.admin? %>
-        <%= link_to "#",
+        <%= link_to new_app_curriculum_management_academic_program_path(organization_id: @organization.id),
                     class: button_classes(variant: :primary, size: :sm) do %>
           <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -94,7 +94,7 @@
               <span class="<%= program.active ? 'text-success-600 bg-success-50' : 'text-neutral-600 bg-neutral-100' %> px-2 py-1 rounded text-xs font-medium">
                 <%= program.active ? 'Activo' : 'Inactivo' %>
               </span>
-              <%= link_to "#",
+              <%= link_to app_curriculum_management_academic_program_path(program),
                           class: "text-primary-600 hover:text-primary-700 text-sm font-medium" do %>
                 Ver detalles →
               <% end %>
