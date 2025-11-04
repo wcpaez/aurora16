@@ -3,6 +3,14 @@
   <head>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <%# Page title %>
+    <title><%= content_for?(:title) ? "#{content_for(:title)} | Aurora16" : "Aurora16 - Excelencia académica con asistencia inteligente" %></title>
+
+    <%# Favicon - Multiple formats for better browser support %>
+    <%= favicon_link_tag "icon.png", rel: "icon", type: "image/png" %>
+    <%= favicon_link_tag "icon.png", rel: "apple-touch-icon" %>
+
     <%= yield :head %>
 
     <%# Google Fonts - Magical Typography %>

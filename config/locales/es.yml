@@ -209,6 +209,36 @@ es:
         other: "%{count} errores impidieron que este %{resource} se guardara:"
     format: "%{attribute} %{message}"
 
+  # Page titles
+  page_titles:
+    dashboard: "Dashboard"
+    curriculum_management:
+      organizations:
+        index: "Organizaciones"
+        show: "%{name}"
+        new: "Nueva Organización"
+        edit: "Editar Organización"
+      academic_programs:
+        index: "Programas Académicos"
+        show: "%{name}"
+        new: "Nuevo Programa Académico"
+        edit: "Editar Programa Académico"
+      curriculum_plans:
+        index: "Planes de Estudio"
+        show: "%{name}"
+        new: "Nuevo Plan de Estudio"
+        edit: "Editar Plan de Estudio"
+      modular_certifications:
+        index: "Certificaciones Modulares"
+        show: "%{name}"
+        new: "Nueva Certificación Modular"
+        edit: "Editar Certificación Modular"
+      didactic_units:
+        index: "Unidades Didácticas"
+        show: "%{name}"
+        new: "Nueva Unidad Didáctica"
+        edit: "Editar Unidad Didáctica"
+
   # ActiveRecord error messages
   activerecord:
     errors:

@@ -1,4 +1,6 @@
 <%# Academic Program Show View %>
+<% content_for :title, t('page_titles.curriculum_management.academic_programs.show', name: @academic_program.name) %>
+
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <%# Breadcrumbs %>
   <%= render_breadcrumbs([

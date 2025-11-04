@@ -1,4 +1,6 @@
 <%# Curriculum Plan Show View with Hierarchical Structure %>
+<% content_for :title, t('page_titles.curriculum_management.curriculum_plans.show', name: @curriculum_plan.name) %>
+
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <%# Breadcrumbs %>
   <%= render_breadcrumbs([
