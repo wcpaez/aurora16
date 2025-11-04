@@ -71,7 +71,7 @@ group :development do
   gem "letter_opener_web"
 end
 
-gem "tailwindcss-rails", "~> 4.3"
+gem "tailwindcss-rails", "~> 4.4"
 
 # Static page management [https://github.com/thoughtbot/high_voltage]
 gem "high_voltage"
