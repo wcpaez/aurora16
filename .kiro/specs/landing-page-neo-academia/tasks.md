@@ -81,67 +81,67 @@
     - "Unidades didácticas" with LayoutTemplate icon
     - _Requirements: 5.3, 5.4_
 
-- [ ] 5. Implement workflow section with process steps
-  - [ ] 5.1 Create workflow section structure
+- [x] 5. Implement workflow section with process steps
+  - [x] 5.1 Create workflow section structure
     - Set up slate-50 background with border-y slate-200
     - Create two-column grid with gap-10
     - Use py-16 spacing and max-w-7xl container
     - _Requirements: 1.3, 1.5, 4.5, 6.1, 6.3, 6.5_
 
-  - [ ] 5.2 Build process steps column (left)
+  - [x] 5.2 Build process steps column (left)
     - Add serif title (2xl/3xl)
     - Create numbered ordered list with 4 steps
     - Style each step with bold title and slate-700 description
     - _Requirements: 4.1, 4.2, 4.3, 6.1, 6.4_
 
-  - [ ] 5.3 Create AI example card (right)
+  - [x] 5.3 Create AI example card (right)
     - Build white card with slate-200 border and shadow-sm
     - Add example AI suggestions text
     - Include purple "Aplicar sugerencias" button with Sparkles icon
     - Apply AI button shadow effect
     - _Requirements: 2.1, 2.5, 6.2, 6.3, 8.4_
 
-- [ ] 6. Build trust section with institutional pillars
-  - [ ] 6.1 Create trust section structure
+- [x] 6. Build trust section with institutional pillars
+  - [x] 6.1 Create trust section structure
     - Set up white background with py-16 spacing
     - Create centered header with serif title and subtitle
     - Use max-w-7xl container
     - _Requirements: 1.1, 1.3, 4.1, 4.5, 7.1_
 
-  - [ ] 6.2 Implement trust card grid
+  - [x] 6.2 Implement trust card grid
     - Create 3-column grid (md:grid-cols-3) with gap-6
     - Make responsive (1 column on mobile)
     - _Requirements: 7.1, 9.1, 9.3_
 
-  - [ ] 6.3 Build trust cards with consistent styling
+  - [x] 6.3 Build trust cards with consistent styling
     - Use same card styling as feature cards
     - Add slate-colored icons (ShieldCheck, Building2, FileCheck2)
     - Include serif title and slate-600 description
     - Apply fade-up animation to each card
     - _Requirements: 1.4, 1.5, 3.1, 3.4, 4.1, 4.2, 7.2, 7.3, 7.4, 7.5_
 
-  - [ ] 6.4 Add three trust pillars
+  - [x] 6.4 Add three trust pillars
     - "Cumplimiento" with ShieldCheck icon
     - "Gobernanza" with Building2 icon
     - "Acreditación" with FileCheck2 icon
     - _Requirements: 7.1, 7.2, 7.3_
 
-- [ ] 7. Create CTA section with gradient background
-  - [ ] 7.1 Build CTA section structure
+- [x] 7. Create CTA section with gradient background
+  - [x] 7.1 Build CTA section structure
     - Set up white background with py-16 spacing
     - Create rounded-2xl container with gradient background
     - Apply border-slate-200 and padding (p-8 md:p-10)
     - _Requirements: 1.3, 1.4, 1.5, 4.5, 8.3_
 
-  - [ ] 7.2 Implement CTA content layout
+  - [x] 7.2 Implement CTA content layout
     - Create 3-column grid (md:grid-cols-3)
     - Allocate 2 columns for text, 1 for button
     - Add serif title (2xl/3xl) and slate-600 description
     - Include black CTA button with ArrowRight icon
     - _Requirements: 4.1, 4.2, 8.1, 8.3, 8.5, 9.1, 9.3_
 
-- [ ] 8. Update footer with institutional styling
-  - [ ] 8.1 Modify existing footer component
+- [x] 8. Update footer with institutional styling
+  - [x] 8.1 Modify existing footer component
     - Ensure white background with border-t slate-200
     - Use flex layout with space-between
     - Add logo with "Aurora16 · Neo-Academia Institucional" text
