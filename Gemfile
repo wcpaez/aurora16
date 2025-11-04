@@ -72,3 +72,7 @@ gem "tailwindcss-rails", "~> 4.3"
 
 # Static page management [https://github.com/thoughtbot/high_voltage]
 gem "high_voltage"
+
+# Error tracking and performance monitoring [https://sentry.io]
+gem "sentry-ruby"
+gem "sentry-rails"
