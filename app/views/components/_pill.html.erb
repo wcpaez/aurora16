@@ -1,0 +1,14 @@
+<%#
+  Pill - Etiqueta institucional sobria
+
+  Parámetros:
+  - text: Texto del pill (requerido)
+  - icon: SVG icon opcional (como string HTML)
+%>
+
+<span class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 animate-fade-up" role="status">
+  <% if local_assigns[:icon] %>
+    <%= raw icon %>
+  <% end %>
+  <span><%= text %></span>
+</span>

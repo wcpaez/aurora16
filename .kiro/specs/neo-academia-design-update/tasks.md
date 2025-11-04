@@ -30,7 +30,7 @@
   - Crear método `heading_classes` que acepte parámetro `serif` para alternar entre font-serif y font-sans
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-- [ ] 4. Crear componentes visuales para elementos de IA
+- [x] 4. Crear componentes visuales para elementos de IA
   - Crear partial `app/views/components/ai/_insight_panel.html.erb` para panel de insights con glow controlado
   - Implementar estructura del insight panel con título, lista de sugerencias y botón morado
   - Agregar glow spot de fondo usando `ai_glow_spot_classes` (máximo 1 por vista)

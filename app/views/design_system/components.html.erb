@@ -120,6 +120,78 @@
       </div>
     </div>
 
+    <!-- AI Components Section -->
+    <div class="mb-12">
+      <h2 class="<%= text_classes(variant: :heading, size: '2xl', weight: :bold) %> mb-6">
+        AI Components
+        <%= render "components/ai/badge", text: "Neo-Academia", icon: true %>
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- AI Insight Panel Example -->
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">
+            AI Insight Panel
+          </h3>
+          <p class="<%= text_classes(size: :sm, color: :muted) %> mb-4">
+            Panel institucional con sugerencias de IA y glow controlado. Máximo 1 por vista.
+          </p>
+
+          <%= render "components/ai/insight_panel",
+              title: "Optimización académica sugerida",
+              items: [
+                "Agregar objetivos de aprendizaje específicos al inicio de cada unidad",
+                "Incluir evaluaciones formativas cada 2 semanas",
+                "Incorporar actividades prácticas para reforzar conceptos teóricos"
+              ],
+              action_text: "Aplicar sugerencias",
+              action_url: "#" %>
+        </div>
+
+        <!-- AI Badge and Pill Examples -->
+        <div>
+          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">
+            AI Badge & Pill
+          </h3>
+          <p class="<%= text_classes(size: :sm, color: :muted) %> mb-4">
+            Badges para identificar funcionalidades de IA y pills institucionales.
+          </p>
+
+          <div class="space-y-6">
+            <!-- AI Badges -->
+            <div>
+              <h4 class="<%= text_classes(weight: :medium, size: :sm) %> mb-3">AI Badges</h4>
+              <div class="flex flex-wrap gap-3">
+                <%= render "components/ai/badge", text: "Generado por IA", icon: true %>
+                <%= render "components/ai/badge", text: "Sugerencia IA", icon: true %>
+                <%= render "components/ai/badge", text: "Optimizado", icon: false %>
+              </div>
+            </div>
+
+            <!-- Institutional Pills -->
+            <div>
+              <h4 class="<%= text_classes(weight: :medium, size: :sm) %> mb-3">Institutional Pills</h4>
+              <div class="flex flex-wrap gap-3">
+                <%= render "components/pill", text: "Programa Académico" %>
+                <%= render "components/pill", text: "Plan Curricular" %>
+                <%= render "components/pill", text: "Unidad Didáctica" %>
+              </div>
+            </div>
+
+            <!-- Usage Note -->
+            <div class="<%= card_classes(variant: :warning, padding: :md) %>">
+              <p class="<%= text_classes(size: :sm, weight: :medium) %>">
+                ⚠️ Regla importante: Máximo 1 glow spot por vista
+              </p>
+              <p class="<%= text_classes(size: :xs, color: :muted) %> mt-1">
+                El AI Insight Panel incluye un glow spot. No uses múltiples paneles con glow en la misma vista.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Complete Design System Examples -->
     <%= render "shared/design_system_examples" %>
   </div>

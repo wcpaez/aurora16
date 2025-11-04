@@ -1,0 +1,16 @@
+<%#
+  AI Badge - Badge para identificar funcionalidades de IA
+
+  Parámetros:
+  - text: Texto del badge (requerido)
+  - icon: Mostrar icono (default: true)
+%>
+
+<span class="<%= ai_badge_classes %> animate-fade-up" role="status" aria-label="<%= text %>">
+  <% if local_assigns.fetch(:icon, true) %>
+    <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+    </svg>
+  <% end %>
+  <span><%= text %></span>
+</span>
