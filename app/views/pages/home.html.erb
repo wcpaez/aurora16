@@ -64,16 +64,18 @@
 
         <%# CTA Buttons %>
         <div class="mb-8 flex flex-col gap-3 sm:flex-row">
-          <%= link_to '#', class: button_classes(variant: :primary, size: :lg), "aria-label": t('landing.hero.primary_cta') do %>
+          <%= link_to new_user_registration_path, class: button_classes(variant: :primary, size: :lg), "aria-label": t('landing.hero.primary_cta') do %>
             <%= t('landing.hero.primary_cta') %>
             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           <% end %>
 
-          <%= link_to t('landing.hero.secondary_cta'), '#features',
+          <%= link_to new_user_session_path,
               class: button_classes(variant: :outline, size: :lg),
-              "aria-label": t('landing.hero.secondary_cta') %>
+              "aria-label": t('landing.hero.secondary_cta') do %>
+            <%= t('landing.hero.secondary_cta') %>
+          <% end %>
         </div>
 
         <%# Feature List with CheckCircle Icons %>
@@ -343,7 +345,7 @@
 
         <%# CTA Button (1 column) %>
         <div class="flex justify-start md:justify-end">
-          <%= link_to '#', class: button_classes(variant: :primary, size: :lg) do %>
+          <%= link_to new_user_registration_path, class: button_classes(variant: :primary, size: :lg) do %>
             <%= t('landing.cta.primary_button') %>
             <%# ArrowRight icon %>
             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

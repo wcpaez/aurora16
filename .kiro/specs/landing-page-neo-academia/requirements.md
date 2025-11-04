@@ -103,15 +103,15 @@ Actualización de la landing page de Aurora16 para implementar el estilo Neo-Aca
 
 ### Requirement 8
 
-**User Story:** Como visitante listo para tomar acción, quiero ver CTAs claros y diferenciados, para que pueda solicitar una demo o explorar más funcionalidades fácilmente.
+**User Story:** Como visitante listo para tomar acción, quiero ver CTAs claros y diferenciados, para que pueda registrarme o iniciar sesión fácilmente.
 
 #### Acceptance Criteria
 
-1. THE Landing Page SHALL display primary CTA buttons in slate-900 (black) for institutional actions like "Solicitar demo"
-2. THE Landing Page SHALL display secondary CTA buttons with outline style for supporting actions like "Ver funciones"
-3. THE Landing Page SHALL include a prominent CTA section near the end of the page with gradient background
+1. THE Landing Page SHALL display primary CTA buttons in slate-900 (black) with text "Empieza ahora" that links to sign up page
+2. THE Landing Page SHALL display secondary CTA buttons with outline style with text "Ingresa" that links to sign in page in hero section
+3. THE Landing Page SHALL include a prominent CTA section near the end of the page with gradient background and "Empieza ahora" button
 4. THE Landing Page SHALL use purple buttons ONLY for AI-specific actions within AI panels
-5. THE Landing Page SHALL include ArrowRight icons in CTA buttons for visual direction
+5. THE Landing Page SHALL include ArrowRight icons in primary CTA buttons for visual direction
 
 ### Requirement 9
 

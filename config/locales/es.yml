@@ -18,8 +18,8 @@ es:
       title_accent: "con asistencia inteligente"
       subtitle: "Planifica, revisa y estandariza sílabos y unidades didácticas con control institucional y asistencia de IA responsable."
       body: "Aurora16 combina la autoridad de tus políticas académicas con sugerencias inteligentes supervisadas. Mantén el control total mientras optimizas la calidad educativa y el cumplimiento normativo."
-      primary_cta: "Solicitar demo"
-      secondary_cta: "Ver funciones"
+      primary_cta: "Empieza ahora"
+      secondary_cta: "Ingresa"
       features:
         - "Control y estandarización institucional"
         - "Calidad educativa y acreditación"
@@ -86,7 +86,7 @@ es:
     cta:
       title: "Transforma tu gestión académica"
       subtitle: "Descubre cómo Aurora16 puede ayudar a tu institución a alcanzar la excelencia educativa con control y asistencia inteligente."
-      primary_button: "Solicitar demo"
+      primary_button: "Empieza ahora"
       secondary_button: "Ver más funciones"
 
   # Navigation menu
@@ -94,13 +94,13 @@ es:
     features: "Funciones"
     workflow: "Flujo"
     trust: "Confianza"
-    demo: "Demo"
+    sign_up: "Empieza ahora"
+    sign_in: "Ingresa"
     pricing: "Precios"
     docs: "Documentación"
     get_started: "Comenzar"
     toggle_menu: "Alternar menú"
     home: "Inicio"
-    sign_in: "Ingresa"
     sign_out: "Cerrar Sesión"
     my_account: "Mi Cuenta"
 

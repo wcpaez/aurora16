@@ -39,12 +39,11 @@
       <% end %>
     </nav>
 
-    <%# Primary CTA button - black styling with ArrowRight icon %>
+    <%# Primary CTA button - Empieza ahora %>
     <div class="flex items-center gap-3">
-      <%= link_to '#demo',
-          class: button_classes(variant: :primary, size: :md) + ' hidden sm:inline-flex items-center gap-2',
-          data: { action: 'click->navigation#smoothScroll' } do %>
-        <%= t('navigation.demo') %>
+      <%= link_to new_user_registration_path,
+          class: button_classes(variant: :primary, size: :md) + ' hidden sm:inline-flex items-center gap-2' do %>
+        <%= t('navigation.sign_up') %>
         <%# ArrowRight icon %>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
@@ -85,10 +84,9 @@
 
       <%# Mobile CTA button %>
       <div class="pt-4">
-        <%= link_to '#demo',
-            class: button_classes(variant: :primary, size: :md) + ' w-full justify-center inline-flex items-center gap-2',
-            data: { action: 'click->navigation#handleMobileNavClick' } do %>
-          <%= t('navigation.demo') %>
+        <%= link_to new_user_registration_path,
+            class: button_classes(variant: :primary, size: :md) + ' w-full justify-center inline-flex items-center gap-2' do %>
+          <%= t('navigation.sign_up') %>
           <%# ArrowRight icon %>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>

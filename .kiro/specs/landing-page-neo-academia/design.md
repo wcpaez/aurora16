@@ -95,7 +95,7 @@ home.html.erb
 - Position: `sticky top-0 z-40`
 - Logo: Square with slate-900 background, white "A" in serif
 - Links: slate-700 text with hover underline
-- CTA: Black button with ArrowRight icon
+- CTA: "Empieza ahora" (black button with ArrowRight icon)
 
 **Layout**:
 ```erb
@@ -127,7 +127,7 @@ home.html.erb
 - Title: Serif font, 4xl/5xl size, slate-900 color
 - Subtitle with italic serif accent
 - Body text: slate-600, leading-relaxed
-- Two CTA buttons: Primary (black) and Secondary (outline)
+- Two CTA buttons: Primary "Empieza ahora" (black, links to sign up) and Secondary "Ingresa" (outline, links to sign in)
 - Feature list with CheckCircle icons
 
 **Right Column (AI Insight Panel)**:
@@ -241,7 +241,7 @@ home.html.erb
 **Content**:
 - Title: serif, 2xl/3xl size
 - Description: slate-600, max-w-xl
-- Button: Black with ArrowRight icon
+- Button: "Empieza ahora" (Black with ArrowRight icon, links to sign up)
 
 ### 7. Footer
 
@@ -272,7 +272,7 @@ landing:
     title: "Excelencia académica"
     title_accent: "con asistencia inteligente"
     subtitle: "Planifica, revisa y estandariza sílabos..."
-    cta_primary: "Solicitar demo"
+    cta_primary: "Empieza ahora"
     cta_secondary: "Ver funciones"
     features:
       - "Control y estandarización"
