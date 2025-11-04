@@ -1,43 +1,146 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<%# Set SEO meta tags for edit profile page %>
+<% seo_meta_tags(
+  title: 'Editar perfil',
+  description: 'Actualiza la información de tu cuenta de Aurora16',
+  keywords: t('seo.default.keywords'),
+  type: 'website'
+) %>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<%= render 'shared/auth_layout',
+    title: 'Editar perfil',
+    subtitle: 'Actualiza la información de tu cuenta' do %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "space-y-6" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+    <%# Email Field %>
+    <div>
+      <%= f.label :email, "Correo electrónico", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          class: "#{input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:email].any?,
+          'aria-describedby': resource.errors[:email].any? ? 'email-error' : nil %>
+      <% if resource.errors[:email].any? %>
+        <p id="email-error" class="text-sm text-error-600 mt-1.5">
+          <%= resource.errors[:email].first %>
+        </p>
+      <% end %>
+    </div>
+
+    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+      <div class="rounded-lg border border-warning-200 bg-warning-50 p-4">
+        <div class="flex items-start">
+          <svg class="w-5 h-5 text-warning-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+          </svg>
+          <p class="text-sm text-warning-700 leading-relaxed">
+            Esperando confirmación para: <strong><%= resource.unconfirmed_email %></strong>
+          </p>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Divider %>
+    <div class="relative">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-slate-200"></div>
+      </div>
+      <div class="relative flex justify-center text-sm">
+        <span class="px-3 bg-white text-slate-500">Cambiar contraseña (opcional)</span>
+      </div>
+    </div>
+
+    <%# New Password Field %>
+    <div>
+      <%= f.label :password, "Nueva contraseña", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.password_field :password,
+          autocomplete: "new-password",
+          placeholder: "Dejar en blanco para mantener la actual",
+          class: "#{input_classes(state: resource.errors[:password].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:password].any?,
+          'aria-describedby': resource.errors[:password].any? ? 'password-error' : 'password-hint' %>
+      <% if resource.errors[:password].any? %>
+        <p id="password-error" class="text-sm text-error-600 mt-1.5">
+          <%= resource.errors[:password].first %>
+        </p>
+      <% elsif @minimum_password_length %>
+        <p id="password-hint" class="text-sm text-slate-500 mt-1.5">
+          Mínimo <%= @minimum_password_length %> caracteres
+        </p>
+      <% end %>
+    </div>
+
+    <%# Password Confirmation Field %>
+    <div>
+      <%= f.label :password_confirmation, "Confirmar nueva contraseña", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.password_field :password_confirmation,
+          autocomplete: "new-password",
+          placeholder: "Confirma tu nueva contraseña",
+          class: "#{input_classes(state: resource.errors[:password_confirmation].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:password_confirmation].any?,
+          'aria-describedby': resource.errors[:password_confirmation].any? ? 'password-confirmation-error' : nil %>
+      <% if resource.errors[:password_confirmation].any? %>
+        <p id="password-confirmation-error" class="text-sm text-error-600 mt-1.5">
+          <%= resource.errors[:password_confirmation].first %>
+        </p>
+      <% end %>
+    </div>
+
+    <%# Current Password Field (Required for changes) %>
+    <div>
+      <%= f.label :current_password, "Contraseña actual", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.password_field :current_password,
+          autocomplete: "current-password",
+          placeholder: "Tu contraseña actual",
+          class: "#{input_classes(state: resource.errors[:current_password].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:current_password].any?,
+          'aria-describedby': resource.errors[:current_password].any? ? 'current-password-error' : 'current-password-hint' %>
+      <% if resource.errors[:current_password].any? %>
+        <p id="current-password-error" class="text-sm text-error-600 mt-1.5">
+          <%= resource.errors[:current_password].first %>
+        </p>
+      <% else %>
+        <p id="current-password-hint" class="text-sm text-slate-500 mt-1.5">
+          Necesitamos tu contraseña actual para confirmar los cambios
+        </p>
+      <% end %>
+    </div>
+
+    <%# Submit Button - Institutional black %>
+    <div class="pt-2">
+      <%= f.submit "Actualizar perfil", class: "w-full #{button_classes(variant: :primary, size: :lg)}" %>
+    </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
-    <% end %>
+  <%# Danger Zone - Cancel Account %>
+  <div class="mt-8 pt-8 border-t border-slate-200">
+    <h3 class="text-base font-semibold text-slate-900 mb-3">Zona de peligro</h3>
+    <div class="rounded-lg border border-error-200 bg-error-50 p-4">
+      <div class="flex items-start justify-between">
+        <div class="flex-1">
+          <h4 class="text-sm font-semibold text-error-900 mb-1">Eliminar cuenta</h4>
+          <p class="text-sm text-error-700">
+            Esta acción es permanente y no se puede deshacer. Todos tus datos serán eliminados.
+          </p>
+        </div>
+        <div class="ml-4">
+          <%= button_to "Eliminar cuenta",
+              registration_path(resource_name),
+              method: :delete,
+              data: {
+                turbo_confirm: "¿Estás seguro? Esta acción no se puede deshacer.",
+                turbo_method: :delete
+              },
+              class: "#{button_classes(variant: :error, size: :sm)} whitespace-nowrap" %>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
+  <%# Back Link %>
+  <div class="mt-6 text-center">
+    <%= link_to "Volver", :back, class: "text-sm font-medium text-slate-900 hover:text-slate-700 transition-colors duration-200" %>
   </div>
 <% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>

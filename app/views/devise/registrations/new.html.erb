@@ -7,7 +7,8 @@
 ) %>
 
 <%= render 'shared/auth_layout',
-    title: 'Comienza a crear' do %>
+    title: 'Comienza a crear',
+    subtitle: 'Crea tu cuenta y empieza a generar contenido educativo' do %>
 
   <%# Google OAuth Button - Primary Option %>
   <%= render "components/buttons/google_oauth_button",
@@ -17,111 +18,90 @@
       magical: false %>
 
   <%# Divider %>
-  <div class="relative my-6">
+  <div class="relative my-8">
     <div class="absolute inset-0 flex items-center">
-      <div class="w-full border-t border-neutral-300"></div>
+      <div class="w-full border-t border-slate-200"></div>
     </div>
     <div class="relative flex justify-center text-sm">
-      <span class="px-2 bg-white text-neutral-500">O regístrate con correo</span>
+      <span class="px-3 bg-white text-slate-500">O regístrate con correo</span>
     </div>
   </div>
 
-  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-6" }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
 
-    <%# Email Field with Icon %>
-    <div class="group">
-      <%= f.label :email, "Correo electrónico", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-1.5" %>
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="h-4 w-4 text-neutral-400 group-focus-within:text-primary-500 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-          </svg>
-        </div>
-        <%= f.email_field :email,
-            autofocus: true,
-            autocomplete: "email",
-            placeholder: "tu@email.com",
-            class: "#{input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md)} pl-9 focus:shadow-md focus:shadow-primary-500/10 transition-shadow duration-200",
-            'aria-invalid': resource.errors[:email].any?,
-            'aria-describedby': resource.errors[:email].any? ? 'email-error' : nil %>
-      </div>
+    <%# Email Field %>
+    <div>
+      <%= f.label :email, "Correo electrónico", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          placeholder: "tu@email.com",
+          class: "#{input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:email].any?,
+          'aria-describedby': resource.errors[:email].any? ? 'email-error' : nil %>
       <% if resource.errors[:email].any? %>
-        <p id="email-error" class="text-sm text-error-600 mt-1">
+        <p id="email-error" class="text-sm text-error-600 mt-1.5">
           <%= resource.errors[:email].first %>
         </p>
       <% end %>
     </div>
 
-    <%# Password Field with Icon %>
-    <div class="group">
-      <%= f.label :password, "Contraseña", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-1.5" %>
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="h-4 w-4 text-neutral-400 group-focus-within:text-primary-500 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-        </div>
-        <%= f.password_field :password,
-            autocomplete: "new-password",
-            placeholder: "Mínimo 8 caracteres",
-            class: "#{input_classes(state: resource.errors[:password].any? ? :error : :default, size: :md)} pl-9 focus:shadow-md focus:shadow-primary-500/10 transition-shadow duration-200",
-            'aria-invalid': resource.errors[:password].any?,
-            'aria-describedby': resource.errors[:password].any? ? 'password-error' : 'password-hint' %>
-      </div>
+    <%# Password Field %>
+    <div>
+      <%= f.label :password, "Contraseña", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.password_field :password,
+          autocomplete: "new-password",
+          placeholder: "Mínimo 8 caracteres",
+          class: "#{input_classes(state: resource.errors[:password].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:password].any?,
+          'aria-describedby': resource.errors[:password].any? ? 'password-error' : 'password-hint' %>
       <% if resource.errors[:password].any? %>
-        <p id="password-error" class="text-sm text-error-600 mt-1">
+        <p id="password-error" class="text-sm text-error-600 mt-1.5">
           <%= resource.errors[:password].first %>
         </p>
       <% else %>
-        <p id="password-hint" class="text-sm text-neutral-500 mt-1">
+        <p id="password-hint" class="text-sm text-slate-500 mt-1.5">
           Mínimo 8 caracteres
         </p>
       <% end %>
     </div>
 
-    <%# Password Confirmation Field with Icon %>
-    <div class="group">
-      <%= f.label :password_confirmation, "Confirmar contraseña", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-1.5" %>
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="h-4 w-4 text-neutral-400 group-focus-within:text-primary-500 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <%= f.password_field :password_confirmation,
-            autocomplete: "new-password",
-            placeholder: "Confirma tu contraseña",
-            class: "#{input_classes(state: resource.errors[:password_confirmation].any? ? :error : :default, size: :md)} pl-9 focus:shadow-md focus:shadow-primary-500/10 transition-shadow duration-200",
-            'aria-invalid': resource.errors[:password_confirmation].any?,
-            'aria-describedby': resource.errors[:password_confirmation].any? ? 'password-confirmation-error' : nil %>
-      </div>
+    <%# Password Confirmation Field %>
+    <div>
+      <%= f.label :password_confirmation, "Confirmar contraseña", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.password_field :password_confirmation,
+          autocomplete: "new-password",
+          placeholder: "Confirma tu contraseña",
+          class: "#{input_classes(state: resource.errors[:password_confirmation].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:password_confirmation].any?,
+          'aria-describedby': resource.errors[:password_confirmation].any? ? 'password-confirmation-error' : nil %>
       <% if resource.errors[:password_confirmation].any? %>
-        <p id="password-confirmation-error" class="text-sm text-error-600 mt-1">
+        <p id="password-confirmation-error" class="text-sm text-error-600 mt-1.5">
           <%= resource.errors[:password_confirmation].first %>
         </p>
       <% end %>
     </div>
 
-    <%# Submit Button %>
-    <div class="pt-1">
-      <%= f.submit "Crear cuenta", class: "w-full #{button_classes(variant: :primary, size: :md)} hover:shadow-md hover:shadow-primary-500/20 transform hover:-translate-y-0.5 transition-all duration-200" %>
+    <%# Submit Button - Institutional black %>
+    <div class="pt-2">
+      <%= f.submit "Crear cuenta", class: "w-full #{button_classes(variant: :primary, size: :lg)}" %>
     </div>
 
     <%# Terms and Privacy %>
-    <p class="text-xs text-center text-neutral-500">
+    <p class="text-xs text-center text-slate-500 leading-relaxed">
       Al crear una cuenta, aceptas nuestros
-      <%= link_to "Términos de Servicio", terms_path, class: "text-primary-600 hover:text-primary-700 underline" %>
+      <%= link_to "Términos de Servicio", terms_path, class: "text-slate-900 hover:text-slate-700 underline font-medium" %>
       y
-      <%= link_to "Política de Privacidad", privacy_path, class: "text-primary-600 hover:text-primary-700 underline" %>
+      <%= link_to "Política de Privacidad", privacy_path, class: "text-slate-900 hover:text-slate-700 underline font-medium" %>
     </p>
   <% end %>
 
   <%# Sign In Link %>
-  <div class="mt-6 text-center border-t border-neutral-200 pt-6">
-    <p class="<%= text_classes(size: :sm, color: :muted) %>">
+  <div class="mt-8 text-center border-t border-slate-200 pt-6">
+    <p class="text-sm text-slate-600">
       ¿Ya tienes una cuenta?
-      <%= link_to "Inicia sesión", new_session_path(resource_name), class: "#{text_classes(size: :sm, color: :primary, weight: :semibold)} hover:text-primary-700 ml-1" %>
+      <%= link_to "Inicia sesión", new_session_path(resource_name), class: "font-semibold text-slate-900 hover:text-slate-700 ml-1 transition-colors duration-200" %>
     </p>
   </div>
 <% end %>

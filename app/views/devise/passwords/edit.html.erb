@@ -16,20 +16,20 @@
 
     <%# New Password Field %>
     <div>
-      <%= f.label :password, "Nueva contraseña", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-2" %>
+      <%= f.label :password, "Nueva contraseña", class: "block text-sm font-medium text-slate-900 mb-2" %>
       <%= f.password_field :password,
           autofocus: true,
           autocomplete: "new-password",
           placeholder: "Mínimo 8 caracteres",
-          class: input_classes(state: resource.errors[:password].any? ? :error : :default, size: :md),
+          class: "#{input_classes(state: resource.errors[:password].any? ? :error : :default, size: :md)} transition-shadow duration-200",
           'aria-invalid': resource.errors[:password].any?,
           'aria-describedby': resource.errors[:password].any? ? 'password-error' : 'password-hint' %>
       <% if resource.errors[:password].any? %>
-        <p id="password-error" class="text-sm text-error-600 mt-1">
+        <p id="password-error" class="text-sm text-error-600 mt-1.5">
           <%= resource.errors[:password].first %>
         </p>
       <% else %>
-        <p id="password-hint" class="text-sm text-neutral-500 mt-1">
+        <p id="password-hint" class="text-sm text-slate-500 mt-1.5">
           Mínimo 8 caracteres
         </p>
       <% end %>
@@ -37,32 +37,32 @@
 
     <%# Password Confirmation Field %>
     <div>
-      <%= f.label :password_confirmation, "Confirmar nueva contraseña", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-2" %>
+      <%= f.label :password_confirmation, "Confirmar nueva contraseña", class: "block text-sm font-medium text-slate-900 mb-2" %>
       <%= f.password_field :password_confirmation,
           autocomplete: "new-password",
           placeholder: "Confirma tu nueva contraseña",
-          class: input_classes(state: resource.errors[:password_confirmation].any? ? :error : :default, size: :md),
+          class: "#{input_classes(state: resource.errors[:password_confirmation].any? ? :error : :default, size: :md)} transition-shadow duration-200",
           'aria-invalid': resource.errors[:password_confirmation].any?,
           'aria-describedby': resource.errors[:password_confirmation].any? ? 'password-confirmation-error' : nil %>
       <% if resource.errors[:password_confirmation].any? %>
-        <p id="password-confirmation-error" class="text-sm text-error-600 mt-1">
+        <p id="password-confirmation-error" class="text-sm text-error-600 mt-1.5">
           <%= resource.errors[:password_confirmation].first %>
         </p>
       <% end %>
     </div>
 
-    <%# Submit Button %>
-    <div>
+    <%# Submit Button - Institutional black %>
+    <div class="pt-2">
       <%= f.submit "Cambiar contraseña", class: "w-full #{button_classes(variant: :primary, size: :lg)}" %>
     </div>
 
     <%# Security Notice %>
-    <div class="<%= card_classes(variant: :warning, padding: :md) %> bg-warning-50/50">
+    <div class="rounded-lg border border-warning-200 bg-warning-50 p-4">
       <div class="flex items-start">
         <svg class="w-5 h-5 text-warning-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
         </svg>
-        <p class="text-sm text-warning-700">
+        <p class="text-sm text-warning-700 leading-relaxed">
           Por seguridad, asegúrate de usar una contraseña única que no uses en otros sitios.
         </p>
       </div>
@@ -70,10 +70,10 @@
   <% end %>
 
   <%# Back to Sign In Link %>
-  <div class="mt-6 text-center border-t border-neutral-200 pt-6">
-    <p class="<%= text_classes(size: :sm, color: :muted) %>">
+  <div class="mt-8 text-center border-t border-slate-200 pt-6">
+    <p class="text-sm text-slate-600">
       ¿Ya tienes acceso?
-      <%= link_to "Inicia sesión", new_session_path(resource_name), class: "#{text_classes(size: :sm, color: :primary, weight: :semibold)} hover:text-primary-700 ml-1" %>
+      <%= link_to "Inicia sesión", new_session_path(resource_name), class: "font-semibold text-slate-900 hover:text-slate-700 ml-1 transition-colors duration-200" %>
     </p>
   </div>
 <% end %>

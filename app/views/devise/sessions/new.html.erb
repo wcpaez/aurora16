@@ -6,7 +6,9 @@
   type: 'website'
 ) %>
 
-<%= render 'shared/auth_layout', title: "Bienvenido de nuevo" do %>
+<%= render 'shared/auth_layout',
+    title: "Bienvenido de nuevo",
+    subtitle: "Accede a tu cuenta de Aurora16" do %>
 
   <%# Google OAuth Button - Primary Option %>
   <%= render "components/buttons/google_oauth_button",
@@ -16,77 +18,63 @@
       magical: false %>
 
   <%# Divider %>
-  <div class="relative my-6">
+  <div class="relative my-8">
     <div class="absolute inset-0 flex items-center">
-      <div class="w-full border-t border-neutral-300"></div>
+      <div class="w-full border-t border-slate-200"></div>
     </div>
     <div class="relative flex justify-center text-sm">
-      <span class="px-2 bg-white/95 text-neutral-500">O inicia sesión con correo</span>
+      <span class="px-3 bg-white text-slate-500">O inicia sesión con correo</span>
     </div>
   </div>
 
-  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-6" }) do |f| %>
     <%# Display flash alert if present (for authentication errors) %>
     <% if flash[:alert].present? %>
-      <div class="<%= card_classes(variant: :error, padding: :md) %> bg-error-50" role="alert">
+      <div class="rounded-lg border border-error-200 bg-error-50 p-4" role="alert">
         <div class="flex items-start">
           <svg class="w-5 h-5 text-error-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
           </svg>
-          <p class="<%= text_classes(size: :sm) %> text-error-700">
+          <p class="text-sm text-error-700">
             <%= flash[:alert] %>
           </p>
         </div>
       </div>
     <% end %>
 
-    <%# Email Field with Icon %>
-    <div class="group">
-      <%= f.label :email, "Correo electrónico", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-1.5" %>
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="h-4 w-4 text-neutral-400 group-focus-within:text-primary-500 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-          </svg>
-        </div>
-        <%= f.email_field :email,
-            autofocus: true,
-            autocomplete: "email",
-            placeholder: "tu@email.com",
-            class: "#{input_classes(state: :default, size: :md)} pl-9 focus:shadow-md focus:shadow-primary-500/10 transition-shadow duration-200" %>
-      </div>
+    <%# Email Field %>
+    <div>
+      <%= f.label :email, "Correo electrónico", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          placeholder: "tu@email.com",
+          class: "#{input_classes(state: :default, size: :md)} transition-shadow duration-200" %>
     </div>
 
-    <%# Password Field with Icon %>
-    <div class="group">
-      <div class="flex items-center justify-between mb-1.5">
-        <%= f.label :password, "Contraseña", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)}" %>
-        <%= link_to "¿Olvidaste tu contraseña?", new_password_path(resource_name), class: "#{text_classes(size: :xs, color: :primary, weight: :medium)} hover:text-primary-700 transition-colors duration-200" %>
+    <%# Password Field %>
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <%= f.label :password, "Contraseña", class: "block text-sm font-medium text-slate-900" %>
+        <%= link_to "¿Olvidaste tu contraseña?", new_password_path(resource_name), class: "text-sm font-medium text-slate-900 hover:text-slate-700 transition-colors duration-200" %>
       </div>
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="h-4 w-4 text-neutral-400 group-focus-within:text-primary-500 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-        </div>
-        <%= f.password_field :password,
-            autocomplete: "current-password",
-            placeholder: "Tu contraseña",
-            class: "#{input_classes(state: :default, size: :md)} pl-9 focus:shadow-md focus:shadow-primary-500/10 transition-shadow duration-200" %>
-      </div>
+      <%= f.password_field :password,
+          autocomplete: "current-password",
+          placeholder: "Tu contraseña",
+          class: "#{input_classes(state: :default, size: :md)} transition-shadow duration-200" %>
     </div>
 
-    <%# Submit Button %>
-    <div class="pt-1">
-      <%= f.submit "Iniciar sesión", class: "w-full #{button_classes(variant: :primary, size: :md)} hover:shadow-md hover:shadow-primary-500/20 transform hover:-translate-y-0.5 transition-all duration-200" %>
+    <%# Submit Button - Institutional black %>
+    <div class="pt-2">
+      <%= f.submit "Iniciar sesión", class: "w-full #{button_classes(variant: :primary, size: :lg)}" %>
     </div>
   <% end %>
 
   <%# Sign Up Link %>
-  <div class="mt-6 text-center border-t border-neutral-200 pt-6">
-    <p class="<%= text_classes(size: :sm, color: :muted) %>">
+  <div class="mt-8 text-center border-t border-slate-200 pt-6">
+    <p class="text-sm text-slate-600">
       ¿No tienes una cuenta?
-      <%= link_to "Regístrate", new_registration_path(resource_name), class: "#{text_classes(size: :sm, color: :primary, weight: :semibold)} hover:text-primary-700 ml-1" %>
+      <%= link_to "Regístrate", new_registration_path(resource_name), class: "font-semibold text-slate-900 hover:text-slate-700 ml-1 transition-colors duration-200" %>
     </p>
   </div>
 <% end %>

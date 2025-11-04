@@ -7,51 +7,45 @@
 ) %>
 
 <%= render 'shared/auth_layout',
-    title: '¿Olvidaste tu contraseña?' do %>
+    title: '¿Olvidaste tu contraseña?',
+    subtitle: 'Te enviaremos instrucciones para restablecerla' do %>
 
-  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-5" }) do |f| %>
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-6" }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
 
-    <%# Email Field with Icon %>
-    <div class="group">
-      <%= f.label :email, "Correo electrónico", class: "block #{text_classes(size: :sm, weight: :medium, color: :default)} mb-1.5" %>
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg class="h-4 w-4 text-neutral-400 group-focus-within:text-primary-500 transition-colors duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-          </svg>
-        </div>
-        <%= f.email_field :email,
-            autofocus: true,
-            autocomplete: "email",
-            placeholder: "tu@email.com",
-            class: "#{input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md)} pl-9 focus:shadow-md focus:shadow-primary-500/10 transition-shadow duration-200",
-            'aria-invalid': resource.errors[:email].any?,
-            'aria-describedby': resource.errors[:email].any? ? 'email-error' : 'email-hint' %>
-      </div>
+    <%# Email Field %>
+    <div>
+      <%= f.label :email, "Correo electrónico", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          placeholder: "tu@email.com",
+          class: "#{input_classes(state: resource.errors[:email].any? ? :error : :default, size: :md)} transition-shadow duration-200",
+          'aria-invalid': resource.errors[:email].any?,
+          'aria-describedby': resource.errors[:email].any? ? 'email-error' : 'email-hint' %>
       <% if resource.errors[:email].any? %>
-        <p id="email-error" class="text-sm text-error-600 mt-1">
+        <p id="email-error" class="text-sm text-error-600 mt-1.5">
           <%= resource.errors[:email].first %>
         </p>
       <% else %>
-        <p id="email-hint" class="text-sm text-neutral-500 mt-1">
+        <p id="email-hint" class="text-sm text-slate-500 mt-1.5">
           Ingresa el correo asociado a tu cuenta
         </p>
       <% end %>
     </div>
 
-    <%# Submit Button %>
-    <div class="pt-1">
-      <%= f.submit "Enviar instrucciones", class: "w-full #{button_classes(variant: :primary, size: :md)} hover:shadow-md hover:shadow-primary-500/20 transform hover:-translate-y-0.5 transition-all duration-200" %>
+    <%# Submit Button - Institutional black %>
+    <div class="pt-2">
+      <%= f.submit "Enviar instrucciones", class: "w-full #{button_classes(variant: :primary, size: :lg)}" %>
     </div>
 
     <%# Info Message %>
-    <div class="<%= card_classes(variant: :primary, padding: :md) %> bg-primary-50/50">
+    <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
       <div class="flex items-start">
-        <svg class="w-5 h-5 text-primary-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <svg class="w-5 h-5 text-slate-600 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
         </svg>
-        <p class="text-sm text-primary-700">
+        <p class="text-sm text-slate-700 leading-relaxed">
           Recibirás un correo con instrucciones para restablecer tu contraseña. Si no lo ves, revisa tu carpeta de spam.
         </p>
       </div>
@@ -59,10 +53,10 @@
   <% end %>
 
   <%# Back to Sign In Link %>
-  <div class="mt-6 text-center border-t border-neutral-200 pt-6">
-    <p class="<%= text_classes(size: :sm, color: :muted) %>">
+  <div class="mt-8 text-center border-t border-slate-200 pt-6">
+    <p class="text-sm text-slate-600">
       ¿Recordaste tu contraseña?
-      <%= link_to "Inicia sesión", new_session_path(resource_name), class: "#{text_classes(size: :sm, color: :primary, weight: :semibold)} hover:text-primary-700 ml-1" %>
+      <%= link_to "Inicia sesión", new_session_path(resource_name), class: "font-semibold text-slate-900 hover:text-slate-700 ml-1 transition-colors duration-200" %>
     </p>
   </div>
 <% end %>
