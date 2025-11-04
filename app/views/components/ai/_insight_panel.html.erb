@@ -7,17 +7,21 @@
   - action_text: Texto del botón (default: "Aplicar optimización")
   - action_url: URL del botón
   - action_method: Método HTTP para el botón (default: :post)
+  - show_glow: Mostrar glow spot (default: true) - MÁXIMO 1 POR VISTA
 %>
 
 <%
   title ||= "Insight académico generado"
   action_text ||= "Aplicar optimización"
   items ||= []
+  show_glow = local_assigns.fetch(:show_glow, true)
 %>
 
 <div class="<%= ai_insight_panel_classes %> animate-fade-up">
   <%# Glow spot - máximo 1 por vista %>
-  <div class="<%= ai_glow_spot_classes %>"></div>
+  <% if show_glow %>
+    <div class="<%= ai_glow_spot_classes %>"></div>
+  <% end %>
 
   <div class="relative z-10">
     <div class="mb-4 flex items-center gap-2 text-sm font-medium text-slate-700">
