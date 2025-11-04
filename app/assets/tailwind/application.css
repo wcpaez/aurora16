@@ -1,44 +1,57 @@
 @import "tailwindcss";
 
-/* Aurora16 Design System - Custom Design Tokens */
+/* Aurora16 Design System - Neo-Academia Institucional */
 
 @theme {
-  /* Custom Color Palette - Primary Colors (Aurora Purple) */
-  --color-primary-50: #faf5ff;
-  --color-primary-100: #f3e8ff;
-  --color-primary-200: #e9d5ff;
-  --color-primary-300: #d8b4fe;
-  --color-primary-400: #c084fc;
-  --color-primary-500: #8627e5;
-  --color-primary-600: #7c3aed;
-  --color-primary-700: #6b21a8;
-  --color-primary-800: #581c87;
-  --color-primary-900: #4c1d95;
+  /* Primary Colors - Institutional Black/Graphite (Slate) */
+  --color-primary-50: #f8fafc;
+  --color-primary-100: #f1f5f9;
+  --color-primary-200: #e2e8f0;
+  --color-primary-300: #cbd5e1;
+  --color-primary-400: #94a3b8;
+  --color-primary-500: #64748b;
+  --color-primary-600: #475569;
+  --color-primary-700: #334155;
+  --color-primary-800: #1e293b;
+  --color-primary-900: #0f172a;
+  --color-primary-950: #020617;
 
-  /* Secondary Colors - Complementary Cyan */
-  --color-secondary-50: #ecfeff;
-  --color-secondary-100: #cffafe;
-  --color-secondary-200: #a5f3fc;
-  --color-secondary-300: #67e8f9;
-  --color-secondary-400: #22d3ee;
-  --color-secondary-500: #06b6d4;
-  --color-secondary-600: #0891b2;
-  --color-secondary-700: #0e7490;
-  --color-secondary-800: #155e75;
-  --color-secondary-900: #164e63;
+  /* AI Accent Colors - Purple (Exclusive for AI features) */
+  --color-ai-50: #faf5ff;
+  --color-ai-100: #f3e8ff;
+  --color-ai-200: #e9d5ff;
+  --color-ai-300: #d8b4fe;
+  --color-ai-400: #c084fc;
+  --color-ai-500: #8627e5;
+  --color-ai-600: #7421c7;
+  --color-ai-700: #6b21a8;
+  --color-ai-800: #581c87;
+  --color-ai-900: #3b0764;
 
-  /* Neutral Colors - Pure Grayscale */
-  --color-neutral-50: #ffffff;
-  --color-neutral-100: #f5f5f5;
-  --color-neutral-200: #e5e5e5;
-  --color-neutral-300: #d4d4d4;
-  --color-neutral-400: #a3a3a3;
-  --color-neutral-500: #737373;
-  --color-neutral-600: #525252;
-  --color-neutral-700: #404040;
-  --color-neutral-800: #262626;
-  --color-neutral-900: #171717;
-  --color-neutral-950: #000000;
+  /* Secondary Colors - Slate */
+  --color-secondary-50: #f8fafc;
+  --color-secondary-100: #f1f5f9;
+  --color-secondary-200: #e2e8f0;
+  --color-secondary-300: #cbd5e1;
+  --color-secondary-400: #94a3b8;
+  --color-secondary-500: #64748b;
+  --color-secondary-600: #475569;
+  --color-secondary-700: #334155;
+  --color-secondary-800: #1e293b;
+  --color-secondary-900: #0f172a;
+
+  /* Neutral Colors - Institutional Slate Base */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
 
   /* Semantic Colors */
   --color-success-50: #ecfdf5;
@@ -57,16 +70,22 @@
   --color-info-500: #06b6d4;
   --color-info-600: #0891b2;
 
-  /* Typography */
-  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Typography - Neo-Academia */
+  --font-serif: Merriweather, Georgia, serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  /* Custom Shadows for Magical Effects */
-  --shadow-glow-primary: 0 0 20px rgb(134 39 229 / 0.3);
-  --shadow-glow-secondary: 0 0 20px rgb(6 182 212 / 0.3);
-  --shadow-glow-success: 0 0 20px rgb(16 185 129 / 0.3);
-  --shadow-magical: 0 0 30px rgb(134 39 229 / 0.4), 0 0 60px rgb(6 182 212 / 0.2);
+  /* Shadows - Flat 2.0 (Soft and Subtle) */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  /* AI-Specific Shadows */
+  --shadow-ai-glow: 0 0 20px rgb(134 39 229 / 0.15);
+  --shadow-ai-glow-strong: 0 20px 60px -20px rgb(134 39 229 / 0.35);
 
   /* Animation Durations */
   --animate-duration-fast: 150ms;
@@ -74,178 +93,51 @@
   --animate-duration-slow: 500ms;
 }
 
-/* Custom Utility Classes for Magical Effects */
+/* Custom Animations - Neo-Academia */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Utility Classes - Neo-Academia Institucional */
 @layer utilities {
-  /* Gradient Backgrounds */
-  .bg-aurora-gradient {
-    background: linear-gradient(135deg, #8627e5 0%, #06b6d4 100%);
+  /* Fade-up Animation (Smooth, No Bounce) */
+  .animate-fade-up {
+    animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .bg-cosmic-gradient {
-    background: linear-gradient(135deg, #8627e5 0%, #4c1d95 50%, #000000 100%);
+  /* AI Glow Spot - Controlled Purple Glow for AI Components */
+  .ai-glow-spot {
+    position: relative;
   }
 
-  .bg-learning-gradient {
-    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-  }
-
-  .bg-magical-gradient {
-    background: linear-gradient(135deg, #8627e5 0%, #c084fc 50%, #06b6d4 100%);
-  }
-
-  /* Magical Glow Effects */
-  .glow-primary {
-    box-shadow: var(--shadow-glow-primary);
-  }
-
-  .glow-secondary {
-    box-shadow: var(--shadow-glow-secondary);
-  }
-
-  .glow-success {
-    box-shadow: var(--shadow-glow-success);
-  }
-
-  .glow-magical {
-    box-shadow: var(--shadow-magical);
-  }
-
-  /* Hover Glow Effects */
-  .hover-glow-primary:hover {
-    box-shadow: var(--shadow-glow-primary);
-    transition: box-shadow var(--animate-duration-normal) ease-in-out;
-  }
-
-  .hover-glow-secondary:hover {
-    box-shadow: var(--shadow-glow-secondary);
-    transition: box-shadow var(--animate-duration-normal) ease-in-out;
-  }
-
-  /* Text Gradients */
-  .text-aurora-gradient {
-    background: linear-gradient(135deg, #8627e5 0%, #06b6d4 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .text-magical-gradient {
-    background: linear-gradient(135deg, #8627e5 0%, #c084fc 50%, #06b6d4 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* Magical Border Effects */
-  .border-aurora-gradient {
-    border: 2px solid transparent;
-    background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, #8627e5 0%, #06b6d4 100%) border-box;
-  }
-
-  .border-magical-gradient {
-    border: 2px solid transparent;
-    background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, #8627e5 0%, #c084fc 50%, #06b6d4 100%) border-box;
+  .ai-glow-spot::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 160px;
+    height: 160px;
+    background: rgb(134 39 229 / 0.18);
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: -1;
   }
 
   /* Enhanced Transitions */
-  .transition-magical {
-    transition: all var(--animate-duration-normal) cubic-bezier(0.4, 0, 0.2, 1),
-                box-shadow var(--animate-duration-normal) ease-in-out,
-                transform var(--animate-duration-normal) ease-in-out;
-  }
-
   .transition-fast {
     transition-duration: var(--animate-duration-fast);
   }
 
   .transition-slow {
     transition-duration: var(--animate-duration-slow);
-  }
-
-  /* Card-specific Magical Effects */
-  .card-magical-hover:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: var(--shadow-magical), 0 20px 40px rgba(134, 39, 229, 0.15);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .card-gradient-border {
-    border: 2px solid transparent;
-    background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, #8627e5 0%, #06b6d4 100%) border-box;
-  }
-
-  .card-magical-gradient-border {
-    border: 2px solid transparent;
-    background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, #8627e5 0%, #c084fc 50%, #06b6d4 100%) border-box;
-  }
-
-  .card-glow-hover:hover {
-    box-shadow: var(--shadow-glow-primary);
-    transition: box-shadow var(--animate-duration-normal) ease-in-out;
-  }
-
-  /* Backdrop Effects */
-  .backdrop-magical {
-    backdrop-filter: blur(12px) saturate(180%);
-    background: rgba(134, 39, 229, 0.1);
-  }
-
-  /* Focus Ring Variants */
-  .focus-ring-primary:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px white, 0 0 0 4px #8627e5;
-  }
-
-  .focus-ring-secondary:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px white, 0 0 0 4px #06b6d4;
-  }
-
-  .focus-ring-magical:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px white, 0 0 0 4px #8627e5, 0 0 20px rgba(134, 39, 229, 0.3);
-  }
-
-  /* Animated Gradients */
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient-shift 3s ease infinite;
-  }
-
-  @keyframes gradient-shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  /* Magical Pulse Animation */
-  .animate-magical-pulse {
-    animation: magical-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  @keyframes magical-pulse {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.8;
-      transform: scale(1.05);
-    }
-  }
-
-  /* Floating Animation for AI Elements */
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
   }
 
   /* Mobile Menu Slide Animation */
@@ -283,9 +175,9 @@
 
 /* Accessibility - Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
-  .animate-magical-pulse,
-  .animate-float,
-  .animate-gradient {
+  .animate-fade-up,
+  .animate-slide-down,
+  .animate-slide-in-right {
     animation: none;
   }
 
@@ -293,40 +185,6 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-}
-
-/* Enhanced Focus Indicators for Magical Buttons */
-.magical-focus:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-primary-500), 0 0 20px rgba(134, 39, 229, 0.3);
-}
-
-/* Magical Button Hover States */
-.magical-hover:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: var(--shadow-glow-primary), 0 10px 25px rgba(134, 39, 229, 0.2);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Special Action Button Styles */
-.special-action-button {
-  position: relative;
-  overflow: hidden;
-}
-
-.special-action-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s;
-}
-
-.special-action-button:hover::before {
-  left: 100%;
 }
 
 /* Screen Reader Only Class */

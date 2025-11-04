@@ -9,7 +9,7 @@
   - Actualizar la configuración de tipografía para incluir Merriweather como font-serif
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 2. Actualizar configuración de Tailwind CSS
+- [x] 2. Actualizar configuración de Tailwind CSS
   - Modificar `app/assets/tailwind/application.css` para aplicar los nuevos design tokens como variables CSS
   - Configurar `@theme` con las nuevas escalas de colores (primary como slate, ai como purple)
   - Definir variables de tipografía serif (Merriweather) y sans (Inter)
