@@ -55,19 +55,19 @@
     - Apply fade-up animation with slight delay
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.3_
 
-- [ ] 4. Create features section with institutional capabilities
-  - [ ] 4.1 Build features section structure
+- [x] 4. Create features section with institutional capabilities
+  - [x] 4.1 Build features section structure
     - Set up white background with py-16 spacing
     - Create centered header with serif title and slate-600 subtitle
     - Use max-w-7xl container
     - _Requirements: 1.1, 1.3, 4.1, 4.5, 5.1_
 
-  - [ ] 4.2 Implement feature card grid
+  - [x] 4.2 Implement feature card grid
     - Create 3-column grid (lg:grid-cols-3) with gap-6
     - Make responsive (1 column on mobile)
     - _Requirements: 5.1, 9.1, 9.3_
 
-  - [ ] 4.3 Build feature cards with Flat 2.0 styling
+  - [x] 4.3 Build feature cards with Flat 2.0 styling
     - Create card with border-slate-200, bg-white, shadow-sm
     - Add slate-colored icon container with rounded-lg background
     - Include serif title (lg, semibold)
@@ -75,7 +75,7 @@
     - Apply fade-up animation to each card
     - _Requirements: 1.4, 1.5, 3.1, 3.4, 4.1, 4.2, 4.5, 5.2, 5.3, 5.4, 5.5_
 
-  - [ ] 4.4 Add three institutional features
+  - [x] 4.4 Add three institutional features
     - "Sílabos estandarizados" with BookOpen icon
     - "Calidad educativa" with GraduationCap icon
     - "Unidades didácticas" with LayoutTemplate icon

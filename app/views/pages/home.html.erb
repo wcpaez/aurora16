@@ -102,65 +102,77 @@
   </div>
 </section>
 
-<%# Features Section %>
-<section id="features" class="py-20 bg-neutral-50">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="text-center mb-16">
-      <h2 class="<%= text_classes(variant: :heading, size: '4xl', weight: :bold) %> mb-4">
+<%# Features Section - Neo-Academia Institucional %>
+<section id="features" class="bg-white py-16">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <%# Section Header %>
+    <div class="mb-12 text-center">
+      <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-4">
         <%= t('landing.features.title') %>
       </h2>
-      <p class="<%= text_classes(size: 'xl', color: :muted) %> max-w-2xl mx-auto">
+      <p class="mx-auto max-w-2xl text-lg text-slate-600">
         <%= t('landing.features.subtitle') %>
       </p>
     </div>
 
-    <%# Feature grid %>
-    <div class="grid md:grid-cols-3 gap-8">
-      <%# AI Development Feature %>
-      <div class="<%= card_classes(padding: :lg, shadow: :md) %> text-center hover:shadow-xl hover-glow-primary transition-magical group">
-        <div class="w-16 h-16 mx-auto mb-6 bg-primary-100 rounded-full flex items-center justify-center group-hover:bg-primary-200 transition-colors">
-          <%# Brain icon %>
-          <svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+    <%# Feature Card Grid %>
+    <div class="grid gap-6 lg:grid-cols-3">
+      <%# Feature 1: Sílabos estandarizados %>
+      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <%# Icon Container %>
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+          <%# BookOpen icon %>
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
         </div>
-        <h3 class="<%= text_classes(variant: :heading, size: 'xl', weight: :semibold) %> mb-4">
-          <%= t('landing.features.items.ai_development.title') %>
+        <%# Title %>
+        <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900">
+          <%= t('landing.features.items.syllabus.title') %>
         </h3>
-        <p class="<%= text_classes(color: :muted) %>">
-          <%= t('landing.features.items.ai_development.description') %>
+        <%# Description %>
+        <p class="text-sm leading-relaxed text-slate-600">
+          <%= t('landing.features.items.syllabus.description') %>
         </p>
       </div>
 
-      <%# Clear Specs Feature %>
-      <div class="<%= card_classes(padding: :lg, shadow: :md) %> text-center hover:shadow-xl hover-glow-secondary transition-magical group">
-        <div class="w-16 h-16 mx-auto mb-6 bg-secondary-100 rounded-full flex items-center justify-center group-hover:bg-secondary-200 transition-colors">
-          <%# Document icon %>
-          <svg class="w-8 h-8 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+      <%# Feature 2: Calidad educativa %>
+      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
+        <%# Icon Container %>
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+          <%# GraduationCap icon %>
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
           </svg>
         </div>
-        <h3 class="<%= text_classes(variant: :heading, size: 'xl', weight: :semibold) %> mb-4">
-          <%= t('landing.features.items.clear_specs.title') %>
+        <%# Title %>
+        <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900">
+          <%= t('landing.features.items.quality.title') %>
         </h3>
-        <p class="<%= text_classes(color: :muted) %>">
-          <%= t('landing.features.items.clear_specs.description') %>
+        <%# Description %>
+        <p class="text-sm leading-relaxed text-slate-600">
+          <%= t('landing.features.items.quality.description') %>
         </p>
       </div>
 
-      <%# Rapid Deployment Feature %>
-      <div class="<%= card_classes(padding: :lg, shadow: :md) %> text-center hover:shadow-xl hover-glow-success transition-magical group">
-        <div class="w-16 h-16 mx-auto mb-6 bg-success-100 rounded-full flex items-center justify-center group-hover:bg-success-200 transition-colors">
-          <%# Rocket icon %>
-          <svg class="w-8 h-8 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+      <%# Feature 3: Unidades didácticas %>
+      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
+        <%# Icon Container %>
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+          <%# LayoutTemplate icon %>
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z" />
           </svg>
         </div>
-        <h3 class="<%= text_classes(variant: :heading, size: 'xl', weight: :semibold) %> mb-4">
-          <%= t('landing.features.items.rapid_deployment.title') %>
+        <%# Title %>
+        <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900">
+          <%= t('landing.features.items.units.title') %>
         </h3>
-        <p class="<%= text_classes(color: :muted) %>">
-          <%= t('landing.features.items.rapid_deployment.description') %>
+        <%# Description %>
+        <p class="text-sm leading-relaxed text-slate-600">
+          <%= t('landing.features.items.units.description') %>
         </p>
       </div>
     </div>
