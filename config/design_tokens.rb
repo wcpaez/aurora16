@@ -3,44 +3,61 @@
 # Aurora16 Design System - Design Tokens Configuration
 # This file defines all design tokens used throughout the application
 class DesignTokens
-  # Color palette with semantic naming
+  # Color palette with semantic naming - Neo-Academia Institucional
   COLORS = {
+    # Primary: Negro/Graphite institucional (slate scale)
     primary: {
+      50 => "#f8fafc",
+      100 => "#f1f5f9",
+      200 => "#e2e8f0",
+      300 => "#cbd5e1",
+      400 => "#94a3b8",
+      500 => "#64748b",
+      600 => "#475569",
+      700 => "#334155",
+      800 => "#1e293b",
+      900 => "#0f172a", # Base primary color - Negro institucional
+      950 => "#020617"
+    },
+    # AI Accent: Morado exclusivo para IA
+    ai: {
       50 => "#faf5ff",
       100 => "#f3e8ff",
       200 => "#e9d5ff",
       300 => "#d8b4fe",
       400 => "#c084fc",
-      500 => "#8627e5", # Base primary color
-      600 => "#7c3aed",
+      500 => "#8627e5", # Base AI color - Morado IA
+      600 => "#7421c7",
       700 => "#6b21a8",
       800 => "#581c87",
-      900 => "#4c1d95"
+      900 => "#3b0764"
     },
+    # Secondary: Slate para elementos secundarios
     secondary: {
-      50 => "#ecfeff",
-      100 => "#cffafe",
-      200 => "#a5f3fc",
-      300 => "#67e8f9",
-      400 => "#22d3ee",
-      500 => "#06b6d4", # Base secondary color
-      600 => "#0891b2",
-      700 => "#0e7490",
-      800 => "#155e75",
-      900 => "#164e63"
+      50 => "#f8fafc",
+      100 => "#f1f5f9",
+      200 => "#e2e8f0",
+      300 => "#cbd5e1",
+      400 => "#94a3b8",
+      500 => "#64748b",
+      600 => "#475569", # Base secondary color
+      700 => "#334155",
+      800 => "#1e293b",
+      900 => "#0f172a"
     },
+    # Neutral: Base institucional (slate scale)
     neutral: {
-      50 => "#ffffff",
-      100 => "#f5f5f5",
-      200 => "#e5e5e5",
-      300 => "#d4d4d4",
-      400 => "#a3a3a3",
-      500 => "#737373", # Base neutral color
-      600 => "#525252",
-      700 => "#404040",
-      800 => "#262626",
-      900 => "#171717",
-      950 => "#000000"
+      50 => "#f8fafc",
+      100 => "#f1f5f9",
+      200 => "#e2e8f0",
+      300 => "#cbd5e1",
+      400 => "#94a3b8",
+      500 => "#64748b", # Base neutral color
+      600 => "#475569",
+      700 => "#334155",
+      800 => "#1e293b",
+      900 => "#0f172a",
+      950 => "#020617"
     },
     success: {
       50 => "#ecfdf5",
@@ -64,12 +81,15 @@ class DesignTokens
     }
   }.freeze
 
-  # Typography configuration
+  # Typography configuration - Neo-Academia Institucional
   TYPOGRAPHY = {
     families: {
+      serif: [ "Merriweather", "Georgia", "serif" ],      # Títulos institucionales
+      sans: [ "Inter", "system-ui", "sans-serif" ],       # UI y cuerpo
+      mono: [ "JetBrains Mono", "Fira Code", "monospace" ],
+      # Legacy aliases
       primary: [ "Inter", "system-ui", "sans-serif" ],
-      heading: [ "Plus Jakarta Sans", "system-ui", "sans-serif" ],
-      mono: [ "JetBrains Mono", "Fira Code", "monospace" ]
+      heading: [ "Merriweather", "Georgia", "serif" ]
     },
     sizes: {
       xs: "0.75rem",    # 12px
@@ -133,17 +153,27 @@ class DesignTokens
     full: "9999px"
   }.freeze
 
-  # Shadow definitions
+  # Shadow definitions - Flat 2.0 style (soft and subtle)
   SHADOWS = {
     sm: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-    default: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
-    md: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
-    lg: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
-    xl: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+    default: "0 1px 3px 0 rgb(0 0 0 / 0.1)",
+    md: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+    lg: "0 10px 15px -3px rgb(0 0 0 / 0.1)",
+    xl: "0 20px 25px -5px rgb(0 0 0 / 0.1)",
+    # AI-specific shadows (controlled glow)
+    ai_glow: "0 0 20px rgb(134 39 229 / 0.15)",
+    ai_glow_strong: "0 20px 60px -20px rgb(134 39 229 / 0.35)",
+    # Legacy shadows (deprecated)
     glow_primary: "0 0 20px rgb(134 39 229 / 0.3)",
     glow_secondary: "0 0 20px rgb(6 182 212 / 0.3)",
     glow_success: "0 0 20px rgb(16 185 129 / 0.3)",
     magical: "0 0 30px rgb(134 39 229 / 0.4), 0 0 60px rgb(6 182 212 / 0.2)"
+  }.freeze
+
+  # AI-specific effects
+  EFFECTS = {
+    ai_blur: "blur(60px)", # Para spot glow de fondo
+    border_width: "1px"    # Bordes finos
   }.freeze
 
   # Magical gradients
@@ -182,6 +212,10 @@ class DesignTokens
 
     def semantic_color(type, shade = 500)
       color(type, shade)
+    end
+
+    def ai_color(shade = 500)
+      color(:ai, shade)
     end
 
     # Typography access methods
@@ -231,22 +265,33 @@ class DesignTokens
       ANIMATIONS[speed]
     end
 
+    def effect(type)
+      EFFECTS[type]
+    end
+
     # Utility methods for component generation
     def button_colors(variant)
       case variant
       when :primary
         {
-          bg: primary_color(500),
-          hover: primary_color(600),
+          bg: primary_color(900),  # Negro institucional
+          hover: primary_color(800),
           text: "#ffffff",
-          ring: primary_color(500)
+          ring: primary_color(900)
+        }
+      when :ai
+        {
+          bg: ai_color(500),  # Morado IA
+          hover: ai_color(600),
+          text: "#ffffff",
+          ring: ai_color(300)
         }
       when :secondary
         {
-          bg: secondary_color(500),
-          hover: secondary_color(600),
+          bg: secondary_color(600),
+          hover: secondary_color(700),
           text: "#ffffff",
-          ring: secondary_color(500)
+          ring: secondary_color(600)
         }
       when :success
         {
@@ -406,7 +451,7 @@ class DesignTokens
       case component_type
       when :button
         {
-          variants: [ :primary, :secondary, :outline, :ghost, :success, :warning, :error, :magical ],
+          variants: [ :primary, :ai, :secondary, :outline, :ghost, :success, :warning, :error, :magical ],
           sizes: [ :xs, :sm, :md, :lg, :xl ],
           states: [ :default, :hover, :focus, :disabled ]
         }

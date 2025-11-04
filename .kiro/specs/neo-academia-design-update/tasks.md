@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] 1. Actualizar Design Tokens con paleta Neo-Academia Institucional
+- [x] 1. Actualizar Design Tokens con paleta Neo-Academia Institucional
   - Modificar `config/design_tokens.rb` para cambiar el color primario de morado a negro/graphite (slate-900)
   - Crear nueva categoría de color `ai` con el morado #8627e5 y su escala completa
   - Actualizar la paleta neutral para usar la escala slate en lugar de grayscale genérico
