@@ -31,14 +31,14 @@
     - Use button_classes helper with variant: :primary
     - _Requirements: 1.2, 8.1, 8.5_
 
-- [ ] 3. Build hero section with two-column layout
-  - [ ] 3.1 Create hero section structure
+- [x] 3. Build hero section with two-column layout
+  - [x] 3.1 Create hero section structure
     - Set up white background with py-24 spacing
     - Create two-column grid (md:grid-cols-2) with gap-16
     - Use max-w-7xl container
     - _Requirements: 1.1, 1.3, 4.5, 9.1, 9.3_
 
-  - [ ] 3.2 Implement editorial content column (left)
+  - [x] 3.2 Implement editorial content column (left)
     - Add pill badge component with institutional styling
     - Create serif title (4xl/5xl) with italic accent line
     - Add body text with slate-600 color and leading-relaxed
@@ -47,7 +47,7 @@
     - Apply fade-up animation to container
     - _Requirements: 1.1, 1.2, 1.3, 4.1, 4.2, 4.4, 4.5, 8.1, 8.2_
 
-  - [ ] 3.3 Integrate AI Insight Panel component (right)
+  - [x] 3.3 Integrate AI Insight Panel component (right)
     - Render `components/ai/insight_panel` partial
     - Pass AI suggestions array from localization
     - Include purple "Aplicar optimización" button with Sparkles icon

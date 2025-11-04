@@ -124,13 +124,13 @@ export default class extends Controller {
     const scrollY = window.scrollY
     const nav = this.element
 
-    // Navigation transparency effect for dark theme
-    if (scrollY > 50) {
-      nav.classList.remove('bg-black/95')
-      nav.classList.add('bg-black/98', 'shadow-lg')
+    // Navigation blur effect for Neo-Academia theme
+    if (scrollY > 20) {
+      nav.classList.add('backdrop-blur', 'bg-white/95', 'shadow-md')
+      nav.classList.remove('bg-white', 'shadow-sm')
     } else {
-      nav.classList.remove('bg-black/98', 'shadow-lg')
-      nav.classList.add('bg-black/95')
+      nav.classList.remove('backdrop-blur', 'bg-white/95', 'shadow-md')
+      nav.classList.add('bg-white', 'shadow-sm')
     }
 
     // Update active section highlighting

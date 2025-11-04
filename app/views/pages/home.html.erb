@@ -36,72 +36,68 @@
   description: t('seo.default.description')
 }) %>
 
-<%# Hero Section with Two-Column Layout %>
-<section class="relative min-h-screen bg-gradient-to-b from-black via-neutral-900 to-purple-900 overflow-hidden flex items-center">
-  <%# Background effects %>
-  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Ccircle cx="30" cy="30" r="1"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+<%# Hero Section - Neo-Academia Institucional %>
+<section class="bg-white py-24">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="grid gap-16 md:grid-cols-2 md:items-center">
 
-  <%# Two-column layout %>
-  <div class="relative z-10 w-full py-20">
-    <div class="max-w-[1600px] mx-auto px-8 w-full">
-      <div class="grid lg:grid-cols-5 gap-16 items-center">
+      <%# Editorial Content Column (Left) %>
+      <div class="animate-fade-up">
+        <%# Pill Badge %>
+        <%= render "components/pill", text: t('landing.hero.badge') %>
 
-        <div class="lg:col-span-3 text-left pt-16 lg:pt-0">
-          <%# Badge/Tag %>
-          <div class="inline-flex items-center px-4 py-2 rounded-full text-base font-medium bg-primary-500/20 text-primary-200 border border-primary-500/30 mb-8">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        <%# Serif Title with Italic Accent %>
+        <h1 class="<%= heading_classes(level: 1, serif: true) %> mb-4 mt-6">
+          <%= t('landing.hero.title') %>
+          <br>
+          <em class="font-serif text-slate-600"><%= t('landing.hero.title_accent') %></em>
+        </h1>
+
+        <%# Body Text %>
+        <p class="mb-6 text-lg leading-relaxed text-slate-600">
+          <%= t('landing.hero.subtitle') %>
+        </p>
+
+        <p class="mb-8 text-base leading-relaxed text-slate-600">
+          <%= t('landing.hero.body') %>
+        </p>
+
+        <%# CTA Buttons %>
+        <div class="mb-8 flex flex-col gap-3 sm:flex-row">
+          <%= link_to '#', class: button_classes(variant: :primary, size: :lg) do %>
+            <%= t('landing.hero.primary_cta') %>
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
-            Tu ciclo académico planificado.
-          </div>
+          <% end %>
 
-          <%# Main headline %>
-          <h1 class="text-5xl lg:text-6xl font-bold text-white mb-7 leading-tight">
-            Crea Sílabos y Sesiones de Aprendizaje en <span class="text-magical-gradient">Minutos</span>
-          </h1>
-
-          <%# Subtitle %>
-          <p class="text-xl text-white mb-9 opacity-90 max-w-3xl leading-relaxed">
-            Potencia tu planificación educativa con inteligencia artificial. Genera sílabos completos y sesiones de aprendizaje personalizadas de forma automática.
-          </p>
-
-          <%# CTA buttons - conditional based on authentication %>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <% if user_signed_in? %>
-              <%= link_to "Empieza Ahora", root_path,
-                  class: button_classes(variant: :primary, size: :lg, magical: true) + ' animate-magical-pulse' %>
-            <% else %>
-              <%= link_to "Empieza Ahora", new_user_registration_path,
-                  class: button_classes(variant: :primary, size: :lg, magical: true) + ' animate-magical-pulse' %>
-              <%= link_to "Ingresa", new_user_session_path,
-                  class: button_classes(variant: :outline, size: :lg) + ' text-white border-white hover:bg-white hover:text-primary-600 transition-magical' %>
-            <% end %>
-          </div>
+          <%= link_to t('landing.hero.secondary_cta'), '#features',
+              class: button_classes(variant: :outline, size: :lg) %>
         </div>
 
-        <div class="lg:col-span-2 relative">
-          <div class="relative max-w-xs sm:max-w-sm lg:max-w-md mx-auto">
-            <%# Hero image - Person working on tablet with Peru flag %>
-            <div class="rounded-lg shadow-2xl overflow-hidden glow-primary">
-              <%= image_tag 'hero.png',
-                  alt: 'Persona trabajando en tablet - Aurora16',
-                  class: 'w-full h-auto object-cover',
-                  loading: 'eager' %>
-            </div>
-
-            <%# Floating elements for visual interest %>
-            <div class="absolute -top-4 -right-4 w-8 h-8 bg-primary-500 rounded-full opacity-60 animate-float" style="animation-delay: 0.5s;"></div>
-            <div class="absolute -bottom-2 -left-2 w-6 h-6 bg-secondary-500 rounded-full opacity-40 animate-float" style="animation-delay: 1s;"></div>
-          </div>
-        </div>
+        <%# Feature List with CheckCircle Icons %>
+        <ul class="space-y-3" role="list">
+          <% t('landing.hero.features').each do |feature| %>
+            <li class="flex items-center gap-3 text-sm text-slate-700">
+              <svg class="size-5 flex-shrink-0 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span><%= feature %></span>
+            </li>
+          <% end %>
+        </ul>
       </div>
-    </div>
-  </div>
 
-  <%# Scroll indicator %>
-  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-    <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-      <div class="w-1 h-3 bg-white/60 rounded-full mt-2 animate-pulse"></div>
+      <%# AI Insight Panel Column (Right) %>
+      <div class="animate-fade-up" style="animation-delay: 0.15s;">
+        <%= render "components/ai/insight_panel",
+            title: t('landing.ai_insights.title'),
+            items: t('landing.ai_insights.items'),
+            action_text: t('landing.ai_insights.action'),
+            action_url: '#',
+            show_glow: true %>
+      </div>
+
     </div>
   </div>
 </section>

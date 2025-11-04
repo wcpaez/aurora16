@@ -42,14 +42,10 @@
     <% end %>
 
     <% if local_assigns[:action_url] %>
-      <%= link_to action_url,
-          method: local_assigns.fetch(:action_method, :post),
-          class: button_classes(variant: :ai, size: :md),
-          style: "width: 100%;",
-          role: "button",
-          aria-label: action_text do %>
-        <%= action_text %>
-        <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <% button_class = "#{button_classes(variant: :ai, size: :lg)} w-full" %>
+      <%= link_to action_url, method: local_assigns.fetch(:action_method, :post), class: button_class, role: "button", "aria-label": action_text do %>
+        <span><%= action_text %></span>
+        <svg class="ml-2 size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
         </svg>
       <% end %>
