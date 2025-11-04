@@ -157,9 +157,8 @@ export default class extends Controller {
   initializeActiveSection() {
     this.sections = [
       { id: '#features', element: document.querySelector('#features') },
-      { id: '#pricing', element: document.querySelector('#pricing') },
-      { id: '#docs', element: document.querySelector('#docs') },
-      { id: '#get-started', element: document.querySelector('#get-started') }
+      { id: '#workflow', element: document.querySelector('#workflow') },
+      { id: '#trust', element: document.querySelector('#trust') }
     ].filter(section => section.element) // Only keep sections that exist
   }
 
@@ -197,13 +196,13 @@ export default class extends Controller {
   updateActiveSection(activeId) {
     // Remove active class from all navigation links
     this.navLinkTargets.forEach(link => {
-      link.classList.remove('text-white', 'font-semibold')
-      link.classList.add('text-neutral-300')
+      link.classList.remove('text-slate-900', 'font-semibold')
+      link.classList.add('text-slate-700')
     })
 
     this.mobileNavLinkTargets.forEach(link => {
-      link.classList.remove('text-white', 'font-semibold', 'bg-neutral-800')
-      link.classList.add('text-neutral-300')
+      link.classList.remove('text-slate-900', 'font-semibold', 'bg-slate-100')
+      link.classList.add('text-slate-700')
     })
 
     // Add active class to current section link
@@ -216,13 +215,13 @@ export default class extends Controller {
       )
 
       if (activeDesktopLink) {
-        activeDesktopLink.classList.remove('text-neutral-300')
-        activeDesktopLink.classList.add('text-white', 'font-semibold')
+        activeDesktopLink.classList.remove('text-slate-700')
+        activeDesktopLink.classList.add('text-slate-900', 'font-semibold')
       }
 
       if (activeMobileLink) {
-        activeMobileLink.classList.remove('text-neutral-300')
-        activeMobileLink.classList.add('text-white', 'font-semibold', 'bg-neutral-800')
+        activeMobileLink.classList.remove('text-slate-700')
+        activeMobileLink.classList.add('text-slate-900', 'font-semibold', 'bg-slate-100')
       }
     }
   }
@@ -240,7 +239,7 @@ export default class extends Controller {
   // Method to get current active section
   get activeSection() {
     const activeLink = this.navLinkTargets.find(link =>
-      link.classList.contains('text-primary-600')
+      link.classList.contains('text-slate-900') && link.classList.contains('font-semibold')
     )
     return activeLink ? activeLink.getAttribute('href') : null
   }
