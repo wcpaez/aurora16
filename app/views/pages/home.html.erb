@@ -37,7 +37,7 @@
 }) %>
 
 <%# Hero Section - Neo-Academia Institucional %>
-<section class="bg-white py-24">
+<section class="bg-white py-24" aria-labelledby="hero-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <div class="grid gap-16 md:grid-cols-2 md:items-center">
 
@@ -47,7 +47,7 @@
         <%= render "components/pill", text: t('landing.hero.badge') %>
 
         <%# Serif Title with Italic Accent %>
-        <h1 class="<%= heading_classes(level: 1, serif: true) %> mb-4 mt-6">
+        <h1 id="hero-title" class="<%= heading_classes(level: 1, serif: true) %> mb-4 mt-6">
           <%= t('landing.hero.title') %>
           <br>
           <em class="font-serif text-slate-600"><%= t('landing.hero.title_accent') %></em>
@@ -64,7 +64,7 @@
 
         <%# CTA Buttons %>
         <div class="mb-8 flex flex-col gap-3 sm:flex-row">
-          <%= link_to '#', class: button_classes(variant: :primary, size: :lg) do %>
+          <%= link_to '#', class: button_classes(variant: :primary, size: :lg), "aria-label": t('landing.hero.primary_cta') do %>
             <%= t('landing.hero.primary_cta') %>
             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -72,7 +72,8 @@
           <% end %>
 
           <%= link_to t('landing.hero.secondary_cta'), '#features',
-              class: button_classes(variant: :outline, size: :lg) %>
+              class: button_classes(variant: :outline, size: :lg),
+              "aria-label": t('landing.hero.secondary_cta') %>
         </div>
 
         <%# Feature List with CheckCircle Icons %>
@@ -103,11 +104,11 @@
 </section>
 
 <%# Features Section - Neo-Academia Institucional %>
-<section id="features" class="bg-white py-16">
+<section id="features" class="bg-white py-16" aria-labelledby="features-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <%# Section Header %>
     <div class="mb-12 text-center">
-      <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+      <h2 id="features-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
         <%= t('landing.features.title') %>
       </h2>
       <p class="mx-auto max-w-2xl text-lg text-slate-600">
@@ -118,11 +119,11 @@
     <%# Feature Card Grid %>
     <div class="grid gap-6 lg:grid-cols-3">
       <%# Feature 1: Sílabos estandarizados %>
-      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <%# Icon Container %>
-        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
           <%# BookOpen icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de libro abierto">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
         </div>
@@ -134,14 +135,14 @@
         <p class="text-sm leading-relaxed text-slate-600">
           <%= t('landing.features.items.syllabus.description') %>
         </p>
-      </div>
+      </article>
 
       <%# Feature 2: Calidad educativa %>
-      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
         <%# Icon Container %>
-        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
           <%# GraduationCap icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de birrete de graduación">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
@@ -155,14 +156,14 @@
         <p class="text-sm leading-relaxed text-slate-600">
           <%= t('landing.features.items.quality.description') %>
         </p>
-      </div>
+      </article>
 
       <%# Feature 3: Unidades didácticas %>
-      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
         <%# Icon Container %>
-        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
           <%# LayoutTemplate icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de plantilla de diseño">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z" />
           </svg>
         </div>
@@ -174,20 +175,20 @@
         <p class="text-sm leading-relaxed text-slate-600">
           <%= t('landing.features.items.units.description') %>
         </p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <%# Workflow Section - Neo-Academia Institucional %>
-<section id="workflow" class="border-y border-slate-200 bg-slate-50 py-16">
+<section id="workflow" class="border-y border-slate-200 bg-slate-50 py-16" aria-labelledby="workflow-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <div class="grid gap-10 md:grid-cols-2">
 
       <%# Process Steps Column (Left) %>
       <div>
         <%# Section Title %>
-        <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-8 text-2xl md:text-3xl">
+        <h2 id="workflow-title" class="<%= heading_classes(level: 2, serif: true) %> mb-8 text-2xl md:text-3xl">
           <%= t('landing.workflow.title') %>
         </h2>
 
@@ -245,11 +246,11 @@
 </section>
 
 <%# Trust Section - Neo-Academia Institucional %>
-<section id="trust" class="bg-white py-16">
+<section id="trust" class="bg-white py-16" aria-labelledby="trust-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <%# Section Header %>
     <div class="mb-12 text-center">
-      <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+      <h2 id="trust-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
         <%= t('landing.trust.title') %>
       </h2>
       <p class="mx-auto max-w-2xl text-lg text-slate-600">
@@ -260,11 +261,11 @@
     <%# Trust Card Grid %>
     <div class="grid gap-6 md:grid-cols-3">
       <%# Trust Card 1: Cumplimiento %>
-      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <%# Icon Container %>
-        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
           <%# ShieldCheck icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de escudo con verificación">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
         </div>
@@ -276,14 +277,14 @@
         <p class="text-sm leading-relaxed text-slate-600">
           <%= t('landing.trust.items.compliance.description') %>
         </p>
-      </div>
+      </article>
 
       <%# Trust Card 2: Gobernanza %>
-      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
         <%# Icon Container %>
-        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
           <%# Building2 icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de edificio institucional">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
           </svg>
         </div>
@@ -295,14 +296,14 @@
         <p class="text-sm leading-relaxed text-slate-600">
           <%= t('landing.trust.items.governance.description') %>
         </p>
-      </div>
+      </article>
 
       <%# Trust Card 3: Acreditación %>
-      <div class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
         <%# Icon Container %>
-        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3">
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
           <%# FileCheck2 icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de documento con verificación">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4" />
           </svg>
@@ -315,13 +316,13 @@
         <p class="text-sm leading-relaxed text-slate-600">
           <%= t('landing.trust.items.accreditation.description') %>
         </p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <%# CTA Section - Neo-Academia Institucional %>
-<section id="cta" class="bg-white py-16">
+<section id="cta" class="bg-white py-16" aria-labelledby="cta-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <%# Rounded Container with Gradient Background %>
     <div class="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-8 md:p-10">
@@ -331,7 +332,7 @@
         <%# Text Content (2 columns) %>
         <div class="md:col-span-2">
           <%# Serif Title %>
-          <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-3 text-2xl md:text-3xl">
+          <h2 id="cta-title" class="<%= heading_classes(level: 2, serif: true) %> mb-3 text-2xl md:text-3xl">
             <%= t('landing.cta.title') %>
           </h2>
           <%# Description %>

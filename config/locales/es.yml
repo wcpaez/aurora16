@@ -1,5 +1,9 @@
 # Spanish translations for Aurora16 landing page
 es:
+  # Accessibility
+  accessibility:
+    skip_to_content: "Saltar al contenido principal"
+
   # Brand and company information
   brand:
     name: "Aurora16"

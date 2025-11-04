@@ -1,5 +1,9 @@
 # English translations for Aurora16 landing page (fallback)
 en:
+  # Accessibility
+  accessibility:
+    skip_to_content: "Skip to main content"
+
   # Brand and company information
   brand:
     name: "Aurora16"

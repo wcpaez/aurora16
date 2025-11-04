@@ -18,21 +18,21 @@
     </div>
 
     <%# Desktop navigation links - hidden on mobile, shown on desktop %>
-    <nav class="hidden md:flex items-center space-x-1">
+    <nav class="hidden md:flex items-center space-x-1" aria-label="<%= t('navigation.main_navigation', default: 'Navegación principal') %>">
       <%= link_to '#features',
-          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group",
+          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
           data: { navigation_target: 'navLink', action: 'click->navigation#smoothScroll' } do %>
         <span><%= t('navigation.features') %></span>
         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-slate-900 transition-all duration-200 group-hover:w-full"></span>
       <% end %>
       <%= link_to '#workflow',
-          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group",
+          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
           data: { navigation_target: 'navLink', action: 'click->navigation#smoothScroll' } do %>
         <span><%= t('navigation.workflow') %></span>
         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-slate-900 transition-all duration-200 group-hover:w-full"></span>
       <% end %>
       <%= link_to '#trust',
-          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group",
+          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
           data: { navigation_target: 'navLink', action: 'click->navigation#smoothScroll' } do %>
         <span><%= t('navigation.trust') %></span>
         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-slate-900 transition-all duration-200 group-hover:w-full"></span>
@@ -69,17 +69,18 @@
   </div>
 
   <%# Mobile menu (hidden by default) %>
-  <div class="md:hidden hidden border-t border-slate-200 bg-white"
-       data-navigation-target="mobileMenu">
+  <nav class="md:hidden hidden border-t border-slate-200 bg-white"
+       data-navigation-target="mobileMenu"
+       aria-label="<%= t('navigation.mobile_navigation', default: 'Navegación móvil') %>">
     <div class="py-4 space-y-1 px-4">
       <%= link_to t('navigation.features'), '#features',
-          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg",
+          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
           data: { navigation_target: 'mobileNavLink', action: 'click->navigation#handleMobileNavClick' } %>
       <%= link_to t('navigation.workflow'), '#workflow',
-          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg",
+          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
           data: { navigation_target: 'mobileNavLink', action: 'click->navigation#handleMobileNavClick' } %>
       <%= link_to t('navigation.trust'), '#trust',
-          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg",
+          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
           data: { navigation_target: 'mobileNavLink', action: 'click->navigation#handleMobileNavClick' } %>
 
       <%# Mobile CTA button %>
@@ -95,5 +96,5 @@
         <% end %>
       </div>
     </div>
-  </div>
+  </nav>
 </header>
