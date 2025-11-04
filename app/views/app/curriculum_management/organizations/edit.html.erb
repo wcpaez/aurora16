@@ -1,28 +1,30 @@
-<%# Edit Organization View %>
+<%# Edit Organization View - Neo-Academia Institucional %>
 <% content_for :title, t('page_titles.curriculum_management.organizations.edit') %>
 
-<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <%# Breadcrumbs %>
-  <%= render_breadcrumbs([
-    breadcrumb_item("Dashboard", app_root_path),
-    breadcrumb_item("Gestión Curricular", nil),
-    breadcrumb_item("Organizaciones", app_curriculum_management_organizations_path),
-    breadcrumb_item(@organization.name, app_curriculum_management_organization_path(@organization)),
-    breadcrumb_item("Editar", nil, active: true)
-  ]) %>
+<div class="bg-white py-8">
+  <div class="mx-auto max-w-3xl px-4 md:px-6">
+    <%# Breadcrumbs %>
+    <%= render_breadcrumbs([
+      breadcrumb_item("Dashboard", app_root_path),
+      breadcrumb_item("Gestión Curricular", nil),
+      breadcrumb_item("Organizaciones", app_curriculum_management_organizations_path),
+      breadcrumb_item(@organization.name, app_curriculum_management_organization_path(@organization)),
+      breadcrumb_item("Editar", nil, active: true)
+    ]) %>
 
-  <%# Header %>
-  <div class="mb-8">
-    <h1 class="<%= text_classes(variant: :heading, size: :'3xl', weight: :bold, color: :default) %>">
-      Editar Organización
-    </h1>
-    <p class="<%= text_classes(size: :base, color: :muted) %> mt-2">
-      Actualiza la información de <%= @organization.name %>
-    </p>
-  </div>
+    <%# Header %>
+    <div class="mb-8">
+      <h1 class="<%= heading_classes(level: 1, serif: true) %> mb-2">
+        Editar Organización
+      </h1>
+      <p class="text-lg text-slate-600">
+        Actualiza la información de <%= @organization.name %>
+      </p>
+    </div>
 
-  <%# Form Card %>
-  <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
-    <%= render "form", organization: @organization %>
+    <%# Form Card %>
+    <div class="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+      <%= render "form", organization: @organization %>
+    </div>
   </div>
 </div>

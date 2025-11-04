@@ -1,60 +1,62 @@
-<%# Organizations Index View %>
+<%# Organizations Index View - Neo-Academia Institucional %>
 <% content_for :title, t('page_titles.curriculum_management.organizations.index') %>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <%# Breadcrumbs %>
-  <%= render_breadcrumbs([
-    breadcrumb_item("Dashboard", app_root_path),
-    breadcrumb_item("Gestión Curricular", nil),
-    breadcrumb_item("Organizaciones", nil, active: true)
-  ]) %>
+<div class="bg-white py-8">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <%# Breadcrumbs %>
+    <%= render_breadcrumbs([
+      breadcrumb_item("Dashboard", app_root_path),
+      breadcrumb_item("Gestión Curricular", nil),
+      breadcrumb_item("Organizaciones", nil, active: true)
+    ]) %>
 
-  <%# Header %>
-  <div class="flex items-center justify-between mb-8">
-    <div>
-      <h1 class="<%= text_classes(variant: :heading, size: :'3xl', weight: :bold, color: :default) %>">
-        Organizaciones
-      </h1>
-      <p class="<%= text_classes(size: :base, color: :muted) %> mt-2">
-        Gestiona las instituciones educativas del sistema
-      </p>
+    <%# Header %>
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <h1 class="<%= heading_classes(level: 1, serif: true) %> mb-2">
+          Organizaciones
+        </h1>
+        <p class="text-lg text-slate-600">
+          Gestiona las instituciones educativas del sistema
+        </p>
+      </div>
+
+      <% if current_user.admin? %>
+        <%= link_to new_app_curriculum_management_organization_path,
+                    class: button_classes(variant: :primary, size: :md) do %>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Nueva Organización
+        <% end %>
+      <% end %>
     </div>
 
-    <% if current_user.admin? %>
-      <%= link_to new_app_curriculum_management_organization_path,
-                  class: button_classes(variant: :primary, size: :md) do %>
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+    <%# Organizations List %>
+    <% if @organizations.any? %>
+      <div class="space-y-4">
+        <% @organizations.each do |organization| %>
+          <%= render "organization_card", organization: organization %>
+        <% end %>
+      </div>
+    <% else %>
+      <%# Empty State %>
+      <div class="rounded-xl border border-slate-200 bg-white p-10 shadow-sm text-center">
+        <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
         </svg>
-        Nueva Organización
-      <% end %>
+        <h3 class="mt-4 font-serif text-lg font-semibold text-slate-900">
+          No hay organizaciones
+        </h3>
+        <p class="mt-2 text-slate-600">
+          Comienza creando tu primera organización educativa.
+        </p>
+        <% if current_user.admin? %>
+          <%= link_to "Crear Organización",
+                      new_app_curriculum_management_organization_path,
+                      class: "#{button_classes(variant: :primary, size: :md)} mt-6 inline-flex" %>
+        <% end %>
+      </div>
     <% end %>
   </div>
-
-  <%# Organizations List %>
-  <% if @organizations.any? %>
-    <div class="space-y-4">
-      <% @organizations.each do |organization| %>
-        <%= render "organization_card", organization: organization %>
-      <% end %>
-    </div>
-  <% else %>
-    <%# Empty State %>
-    <div class="<%= card_classes(variant: :default, padding: :xl, shadow: :sm) %> text-center">
-      <svg class="mx-auto h-12 w-12 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-      </svg>
-      <h3 class="<%= text_classes(size: :lg, weight: :semibold, color: :default) %> mt-4">
-        No hay organizaciones
-      </h3>
-      <p class="<%= text_classes(size: :base, color: :muted) %> mt-2">
-        Comienza creando tu primera organización educativa.
-      </p>
-      <% if current_user.admin? %>
-        <%= link_to "Crear Organización",
-                    new_app_curriculum_management_organization_path,
-                    class: "#{button_classes(variant: :primary, size: :md)} mt-6 inline-flex" %>
-      <% end %>
-    </div>
-  <% end %>
 </div>
