@@ -11,8 +11,8 @@
   subtitle = local_assigns[:subtitle]
 %>
 
-<div class="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-md w-full space-y-8">
+<div class="min-h-screen bg-slate-50 flex items-center justify-center py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
+  <div class="w-full max-w-md space-y-6 sm:space-y-8">
     <% if show_logo %>
       <%# Logo - centered vertical layout for auth pages %>
       <div class="flex justify-center">
@@ -22,12 +22,12 @@
 
     <% if local_assigns[:title].present? %>
       <%# Title - Serif typography for institutional authority %>
-      <div class="text-center">
-        <h1 class="<%= heading_classes(level: 1, serif: true) %> text-slate-900">
+      <div class="text-center px-2">
+        <h1 class="text-3xl sm:text-4xl font-serif font-bold text-slate-900">
           <%= title %>
         </h1>
         <% if subtitle.present? %>
-          <p class="<%= text_classes(size: :base, color: :muted) %> mt-3 text-slate-600">
+          <p class="mt-2 sm:mt-3 text-sm sm:text-base text-slate-600">
             <%= subtitle %>
           </p>
         <% end %>
@@ -35,7 +35,7 @@
     <% end %>
 
     <%# Authentication Card - Flat 2.0 style with soft shadow %>
-    <div class="<%= card_classes(variant: :default, padding: card_padding, shadow: card_shadow, border: true) %> bg-white">
+    <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8 lg:p-10">
       <%# Content block - form and other content %>
       <%= yield %>
     </div>

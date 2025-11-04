@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <%# Basic meta tags and CSRF protection %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -18,7 +21,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-black">
+  <body class="bg-slate-50">
     <%= yield %>
   </body>
 </html>

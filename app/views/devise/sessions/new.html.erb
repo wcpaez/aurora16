@@ -8,7 +8,7 @@
 
 <%= render 'shared/auth_layout',
     title: "Bienvenido de nuevo",
-    subtitle: "Accede a tu cuenta de Aurora16" do %>
+    subtitle: "Accede a tu cuenta" do %>
 
   <%# Google OAuth Button - Primary Option %>
   <%= render "components/buttons/google_oauth_button",
@@ -18,7 +18,7 @@
       magical: false %>
 
   <%# Divider %>
-  <div class="relative my-8">
+  <div class="relative my-6 sm:my-8">
     <div class="absolute inset-0 flex items-center">
       <div class="w-full border-t border-slate-200"></div>
     </div>
@@ -71,7 +71,7 @@
   <% end %>
 
   <%# Sign Up Link %>
-  <div class="mt-8 text-center border-t border-slate-200 pt-6">
+  <div class="mt-6 sm:mt-8 text-center border-t border-slate-200 pt-4 sm:pt-6">
     <p class="text-sm text-slate-600">
       ¿No tienes una cuenta?
       <%= link_to "Regístrate", new_registration_path(resource_name), class: "font-semibold text-slate-900 hover:text-slate-700 ml-1 transition-colors duration-200" %>

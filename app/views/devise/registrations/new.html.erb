@@ -18,7 +18,7 @@
       magical: false %>
 
   <%# Divider %>
-  <div class="relative my-8">
+  <div class="relative my-6 sm:my-8">
     <div class="absolute inset-0 flex items-center">
       <div class="w-full border-t border-slate-200"></div>
     </div>
@@ -98,7 +98,7 @@
   <% end %>
 
   <%# Sign In Link %>
-  <div class="mt-8 text-center border-t border-slate-200 pt-6">
+  <div class="mt-6 sm:mt-8 text-center border-t border-slate-200 pt-4 sm:pt-6">
     <p class="text-sm text-slate-600">
       ¿Ya tienes una cuenta?
       <%= link_to "Inicia sesión", new_session_path(resource_name), class: "font-semibold text-slate-900 hover:text-slate-700 ml-1 transition-colors duration-200" %>
