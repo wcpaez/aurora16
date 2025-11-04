@@ -5,16 +5,17 @@
 module DesignSystemHelper
   # Button component with design system variants
   def button_classes(variant: :primary, size: :md, disabled: false, magical: false, special_action: false)
-    base_classes = "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
+    base_classes = "inline-flex items-center justify-center font-semibold rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
 
     variant_classes = {
-      primary: "bg-primary-500 hover:bg-primary-600 text-white focus:ring-primary-500",
-      secondary: "bg-secondary-500 hover:bg-secondary-600 text-white focus:ring-secondary-500",
-      outline: "border-2 border-primary-500 text-primary-500 hover:bg-primary-50 focus:ring-primary-500",
-      ghost: "text-primary-600 hover:bg-primary-50 focus:ring-primary-500",
-      success: "bg-success-500 hover:bg-success-600 text-white focus:ring-success-500",
-      warning: "bg-warning-500 hover:bg-warning-600 text-white focus:ring-warning-500",
-      error: "bg-error-500 hover:bg-error-600 text-white focus:ring-error-500",
+      primary: "bg-slate-900 hover:bg-slate-800 text-white focus:ring-slate-900 shadow-md",
+      ai: "bg-[#8627e5] hover:bg-[#7421c7] text-white focus:ring-[#D0B6FF] shadow-[0_10px_30px_-8px_rgba(134,39,229,0.65)]",
+      secondary: "bg-slate-600 hover:bg-slate-700 text-white focus:ring-slate-600 shadow-md",
+      outline: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 focus:ring-slate-900",
+      ghost: "text-slate-700 hover:bg-slate-100 focus:ring-slate-900",
+      success: "bg-success-500 hover:bg-success-600 text-white focus:ring-success-500 shadow-md",
+      warning: "bg-warning-500 hover:bg-warning-600 text-white focus:ring-warning-500 shadow-md",
+      error: "bg-error-500 hover:bg-error-600 text-white focus:ring-error-500 shadow-md",
       magical: "bg-aurora-gradient hover:glow-primary text-white focus:ring-primary-500 magical-focus",
       # Nuevas variantes blancas y negras
       white: "bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-200 focus:ring-neutral-500",
@@ -24,11 +25,11 @@ module DesignSystemHelper
     }
 
     size_classes = {
-      xs: "px-2.5 py-1.5 text-xs",
-      sm: "px-3 py-2 text-sm",
-      md: "px-4 py-2.5 text-base",
-      lg: "px-6 py-3 text-lg",
-      xl: "px-8 py-4 text-xl"
+      xs: "px-3 py-1.5 text-xs rounded-md",
+      sm: "px-4 py-2 text-sm rounded-md",
+      md: "px-5 py-2.5 text-sm rounded-lg",
+      lg: "px-6 py-3 text-base rounded-lg",
+      xl: "px-8 py-4 text-lg rounded-xl"
     }
 
     disabled_classes = disabled ? "opacity-50 cursor-not-allowed" : ""
@@ -39,8 +40,10 @@ module DesignSystemHelper
   end
 
   # Card component classes with different layouts and purposes
-  def card_classes(variant: :default, padding: :md, shadow: :md, layout: :default, interactive: false, magical: false)
-    base_classes = "bg-white rounded-xl border border-neutral-200 transition-all duration-200"
+  def card_classes(variant: :default, padding: :md, shadow: :md, layout: :default, interactive: false, magical: false, border: true)
+    base_classes = "bg-white rounded-xl transition-all duration-200"
+
+    border_class = border ? "border border-slate-200" : ""
 
     padding_classes = {
       none: "",
@@ -60,8 +63,8 @@ module DesignSystemHelper
 
     variant_classes = {
       default: "",
-      primary: "border-primary-200 bg-primary-50",
-      secondary: "border-secondary-200 bg-secondary-50",
+      primary: "border-slate-300 bg-slate-50",
+      secondary: "border-slate-300 bg-slate-50",
       success: "border-success-200 bg-success-50",
       warning: "border-warning-200 bg-warning-50",
       error: "border-error-200 bg-error-50",
@@ -73,13 +76,13 @@ module DesignSystemHelper
       horizontal: "flex flex-row items-center space-x-4",
       vertical: "flex flex-col space-y-4",
       feature: "text-center",
-      content: "divide-y divide-neutral-200"
+      content: "divide-y divide-slate-200"
     }
 
     interactive_classes = interactive ? "cursor-pointer hover:shadow-lg hover:-translate-y-1" : ""
     magical_classes = magical ? "hover:shadow-glow-primary animate-pulse" : ""
 
-    [ base_classes, variant_classes[variant], layout_classes[layout], padding_classes[padding], shadow_classes[shadow], interactive_classes, magical_classes ].compact.join(" ")
+    [ base_classes, border_class, variant_classes[variant], layout_classes[layout], padding_classes[padding], shadow_classes[shadow], interactive_classes, magical_classes ].compact.join(" ")
   end
 
   # Input component classes with comprehensive validation states
@@ -180,26 +183,28 @@ module DesignSystemHelper
   end
 
   # Heading component classes with proper hierarchy and spacing
-  def heading_classes(level: 1, variant: :default, color: :default, magical: false, display: false)
-    base_classes = "font-heading font-bold tracking-tight"
+  def heading_classes(level: 1, variant: :default, color: :default, magical: false, display: false, serif: true)
+    # Font family - serif for institutional authority, sans for UI
+    font_family = serif ? "font-serif" : "font-sans"
+    base_classes = "#{font_family} font-semibold tracking-tight"
 
     # Heading level styles with proper hierarchy
     level_classes = {
-      1 => display ? "text-5xl lg:text-6xl leading-none" : "text-4xl lg:text-5xl leading-tight",
-      2 => display ? "text-4xl lg:text-5xl leading-none" : "text-3xl lg:text-4xl leading-tight",
-      3 => display ? "text-3xl lg:text-4xl leading-tight" : "text-2xl lg:text-3xl leading-tight",
-      4 => "text-xl lg:text-2xl leading-tight",
-      5 => "text-lg lg:text-xl leading-tight",
-      6 => "text-base lg:text-lg leading-tight"
+      1 => display ? "text-5xl lg:text-6xl leading-none" : "text-4xl md:text-5xl leading-tight",
+      2 => display ? "text-4xl lg:text-5xl leading-none" : "text-3xl md:text-4xl leading-tight",
+      3 => display ? "text-3xl lg:text-4xl leading-tight" : "text-2xl md:text-3xl leading-tight",
+      4 => "text-xl md:text-2xl leading-tight",
+      5 => "text-lg md:text-xl leading-tight",
+      6 => "text-base md:text-lg leading-tight"
     }
 
     # Color variants for headings
     color_classes = {
-      default: "text-neutral-900",
-      muted: "text-neutral-700",
-      subtle: "text-neutral-600",
-      primary: "text-primary-600",
-      secondary: "text-secondary-600",
+      default: "text-slate-900",
+      muted: "text-slate-700",
+      subtle: "text-slate-600",
+      primary: "text-slate-900",
+      secondary: "text-slate-600",
       success: "text-success-600",
       warning: "text-warning-600",
       error: "text-error-600",
@@ -210,7 +215,7 @@ module DesignSystemHelper
     variant_classes = {
       default: "",
       hero: "text-center",
-      section: "border-b border-neutral-200 pb-2",
+      section: "border-b border-slate-200 pb-2",
       card: "mb-0"
     }
 
@@ -594,5 +599,20 @@ module DesignSystemHelper
   # Modal close button classes
   def modal_close_classes
     "text-neutral-400 hover:text-neutral-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg p-1 transition-colors duration-200"
+  end
+
+  # AI Insight Panel classes - for AI-generated insights and suggestions
+  def ai_insight_panel_classes
+    "relative rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_20px_60px_-20px_rgba(134,39,229,0.35)]"
+  end
+
+  # AI Badge classes - for identifying AI-powered features
+  def ai_badge_classes
+    "inline-flex items-center gap-1.5 rounded-full border border-[#e9d5ff] bg-[#faf5ff] px-3 py-1 text-xs font-medium text-[#8627e5]"
+  end
+
+  # AI Glow Spot classes - for background glow effect (maximum 1 per view)
+  def ai_glow_spot_classes
+    "pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-[#8627e5]/18 blur-3xl"
   end
 end

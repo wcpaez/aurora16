@@ -19,7 +19,7 @@
   - Agregar soporte para `prefers-reduced-motion` que deshabilite animaciones
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
 
-- [ ] 3. Actualizar helper methods del sistema de diseño
+- [x] 3. Actualizar helper methods del sistema de diseño
   - Modificar `button_classes` en `app/helpers/design_system_helper.rb` para que `variant: :primary` genere clases con bg-slate-900
   - Crear nueva variante `variant: :ai` que genere clases con bg-[#8627e5] y shadow específica
   - Actualizar variante `variant: :secondary` para usar slate-600 en lugar de cyan
