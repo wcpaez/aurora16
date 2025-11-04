@@ -19,7 +19,8 @@ module.exports = {
       animation: {
         'gradient-shift': 'gradient-shift 3s ease infinite',
         'magical-pulse': 'magical-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 3s ease-in-out infinite'
+        'float': 'float 3s ease-in-out infinite',
+        'fade-up': 'fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
       },
       keyframes: {
         'gradient-shift': {
@@ -40,6 +41,16 @@ module.exports = {
         'float': {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' }
+        },
+        'fade-up': {
+          'from': {
+            opacity: '0',
+            transform: 'translateY(12px)'
+          },
+          'to': {
+            opacity: '1',
+            transform: 'translateY(0)'
+          }
         }
       }
     }

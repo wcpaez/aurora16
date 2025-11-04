@@ -149,14 +149,14 @@
     - Apply slate-600 text color with hover effects
     - _Requirements: 1.1, 1.2, 1.3, 1.5, 4.2_
 
-- [ ] 9. Add fade-up animation styles
-  - [ ] 9.1 Create animation CSS in Tailwind config
+- [x] 9. Add fade-up animation styles
+  - [x] 9.1 Create animation CSS in Tailwind config
     - Define fade-up keyframes with 0.45s duration
     - Use cubic-bezier(0.22, 1, 0.36, 1) easing
     - Add prefers-reduced-motion support to disable animations
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
-  - [ ] 9.2 Apply animation classes to components
+  - [x] 9.2 Apply animation classes to components
     - Add animate-fade-up to hero editorial content
     - Add animate-fade-up to AI insight panel with delay
     - Add animate-fade-up to feature cards
