@@ -35,13 +35,16 @@
   <!-- Main Content -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Welcome Section -->
-    <div class="text-center mb-12">
-      <h2 class="<%= text_classes(variant: :heading, size: '4xl', weight: :bold) %> mb-4">
-        Welcome to Aurora16 Design System
-      </h2>
+    <div class="text-center mb-12 animate-fade-up">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <h2 class="<%= heading_classes(level: 1, serif: true) %>">
+          Aurora16 Design System
+        </h2>
+        <%= render "components/ai/badge", text: "Neo-Academia", icon: true %>
+      </div>
       <p class="<%= text_classes(size: :xl, color: :muted) %> max-w-3xl mx-auto">
-        A comprehensive, magical design system built with TailwindCSS for modern web applications.
-        Explore our components, patterns, and guidelines to build consistent, beautiful interfaces.
+        Sistema de diseño Neo-Academia Institucional con base sobria académica y acento IA.
+        Negro/graphite para autoridad institucional, morado exclusivo para inteligencia artificial.
       </p>
     </div>
 
@@ -137,62 +140,136 @@
     <div class="space-y-12">
       <!-- Color Palette Preview -->
       <section class="space-y-6">
-        <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %>">Color Palette</h3>
+        <h3 class="<%= heading_classes(level: 2, serif: true) %>">Color Palette</h3>
+        <p class="<%= text_classes(size: :base, color: :muted) %> max-w-3xl">
+          Paleta Neo-Academia con negro institucional como primario y morado exclusivo para IA.
+        </p>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="<%= card_classes(padding: :md) %> text-center">
-            <div class="w-16 h-16 mx-auto mb-3 bg-primary-500 rounded-lg"></div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div class="<%= card_classes(padding: :md, shadow: :md) %> text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-slate-900 rounded-lg"></div>
             <h4 class="<%= text_classes(weight: :medium) %>">Primary</h4>
-            <p class="<%= text_classes(size: :sm, color: :muted) %>">Aurora Purple</p>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Black/Graphite</p>
+            <p class="<%= text_classes(size: :xs, color: :muted) %>">#0f172a</p>
           </div>
 
-          <div class="<%= card_classes(padding: :md) %> text-center">
-            <div class="w-16 h-16 mx-auto mb-3 bg-secondary-500 rounded-lg"></div>
+          <div class="<%= card_classes(padding: :md, shadow: :md) %> text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-[#8627e5] rounded-lg"></div>
+            <h4 class="<%= text_classes(weight: :medium) %>">AI Accent</h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Purple</p>
+            <p class="<%= text_classes(size: :xs, color: :muted) %>">#8627e5</p>
+          </div>
+
+          <div class="<%= card_classes(padding: :md, shadow: :md) %> text-center">
+            <div class="w-16 h-16 mx-auto mb-3 bg-slate-600 rounded-lg"></div>
             <h4 class="<%= text_classes(weight: :medium) %>">Secondary</h4>
-            <p class="<%= text_classes(size: :sm, color: :muted) %>">Cyan</p>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">Slate</p>
+            <p class="<%= text_classes(size: :xs, color: :muted) %>">#475569</p>
           </div>
 
-          <div class="<%= card_classes(padding: :md) %> text-center">
+          <div class="<%= card_classes(padding: :md, shadow: :md) %> text-center">
             <div class="w-16 h-16 mx-auto mb-3 bg-success-500 rounded-lg"></div>
             <h4 class="<%= text_classes(weight: :medium) %>">Success</h4>
             <p class="<%= text_classes(size: :sm, color: :muted) %>">Green</p>
+            <p class="<%= text_classes(size: :xs, color: :muted) %>">#10b981</p>
           </div>
 
-          <div class="<%= card_classes(padding: :md) %> text-center">
+          <div class="<%= card_classes(padding: :md, shadow: :md) %> text-center">
             <div class="w-16 h-16 mx-auto mb-3 bg-error-500 rounded-lg"></div>
             <h4 class="<%= text_classes(weight: :medium) %>">Error</h4>
             <p class="<%= text_classes(size: :sm, color: :muted) %>">Red</p>
+            <p class="<%= text_classes(size: :xs, color: :muted) %>">#ef4444</p>
           </div>
         </div>
       </section>
 
       <!-- Getting Started -->
       <section class="space-y-6">
-        <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %>">Getting Started</h3>
+        <h3 class="<%= heading_classes(level: 2, serif: true) %>">Getting Started</h3>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="<%= card_classes(padding: :lg) %>">
-            <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-3">1. Explore Components</h4>
-            <p class="<%= text_classes(color: :muted) %> mb-4">
-              Browse our comprehensive component library to understand available options.
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %> animate-fade-up">
+            <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-3">1. Explore Components</h4>
+            <p class="<%= text_classes(color: :muted, size: :sm) %> mb-4">
+              Browse our comprehensive component library including AI-specific components.
             </p>
-            <%= link_to "View Components", design_system_components_path, class: button_classes(variant: :outline, size: :sm) %>
+            <%= link_to "View Components", design_system_components_path, class: button_classes(variant: :primary, size: :sm) %>
           </div>
 
-          <div class="<%= card_classes(padding: :lg) %>">
-            <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-3">2. Check Examples</h4>
-            <p class="<%= text_classes(color: :muted) %> mb-4">
-              See real-world usage examples and implementation patterns.
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %> animate-fade-up" style="animation-delay: 0.1s;">
+            <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-3">2. Check Buttons</h4>
+            <p class="<%= text_classes(color: :muted, size: :sm) %> mb-4">
+              See institutional black buttons and exclusive purple AI buttons.
             </p>
-            <%= link_to "View Buttons", design_system_buttons_path, class: button_classes(variant: :outline, size: :sm) %>
+            <%= link_to "View Buttons", design_system_buttons_path, class: button_classes(variant: :primary, size: :sm) %>
           </div>
 
-          <div class="<%= card_classes(padding: :lg) %>">
-            <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-3">3. Build Forms</h4>
-            <p class="<%= text_classes(color: :muted) %> mb-4">
-              Learn how to create accessible, validated forms with our input components.
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %> animate-fade-up" style="animation-delay: 0.2s;">
+            <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-3">3. Learn Typography</h4>
+            <p class="<%= text_classes(color: :muted, size: :sm) %> mb-4">
+              Understand serif headings for authority and sans-serif UI for clarity.
             </p>
-            <%= link_to "View Inputs", design_system_inputs_path, class: button_classes(variant: :outline, size: :sm) %>
+            <%= link_to "View Typography", design_system_typography_path, class: button_classes(variant: :primary, size: :sm) %>
+          </div>
+        </div>
+      </section>
+
+      <!-- Design Philosophy -->
+      <section class="space-y-6">
+        <h3 class="<%= heading_classes(level: 2, serif: true) %>">Design Philosophy</h3>
+
+        <div class="<%= card_classes(padding: :lg, shadow: :lg) %>">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
+                Neo-Academia Institucional
+              </h4>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mb-4">
+                Base sobria institucional académica con acento IA estratégico. El sistema proyecta autoridad y precisión
+                a través de una paleta negro/graphite, tipografía serif para contenido editorial, y whitespace generoso.
+              </p>
+              <ul class="space-y-2 <%= text_classes(size: :sm, color: :muted) %>">
+                <li>• <strong>Autoridad Institucional:</strong> Negro como color primario</li>
+                <li>• <strong>Distinción IA:</strong> Morado exclusivo para IA</li>
+                <li>• <strong>Elegancia Editorial:</strong> Serif para títulos</li>
+                <li>• <strong>Flat 2.0:</strong> Sombras suaves, bordes finos</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
+                Core Principles
+              </h4>
+              <div class="space-y-4">
+                <div class="p-4 bg-slate-50 rounded-lg">
+                  <p class="<%= text_classes(size: :sm, weight: :semibold) %>">
+                    80% Institutional / 20% AI
+                  </p>
+                  <p class="<%= text_classes(size: :xs, color: :muted) %>">
+                    La mayoría de la interfaz usa colores institucionales (negro/slate).
+                    El morado aparece solo en elementos de IA.
+                  </p>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-lg">
+                  <p class="<%= text_classes(size: :sm, weight: :semibold) %>">
+                    Purposeful Animation
+                  </p>
+                  <p class="<%= text_classes(size: :xs, color: :muted) %>">
+                    Animaciones suaves fade-up sin bounces. Las animaciones sirven a la función, no a la decoración.
+                  </p>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-lg">
+                  <p class="<%= text_classes(size: :sm, weight: :semibold) %>">
+                    Generous Spacing
+                  </p>
+                  <p class="<%= text_classes(size: :xs, color: :muted) %>">
+                    Whitespace amplio entre secciones crea espacio para respirar y pulido profesional.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

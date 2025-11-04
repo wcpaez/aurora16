@@ -53,7 +53,7 @@
   - Incluir ejemplos de código actualizados con las nuevas variantes
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 6.1, 6.2, 6.3, 6.4, 6.5, 7.1, 7.2, 7.3, 7.4, 7.5_
 
-- [ ] 6. Actualizar documentación visual del sistema de diseño
+- [x] 6. Actualizar documentación visual del sistema de diseño
   - Modificar `app/views/design_system/buttons.html.erb` para mostrar ejemplos de botones primarios negros
   - Agregar ejemplos de botones AI morados con shadow característica
   - Actualizar `app/views/design_system/typography.html.erb` para mostrar títulos serif y UI sans

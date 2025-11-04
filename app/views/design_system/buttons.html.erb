@@ -42,82 +42,222 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Page Header -->
     <div class="mb-8">
-      <h2 class="<%= text_classes(variant: :heading, size: '3xl', weight: :bold) %> mb-4">
+      <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-4">
         Button Components
       </h2>
       <p class="<%= text_classes(size: :lg, color: :muted) %> max-w-3xl">
-        Comprehensive button components with multiple variants, sizes, states, and magical effects.
-        All buttons follow accessibility guidelines and include proper focus states.
+        Neo-Academia Institucional button system with institutional black primary buttons and exclusive purple AI buttons.
+        All buttons follow accessibility guidelines with WCAG AA compliance and proper focus states.
       </p>
     </div>
 
     <!-- Button Examples -->
     <%= render "design_system/button_examples" %>
 
-    <!-- Additional Button Variants -->
-    <div class="mt-12">
-      <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %> mb-6">
-        Specialized Button Variants
-      </h3>
+    <!-- Neo-Academia Button Variants -->
+    <div class="mt-12 space-y-12">
+      <!-- Primary and AI Buttons -->
+      <section>
+        <h3 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
+          Primary & AI Buttons
+        </h3>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- White/Black Buttons -->
-        <div class="<%= card_classes(padding: :lg) %>">
-          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
-            White & Black Variants
-          </h4>
-          <%= render "design_system/white_black_buttons" %>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Institutional Primary (Black) -->
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+            <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
+              Institutional Primary (Black)
+            </h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %> mb-6">
+              Use for all standard primary actions, CTAs, and institutional operations.
+            </p>
 
-        <!-- Magical Effects -->
-        <div class="<%= card_classes(padding: :lg) %>">
-          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
-            Magical Effects
-          </h4>
-          <%= render "design_system/magical_button_effects" %>
-        </div>
+            <div class="space-y-4">
+              <%= button_tag "Save Changes", class: button_classes(variant: :primary, size: :xl) %>
+              <%= button_tag "Create Program", class: button_classes(variant: :primary, size: :lg) %>
+              <%= button_tag "Submit", class: button_classes(variant: :primary, size: :md) %>
+              <%= button_tag "Confirm", class: button_classes(variant: :primary, size: :sm) %>
+              <%= button_tag "Apply", class: button_classes(variant: :primary, size: :xs) %>
+            </div>
 
-        <!-- Secondary/Tertiary -->
-        <div class="<%= card_classes(padding: :lg) %>">
-          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
-            Secondary & Tertiary
-          </h4>
-          <%= render "design_system/secondary_tertiary_buttons" %>
+            <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+              <p class="<%= text_classes(size: :xs, weight: :medium) %>">
+                Color: slate-900 (#0f172a)
+              </p>
+              <p class="<%= text_classes(size: :xs, color: :muted) %>">
+                Conveys authority, seriousness, academic credibility
+              </p>
+            </div>
+          </div>
+
+          <!-- AI Actions (Purple) -->
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+            <div class="flex items-center gap-2 mb-4">
+              <h4 class="<%= heading_classes(level: 4, serif: false) %>">
+                AI Actions (Purple)
+              </h4>
+              <%= render "components/ai/badge", text: "AI Only", icon: true %>
+            </div>
+            <p class="<%= text_classes(size: :sm, color: :muted) %> mb-6">
+              Use ONLY for AI-powered features, insights, and automated actions.
+            </p>
+
+            <div class="space-y-4">
+              <%= button_tag "Apply AI Optimization", class: button_classes(variant: :ai, size: :xl) %>
+              <%= button_tag "Generate with AI", class: button_classes(variant: :ai, size: :lg) %>
+              <%= button_tag "AI Suggest", class: button_classes(variant: :ai, size: :md) %>
+              <%= button_tag "Auto-fill", class: button_classes(variant: :ai, size: :sm) %>
+              <%= button_tag "AI", class: button_classes(variant: :ai, size: :xs) %>
+            </div>
+
+            <div class="mt-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+              <p class="<%= text_classes(size: :xs, weight: :medium, color: :primary) %>">
+                ⚠️ CRITICAL: Purple is exclusive to AI features
+              </p>
+              <p class="<%= text_classes(size: :xs, color: :muted) %>">
+                Color: #8627e5 with characteristic shadow
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Secondary and Supporting Buttons -->
+      <section>
+        <h3 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
+          Secondary & Supporting Buttons
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Secondary -->
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+            <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
+              Secondary Actions
+            </h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %> mb-6">
+              For supporting actions and less prominent operations.
+            </p>
+
+            <div class="space-y-4">
+              <%= button_tag "Cancel", class: button_classes(variant: :secondary, size: :lg) %>
+              <%= button_tag "Go Back", class: button_classes(variant: :secondary, size: :md) %>
+              <%= button_tag "Skip", class: button_classes(variant: :secondary, size: :sm) %>
+            </div>
+          </div>
+
+          <!-- Outline & Ghost -->
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+            <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
+              Outline & Ghost
+            </h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %> mb-6">
+              For tertiary actions and minimal UI elements.
+            </p>
+
+            <div class="space-y-4">
+              <%= button_tag "View Details", class: button_classes(variant: :outline, size: :md) %>
+              <%= button_tag "Learn More", class: button_classes(variant: :outline, size: :sm) %>
+              <%= button_tag "Edit", class: button_classes(variant: :ghost, size: :md) %>
+              <%= button_tag "Close", class: button_classes(variant: :ghost, size: :sm) %>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Semantic Buttons -->
+      <section>
+        <h3 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
+          Semantic States
+        </h3>
+
+        <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+          <p class="<%= text_classes(size: :sm, color: :muted) %> mb-6">
+            Use semantic colors only for their intended states and actions.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <%= button_tag "Success Action", class: button_classes(variant: :success, size: :md) %>
+            <%= button_tag "Warning Action", class: button_classes(variant: :warning, size: :md) %>
+            <%= button_tag "Delete", class: button_classes(variant: :error, size: :md) %>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Usage Guidelines -->
     <div class="mt-12">
-      <h3 class="<%= text_classes(variant: :heading, size: '2xl', weight: :semibold) %> mb-6">
+      <h3 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
         Usage Guidelines
       </h3>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div class="<%= card_classes(padding: :lg) %>">
-          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
+        <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+          <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
             When to Use Each Variant
           </h4>
-          <ul class="space-y-2 <%= text_classes(color: :muted) %>">
-            <li><strong class="<%= text_classes(color: :default) %>">Primary:</strong> Main actions, CTAs</li>
-            <li><strong class="<%= text_classes(color: :default) %>">Secondary:</strong> Secondary actions</li>
-            <li><strong class="<%= text_classes(color: :default) %>">Outline:</strong> Less prominent actions</li>
-            <li><strong class="<%= text_classes(color: :default) %>">Ghost:</strong> Subtle actions, navigation</li>
-            <li><strong class="<%= text_classes(color: :default) %>">Magical:</strong> Special features, premium actions</li>
+          <ul class="space-y-3 <%= text_classes(color: :muted, size: :sm) %>">
+            <li>
+              <strong class="<%= text_classes(color: :default, weight: :semibold) %>">Primary (Black):</strong>
+              All standard primary actions, CTAs, institutional operations
+            </li>
+            <li>
+              <strong class="<%= text_classes(color: :default, weight: :semibold) %>">AI (Purple):</strong>
+              ONLY for AI-powered features, insights, automated actions
+            </li>
+            <li>
+              <strong class="<%= text_classes(color: :default, weight: :semibold) %>">Secondary:</strong>
+              Supporting actions, less prominent operations
+            </li>
+            <li>
+              <strong class="<%= text_classes(color: :default, weight: :semibold) %>">Outline:</strong>
+              Tertiary actions, alternative options
+            </li>
+            <li>
+              <strong class="<%= text_classes(color: :default, weight: :semibold) %>">Ghost:</strong>
+              Minimal actions, navigation, close buttons
+            </li>
           </ul>
         </div>
 
-        <div class="<%= card_classes(padding: :lg) %>">
-          <h4 class="<%= text_classes(variant: :heading, size: :lg, weight: :medium) %> mb-4">
-            Accessibility Features
+        <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+          <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
+            Accessibility & Best Practices
           </h4>
-          <ul class="space-y-2 <%= text_classes(color: :muted) %>">
-            <li>• Proper focus indicators with ring styles</li>
-            <li>• Keyboard navigation support</li>
-            <li>• Sufficient color contrast ratios</li>
-            <li>• Disabled state handling</li>
-            <li>• Screen reader friendly markup</li>
+          <ul class="space-y-3 <%= text_classes(color: :muted, size: :sm) %>">
+            <li>✓ WCAG AA compliant contrast ratios</li>
+            <li>✓ Visible focus rings on all buttons</li>
+            <li>✓ Keyboard navigation support</li>
+            <li>✓ Soft Flat 2.0 shadows (no aggressive glows)</li>
+            <li>✓ Disabled state handling</li>
+            <li>✓ Screen reader friendly markup</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Critical Rules -->
+      <div class="mt-8 <%= card_classes(variant: :warning, padding: :lg, shadow: :md) %>">
+        <h4 class="<%= heading_classes(level: 4, serif: false) %> mb-4">
+          ⚠️ Critical Design Rules
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h5 class="<%= text_classes(weight: :semibold, size: :sm) %> mb-2">What to DO:</h5>
+            <ul class="space-y-1 <%= text_classes(size: :sm, color: :muted) %>">
+              <li>✓ Use black (slate-900) for primary actions</li>
+              <li>✓ Use purple (#8627e5) ONLY for AI features</li>
+              <li>✓ Apply soft shadows (Flat 2.0 style)</li>
+              <li>✓ Maintain clear visual hierarchy</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="<%= text_classes(weight: :semibold, size: :sm) %> mb-2">What NOT to DO:</h5>
+            <ul class="space-y-1 <%= text_classes(size: :sm, color: :muted) %>">
+              <li>✗ Never use purple for non-AI actions</li>
+              <li>✗ Never use neon effects or aggressive glows</li>
+              <li>✗ Never compromise contrast for aesthetics</li>
+              <li>✗ Never saturate interface with animations</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

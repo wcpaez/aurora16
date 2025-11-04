@@ -6,10 +6,11 @@
 <div class="min-h-screen bg-neutral-50 py-12">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Page Header -->
-    <div class="text-center mb-16">
-      <h1 class="<%= heading_classes(level: 1, magical: true) %>">Typography System</h1>
+    <div class="text-center mb-16 animate-fade-up">
+      <h1 class="<%= heading_classes(level: 1, serif: true) %>">Typography System</h1>
       <p class="<%= paragraph_classes(size: :lg, color: :muted, spacing: :none) %> mt-4 max-w-3xl mx-auto">
-        A comprehensive typography system with semantic headings, readable body text, and utility classes for consistent text styling across the Aurora16 application.
+        Neo-Academia Institucional typography with serif headings for editorial authority and sans-serif UI for modern clarity.
+        Generous spacing and optimal readability across all devices.
       </p>
     </div>
 
@@ -17,50 +18,80 @@
       <!-- Main Content -->
       <div class="lg:col-span-2 space-y-12">
 
-        <!-- Heading Hierarchy -->
+        <!-- Heading Hierarchy with Serif -->
         <section>
-          <h2 class="<%= heading_classes(level: 2, color: :primary) %> mb-8">Heading Hierarchy</h2>
+          <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-8">Heading Hierarchy (Serif)</h2>
+          <p class="<%= text_classes(size: :sm, color: :muted) %> mb-6">
+            All headings use Merriweather serif font for institutional authority and editorial gravitas.
+          </p>
 
-          <div class="space-y-6 bg-white rounded-xl p-8 shadow-sm border border-neutral-200">
+          <div class="space-y-8 bg-white rounded-xl p-8 shadow-md border border-slate-200">
             <div>
-              <h1 class="<%= heading_classes(level: 1) %>">Heading 1 - Main Page Title</h1>
+              <h1 class="<%= heading_classes(level: 1, serif: true) %>">Heading 1 - Main Page Title</h1>
               <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-                <%= text_size_classes(size: :"4xl") %> lg:<%= text_size_classes(size: :"5xl") %> - Used for main page titles and hero sections
+                font-serif text-4xl md:text-5xl - Hero sections, main page titles
+              </p>
+              <p class="<%= text_classes(size: :xs, color: :muted) %> mt-1">
+                Conveys: Academic authority, institutional credibility
               </p>
             </div>
 
             <div>
-              <h2 class="<%= heading_classes(level: 2) %>">Heading 2 - Section Title</h2>
+              <h2 class="<%= heading_classes(level: 2, serif: true) %>">Heading 2 - Section Title</h2>
               <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-                <%= text_size_classes(size: :"3xl") %> lg:<%= text_size_classes(size: :"4xl") %> - Used for major section headings
+                font-serif text-3xl md:text-4xl - Major section headings
               </p>
             </div>
 
             <div>
-              <h3 class="<%= heading_classes(level: 3) %>">Heading 3 - Subsection Title</h3>
+              <h3 class="<%= heading_classes(level: 3, serif: true) %>">Heading 3 - Subsection Title</h3>
               <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-                <%= text_size_classes(size: :"2xl") %> lg:<%= text_size_classes(size: :"3xl") %> - Used for subsection headings
+                font-serif text-2xl md:text-3xl - Subsection headings
               </p>
             </div>
 
             <div>
-              <h4 class="<%= heading_classes(level: 4) %>">Heading 4 - Component Title</h4>
+              <h4 class="<%= heading_classes(level: 4, serif: true) %>">Heading 4 - Component Title</h4>
               <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-                <%= text_size_classes(size: :xl) %> lg:<%= text_size_classes(size: :"2xl") %> - Used for component and card titles
+                font-serif text-xl md:text-2xl - Component and card titles
               </p>
             </div>
 
             <div>
-              <h5 class="<%= heading_classes(level: 5) %>">Heading 5 - Small Section</h5>
+              <h5 class="<%= heading_classes(level: 5, serif: true) %>">Heading 5 - Small Section</h5>
               <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-                <%= text_size_classes(size: :lg) %> lg:<%= text_size_classes(size: :xl) %> - Used for small sections and labels
+                font-serif text-lg md:text-xl - Small sections
               </p>
             </div>
 
             <div>
-              <h6 class="<%= heading_classes(level: 6) %>">Heading 6 - Smallest Heading</h6>
+              <h6 class="<%= heading_classes(level: 6, serif: true) %>">Heading 6 - Smallest Heading</h6>
               <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
-                <%= text_size_classes(size: :base) %> lg:<%= text_size_classes(size: :lg) %> - Used for the smallest headings
+                font-serif text-base md:text-lg - Smallest headings
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- UI Headings (Sans-Serif) -->
+        <section>
+          <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-8">UI Headings (Sans-Serif)</h2>
+          <p class="<%= text_classes(size: :sm, color: :muted) %> mb-6">
+            Use sans-serif (Inter) for UI component titles when clarity is more important than editorial authority.
+          </p>
+
+          <div class="space-y-6 bg-white rounded-xl p-8 shadow-md border border-slate-200">
+            <div>
+              <h4 class="<%= heading_classes(level: 4, serif: false) %>">UI Component Title</h4>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                font-sans - For cards, modals, forms where readability is key
+              </p>
+            </div>
+
+            <div>
+              <h5 class="<%= heading_classes(level: 5, serif: false) %>">Form Section Label</h5>
+              <p class="<%= text_classes(size: :sm, color: :muted) %> mt-2">
+                font-sans - For form sections and UI labels
               </p>
             </div>
           </div>
@@ -249,37 +280,40 @@
           </div>
 
           <!-- Font Families -->
-          <div class="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
-            <h3 class="<%= heading_classes(level: 3) %> mb-4">Font Families</h3>
+          <div class="bg-white rounded-xl p-6 shadow-md border border-slate-200">
+            <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-4">Font Families</h3>
 
             <div class="space-y-4">
               <div>
-                <p class="font-heading text-lg font-semibold">Plus Jakarta Sans</p>
-                <p class="text-sm text-neutral-600">Headings and display text</p>
+                <p class="font-serif text-lg font-semibold">Merriweather</p>
+                <p class="text-sm text-slate-600">Titles, headings, editorial content</p>
+                <p class="text-xs text-slate-500 mt-1">Institutional authority</p>
               </div>
 
               <div>
-                <p class="font-primary text-lg">Inter</p>
-                <p class="text-sm text-neutral-600">Body text and UI elements</p>
+                <p class="font-sans text-lg">Inter</p>
+                <p class="text-sm text-slate-600">Body text, UI elements, interface</p>
+                <p class="text-xs text-slate-500 mt-1">Modern clarity</p>
               </div>
 
               <div>
                 <p class="font-mono text-lg">JetBrains Mono</p>
-                <p class="text-sm text-neutral-600">Code and technical content</p>
+                <p class="text-sm text-slate-600">Code and technical content</p>
               </div>
             </div>
           </div>
 
           <!-- Usage Guidelines -->
-          <div class="bg-primary-50 rounded-xl p-6 border border-primary-200">
-            <h3 class="<%= heading_classes(level: 3, color: :primary) %> mb-4">Usage Guidelines</h3>
+          <div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+            <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-4">Usage Guidelines</h3>
 
-            <ul class="space-y-2 text-sm text-primary-700">
-              <li>• Use heading hierarchy consistently</li>
-              <li>• Maintain proper contrast ratios</li>
-              <li>• Apply magical effects sparingly</li>
-              <li>• Test readability on all devices</li>
-              <li>• Follow semantic HTML structure</li>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li>✓ Use serif for titles and headings</li>
+              <li>✓ Use sans-serif for UI and body text</li>
+              <li>✓ Maintain proper contrast ratios (WCAG AA)</li>
+              <li>✓ Generous line-height (1.6-1.8) for readability</li>
+              <li>✓ Establish hierarchy through size, not color</li>
+              <li>✓ Follow semantic HTML structure</li>
             </ul>
           </div>
 

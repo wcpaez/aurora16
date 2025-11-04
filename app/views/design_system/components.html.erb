@@ -122,15 +122,21 @@
 
     <!-- AI Components Section -->
     <div class="mb-12">
-      <h2 class="<%= text_classes(variant: :heading, size: '2xl', weight: :bold) %> mb-6">
-        AI Components
+      <div class="flex items-center gap-3 mb-6">
+        <h2 class="<%= heading_classes(level: 2, serif: true) %>">
+          AI Components
+        </h2>
         <%= render "components/ai/badge", text: "Neo-Academia", icon: true %>
-      </h2>
+      </div>
+      <p class="<%= text_classes(size: :base, color: :muted) %> mb-8 max-w-3xl">
+        Componentes exclusivos para funcionalidades de IA con el color morado #8627e5.
+        Estos componentes crean una distinción visual clara entre contenido institucional y asistencia inteligente.
+      </p>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- AI Insight Panel Example -->
-        <div>
-          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">
+        <div class="animate-fade-up">
+          <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-4">
             AI Insight Panel
           </h3>
           <p class="<%= text_classes(size: :sm, color: :muted) %> mb-4">
@@ -146,12 +152,24 @@
               ],
               action_text: "Aplicar sugerencias",
               action_url: "#" %>
+
+          <div class="mt-4 p-4 bg-purple-50 rounded-lg border border-purple-200">
+            <p class="<%= text_classes(size: :xs, weight: :semibold) %>">
+              Características:
+            </p>
+            <ul class="<%= text_classes(size: :xs, color: :muted) %> mt-2 space-y-1">
+              <li>• Borde fino con sombra suave</li>
+              <li>• Glow spot morado sutil en fondo</li>
+              <li>• Botón AI morado para acciones</li>
+              <li>• Animación fade-up al aparecer</li>
+            </ul>
+          </div>
         </div>
 
         <!-- AI Badge and Pill Examples -->
-        <div>
-          <h3 class="<%= text_classes(variant: :heading, size: :lg, weight: :semibold) %> mb-4">
-            AI Badge & Pill
+        <div class="animate-fade-up" style="animation-delay: 0.1s;">
+          <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-4">
+            AI Badges & Pills
           </h3>
           <p class="<%= text_classes(size: :sm, color: :muted) %> mb-4">
             Badges para identificar funcionalidades de IA y pills institucionales.
@@ -159,32 +177,38 @@
 
           <div class="space-y-6">
             <!-- AI Badges -->
-            <div>
+            <div class="<%= card_classes(padding: :md, shadow: :sm) %>">
               <h4 class="<%= text_classes(weight: :medium, size: :sm) %> mb-3">AI Badges</h4>
-              <div class="flex flex-wrap gap-3">
+              <div class="flex flex-wrap gap-3 mb-3">
                 <%= render "components/ai/badge", text: "Generado por IA", icon: true %>
                 <%= render "components/ai/badge", text: "Sugerencia IA", icon: true %>
                 <%= render "components/ai/badge", text: "Optimizado", icon: false %>
               </div>
+              <p class="<%= text_classes(size: :xs, color: :muted) %>">
+                Fondo morado claro (#faf5ff) con texto morado (#8627e5)
+              </p>
             </div>
 
             <!-- Institutional Pills -->
-            <div>
+            <div class="<%= card_classes(padding: :md, shadow: :sm) %>">
               <h4 class="<%= text_classes(weight: :medium, size: :sm) %> mb-3">Institutional Pills</h4>
-              <div class="flex flex-wrap gap-3">
+              <div class="flex flex-wrap gap-3 mb-3">
                 <%= render "components/pill", text: "Programa Académico" %>
                 <%= render "components/pill", text: "Plan Curricular" %>
                 <%= render "components/pill", text: "Unidad Didáctica" %>
               </div>
+              <p class="<%= text_classes(size: :xs, color: :muted) %>">
+                Fondo slate claro con bordes finos para etiquetas institucionales
+              </p>
             </div>
 
             <!-- Usage Note -->
-            <div class="<%= card_classes(variant: :warning, padding: :md) %>">
-              <p class="<%= text_classes(size: :sm, weight: :medium) %>">
-                ⚠️ Regla importante: Máximo 1 glow spot por vista
+            <div class="<%= card_classes(variant: :warning, padding: :md, shadow: :sm) %>">
+              <p class="<%= text_classes(size: :sm, weight: :semibold) %>">
+                ⚠️ Regla crítica: Máximo 1 glow spot por vista
               </p>
-              <p class="<%= text_classes(size: :xs, color: :muted) %> mt-1">
-                El AI Insight Panel incluye un glow spot. No uses múltiples paneles con glow en la misma vista.
+              <p class="<%= text_classes(size: :xs, color: :muted) %> mt-2">
+                El AI Insight Panel incluye un glow spot. No uses múltiples paneles con glow en la misma vista para mantener claridad visual y rendimiento.
               </p>
             </div>
           </div>
@@ -192,7 +216,214 @@
       </div>
     </div>
 
-    <!-- Complete Design System Examples -->
-    <%= render "shared/design_system_examples" %>
+    <!-- Design Patterns Section -->
+    <div class="mb-12">
+      <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-6">
+        Design Patterns
+      </h2>
+      <p class="<%= text_classes(size: :base, color: :muted) %> mb-8 max-w-3xl">
+        Patrones de diseño completos que combinan componentes institucionales con elementos de IA.
+      </p>
+
+      <!-- Hero Editorial Pattern -->
+      <div class="<%= card_classes(padding: :lg, shadow: :lg) %> mb-8">
+        <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-6">
+          Pattern 1: Hero Editorial
+        </h3>
+        <p class="<%= text_classes(size: :sm, color: :muted) %> mb-8">
+          Layout de dos columnas con mensaje institucional a la izquierda y panel de IA a la derecha.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Left: Institutional Content -->
+          <div class="space-y-6">
+            <%= render "components/pill", text: "Gestión Curricular" %>
+
+            <h1 class="<%= heading_classes(level: 1, serif: true) %>">
+              Planificación Académica Institucional
+            </h1>
+
+            <p class="<%= paragraph_classes(size: :lg, color: :default) %>">
+              Sistema integral para la gestión de programas académicos, planes curriculares y unidades didácticas con estándares institucionales.
+            </p>
+
+            <div class="flex gap-4">
+              <%= button_tag "Crear Programa", class: button_classes(variant: :primary, size: :lg) %>
+              <%= button_tag "Ver Documentación", class: button_classes(variant: :outline, size: :lg) %>
+            </div>
+          </div>
+
+          <!-- Right: AI Insight Panel -->
+          <div>
+            <%= render "components/ai/insight_panel",
+                title: "Sugerencias de optimización",
+                items: [
+                  "Alinear objetivos con competencias del marco curricular nacional",
+                  "Incorporar evaluación por rúbricas en cada módulo",
+                  "Agregar actividades de aprendizaje colaborativo"
+                ],
+                action_text: "Aplicar optimizaciones",
+                action_url: "#" %>
+          </div>
+        </div>
+
+        <div class="mt-8 p-4 bg-slate-50 rounded-lg">
+          <p class="<%= text_classes(size: :xs, weight: :semibold) %> mb-2">
+            Características del patrón:
+          </p>
+          <ul class="<%= text_classes(size: :xs, color: :muted) %> space-y-1">
+            <li>• Izquierda: Contenido institucional con serif, botones negros</li>
+            <li>• Derecha: Panel IA con morado y glow controlado</li>
+            <li>• Spacing amplio entre columnas (gap-8)</li>
+            <li>• Máximo 1 glow spot (en panel IA)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Spacing and Shadows Example -->
+      <div class="<%= card_classes(padding: :lg, shadow: :lg) %>">
+        <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-6">
+          Pattern 2: Spacing Amplio & Sombras Suaves
+        </h3>
+        <p class="<%= text_classes(size: :sm, color: :muted) %> mb-8">
+          Estilo Flat 2.0 con spacing generoso y sombras sutiles para crear jerarquía visual sin efectos agresivos.
+        </p>
+
+        <div class="space-y-8">
+          <!-- Card with soft shadow -->
+          <div class="<%= card_classes(padding: :lg, shadow: :sm) %>">
+            <h4 class="<%= heading_classes(level: 4, serif: true) %> mb-3">
+              Sombra Suave (shadow-sm)
+            </h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">
+              0 1px 2px 0 rgb(0 0 0 / 0.05) - Elevación mínima
+            </p>
+          </div>
+
+          <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+            <h4 class="<%= heading_classes(level: 4, serif: true) %> mb-3">
+              Sombra Media (shadow-md)
+            </h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">
+              0 4px 6px -1px rgb(0 0 0 / 0.1) - Cards elevados
+            </p>
+          </div>
+
+          <div class="<%= card_classes(padding: :lg, shadow: :lg) %>">
+            <h4 class="<%= heading_classes(level: 4, serif: true) %> mb-3">
+              Sombra Grande (shadow-lg)
+            </h4>
+            <p class="<%= text_classes(size: :sm, color: :muted) %>">
+              0 10px 15px -3px rgb(0 0 0 / 0.1) - Modals, popovers
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 p-4 bg-slate-50 rounded-lg">
+          <p class="<%= text_classes(size: :xs, weight: :semibold) %> mb-2">
+            Principios Flat 2.0:
+          </p>
+          <ul class="<%= text_classes(size: :xs, color: :muted) %> space-y-1">
+            <li>✓ Sombras suaves y sutiles (no agresivas)</li>
+            <li>✓ Bordes finos (1px) con slate-200</li>
+            <li>✓ Spacing amplio entre secciones (space-y-8 o más)</li>
+            <li>✓ Bordes redondeados generosos (rounded-xl, rounded-2xl)</li>
+            <li>✗ No usar efectos neon o glows agresivos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animation Examples -->
+    <div class="mb-12">
+      <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-6">
+        Animations
+      </h2>
+      <p class="<%= text_classes(size: :base, color: :muted) %> mb-8 max-w-3xl">
+        Animaciones suaves fade-up sin bounces. Todas las animaciones respetan prefers-reduced-motion.
+      </p>
+
+      <div class="<%= card_classes(padding: :lg, shadow: :md) %>">
+        <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-6">
+          Fade-Up Animation
+        </h3>
+
+        <div class="space-y-6">
+          <div class="<%= card_classes(padding: :md, shadow: :sm) %> animate-fade-up">
+            <p class="<%= text_classes(size: :sm) %>">
+              Elemento 1 - animate-fade-up
+            </p>
+          </div>
+
+          <div class="<%= card_classes(padding: :md, shadow: :sm) %> animate-fade-up" style="animation-delay: 0.1s;">
+            <p class="<%= text_classes(size: :sm) %>">
+              Elemento 2 - animate-fade-up con delay 0.1s
+            </p>
+          </div>
+
+          <div class="<%= card_classes(padding: :md, shadow: :sm) %> animate-fade-up" style="animation-delay: 0.2s;">
+            <p class="<%= text_classes(size: :sm) %>">
+              Elemento 3 - animate-fade-up con delay 0.2s
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+          <p class="<%= text_classes(size: :xs, weight: :semibold) %> mb-2">
+            Características:
+          </p>
+          <ul class="<%= text_classes(size: :xs, color: :muted) %> space-y-1">
+            <li>• Duración: 0.45s</li>
+            <li>• Easing: cubic-bezier(0.22, 1, 0.36, 1) - suave sin bounce</li>
+            <li>• Desplazamiento: 12px hacia arriba</li>
+            <li>• Respeta prefers-reduced-motion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Identity Rules -->
+    <div class="mb-12">
+      <h2 class="<%= heading_classes(level: 2, serif: true) %> mb-6">
+        Visual Identity Rules
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- What to DO -->
+        <div class="<%= card_classes(variant: :success, padding: :lg, shadow: :md) %>">
+          <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-6">
+            ✓ What to DO
+          </h3>
+          <ul class="space-y-3 <%= text_classes(size: :sm) %>">
+            <li>✓ Use black/graphite (slate-900) for primary actions</li>
+            <li>✓ Use serif typography (Merriweather) for titles</li>
+            <li>✓ Use purple (#8627e5) exclusively for AI features</li>
+            <li>✓ Apply soft shadows (Flat 2.0 style)</li>
+            <li>✓ Use thin borders (1px)</li>
+            <li>✓ Provide generous whitespace between sections</li>
+            <li>✓ Use fade-up animations sparingly</li>
+            <li>✓ Limit glow effects to maximum 1 per view</li>
+            <li>✓ Maintain clear visual hierarchy</li>
+          </ul>
+        </div>
+
+        <!-- What NOT to DO -->
+        <div class="<%= card_classes(variant: :error, padding: :lg, shadow: :md) %>">
+          <h3 class="<%= heading_classes(level: 3, serif: false) %> mb-6">
+            ✗ What NOT to DO
+          </h3>
+          <ul class="space-y-3 <%= text_classes(size: :sm) %>">
+            <li>✗ Never use purple for non-AI primary actions</li>
+            <li>✗ Never use neon effects or aggressive glows</li>
+            <li>✗ Never saturate the interface with animations</li>
+            <li>✗ Never use gradients for backgrounds</li>
+            <li>✗ Never use sans-serif for main titles</li>
+            <li>✗ Never use multiple glow spots on same view</li>
+            <li>✗ Never use purple for navigation or standard buttons</li>
+            <li>✗ Never compromise contrast for aesthetics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
