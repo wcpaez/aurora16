@@ -9,37 +9,88 @@ es:
   # Landing page content
   landing:
     hero:
-      title: "El IDE con IA para prototipo a producción"
-      subtitle: "Aurora16 te ayuda a hacer tu mejor trabajo trayendo estructura al desarrollo con IA mediante desarrollo dirigido por especificaciones."
-      primary_cta: "Comenzar Gratis"
-      secondary_cta: "Ver Demo"
+      badge: "Solución académica para universidades e institutos"
+      title: "Excelencia académica"
+      title_accent: "con asistencia inteligente"
+      subtitle: "Planifica, revisa y estandariza sílabos y unidades didácticas con control institucional y asistencia de IA responsable."
+      body: "Aurora16 combina la autoridad de tus políticas académicas con sugerencias inteligentes supervisadas. Mantén el control total mientras optimizas la calidad educativa y el cumplimiento normativo."
+      primary_cta: "Solicitar demo"
+      secondary_cta: "Ver funciones"
+      features:
+        - "Control y estandarización institucional"
+        - "Calidad educativa y acreditación"
+        - "IA responsable y supervisada"
+
+    ai_insights:
+      title: "Insight académico generado"
+      items:
+        - "Alinear competencia transversal con evidencia de la Semana 4"
+        - "Añadir rúbrica breve a la evidencia 3 para claridad evaluativa"
+        - "Recalibrar carga horaria en Semana 6 según créditos del plan"
+      action: "Aplicar optimización"
 
     features:
-      title: "Características Poderosas"
-      subtitle: "Todo lo que necesitas para construir aplicaciones web modernas"
+      title: "Capacidades institucionales"
+      subtitle: "Estandarización curricular, calidad educativa y cumplimiento normativo en una plataforma integrada"
       items:
-        ai_development:
-          title: "Desarrollo con IA"
-          description: "Asistente inteligente que entiende tu código y contexto"
-          icon: "brain"
-        clear_specs:
-          title: "Especificaciones Claras"
-          description: "Metodología estructurada para proyectos complejos"
-          icon: "document"
-        rapid_deployment:
-          title: "Despliegue Rápido"
-          description: "De prototipo a producción en minutos"
-          icon: "rocket"
+        syllabus:
+          title: "Sílabos estandarizados"
+          description: "Formatos institucionales, KPIs pedagógicos y versiones comparables para toda la institución"
+          icon: "book_open"
+        quality:
+          title: "Calidad educativa"
+          description: "Competencias, evidencias, rúbricas y verificación de calidad por semestre"
+          icon: "graduation_cap"
+        units:
+          title: "Unidades didácticas"
+          description: "Estructura clara por semanas con resultados de aprendizaje y actividades alineadas"
+          icon: "layout_template"
+
+    workflow:
+      title: "Flujo institucional con asistencia de IA"
+      steps:
+        - title: "Contexto institucional"
+          description: "Planes de estudio, programas académicos y políticas institucionales"
+        - title: "Generación supervisada"
+          description: "La IA sugiere y tú controlas cada decisión académica"
+        - title: "Revisión y auditoría"
+          description: "Versionamiento, firmas responsables y trazabilidad completa"
+        - title: "Reportes de calidad"
+          description: "Indicadores de calidad, cumplimiento y mejora continua"
+      ai_example:
+        title: "Ejemplo de sugerencias de IA"
+        content: "La IA detecta que la competencia transversal 'Trabajo en equipo' no tiene evidencia asignada en el sílabo. Sugiere añadir una actividad colaborativa en la Semana 4 con rúbrica de evaluación."
+        action: "Aplicar sugerencias"
+
+    trust:
+      title: "Confianza institucional"
+      subtitle: "Cumplimiento normativo, gobernanza académica y preparación para acreditación"
+      items:
+        compliance:
+          title: "Cumplimiento normativo"
+          description: "Políticas académicas, firma responsable del docente y trazabilidad de cambios"
+          icon: "shield_check"
+        governance:
+          title: "Gobernanza académica"
+          description: "Roles institucionales, permisos, versionamiento y auditoría completa"
+          icon: "building"
+        accreditation:
+          title: "Preparación para acreditación"
+          description: "Reportes de evidencia de calidad y cumplimiento para procesos externos"
+          icon: "file_check"
 
     cta:
-      title: "¿Listo para transformar tu desarrollo?"
-      subtitle: "Únete a miles de desarrolladores que ya usan Aurora16"
-      primary_button: "Empezar Ahora"
-      secondary_button: "Contactar Ventas"
+      title: "Transforma tu gestión académica"
+      subtitle: "Descubre cómo Aurora16 puede ayudar a tu institución a alcanzar la excelencia educativa con control y asistencia inteligente."
+      primary_button: "Solicitar demo"
+      secondary_button: "Ver más funciones"
 
   # Navigation menu
   navigation:
-    features: "Características"
+    features: "Funciones"
+    workflow: "Flujo"
+    trust: "Confianza"
+    demo: "Demo"
     pricing: "Precios"
     docs: "Documentación"
     get_started: "Comenzar"
@@ -90,12 +141,16 @@ es:
     product: "Producto"
     resources: "Recursos"
     legal: "Legal"
+    tagline: "Neo-Academia Institucional"
     copyright: "© %{year} Aurora16. Todos los derechos reservados."
     links:
       about: "Acerca de"
       careers: "Carreras"
       contact: "Contacto"
-      features: "Características"
+      features: "Funciones"
+      workflow: "Flujo"
+      trust: "Confianza"
+      demo: "Demo"
       pricing: "Precios"
       documentation: "Documentación"
       blog: "Blog"
