@@ -2,19 +2,9 @@
 <header class="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm"
         data-controller="navigation">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
-    <%# Logo section with slate-900 background %>
+    <%# Logo section %>
     <div class="flex-shrink-0">
-      <%= link_to root_path, class: "flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 rounded-lg" do %>
-        <%# Square logo container with slate-900 background %>
-        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900">
-          <span class="font-serif text-2xl font-bold text-white">A</span>
-        </div>
-        <%# Logo text %>
-        <div class="hidden sm:block">
-          <div class="text-base font-semibold text-slate-900">Aurora16</div>
-          <div class="text-xs text-slate-600">Neo-Academia Institucional</div>
-        </div>
-      <% end %>
+      <%= render 'shared/logo' %>
     </div>
 
     <%# Desktop navigation links - hidden on mobile, shown on desktop %>

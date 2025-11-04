@@ -14,11 +14,9 @@
 <div class="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
   <div class="max-w-md w-full space-y-8">
     <% if show_logo %>
-      <%# Logo %>
-      <div class="text-center">
-        <%= link_to root_path, class: "inline-block" do %>
-          <%= render 'shared/logo', context: :auth, size: :md %>
-        <% end %>
+      <%# Logo - centered vertical layout for auth pages %>
+      <div class="flex justify-center">
+        <%= render 'shared/logo', layout: :vertical %>
       </div>
     <% end %>
 

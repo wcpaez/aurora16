@@ -1,43 +1,28 @@
-<%# Logo component with responsive display logic %>
 <%
-  context = local_assigns[:context] || :default
-  variant = local_assigns[:variant] || :default
-  size = local_assigns[:size] || :md
-  mobile_size = local_assigns[:mobile_size] || size
-  loading = local_assigns[:loading] || 'eager'
-
-  desktop_logo = logo_file_for_context(context: context, device: :desktop)
-  # For auth context, use desktop logo on mobile too
-  mobile_logo = context == :auth ? desktop_logo : logo_file_for_context(context: context, device: :mobile)
+  show_text = local_assigns.fetch(:show_text, true)
+  layout = local_assigns.fetch(:layout, :horizontal) # :horizontal or :vertical
 %>
 
-<%
-  # Add centering classes for auth context
-  container_classes = context == :auth ? "logo-container flex justify-center" : "logo-container"
-%>
+<% if layout == :vertical %>
+  <%= link_to root_path, class: "inline-flex flex-col items-center gap-3 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 rounded-lg" do %>
+    <%= image_tag 'logo.png', alt: 'Aurora16', class: 'h-12 w-12 rounded-lg object-contain' %>
 
-<div class="<%= container_classes %>" data-controller="responsive-logo" data-responsive-logo-context-value="<%= context %>">
-  <%# Desktop logo %>
-  <div class="hidden md:block" data-responsive-logo-target="desktop">
-    <%= image_tag desktop_logo,
-        alt: logo_alt_text(context: context),
-        class: "#{logo_classes(variant: variant, size: size, device: :desktop)}",
-        loading: loading,
-        data: {
-          'responsive-logo-target': 'desktopImage',
-          'action': 'load->responsive-logo#handleImageLoad error->responsive-logo#handleImageError'
-        } %>
-  </div>
+    <% if show_text %>
+      <div class="text-center">
+        <div class="text-base font-semibold text-slate-900">Aurora16</div>
+        <div class="text-xs text-slate-600">Educación Superior con IA</div>
+      </div>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= link_to root_path, class: "flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 rounded-lg" do %>
+    <%= image_tag 'logo.png', alt: 'Aurora16', class: 'h-10 w-10 rounded-lg object-contain' %>
 
-  <%# Mobile logo (uses desktop logo for auth context) %>
-  <div class="block md:hidden" data-responsive-logo-target="mobile">
-    <%= image_tag mobile_logo,
-        alt: logo_alt_text(context: context),
-        class: "#{logo_classes(variant: variant, size: mobile_size, device: context == :auth ? :desktop : :mobile)}",
-        loading: loading,
-        data: {
-          'responsive-logo-target': 'mobileImage',
-          'action': 'load->responsive-logo#handleImageLoad error->responsive-logo#handleImageError'
-        } %>
-  </div>
-</div>
+    <% if show_text %>
+      <div class="hidden sm:block">
+        <div class="text-base font-semibold text-slate-900">Aurora16</div>
+        <div class="text-xs text-slate-600">Educación Superior con IA</div>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

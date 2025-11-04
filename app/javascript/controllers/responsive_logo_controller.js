@@ -81,10 +81,6 @@ export default class extends Controller {
   handleImageError(event) {
     const image = event.target
     console.warn('Logo image failed to load:', image.src)
-
-    // Fallback to a default image or hide the logo
-    if (image.src.includes('logo-mobile.png')) {
-      image.src = image.src.replace('logo-mobile.png', 'logo-desktop.png')
-    }
+    // Using single logo.png for all contexts now
   }
 }

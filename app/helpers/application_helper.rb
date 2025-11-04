@@ -36,17 +36,8 @@ module ApplicationHelper
 
   # Get the appropriate logo file based on context and device
   def logo_file_for_context(context: :default, device: :desktop)
-    # For now, use simple fallback logic - can be enhanced later with actual logo files
-    case context
-    when :hero
-      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
-    when :navigation
-      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
-    when :footer
-      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
-    else
-      device == :mobile ? "logo-mobile.png" : "logo-desktop.png"
-    end
+    # Using single logo.png for all contexts
+    "logo.png"
   end
 
   # Breadcrumb helper methods
