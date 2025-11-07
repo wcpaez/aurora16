@@ -15,7 +15,7 @@
 ## Design System (Aurora16)
 - **Design Tokens**: Defined in `config/design_tokens.rb` and `app/assets/tailwind/application.css`
 - **Helper Methods**: `app/helpers/design_system_helper.rb` provides utility methods for components
-- **Color Palette**: 
+- **Color Palette**:
   - Primary: Aurora Purple (#8627e5)
   - Secondary: Cyan (#06b6d4)
   - Semantic colors: success, warning, error, info
@@ -34,6 +34,14 @@
 - **Caching**: Solid Cache (database-backed)
 - **WebSockets**: Solid Cable (database-backed)
 - **Web Server**: Puma
+
+## Internationalization (i18n)
+- **Primary Language**: Spanish (es)
+- **Locale Files**: `config/locales/es.yml` (primary), `config/locales/en.yml` (fallback)
+- **Default Locale**: `:es` configured in `config/application.rb`
+- **Date/Time Formats**: Spanish formats defined in `config/locales/es.yml`
+- **Translation Keys**: All user-facing text must use i18n keys with Spanish translations
+- **Naming Convention**: Use descriptive keys like `page_titles.curriculum_management.organizations.index`
 
 ## Development & Deployment
 - **Containerization**: Docker with multi-stage builds
