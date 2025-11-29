@@ -42,15 +42,18 @@
     <%# Centered Content Container %>
     <div class="text-center">
       
-      <%# 3D White Sphere with Floating Animation %>
+      <%# 3D White Sphere with Pulsing Animation %>
       <div class="mb-8 flex justify-center animate-fade-up">
         <div class="relative">
-          <%# White 3D Sphere %>
-          <div class="sphere-3d w-32 h-32 md:w-40 md:h-40 rounded-full bg-white shadow-lg relative overflow-hidden"
+          <%# White 3D Sphere with Pulse Effect %>
+          <div class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white via-purple-50 to-purple-100 shadow-lg relative overflow-hidden"
+               data-controller="sphere-pulse"
                style="box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), inset 0 -10px 30px rgba(0, 0, 0, 0.05);"
                aria-hidden="true">
             <%# Sphere highlight for 3D effect %>
-            <div class="absolute top-4 left-4 w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-white to-transparent opacity-60"></div>
+            <div class="absolute top-4 left-4 w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-white to-transparent opacity-70"></div>
+            <%# Purple glow accent %>
+            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-transparent via-purple-200/30 to-purple-300/40"></div>
             <%# Sphere shadow for depth %>
             <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-24 h-8 md:w-32 md:h-10 rounded-full bg-slate-900/5 blur-xl"></div>
           </div>
@@ -349,16 +352,93 @@
 
 <%# Placeholder sections for future implementation %>
 
-<%# Institutes Section - To be implemented in task 4 %>
+<%# Institutes Section - Institutos con planes de estudio disponibles %>
 <section id="institutes" class="bg-white py-16" aria-labelledby="institutes-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="text-center">
-      <h2 id="institutes-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
-        <%= t('landing.institutes.title', default: 'Institutos con planes de estudio disponibles') %>
+    <%# Section Header - Centered with serif title %>
+    <div class="mb-12 text-center">
+      <h2 id="institutes-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4 text-2xl md:text-3xl">
+        <%= t('landing.institutes.title') %>
       </h2>
-      <p class="text-slate-600">
-        <%= t('landing.institutes.subtitle', default: 'Planes listos para ser usados por los docentes') %>
+      <p class="text-lg text-slate-600">
+        <%= t('landing.institutes.subtitle') %>
       </p>
+    </div>
+
+    <%# Logo Grid - Responsive: 2 cols mobile, 4 cols tablet, 6 cols desktop %>
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 md:gap-12 animate-fade-up">
+      <%# Institute Logo 1 %>
+      <div class="flex items-center justify-center p-4">
+        <div class="w-full h-20 flex items-center justify-center">
+          <%# Placeholder for institute logo - will be replaced with actual logos %>
+          <div class="text-slate-400 text-center">
+            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 1">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span class="text-xs mt-1 block">Instituto 1</span>
+          </div>
+        </div>
+      </div>
+
+      <%# Institute Logo 2 %>
+      <div class="flex items-center justify-center p-4">
+        <div class="w-full h-20 flex items-center justify-center">
+          <div class="text-slate-400 text-center">
+            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 2">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span class="text-xs mt-1 block">Instituto 2</span>
+          </div>
+        </div>
+      </div>
+
+      <%# Institute Logo 3 %>
+      <div class="flex items-center justify-center p-4">
+        <div class="w-full h-20 flex items-center justify-center">
+          <div class="text-slate-400 text-center">
+            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 3">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span class="text-xs mt-1 block">Instituto 3</span>
+          </div>
+        </div>
+      </div>
+
+      <%# Institute Logo 4 %>
+      <div class="flex items-center justify-center p-4">
+        <div class="w-full h-20 flex items-center justify-center">
+          <div class="text-slate-400 text-center">
+            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 4">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span class="text-xs mt-1 block">Instituto 4</span>
+          </div>
+        </div>
+      </div>
+
+      <%# Institute Logo 5 %>
+      <div class="flex items-center justify-center p-4">
+        <div class="w-full h-20 flex items-center justify-center">
+          <div class="text-slate-400 text-center">
+            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 5">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span class="text-xs mt-1 block">Instituto 5</span>
+          </div>
+        </div>
+      </div>
+
+      <%# Institute Logo 6 %>
+      <div class="flex items-center justify-center p-4">
+        <div class="w-full h-20 flex items-center justify-center">
+          <div class="text-slate-400 text-center">
+            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 6">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span class="text-xs mt-1 block">Instituto 6</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

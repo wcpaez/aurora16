@@ -124,6 +124,22 @@
   }
 }
 
+/* Sphere Pulse Animation - Breathing/Heartbeat Effect */
+@keyframes sphere-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), 
+                inset 0 -10px 30px rgba(0, 0, 0, 0.05),
+                0 0 0 0 rgba(134, 39, 229, 0);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15), 
+                inset 0 -15px 40px rgba(0, 0, 0, 0.08),
+                0 0 30px 10px rgba(134, 39, 229, 0.25);
+  }
+}
+
 /* Custom Utility Classes - Neo-Academia Institucional */
 @layer utilities {
   /* Fade-up Animation (Smooth, No Bounce) */
@@ -134,6 +150,11 @@
   /* 3D Sphere Floating Animation - Minimal Movement */
   .sphere-3d {
     animation: float-sphere-slow 4s ease-in-out infinite;
+  }
+
+  /* Sphere Pulse Animation - Breathing/Heartbeat Effect */
+  .sphere-pulse {
+    animation: sphere-pulse 2.5s ease-in-out infinite;
   }
 
   /* AI Glow Spot - Controlled Purple Glow for AI Components */
@@ -202,7 +223,8 @@
   .animate-fade-up,
   .animate-slide-down,
   .animate-slide-in-right,
-  .sphere-3d {
+  .sphere-3d,
+  .sphere-pulse {
     animation: none;
   }
 

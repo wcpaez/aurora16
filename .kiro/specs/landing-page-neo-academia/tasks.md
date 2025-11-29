@@ -91,15 +91,15 @@
     - Respetar prefers-reduced-motion
     - _Requirements: 3.1, 3.2, 3.4_
 
-- [ ] 4. Crear sección "Institutos con planes de estudio disponibles"
-  - [ ] 4.1 Construir estructura de sección de institutos
+- [x] 4. Crear sección "Institutos con planes de estudio disponibles"
+  - [x] 4.1 Construir estructura de sección de institutos
     - Fondo blanco o slate-50 con py-16 spacing
     - Título serif centrado: "Institutos con planes de estudio disponibles"
     - Subtítulo opcional: "Planes listos para ser usados por los docentes"
     - Usar max-w-7xl container
     - _Requirements: 1.1, 1.3, 4.1, 4.5, 13.1_
 
-  - [ ] 4.2 Implementar grilla responsive de logos
+  - [x] 4.2 Implementar grilla responsive de logos
     - Crear grid responsive: grid-cols-2 md:grid-cols-4 lg:grid-cols-6
     - Gap generoso: gap-8 md:gap-12
     - Centrar logos dentro de contenedores minimalistas
@@ -108,7 +108,7 @@
     - Amplio espacio en blanco entre logos
     - _Requirements: 1.3, 9.1, 9.3, 13.2, 13.3_
 
-  - [ ] 4.3 Agregar animación fade-up a la grilla
+  - [x] 4.3 Agregar animación fade-up a la grilla
     - Aplicar fade-up suave al cargar
     - Sin uso de color púrpura
     - _Requirements: 3.1, 3.4, 13.4_
