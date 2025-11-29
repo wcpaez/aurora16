@@ -105,11 +105,35 @@
   }
 }
 
+/* 3D Sphere Floating Animation - Minimal and Subtle */
+@keyframes float-sphere {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes float-sphere-slow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
 /* Custom Utility Classes - Neo-Academia Institucional */
 @layer utilities {
   /* Fade-up Animation (Smooth, No Bounce) */
   .animate-fade-up {
     animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 3D Sphere Floating Animation - Minimal Movement */
+  .sphere-3d {
+    animation: float-sphere-slow 4s ease-in-out infinite;
   }
 
   /* AI Glow Spot - Controlled Purple Glow for AI Components */
@@ -177,7 +201,8 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-slide-down,
-  .animate-slide-in-right {
+  .animate-slide-in-right,
+  .sphere-3d {
     animation: none;
   }
 

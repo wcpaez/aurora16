@@ -36,69 +36,57 @@
   description: t('seo.default.description')
 }) %>
 
-<%# Hero Section - Neo-Academia Institucional %>
-<section id="hero" class="bg-white py-24" aria-labelledby="hero-title">
-  <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="grid gap-16 md:grid-cols-2 md:items-center">
-
-      <%# Editorial Content Column (Left) %>
-      <div class="animate-fade-up">
-        <%# Pill Badge %>
-        <%= render "components/pill", text: t('landing.hero.badge') %>
-
-        <%# Serif Title with Italic Accent %>
-        <h1 id="hero-title" class="<%= heading_classes(level: 1, serif: true) %> mb-4 mt-6">
-          <%= t('landing.hero.title') %>
-          <br>
-          <em class="font-serif text-slate-600"><%= t('landing.hero.title_accent') %></em>
-        </h1>
-
-        <%# Body Text %>
-        <p class="mb-6 text-lg leading-relaxed text-slate-600">
-          <%= t('landing.hero.subtitle') %>
-        </p>
-
-        <p class="mb-8 text-base leading-relaxed text-slate-600">
-          <%= t('landing.hero.body') %>
-        </p>
-
-        <%# CTA Buttons %>
-        <div class="mb-8 flex flex-col gap-3 sm:flex-row">
-          <%= link_to new_user_registration_path, class: button_classes(variant: :primary, size: :lg), "aria-label": t('landing.hero.primary_cta') do %>
-            <%= t('landing.hero.primary_cta') %>
-            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          <% end %>
-
-          <%= link_to new_user_session_path,
-              class: button_classes(variant: :outline, size: :lg),
-              "aria-label": t('landing.hero.secondary_cta') do %>
-            <%= t('landing.hero.secondary_cta') %>
-          <% end %>
+<%# Hero Section - Neo-Academia Institucional - Centered Layout %>
+<section id="hero" class="bg-white py-24 md:py-32" aria-labelledby="hero-title">
+  <div class="mx-auto max-w-4xl px-4 md:px-6">
+    <%# Centered Content Container %>
+    <div class="text-center">
+      
+      <%# 3D White Sphere with Floating Animation %>
+      <div class="mb-8 flex justify-center animate-fade-up">
+        <div class="relative">
+          <%# White 3D Sphere %>
+          <div class="sphere-3d w-32 h-32 md:w-40 md:h-40 rounded-full bg-white shadow-lg relative overflow-hidden"
+               style="box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), inset 0 -10px 30px rgba(0, 0, 0, 0.05);"
+               aria-hidden="true">
+            <%# Sphere highlight for 3D effect %>
+            <div class="absolute top-4 left-4 w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-white to-transparent opacity-60"></div>
+            <%# Sphere shadow for depth %>
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-24 h-8 md:w-32 md:h-10 rounded-full bg-slate-900/5 blur-xl"></div>
+          </div>
         </div>
-
-        <%# Feature List with CheckCircle Icons %>
-        <ul class="space-y-3" role="list">
-          <% t('landing.hero.features').each do |feature| %>
-            <li class="flex items-center gap-3 text-sm text-slate-700">
-              <svg class="size-5 flex-shrink-0 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span><%= feature %></span>
-            </li>
-          <% end %>
-        </ul>
       </div>
 
-      <%# AI Insight Panel Column (Right) %>
-      <div class="animate-fade-up" style="animation-delay: 0.15s;">
-        <%= render "components/ai/insight_panel",
-            title: t('landing.ai_insights.title'),
-            items: t('landing.ai_insights.items'),
-            action_text: t('landing.ai_insights.action'),
-            action_url: '#',
-            show_glow: true %>
+      <%# Main Title - Serif Typography %>
+      <h1 id="hero-title" class="<%= heading_classes(level: 1, serif: true) %> mb-4 text-4xl md:text-5xl animate-fade-up" style="animation-delay: 0.1s;">
+        <%= t('landing.hero.title') %>
+      </h1>
+
+      <%# Subtitle - Sans-serif %>
+      <p class="mb-4 text-xl md:text-2xl text-slate-700 leading-relaxed animate-fade-up" style="animation-delay: 0.2s;">
+        <%= t('landing.hero.subtitle') %>
+      </p>
+
+      <%# Description - Sans-serif %>
+      <p class="mb-8 text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.3s;">
+        <%= t('landing.hero.body') %>
+      </p>
+
+      <%# Two CTAs - Centered, stacked on mobile, inline on desktop %>
+      <div class="mb-8 flex flex-col sm:flex-row gap-3 justify-center items-center animate-fade-up" style="animation-delay: 0.4s;">
+        <%# Primary CTA: "Iniciar sesión" - Black button for existing users %>
+        <%= link_to new_user_session_path, 
+            class: button_classes(variant: :primary, size: :lg),
+            "aria-label": t('landing.header.cta') do %>
+          <%= t('landing.header.cta') %>
+        <% end %>
+
+        <%# Secondary CTA: "Crea tu primer sílabo gratis" - For new users %>
+        <%= link_to new_user_registration_path,
+            class: button_classes(variant: :secondary, size: :lg),
+            "aria-label": t('landing.hero.cta_secondary') do %>
+          <%= t('landing.hero.cta_secondary') %>
+        <% end %>
       </div>
 
     </div>

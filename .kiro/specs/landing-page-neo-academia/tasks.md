@@ -55,21 +55,21 @@
     - Incluir botón "Iniciar sesión" dentro del menú desplegable
     - _Requirements: 9.1, 9.3, 9.4, 11.5_
 
-- [ ] 3. Construir sección Hero centrada con esfera 3D
-  - [ ] 3.1 Crear estructura de Hero centrada
+- [x] 3. Construir sección Hero centrada con esfera 3D
+  - [x] 3.1 Crear estructura de Hero centrada
     - Configurar fondo blanco con py-24 md:py-32 spacing
     - Layout centrado (text-center) con max-w-4xl mx-auto
     - Amplio espacio en blanco alrededor
     - _Requirements: 1.1, 1.3, 4.5, 12.1_
 
-  - [ ] 3.2 Implementar esfera 3D blanca con animación flotante
+  - [x] 3.2 Implementar esfera 3D blanca con animación flotante
     - Crear elemento visual 3D blanco con sombras suaves (shadow-lg)
     - Aplicar animación mínima de flotación usando CSS transform y animation
     - Inspiración: Google Antigravity (movimiento sutil arriba/abajo)
     - Posicionar como elemento central visual (arriba o integrado con texto)
     - _Requirements: 1.4, 3.1, 3.4, 12.2_
 
-  - [ ] 3.3 Agregar contenido de texto centrado
+  - [x] 3.3 Agregar contenido de texto centrado
     - Título principal serif (4xl/5xl): "Tú enseñas. La IA te asiste."
     - Subtítulo sans-serif (xl/2xl): "Una plataforma donde el conocimiento docente guía la inteligencia artificial."
     - Descripción sans-serif (lg): "Genera sílabos y sesiones de aprendizaje basadas en tu orientación en minutos."
@@ -77,7 +77,7 @@
     - Line-height generoso (leading-relaxed)
     - _Requirements: 1.1, 4.1, 4.2, 4.4, 12.3, 12.4_
 
-  - [ ] 3.4 Implementar dos CTAs centrados
+  - [x] 3.4 Implementar dos CTAs centrados
     - Botón primario negro: "Iniciar sesión" (para usuarios existentes, enlaza a sign in)
     - Botón secundario: "Crea tu primer sílabo gratis" (para nuevos usuarios, enlaza a sign up)
     - Centrar ambos botones horizontalmente
@@ -85,7 +85,7 @@
     - Sin uso de color púrpura (no es componente IA)
     - _Requirements: 1.2, 8.1, 8.2, 12.5_
 
-  - [ ] 3.5 Aplicar animación fade-up al contenido
+  - [x] 3.5 Aplicar animación fade-up al contenido
     - Animar entrada del contenido con fade-up suave
     - Esfera con animación flotante continua
     - Respetar prefers-reduced-motion
