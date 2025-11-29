@@ -3,7 +3,7 @@
   title: t('seo.default.title'),
   description: t('seo.default.description'),
   keywords: t('seo.default.keywords'),
-  image: asset_url('og-image.jpg'),
+  image: asset_url('og-image.webp'),
   type: 'website'
 ) %>
 
@@ -11,7 +11,7 @@
 <% structured_data(:organization, {
   name: t('brand.name'),
   url: root_url,
-  logo: asset_url('logo.png'),
+  logo: asset_url('logo.webp'),
   description: t('seo.default.description'),
   address: {
     "@type": "PostalAddress",
@@ -36,24 +36,30 @@
   description: t('seo.default.description')
 }) %>
 
+<%# Main Content Area - Semantic HTML Structure %>
+<main id="main-content" role="main">
+
 <%# Hero Section - Neo-Academia Institucional - Centered Layout %>
 <section id="hero" class="bg-white py-24 md:py-32" aria-labelledby="hero-title">
   <div class="mx-auto max-w-4xl px-4 md:px-6">
     <%# Centered Content Container %>
     <div class="text-center">
       
-      <%# 3D White Sphere with Pulsing Animation %>
+      <%# Aurora16 AI Sphere - Organic & Living Entity %>
+      <%# Mobile: w-32 h-32 (128px), Desktop: w-40 h-40 (160px) %>
       <div class="mb-8 flex justify-center animate-fade-up">
-        <div class="relative">
-          <%# White 3D Sphere with Pulse Effect %>
-          <div class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white via-purple-50 to-purple-100 shadow-lg relative overflow-hidden"
+        <div class="relative w-32 h-32 md:w-40 md:h-40">
+          <%# Aurora16 Sphere - Subtle, Organic, Intelligent %>
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-white via-purple-50 to-purple-100 shadow-lg relative"
                data-controller="sphere-pulse"
+               data-sphere-pulse-target="sphere"
                style="box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), inset 0 -10px 30px rgba(0, 0, 0, 0.05);"
-               aria-hidden="true">
+               role="img"
+               aria-label="Aurora16 - IA que escucha y aprende">
             <%# Sphere highlight for 3D effect %>
             <div class="absolute top-4 left-4 w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-white to-transparent opacity-70"></div>
-            <%# Purple glow accent %>
-            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-transparent via-purple-200/30 to-purple-300/40"></div>
+            <%# Purple glow accent - AI presence %>
+            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-transparent via-purple-200/30 to-purple-300/40" data-sphere-pulse-target="glow"></div>
             <%# Sphere shadow for depth %>
             <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-24 h-8 md:w-32 md:h-10 rounded-full bg-slate-900/5 blur-xl"></div>
           </div>
@@ -61,32 +67,36 @@
       </div>
 
       <%# Main Title - Serif Typography %>
-      <h1 id="hero-title" class="<%= heading_classes(level: 1, serif: true) %> mb-4 text-4xl md:text-5xl animate-fade-up" style="animation-delay: 0.1s;">
+      <%# Mobile: text-3xl (30px), Tablet: text-4xl (36px), Desktop: text-5xl (48px) %>
+      <h1 id="hero-title" class="<%= heading_classes(level: 1, serif: true) %> mb-4 text-3xl md:text-4xl lg:text-5xl animate-fade-up" style="animation-delay: 0.1s;">
         <%= t('landing.hero.title') %>
       </h1>
 
       <%# Subtitle - Sans-serif %>
-      <p class="mb-4 text-xl md:text-2xl text-slate-700 leading-relaxed animate-fade-up" style="animation-delay: 0.2s;">
+      <%# Mobile: text-lg (18px), Tablet: text-xl (20px), Desktop: text-2xl (24px) %>
+      <p class="mb-4 text-lg md:text-xl lg:text-2xl text-slate-700 leading-relaxed animate-fade-up" style="animation-delay: 0.2s;">
         <%= t('landing.hero.subtitle') %>
       </p>
 
       <%# Description - Sans-serif %>
-      <p class="mb-8 text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.3s;">
+      <%# Mobile: text-base (16px), Desktop: text-lg (18px) %>
+      <p class="mb-8 text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.3s;">
         <%= t('landing.hero.body') %>
       </p>
 
       <%# Two CTAs - Centered, stacked on mobile, inline on desktop %>
+      <%# Touch-friendly: min-h-[44px] ensures buttons meet touch target size %>
       <div class="mb-8 flex flex-col sm:flex-row gap-3 justify-center items-center animate-fade-up" style="animation-delay: 0.4s;">
         <%# Primary CTA: "Iniciar sesión" - Black button for existing users %>
         <%= link_to new_user_session_path, 
-            class: button_classes(variant: :primary, size: :lg),
+            class: button_classes(variant: :primary, size: :lg) + " min-h-[44px] w-full sm:w-auto",
             "aria-label": t('landing.header.cta') do %>
           <%= t('landing.header.cta') %>
         <% end %>
 
         <%# Secondary CTA: "Crea tu primer sílabo gratis" - For new users %>
         <%= link_to new_user_registration_path,
-            class: button_classes(variant: :secondary, size: :lg),
+            class: button_classes(variant: :secondary, size: :lg) + " min-h-[44px] w-full sm:w-auto",
             "aria-label": t('landing.hero.cta_secondary') do %>
           <%= t('landing.hero.cta_secondary') %>
         <% end %>
@@ -96,143 +106,238 @@
   </div>
 </section>
 
-<%# Features Section - Neo-Academia Institucional %>
+<%# Funcionalidades Section - Neo-Academia Institucional - 4 Features %>
 <section id="features" class="bg-white py-16" aria-labelledby="features-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <%# Section Header %>
+    <%# Section Header - Centered with Serif Title %>
     <div class="mb-12 text-center">
-      <h2 id="features-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+      <%# Mobile: text-xl (20px), Tablet: text-2xl (24px), Desktop: text-3xl (30px) %>
+      <h2 id="features-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4 text-xl md:text-2xl lg:text-3xl">
         <%= t('landing.features.title') %>
       </h2>
-      <p class="mx-auto max-w-2xl text-lg text-slate-600">
+      <%# Mobile: text-base (16px), Desktop: text-lg (18px) %>
+      <p class="mx-auto max-w-2xl text-base md:text-lg text-slate-600">
         <%= t('landing.features.subtitle') %>
       </p>
     </div>
 
-    <%# Feature Card Grid %>
-    <div class="grid gap-6 lg:grid-cols-3">
-      <%# Feature 1: Sílabos estandarizados %>
+    <%# Feature Grid - Responsive: 1 col mobile, 2 cols tablet, 4 cols desktop %>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      
+      <%# Feature 1: Estandarización institucional %>
       <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <%# Icon Container %>
+        <%# Icon Container - Slate background with slate icon %>
         <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
-          <%# BookOpen icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de libro abierto">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          <%# FileCheck icon %>
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de documento con verificación">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4" />
           </svg>
         </div>
-        <%# Title %>
+        <%# Title - Serif, lg, semibold %>
         <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900">
-          <%= t('landing.features.items.syllabus.title') %>
+          <%= t('landing.features.items.standardization.title') %>
         </h3>
-        <%# Description %>
+        <%# Description - Sans-serif, sm, leading-relaxed %>
         <p class="text-sm leading-relaxed text-slate-600">
-          <%= t('landing.features.items.syllabus.description') %>
+          <%= t('landing.features.items.standardization.description') %>
         </p>
       </article>
 
-      <%# Feature 2: Calidad educativa %>
+      <%# Feature 2: Contenido estructurado basado en tu guía %>
       <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
-        <%# Icon Container %>
+        <%# Icon Container - Slate background with slate icon %>
         <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
-          <%# GraduationCap icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de birrete de graduación">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+          <%# Edit icon %>
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de edición">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
         </div>
-        <%# Title %>
+        <%# Title - Serif, lg, semibold %>
         <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900">
-          <%= t('landing.features.items.quality.title') %>
+          <%= t('landing.features.items.structured_content.title') %>
         </h3>
-        <%# Description %>
+        <%# Description - Sans-serif, sm, leading-relaxed %>
         <p class="text-sm leading-relaxed text-slate-600">
-          <%= t('landing.features.items.quality.description') %>
+          <%= t('landing.features.items.structured_content.description') %>
         </p>
       </article>
 
-      <%# Feature 3: Unidades didácticas %>
+      <%# Feature 3: Continuidad entre sílabo y sesiones %>
       <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
-        <%# Icon Container %>
+        <%# Icon Container - Slate background with slate icon %>
         <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
-          <%# LayoutTemplate icon %>
-          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de plantilla de diseño">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z" />
+          <%# Link icon %>
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de enlace">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
           </svg>
         </div>
-        <%# Title %>
+        <%# Title - Serif, lg, semibold %>
         <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900">
-          <%= t('landing.features.items.units.title') %>
+          <%= t('landing.features.items.continuity.title') %>
         </h3>
-        <%# Description %>
+        <%# Description - Sans-serif, sm, leading-relaxed %>
         <p class="text-sm leading-relaxed text-slate-600">
-          <%= t('landing.features.items.units.description') %>
+          <%= t('landing.features.items.continuity.description') %>
         </p>
       </article>
+
+      <%# Feature 4: Ajustes rápidos y mejoras instantáneas %>
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.3s;">
+        <%# Icon Container - Slate background with slate icon %>
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
+          <%# RefreshCw icon %>
+          <svg class="size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de actualización">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </div>
+        <%# Title - Serif, lg, semibold %>
+        <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900">
+          <%= t('landing.features.items.quick_adjustments.title') %>
+        </h3>
+        <%# Description - Sans-serif, sm, leading-relaxed %>
+        <p class="text-sm leading-relaxed text-slate-600">
+          <%= t('landing.features.items.quick_adjustments.description') %>
+        </p>
+      </article>
+
     </div>
   </div>
 </section>
 
-<%# Workflow Section - Neo-Academia Institucional %>
-<section id="how-it-works" class="border-y border-slate-200 bg-slate-50 py-16" aria-labelledby="workflow-title">
+<%# Cómo Funciona Section - Neo-Academia Institucional - Docente-Centrado %>
+<section id="how-it-works" class="bg-slate-50 py-16" aria-labelledby="how-it-works-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="grid gap-10 md:grid-cols-2">
+    
+    <%# Section Title - Centered, Serif %>
+    <div class="mb-12 text-center">
+      <%# Mobile: text-xl (20px), Tablet: text-2xl (24px), Desktop: text-3xl (30px) %>
+      <h2 id="how-it-works-title" class="<%= heading_classes(level: 2, serif: true) %> text-xl md:text-2xl lg:text-3xl">
+        <%= t('landing.how_it_works.title') %>
+      </h2>
+    </div>
 
-      <%# Process Steps Column (Left) %>
-      <div>
-        <%# Section Title %>
-        <h2 id="workflow-title" class="<%= heading_classes(level: 2, serif: true) %> mb-8 text-2xl md:text-3xl">
-          <%= t('landing.workflow.title') %>
-        </h2>
-
-        <%# Numbered Steps List %>
-        <ol class="space-y-6" role="list">
-          <% t('landing.workflow.steps').each_with_index do |step, index| %>
-            <li class="flex gap-4">
-              <%# Step Number %>
-              <div class="flex-shrink-0">
-                <span class="flex size-8 items-center justify-center rounded-full bg-slate-900 font-semibold text-white text-sm">
-                  <%= index + 1 %>
-                </span>
-              </div>
-              <%# Step Content %>
-              <div>
-                <h3 class="mb-1 font-bold text-slate-900">
-                  <%= step[:title] %>
-                </h3>
-                <p class="text-sm leading-relaxed text-slate-700">
-                  <%= step[:description] %>
-                </p>
-              </div>
-            </li>
-          <% end %>
-        </ol>
-      </div>
-
-      <%# AI Example Card (Right) %>
-      <div>
-        <%# White Card with AI Example %>
-        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <%# Example Title %>
-          <h3 class="mb-4 font-serif text-lg font-semibold text-slate-900">
-            <%= t('landing.workflow.ai_example.title') %>
-          </h3>
-
-          <%# Example Content %>
-          <p class="mb-6 text-sm leading-relaxed text-slate-600">
-            <%= t('landing.workflow.ai_example.content') %>
-          </p>
-
-          <%# Purple AI Button with Sparkles Icon %>
-          <%= link_to '#', class: button_classes(variant: :ai, size: :md) + ' shadow-[0_8px_28px_-6px_rgba(134,39,229,0.45)]' do %>
-            <%# Sparkles icon %>
-            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-            </svg>
-            <%= t('landing.workflow.ai_example.action') %>
-          <% end %>
+    <%# Four Steps - Vertical Layout with Generous Spacing %>
+    <div class="mx-auto max-w-4xl space-y-10">
+      
+      <%# Step 1: El docente selecciona lo esencial %>
+      <article class="flex gap-4 md:gap-6 animate-fade-up">
+        <%# Step Number - Large and Bold %>
+        <%# Mobile: size-12 (48px), Desktop: size-16 (64px) %>
+        <div class="flex-shrink-0">
+          <div class="flex size-12 md:size-16 items-center justify-center rounded-xl bg-slate-900 text-2xl md:text-3xl font-bold text-white">
+            1
+          </div>
         </div>
-      </div>
+        
+        <%# Step Content %>
+        <div class="flex-1">
+          <%# Icon Container - Slate, Minimalist %>
+          <div class="mb-3 inline-flex rounded-lg bg-slate-200/60 p-2" aria-hidden="true">
+            <%# MousePointerClick icon %>
+            <svg class="size-5 md:size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de selección">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+            </svg>
+          </div>
+          <%# Title - Sans-serif Bold %>
+          <%# Mobile: text-lg (18px), Desktop: text-xl (20px) %>
+          <h3 class="mb-2 font-sans text-lg md:text-xl font-bold text-slate-900">
+            <%= t('landing.how_it_works.steps.step1.title') %>
+          </h3>
+          <%# Description - Sans-serif, Leading Relaxed %>
+          <%# Mobile: text-sm (14px), Desktop: text-base (16px) %>
+          <p class="text-sm md:text-base leading-relaxed text-slate-600">
+            <%= t('landing.how_it_works.steps.step1.description') %>
+          </p>
+        </div>
+      </article>
+
+      <%# Step 2: Da las indicaciones desde su experiencia %>
+      <article class="flex gap-4 md:gap-6 animate-fade-up" style="animation-delay: 0.1s;">
+        <%# Step Number - Large and Bold %>
+        <div class="flex-shrink-0">
+          <div class="flex size-12 md:size-16 items-center justify-center rounded-xl bg-slate-900 text-2xl md:text-3xl font-bold text-white">
+            2
+          </div>
+        </div>
+        
+        <%# Step Content %>
+        <div class="flex-1">
+          <%# Icon Container - Slate, Minimalist %>
+          <div class="mb-3 inline-flex rounded-lg bg-slate-200/60 p-2" aria-hidden="true">
+            <%# MessageSquare icon %>
+            <svg class="size-5 md:size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de mensaje">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <%# Title - Sans-serif Bold %>
+          <h3 class="mb-2 font-sans text-lg md:text-xl font-bold text-slate-900">
+            <%= t('landing.how_it_works.steps.step2.title') %>
+          </h3>
+          <%# Description - Sans-serif, Leading Relaxed %>
+          <p class="text-sm md:text-base leading-relaxed text-slate-600">
+            <%= t('landing.how_it_works.steps.step2.description') %>
+          </p>
+        </div>
+      </article>
+
+      <%# Step 3: La IA transforma esas indicaciones en estructura académica %>
+      <article class="flex gap-4 md:gap-6 animate-fade-up" style="animation-delay: 0.2s;">
+        <%# Step Number - Large and Bold %>
+        <div class="flex-shrink-0">
+          <div class="flex size-12 md:size-16 items-center justify-center rounded-xl bg-slate-900 text-2xl md:text-3xl font-bold text-white">
+            3
+          </div>
+        </div>
+        
+        <%# Step Content %>
+        <div class="flex-1">
+          <%# Icon Container - Slate, Minimalist (NO purple) %>
+          <div class="mb-3 inline-flex rounded-lg bg-slate-200/60 p-2" aria-hidden="true">
+            <%# Zap icon - Slate color, NOT purple %>
+            <svg class="size-5 md:size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de transformación">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <%# Title - Sans-serif Bold %>
+          <h3 class="mb-2 font-sans text-lg md:text-xl font-bold text-slate-900">
+            <%= t('landing.how_it_works.steps.step3.title') %>
+          </h3>
+          <%# Description - Sans-serif, Leading Relaxed %>
+          <p class="text-sm md:text-base leading-relaxed text-slate-600">
+            <%= t('landing.how_it_works.steps.step3.description') %>
+          </p>
+        </div>
+      </article>
+
+      <%# Step 4: El docente valida, ajusta y genera sus sesiones %>
+      <article class="flex gap-4 md:gap-6 animate-fade-up" style="animation-delay: 0.3s;">
+        <%# Step Number - Large and Bold %>
+        <div class="flex-shrink-0">
+          <div class="flex size-12 md:size-16 items-center justify-center rounded-xl bg-slate-900 text-2xl md:text-3xl font-bold text-white">
+            4
+          </div>
+        </div>
+        
+        <%# Step Content %>
+        <div class="flex-1">
+          <%# Icon Container - Slate, Minimalist %>
+          <div class="mb-3 inline-flex rounded-lg bg-slate-200/60 p-2" aria-hidden="true">
+            <%# CheckCircle icon %>
+            <svg class="size-5 md:size-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de validación">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <%# Title - Sans-serif Bold %>
+          <h3 class="mb-2 font-sans text-lg md:text-xl font-bold text-slate-900">
+            <%= t('landing.how_it_works.steps.step4.title') %>
+          </h3>
+          <%# Description - Sans-serif, Leading Relaxed %>
+          <p class="text-sm md:text-base leading-relaxed text-slate-600">
+            <%= t('landing.how_it_works.steps.step4.description') %>
+          </p>
+        </div>
+      </article>
 
     </div>
   </div>
@@ -243,10 +348,10 @@
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <%# Section Header %>
     <div class="mb-12 text-center">
-      <h2 id="trust-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+      <h2 id="trust-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4 text-xl md:text-2xl lg:text-3xl">
         <%= t('landing.trust.title') %>
       </h2>
-      <p class="mx-auto max-w-2xl text-lg text-slate-600">
+      <p class="mx-auto max-w-2xl text-base md:text-lg text-slate-600">
         <%= t('landing.trust.subtitle') %>
       </p>
     </div>
@@ -325,18 +430,18 @@
         <%# Text Content (2 columns) %>
         <div class="md:col-span-2">
           <%# Serif Title %>
-          <h2 id="cta-title" class="<%= heading_classes(level: 2, serif: true) %> mb-3 text-2xl md:text-3xl">
+          <h2 id="cta-title" class="<%= heading_classes(level: 2, serif: true) %> mb-3 text-xl md:text-2xl lg:text-3xl">
             <%= t('landing.cta.title') %>
           </h2>
           <%# Description %>
-          <p class="max-w-xl text-slate-600">
+          <p class="max-w-xl text-sm md:text-base text-slate-600">
             <%= t('landing.cta.subtitle') %>
           </p>
         </div>
 
         <%# CTA Button (1 column) %>
         <div class="flex justify-start md:justify-end">
-          <%= link_to new_user_registration_path, class: button_classes(variant: :primary, size: :lg) do %>
+          <%= link_to new_user_registration_path, class: button_classes(variant: :primary, size: :lg) + " min-h-[44px]" do %>
             <%= t('landing.cta.primary_button') %>
             <%# ArrowRight icon %>
             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -357,10 +462,10 @@
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <%# Section Header - Centered with serif title %>
     <div class="mb-12 text-center">
-      <h2 id="institutes-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4 text-2xl md:text-3xl">
+      <h2 id="institutes-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4 text-xl md:text-2xl lg:text-3xl">
         <%= t('landing.institutes.title') %>
       </h2>
-      <p class="text-lg text-slate-600">
+      <p class="text-base md:text-lg text-slate-600">
         <%= t('landing.institutes.subtitle') %>
       </p>
     </div>
@@ -443,52 +548,397 @@
   </div>
 </section>
 
-<%# Value Proposition Section - To be implemented in task 5 %>
-<section id="value-proposition" class="bg-slate-50 py-16" aria-labelledby="value-proposition-title">
-  <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="text-center">
-      <h2 id="value-proposition-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
-        Por qué Aurora16
+<%# Value Proposition Section - Neo-Academia Institucional %>
+<section id="value-proposition" class="bg-white py-16 md:py-20" aria-labelledby="value-proposition-title">
+  <div class="mx-auto max-w-4xl px-4 md:px-6">
+    
+    <%# Main Message - Centered, Serif Typography %>
+    <div class="mb-12 text-center animate-fade-up">
+      <h2 id="value-proposition-title" class="<%= heading_classes(level: 2, serif: true) %> mb-0 text-xl md:text-2xl lg:text-3xl font-semibold text-slate-900 leading-relaxed">
+        <%= t('landing.value_proposition.title') %>
       </h2>
+    </div>
+
+    <%# Three Key Values - Vertical Stack on Mobile, 3-Column Grid on Desktop %>
+    <div class="grid gap-8 md:grid-cols-3">
+      
+      <%# Value 1: Estandarización académica %>
+      <article class="text-center animate-fade-up" style="animation-delay: 0.1s;">
+        <%# Icon Container - Minimalist Slate %>
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
+          <%# CheckCircle icon %>
+          <svg class="size-8 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de verificación">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <%# Title - Sans-serif Bold %>
+        <h3 class="mb-2 font-sans text-lg font-bold text-slate-900">
+          <%= t('landing.value_proposition.values.standardization.title') %>
+        </h3>
+        <%# Description - Sans-serif, Leading Relaxed %>
+        <p class="text-sm leading-relaxed text-slate-600">
+          <%= t('landing.value_proposition.values.standardization.description') %>
+        </p>
+      </article>
+
+      <%# Value 2: El docente como protagonista %>
+      <article class="text-center animate-fade-up" style="animation-delay: 0.2s;">
+        <%# Icon Container - Minimalist Slate %>
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
+          <%# User icon %>
+          <svg class="size-8 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de usuario">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </div>
+        <%# Title - Sans-serif Bold %>
+        <h3 class="mb-2 font-sans text-lg font-bold text-slate-900">
+          <%= t('landing.value_proposition.values.teacher_centered.title') %>
+        </h3>
+        <%# Description - Sans-serif, Leading Relaxed %>
+        <p class="text-sm leading-relaxed text-slate-600">
+          <%= t('landing.value_proposition.values.teacher_centered.description') %>
+        </p>
+      </article>
+
+      <%# Value 3: Fortalecimiento institucional %>
+      <article class="text-center animate-fade-up" style="animation-delay: 0.3s;">
+        <%# Icon Container - Minimalist Slate %>
+        <div class="mb-4 inline-flex rounded-lg bg-slate-200/60 p-3" aria-hidden="true">
+          <%# Award icon %>
+          <svg class="size-8 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Icono de premio">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+        <%# Title - Sans-serif Bold %>
+        <h3 class="mb-2 font-sans text-lg font-bold text-slate-900">
+          <%= t('landing.value_proposition.values.institutional.title') %>
+        </h3>
+        <%# Description - Sans-serif, Leading Relaxed %>
+        <p class="text-sm leading-relaxed text-slate-600">
+          <%= t('landing.value_proposition.values.institutional.description') %>
+        </p>
+      </article>
+
     </div>
   </div>
 </section>
 
-<%# Testimonials Section - To be implemented in task 8 %>
-<section id="testimonials" class="bg-white py-16" aria-labelledby="testimonials-title">
+<%# Testimonials Section - Neo-Academia Institucional - 3 Testimonios %>
+<section id="testimonials" class="bg-slate-50 py-16" aria-labelledby="testimonials-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="text-center">
-      <h2 id="testimonials-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
-        <%= t('landing.testimonials.title', default: 'Lo que dicen los docentes') %>
+    
+    <%# Section Header - Centered, Serif Title (Optional) %>
+    <div class="mb-12 text-center">
+      <h2 id="testimonials-title" class="<%= heading_classes(level: 2, serif: true) %> text-xl md:text-2xl lg:text-3xl">
+        <%= t('landing.testimonials.title') %>
       </h2>
+    </div>
+
+    <%# Testimonial Grid - Responsive: 1 col mobile, 3 cols desktop %>
+    <div class="grid gap-6 md:grid-cols-3">
+      
+      <%# Testimonial Card 1: Docente de Producción Agropecuaria %>
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <%# Quote - Sans-serif, Slate-700, Leading Relaxed, Italic %>
+        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700">
+          "<%= t('landing.testimonials.items.testimonial1.quote') %>"
+        </blockquote>
+        <%# Attribution - Sans-serif, Slate-600, Small Size, Bold %>
+        <footer class="text-sm font-bold text-slate-600">
+          — <%= t('landing.testimonials.items.testimonial1.attribution') %>
+        </footer>
+      </article>
+
+      <%# Testimonial Card 2: Docente de Diseño y Programación Web %>
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
+        <%# Quote - Sans-serif, Slate-700, Leading Relaxed, Italic %>
+        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700">
+          "<%= t('landing.testimonials.items.testimonial2.quote') %>"
+        </blockquote>
+        <%# Attribution - Sans-serif, Slate-600, Small Size, Bold %>
+        <footer class="text-sm font-bold text-slate-600">
+          — <%= t('landing.testimonials.items.testimonial2.attribution') %>
+        </footer>
+      </article>
+
+      <%# Testimonial Card 3: Docente del IESTP JCP %>
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
+        <%# Quote - Sans-serif, Slate-700, Leading Relaxed, Italic %>
+        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700">
+          "<%= t('landing.testimonials.items.testimonial3.quote') %>"
+        </blockquote>
+        <%# Attribution - Sans-serif, Slate-600, Small Size, Bold %>
+        <footer class="text-sm font-bold text-slate-600">
+          — <%= t('landing.testimonials.items.testimonial3.attribution') %>
+        </footer>
+      </article>
+
     </div>
   </div>
 </section>
 
-<%# Plans Section - To be implemented in task 9 %>
-<section id="plans" class="bg-slate-50 py-16" aria-labelledby="plans-title">
+<%# Plans Section - Neo-Academia Institucional - 4 Pricing Tiers %>
+<section id="plans" class="bg-white py-16" aria-labelledby="plans-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="text-center">
-      <h2 id="plans-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
-        <%= t('landing.plans.title', default: 'Planes') %>
+    
+    <%# Section Header - Centered, Serif Title %>
+    <div class="mb-12 text-center">
+      <h2 id="plans-title" class="<%= heading_classes(level: 2, serif: true) %> text-xl md:text-2xl lg:text-3xl">
+        <%= t('landing.plans.title') %>
       </h2>
+    </div>
+
+    <%# Pricing Grid - Responsive: 1 col mobile, 2 cols tablet, 4 cols desktop %>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      
+      <%# Plan 1: Free %>
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
+        <%# Title - Serif, xl/2xl, semibold %>
+        <h3 class="mb-4 font-serif text-xl md:text-2xl font-semibold text-slate-900">
+          <%= t('landing.plans.tiers.free.name') %>
+        </h3>
+        
+        <%# Price - Sans-serif, 3xl/4xl, bold %>
+        <div class="mb-6">
+          <p class="font-sans text-3xl md:text-4xl font-bold text-slate-900">
+            <%= t('landing.plans.tiers.free.price') %>
+          </p>
+        </div>
+
+        <%# Features List - Sans-serif, sm, slate-600 %>
+        <ul class="mb-8 space-y-3">
+          <% t('landing.plans.tiers.free.features').each do |feature| %>
+            <li class="flex items-start gap-2 text-sm text-slate-600">
+              <%# Checkmark icon %>
+              <svg class="size-5 flex-shrink-0 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><%= feature %></span>
+            </li>
+          <% end %>
+        </ul>
+
+        <%# CTA Button - Black institutional button %>
+        <%= link_to new_user_registration_path, 
+            class: button_classes(variant: :primary, size: :md) + " w-full",
+            "aria-label": t('landing.plans.tiers.free.cta') do %>
+          <%= t('landing.plans.tiers.free.cta') %>
+        <% end %>
+      </article>
+
+      <%# Plan 2: Plan Popular - HIGHLIGHTED %>
+      <article class="animate-fade-up rounded-xl border-2 border-slate-300 bg-slate-50 p-6 md:p-8 shadow-md relative" style="animation-delay: 0.1s;">
+        <%# Badge: "Más usado" - Small pill at top %>
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+          <%= render "components/pill", text: t('landing.plans.tiers.popular.badge') %>
+        </div>
+
+        <%# Title - Serif, xl/2xl, semibold %>
+        <h3 class="mb-4 font-serif text-xl md:text-2xl font-semibold text-slate-900">
+          <%= t('landing.plans.tiers.popular.name') %>
+        </h3>
+        
+        <%# Price - Sans-serif, 3xl/4xl, bold %>
+        <div class="mb-6">
+          <p class="font-sans text-3xl md:text-4xl font-bold text-slate-900">
+            <%= t('landing.plans.tiers.popular.price') %>
+          </p>
+        </div>
+
+        <%# Features List - Sans-serif, sm, slate-600 %>
+        <ul class="mb-8 space-y-3">
+          <% t('landing.plans.tiers.popular.features').each do |feature| %>
+            <li class="flex items-start gap-2 text-sm text-slate-600">
+              <%# Checkmark icon %>
+              <svg class="size-5 flex-shrink-0 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><%= feature %></span>
+            </li>
+          <% end %>
+        </ul>
+
+        <%# CTA Button - Black institutional button %>
+        <%= link_to new_user_registration_path, 
+            class: button_classes(variant: :primary, size: :md) + " w-full",
+            "aria-label": t('landing.plans.tiers.popular.cta') do %>
+          <%= t('landing.plans.tiers.popular.cta') %>
+        <% end %>
+      </article>
+
+      <%# Plan 3: Plan Pro %>
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm" style="animation-delay: 0.2s;">
+        <%# Title - Serif, xl/2xl, semibold %>
+        <h3 class="mb-4 font-serif text-xl md:text-2xl font-semibold text-slate-900">
+          <%= t('landing.plans.tiers.pro.name') %>
+        </h3>
+        
+        <%# Price - Sans-serif, 3xl/4xl, bold %>
+        <div class="mb-6">
+          <p class="font-sans text-3xl md:text-4xl font-bold text-slate-900">
+            <%= t('landing.plans.tiers.pro.price') %>
+          </p>
+        </div>
+
+        <%# Features List - Sans-serif, sm, slate-600 %>
+        <ul class="mb-8 space-y-3">
+          <% t('landing.plans.tiers.pro.features').each do |feature| %>
+            <li class="flex items-start gap-2 text-sm text-slate-600">
+              <%# Checkmark icon %>
+              <svg class="size-5 flex-shrink-0 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><%= feature %></span>
+            </li>
+          <% end %>
+        </ul>
+
+        <%# CTA Button - Black institutional button %>
+        <%= link_to new_user_registration_path, 
+            class: button_classes(variant: :primary, size: :md) + " w-full",
+            "aria-label": t('landing.plans.tiers.pro.cta') do %>
+          <%= t('landing.plans.tiers.pro.cta') %>
+        <% end %>
+      </article>
+
+      <%# Plan 4: Plan Organizacional %>
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm" style="animation-delay: 0.3s;">
+        <%# Title - Serif, xl/2xl, semibold %>
+        <h3 class="mb-4 font-serif text-xl md:text-2xl font-semibold text-slate-900">
+          <%= t('landing.plans.tiers.organizational.name') %>
+        </h3>
+        
+        <%# Price - Sans-serif, 3xl/4xl, bold %>
+        <div class="mb-6">
+          <p class="font-sans text-3xl md:text-4xl font-bold text-slate-900">
+            <%= t('landing.plans.tiers.organizational.price') %>
+          </p>
+        </div>
+
+        <%# Features List - Sans-serif, sm, slate-600 %>
+        <ul class="mb-8 space-y-3">
+          <% t('landing.plans.tiers.organizational.features').each do |feature| %>
+            <li class="flex items-start gap-2 text-sm text-slate-600">
+              <%# Checkmark icon %>
+              <svg class="size-5 flex-shrink-0 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><%= feature %></span>
+            </li>
+          <% end %>
+        </ul>
+
+        <%# CTA Button - Black institutional button %>
+        <%= link_to new_user_registration_path, 
+            class: button_classes(variant: :primary, size: :md) + " w-full",
+            "aria-label": t('landing.plans.tiers.organizational.cta') do %>
+          <%= t('landing.plans.tiers.organizational.cta') %>
+        <% end %>
+      </article>
+
     </div>
   </div>
 </section>
 
-<%# Contact Section - To be implemented in task 11 %>
-<section id="contact" class="bg-white py-16" aria-labelledby="contact-title">
-  <div class="mx-auto max-w-7xl px-4 md:px-6">
+<%# CTA Final Section - Neo-Academia Institucional - Motivational %>
+<section id="cta-final" class="bg-white py-16 md:py-20" aria-labelledby="cta-final-title">
+  <div class="mx-auto max-w-3xl px-4 md:px-6">
+    
+    <%# Centered Content Container with Generous Whitespace %>
     <div class="text-center">
-      <h2 id="contact-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
-        <%= t('landing.contact.title', default: 'Contacto') %>
+      
+      <%# Small 3D White Object - Decorative, Subtle Floating Animation %>
+      <div class="mb-8 flex justify-center animate-fade-up">
+        <div class="relative w-20 h-20 md:w-24 md:h-24">
+          <%# Small White Sphere - Coherence with Hero Sphere %>
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-white via-slate-50 to-slate-100 shadow-lg relative"
+               data-controller="sphere-pulse"
+               data-sphere-pulse-target="sphere"
+               style="box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), inset 0 -8px 20px rgba(0, 0, 0, 0.04);"
+               role="img"
+               aria-label="Elemento decorativo 3D">
+            <%# Sphere highlight for 3D effect %>
+            <div class="absolute top-3 left-3 w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-white to-transparent opacity-70"></div>
+            <%# Subtle shadow for depth %>
+            <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-16 h-6 md:w-20 md:h-8 rounded-full bg-slate-900/5 blur-xl"></div>
+          </div>
+        </div>
+      </div>
+
+      <%# Title - Serif Typography, 2xl/3xl, Centered %>
+      <h2 id="cta-final-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4 text-xl md:text-2xl lg:text-3xl animate-fade-up" style="animation-delay: 0.1s;">
+        <%= t('landing.cta_final.title') %>
       </h2>
-      <p class="text-slate-600">
-        <%= t('landing.contact.subtitle', default: 'Estamos aquí para ayudarte. Contáctanos por WhatsApp o correo.') %>
+
+      <%# Subtitle - Sans-serif, lg, slate-600, Centered %>
+      <p class="mb-8 text-base md:text-lg text-slate-600 leading-relaxed animate-fade-up" style="animation-delay: 0.2s;">
+        <%= t('landing.cta_final.subtitle') %>
       </p>
+
+      <%# CTA Button - Black Institutional Button, Medium Width, Centered %>
+      <div class="flex justify-center animate-fade-up" style="animation-delay: 0.3s;">
+        <%= link_to new_user_registration_path, 
+            class: button_classes(variant: :primary, size: :lg) + " inline-flex items-center gap-2 min-h-[44px] w-full sm:w-auto",
+            "aria-label": t('landing.cta_final.cta') do %>
+          <%= t('landing.cta_final.cta') %>
+        <% end %>
+      </div>
+
     </div>
   </div>
 </section>
+
+<%# Contact Section - Neo-Academia Institucional - Simple and Direct %>
+<section id="contact" class="bg-slate-50 py-16" aria-labelledby="contact-title">
+  <div class="mx-auto max-w-3xl px-4 md:px-6">
+    
+    <%# Single Column, Centered Layout %>
+    <div class="text-center">
+      
+      <%# Section Title - Serif, 2xl %>
+      <h2 id="contact-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4 text-xl md:text-2xl animate-fade-up">
+        <%= t('landing.contact.title') %>
+      </h2>
+
+      <%# Brief Line - Sans-serif, slate-600 %>
+      <p class="mb-8 text-base text-slate-600 leading-relaxed animate-fade-up" style="animation-delay: 0.1s;">
+        <%= t('landing.contact.subtitle') %>
+      </p>
+
+      <%# WhatsApp Button - Black Institutional Button with Icon, Centered %>
+      <div class="mb-6 flex justify-center animate-fade-up" style="animation-delay: 0.2s;">
+        <%= link_to "https://wa.me/#{t('landing.contact.whatsapp_number').gsub(/[^0-9]/, '')}", 
+            target: "_blank",
+            rel: "noopener noreferrer",
+            class: button_classes(variant: :primary, size: :lg) + " inline-flex items-center gap-2 min-h-[44px] w-full sm:w-auto",
+            "aria-label": t('landing.contact.whatsapp_button') do %>
+          <%# WhatsApp Icon %>
+          <svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          <%= t('landing.contact.whatsapp_button') %>
+        <% end %>
+      </div>
+
+      <%# Email Link - Discrete, Below WhatsApp Button %>
+      <div class="flex justify-center items-center gap-2 animate-fade-up" style="animation-delay: 0.3s;">
+        <%# Minimalist Envelope Icon - slate-400 %>
+        <svg class="size-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <%# Email Link - Sans-serif, slate-600 with hover slate-900 %>
+        <%= mail_to t('landing.contact.email'), 
+            t('landing.contact.email'),
+            class: "text-base text-slate-600 hover:text-slate-900 transition-colors duration-200",
+            "aria-label": "Enviar correo a #{t('landing.contact.email')}" %>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<%# End Main Content Area %>
 
 <%# Footer %>
 <%= render 'shared/footer' %>

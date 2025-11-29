@@ -113,19 +113,19 @@
     - Sin uso de color púrpura
     - _Requirements: 3.1, 3.4, 13.4_
 
-- [ ] 5. Implementar sección Value Proposition institucional
-  - [ ] 5.1 Crear estructura de Value Proposition
+- [x] 5. Implementar sección Value Proposition institucional
+  - [x] 5.1 Crear estructura de Value Proposition
     - Fondo blanco con py-16 md:py-20 spacing
     - Layout centrado con max-w-4xl mx-auto
     - Amplio espacio en blanco
     - _Requirements: 1.1, 1.3, 4.5, 14.1_
 
-  - [ ] 5.2 Agregar mensaje principal institucional
+  - [x] 5.2 Agregar mensaje principal institucional
     - Título serif (2xl/3xl, centrado): "Aurora16 estandariza la planificación docente y fortalece la calidad educativa del instituto, facilitando los procesos institucionales como el licenciamiento."
     - Color slate-900, weight semibold
     - _Requirements: 1.1, 4.1, 4.3, 14.2_
 
-  - [ ] 5.3 Presentar tres valores clave en estructura simple
+  - [x] 5.3 Presentar tres valores clave en estructura simple
     - Valor 1: "Estandarización académica" - Sílabos y sesiones con criterios uniformes
     - Valor 2: "El docente como protagonista" - IA organiza según criterio pedagógico
     - Valor 3: "Fortalecimiento institucional" - Calidad para licenciamiento
@@ -135,14 +135,14 @@
     - Sin uso de color morado
     - _Requirements: 1.2, 4.2, 4.5, 14.3, 14.4, 14.5_
 
-- [ ] 6. Construir sección "Cómo Funciona" con 4 pasos
-  - [ ] 6.1 Crear estructura de sección workflow
+- [x] 6. Construir sección "Cómo Funciona" con 4 pasos
+  - [x] 6.1 Crear estructura de sección workflow
     - Fondo slate-50 o blanco con py-16
     - Título serif centrado (2xl/3xl): "Cómo funciona"
     - Layout vertical para pasos
     - _Requirements: 1.1, 1.3, 4.1, 4.5, 15.1_
 
-  - [ ] 6.2 Implementar 4 pasos del proceso docente-centrado
+  - [x] 6.2 Implementar 4 pasos del proceso docente-centrado
     - Paso 1: "El docente selecciona lo esencial" (organización, plan, unidad)
       - Icon: MousePointerClick o CheckSquare (slate)
     - Paso 2: "Da las indicaciones desde su experiencia" (enfoque pedagógico)
@@ -157,28 +157,28 @@
     - Spacing generoso entre pasos
     - _Requirements: 4.1, 4.2, 4.3, 15.2, 15.3, 15.4, 15.5, 15.6_
 
-  - [ ] 6.3 Aplicar animación fade-up a cada paso
+  - [x] 6.3 Aplicar animación fade-up a cada paso
     - Animación sutil al entrar en viewport
     - Sin uso de color púrpura (no es componente IA)
     - Tono humano reforzando rol del docente
     - _Requirements: 3.1, 3.4, 15.7_
 
-- [ ] 7. Crear sección Features con 4 funcionalidades
-  - [ ] 7.1 Construir estructura de Features
+- [x] 7. Crear sección Features con 4 funcionalidades
+  - [x] 7.1 Construir estructura de Features
     - Fondo blanco con py-16 spacing
     - Título serif centrado: "Funcionalidades diseñadas para docentes"
     - Subtítulo sans-serif (slate-600): "Todo lo que necesitas para planificar con claridad y calidad."
     - Usar max-w-7xl container
     - _Requirements: 1.1, 1.3, 4.1, 4.5, 5.1, 16.1_
 
-  - [ ] 7.2 Implementar grid de 4 tarjetas simétricas
+  - [x] 7.2 Implementar grid de 4 tarjetas simétricas
     - Grid responsive: grid-cols-1 md:grid-cols-2 lg:grid-cols-4
     - Gap: gap-6
     - Tarjetas con border-slate-200, bg-white, shadow-sm, rounded-xl
     - Padding generoso (p-6)
     - _Requirements: 1.4, 1.5, 5.1, 9.1, 9.3, 16.2_
 
-  - [ ] 7.3 Agregar 4 funcionalidades principales
+  - [x] 7.3 Agregar 4 funcionalidades principales
     - Feature 1: "Estandarización institucional" (Icon: FileCheck/CheckSquare)
       - "Aurora16 genera sílabos y sesiones alineadas al formato y los criterios institucionales"
     - Feature 2: "Contenido estructurado basado en tu guía" (Icon: Edit/FileText)
@@ -193,18 +193,18 @@
     - Sin uso de color púrpura
     - _Requirements: 4.1, 4.2, 5.2, 5.3, 5.4, 16.2_
 
-  - [ ] 7.4 Aplicar animación fade-up a tarjetas
+  - [x] 7.4 Aplicar animación fade-up a tarjetas
     - Animar entrada al viewport
     - _Requirements: 3.1, 3.4, 5.5, 16.3, 16.4_
 
-- [ ] 8. Implementar sección Testimonios con 3 experiencias
-  - [ ] 8.1 Crear estructura de Testimonios
+- [x] 8. Implementar sección Testimonios con 3 experiencias
+  - [x] 8.1 Crear estructura de Testimonios
     - Fondo blanco o slate-50 con py-16
     - Título serif centrado opcional: "Lo que dicen los docentes" o "Testimonios"
     - Grid responsive para tarjetas
     - _Requirements: 1.1, 1.3, 4.5, 17.1_
 
-  - [ ] 8.2 Construir 3 tarjetas de testimonios
+  - [x] 8.2 Construir 3 tarjetas de testimonios
     - Tarjeta 1: Docente de Producción Agropecuaria
       - Quote: "Antes dedicarme a planificar me tomaba horas. Con Aurora16 siento que la plataforma me acompaña: yo pongo la intención pedagógica y la IA me ayuda a organizarlo. Ahora todo es más claro y puedo dedicar más tiempo a mis estudiantes."
     - Tarjeta 2: Docente de Diseño y Programación Web
@@ -216,20 +216,20 @@
     - Attribution: sans-serif, slate-600, sm size, bold
     - _Requirements: 1.4, 1.5, 4.2, 17.2, 17.3, 17.4_
 
-  - [ ] 8.3 Hacer grid responsive de testimonios
+  - [x] 8.3 Hacer grid responsive de testimonios
     - Grid: grid-cols-1 md:grid-cols-3
     - Aplicar animación fade-up
     - Sin uso de color púrpura
     - _Requirements: 9.1, 9.3, 3.1, 3.4, 17.5_
 
-- [ ] 9. Crear sección Planes con 4 opciones de pricing
-  - [ ] 9.1 Construir estructura de Planes
+- [x] 9. Crear sección Planes con 4 opciones de pricing
+  - [x] 9.1 Construir estructura de Planes
     - Fondo blanco con py-16 spacing
     - Título serif centrado: "Planes"
     - Grid de 4 tarjetas
     - _Requirements: 1.1, 1.3, 4.1, 4.5, 18.1_
 
-  - [ ] 9.2 Implementar 4 tarjetas de planes
+  - [x] 9.2 Implementar 4 tarjetas de planes
     - Plan 1: "Free"
       - Price: "Gratis"
       - Features: 1 sílabo completo, hasta 16 sesiones
@@ -256,19 +256,19 @@
     - Sin uso de color púrpura
     - _Requirements: 1.2, 1.4, 1.5, 4.1, 4.2, 8.1, 18.2, 18.3, 18.4, 18.5, 18.6_
 
-  - [ ] 9.3 Hacer grid responsive de planes
+  - [x] 9.3 Hacer grid responsive de planes
     - Grid: grid-cols-1 md:grid-cols-2 lg:grid-cols-4
     - Aplicar fade-up animation
     - _Requirements: 9.1, 9.3_
 
-- [ ] 10. Construir sección CTA Final motivadora
-  - [ ] 10.1 Crear estructura de CTA Final
+- [x] 10. Construir sección CTA Final motivadora
+  - [x] 10.1 Crear estructura de CTA Final
     - Fondo blanco con py-16 md:py-20 spacing
     - Layout centrado con max-w-3xl mx-auto
     - Amplio espacio en blanco
     - _Requirements: 1.1, 1.3, 4.5, 8.3, 20.1_
 
-  - [ ] 10.2 Agregar contenido motivador
+  - [x] 10.2 Agregar contenido motivador
     - Título serif (2xl/3xl, centrado): "Planificar nunca fue tan claro."
     - Subtítulo sans-serif (lg, slate-600, centrado): "Comienza hoy con las herramientas que te ayudan a enseñar mejor."
     - Botón institucional negro centrado: "Crear tu primer sílabo gratis"
@@ -276,39 +276,39 @@
     - Enlazar a sign up page
     - _Requirements: 1.2, 4.1, 4.2, 8.1, 20.2, 20.3_
 
-  - [ ] 10.3 Agregar objeto 3D blanco decorativo
+  - [x] 10.3 Agregar objeto 3D blanco decorativo
     - Pequeño objeto 3D blanco con sombra suave
     - Animación mínima (subtle floating)
     - Coherencia visual con Hero sphere
     - No debe robar protagonismo al CTA
     - _Requirements: 1.4, 3.1, 20.4_
 
-  - [ ] 10.4 Aplicar animación fade-up
+  - [x] 10.4 Aplicar animación fade-up
     - Sin uso de color púrpura
     - _Requirements: 3.1, 3.4, 20.5_
 
-- [ ] 11. Implementar sección Contacto simple y directa
-  - [ ] 11.1 Crear estructura de Contacto
+- [x] 11. Implementar sección Contacto simple y directa
+  - [x] 11.1 Crear estructura de Contacto
     - Fondo blanco o slate-50 con py-16 spacing
     - Layout de una columna, centrado
     - Título serif (2xl): "Contacto"
     - Breve línea: "Estamos aquí para ayudarte. Contáctanos por WhatsApp o correo."
     - _Requirements: 1.1, 1.3, 4.1, 4.5, 19.1, 19.2_
 
-  - [ ] 11.2 Agregar botón WhatsApp institucional
+  - [x] 11.2 Agregar botón WhatsApp institucional
     - Botón negro centrado con ícono WhatsApp
     - Texto: "Escribir por WhatsApp"
     - Enlace a número de WhatsApp (wa.me/51...)
     - _Requirements: 1.2, 8.1, 19.3_
 
-  - [ ] 11.3 Mostrar correo institucional
+  - [x] 11.3 Mostrar correo institucional
     - Enlace discreto al correo (contacto@aurora16.com)
     - Ícono minimalista envelope en slate-400
     - Tipografía sans-serif, slate-600 con hover slate-900
     - Posicionado debajo del botón WhatsApp
     - _Requirements: 4.2, 19.4_
 
-  - [ ] 11.4 Aplicar estilo limpio y profesional
+  - [x] 11.4 Aplicar estilo limpio y profesional
     - Amplio espacio en blanco
     - Animación fade-up
     - Íconos lineales
@@ -316,20 +316,20 @@
     - Tono profesional y accesible
     - _Requirements: 1.3, 3.1, 3.4, 19.5_
 
-- [ ] 12. Actualizar Footer con diseño institucional
-  - [ ] 12.1 Crear estructura de Footer
+- [x] 12. Actualizar Footer con diseño institucional
+  - [x] 12.1 Crear estructura de Footer
     - Fondo blanco o slate-50
     - Borde superior slate-200 (border-t)
     - Padding generoso (py-12)
     - Layout multi-column grid en desktop, stacked en mobile
     - _Requirements: 1.1, 1.3, 1.5, 21.1_
 
-  - [ ] 12.2 Agregar logo monocromo pequeño
+  - [x] 12.2 Agregar logo monocromo pequeño
     - Logo Aurora16 en versión monocroma
     - Alineado a la izquierda (o centrado en mobile)
     - _Requirements: 1.1, 1.2, 21.2_
 
-  - [ ] 12.3 Crear estructura de enlaces en 3 columnas
+  - [x] 12.3 Crear estructura de enlaces en 3 columnas
     - Columna 1: Inicio, Planes, Contacto, Sobre Aurora16
     - Columna 2: Documentación, Ayuda, Iniciar sesión
     - Columna 3: Términos y condiciones, Política de privacidad
@@ -338,20 +338,20 @@
     - Sin underline por defecto, underline en hover
     - _Requirements: 4.2, 21.3, 21.4_
 
-  - [ ] 12.4 Agregar línea legal centrada
+  - [x] 12.4 Agregar línea legal centrada
     - Texto: "© 2025 Aurora16. Todos los derechos reservados."
     - Centrado en la parte inferior
     - Color slate-600, sans-serif, xs/sm size
     - _Requirements: 4.2, 21.5_
 
-  - [ ] 12.5 Asegurar diseño sobrio sin animaciones fuertes
+  - [x] 12.5 Asegurar diseño sobrio sin animaciones fuertes
     - Amplio espacio en blanco
     - Sin uso de color púrpura
     - Clean institutional feel
     - _Requirements: 1.3, 3.3, 21.6_
 
-- [ ] 13. Implementar comportamiento responsive completo
-  - [ ] 13.1 Verificar layouts mobile
+- [x] 13. Implementar comportamiento responsive completo
+  - [x] 13.1 Verificar layouts mobile
     - Todas las secciones apilan en columna única
     - Tipografía ajustada para mobile (tamaños menores)
     - Botones touch-friendly (min-height 44px)
@@ -365,7 +365,7 @@
     - Planes: 1 columna
     - _Requirements: 9.1, 9.2, 9.3, 9.4_
 
-  - [ ] 13.2 Verificar layouts tablet
+  - [x] 13.2 Verificar layouts tablet
     - Transiciones de grid en breakpoint md (768px)
     - Ajustes de spacing y padding
     - Institutos: 4 columnas
@@ -374,7 +374,7 @@
     - Planes: 2 columnas
     - _Requirements: 9.1, 9.3, 9.5_
 
-  - [ ] 13.3 Verificar layouts desktop
+  - [x] 13.3 Verificar layouts desktop
     - Institutos: 6 columnas
     - Features: 4 columnas
     - Testimonios: 3 columnas
@@ -383,49 +383,49 @@
     - Espaciado generoso entre secciones
     - _Requirements: 9.1, 9.3, 9.5_
 
-- [ ] 14. Asegurar cumplimiento de accesibilidad
-  - [ ] 14.1 Implementar estructura HTML semántica
+- [x] 14. Asegurar cumplimiento de accesibilidad
+  - [x] 14.1 Implementar estructura HTML semántica
     - Jerarquía de headings correcta (h1 en Hero, h2 en secciones, h3 en subsecciones)
     - Landmarks de sección apropiados (<header>, <nav>, <main>, <section>, <footer>)
     - Alt text descriptivo para esfera 3D, logos de institutos, íconos
     - _Requirements: 10.3, 10.4_
 
-  - [ ] 14.2 Agregar estados de focus visibles
+  - [x] 14.2 Agregar estados de focus visibles
     - Focus rings en todos los elementos interactivos (botones, enlaces, menú)
     - Focus ring slate-900 para botones institucionales
     - Focus ring visible con suficiente contraste
     - _Requirements: 10.2_
 
-  - [ ] 14.3 Verificar ratios de contraste
+  - [x] 14.3 Verificar ratios de contraste
     - Slate-900 sobre blanco (botones primarios) - verificar WCAG AA
     - Slate-600 sobre blanco (texto de cuerpo) - verificar WCAG AA
     - Slate-700 sobre blanco (subtítulos) - verificar WCAG AA
     - Todos los textos deben cumplir estándares WCAG AA (4.5:1 mínimo)
     - _Requirements: 10.1_
 
-  - [ ] 14.4 Soportar navegación por teclado
+  - [x] 14.4 Soportar navegación por teclado
     - Orden de tab lógico (header → hero → secciones → footer)
     - Enter/Space activan botones y enlaces
     - Escape cierra menú hamburguesa
     - Todos los elementos interactivos accesibles por teclado
     - _Requirements: 10.5_
 
-- [ ] 15. Optimización de rendimiento
-  - [ ] 15.1 Optimizar imágenes
+- [x] 15. Optimización de rendimiento
+  - [x] 15.1 Optimizar imágenes
     - Convertir esfera 3D, logos e imágenes a WebP con fallback PNG/JPG
     - Agregar atributos width/height apropiados para evitar layout shift
     - Usar loading="lazy" para logos de institutos y elementos below-fold
     - Comprimir imágenes manteniendo calidad visual
     - _Requirements: 9.1, 9.5_
 
-  - [ ] 15.2 Optimizar entrega de CSS
+  - [x] 15.2 Optimizar entrega de CSS
     - Asegurar que Tailwind purga clases no usadas en producción
     - Verificar CSS crítico inline para above-the-fold content
     - Probar métricas de carga: LCP < 2.5s, FCP < 1.5s, TTI < 3.5s
     - _Requirements: 9.1, 9.5_
 
-- [ ] 16. Pruebas cross-browser
-  - [ ] 16.1 Probar en navegadores principales
+- [x] 16. Pruebas cross-browser
+  - [x] 16.1 Probar en navegadores principales
     - Verificar layout y funcionalidad en Chrome (latest)
     - Verificar layout y funcionalidad en Firefox (latest)
     - Verificar layout y funcionalidad en Safari (latest)
@@ -434,7 +434,7 @@
     - Probar soporte de backdrop-blur con fallbacks si necesario
     - _Requirements: 9.1, 9.5_
 
-  - [ ] 16.2 Probar preferencia de movimiento reducido
+  - [x] 16.2 Probar preferencia de movimiento reducido
     - Verificar animaciones deshabilitadas con prefers-reduced-motion
     - Probar en configuración de navegador (Accessibility settings)
     - Asegurar funcionalidad completa sin animaciones

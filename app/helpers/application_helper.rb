@@ -54,4 +54,31 @@ module ApplicationHelper
 
     render partial: "shared/breadcrumbs", locals: { items: items }
   end
+
+  # Optimized image helper with WebP support and lazy loading
+  # Usage: optimized_image_tag("logo.png", alt: "Logo", width: 500, height: 500, loading: "lazy")
+  def optimized_image_tag(source, options = {})
+    # Extract options
+    alt = options.delete(:alt) || ""
+    width = options.delete(:width)
+    height = options.delete(:height)
+    loading = options.delete(:loading) || "eager" # Default to eager for above-fold images
+    css_class = options.delete(:class) || ""
+    
+    # Determine WebP source
+    webp_source = source.sub(/\.(png|jpg|jpeg)$/i, '.webp')
+    
+    # Build picture tag with WebP and fallback
+    content_tag(:picture) do
+      concat tag.source(srcset: asset_path(webp_source), type: "image/webp")
+      concat image_tag(source, 
+        alt: alt, 
+        width: width, 
+        height: height, 
+        loading: loading,
+        class: css_class,
+        **options
+      )
+    end
+  end
 end

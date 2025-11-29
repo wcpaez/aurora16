@@ -9,7 +9,8 @@
     <%# Page title %>
     <title><%= content_for?(:title) ? "#{content_for(:title)} | Aurora16" : "Aurora16 - Excelencia académica con asistencia inteligente" %></title>
 
-    <%# Favicon - Multiple formats for better browser support %>
+    <%# Favicon - Multiple formats for better browser support with WebP %>
+    <%= favicon_link_tag "icon.webp", rel: "icon", type: "image/webp" %>
     <%= favicon_link_tag "icon.png", rel: "icon", type: "image/png" %>
     <%= favicon_link_tag "icon.png", rel: "apple-touch-icon" %>
 
@@ -19,10 +20,16 @@
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <%# Google Fonts - Magical Typography %>
+    <%# Critical CSS for above-the-fold content - Inline for faster initial render %>
+    <%= render 'shared/critical_css' %>
+
+    <%# Google Fonts - Magical Typography with preconnect for performance %>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -44,8 +51,6 @@
     <%# Flash messages %>
     <%= render 'shared/flash_messages' %>
 
-    <main id="main-content">
-      <%= yield %>
-    </main>
+    <%= yield %>
   </body>
 </html>

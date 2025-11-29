@@ -1,25 +1,89 @@
 <%# Footer Component - Neo-Academia Institucional %>
-<footer class="bg-white border-t border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 py-8 md:px-6">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-      <%# Logo and branding %>
-      <%= render 'shared/logo' %>
+<footer class="bg-white border-t border-slate-200" role="contentinfo" aria-label="Pie de página">
+  <div class="max-w-7xl mx-auto px-4 py-12 md:px-6">
+    
+    <%# Main Footer Content - Multi-column Grid on Desktop, Stacked on Mobile %>
+    <div class="grid gap-8 md:grid-cols-4 mb-8">
+      
+      <%# Logo Column - Left aligned on desktop, centered on mobile %>
+      <div class="flex justify-center md:justify-start">
+        <%# Small Monochrome Aurora16 Logo %>
+        <div class="text-slate-900">
+          <%= render 'shared/logo' %>
+        </div>
+      </div>
 
-      <%# Navigation links %>
-      <nav class="flex flex-wrap items-center justify-center gap-6 text-sm">
-        <a href="#features" class="text-slate-600 transition-colors hover:text-slate-900 hover:underline">
-          <%= t('landing.footer.features', default: 'Features') %>
-        </a>
-        <a href="#workflow" class="text-slate-600 transition-colors hover:text-slate-900 hover:underline">
-          <%= t('landing.footer.workflow', default: 'Flujo') %>
-        </a>
-        <a href="#trust" class="text-slate-600 transition-colors hover:text-slate-900 hover:underline">
-          <%= t('landing.footer.trust', default: 'Confianza') %>
-        </a>
-        <a href="#cta" class="text-slate-600 transition-colors hover:text-slate-900 hover:underline">
-          <%= t('landing.footer.demo', default: 'Demo') %>
-        </a>
+      <%# Column 1: Main Navigation Links %>
+      <nav aria-label="Enlaces principales">
+        <ul class="space-y-3 text-center md:text-left">
+          <li>
+            <%= link_to t('footer.links.home'), 
+                root_path, 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+          <li>
+            <%= link_to t('footer.links.plans'), 
+                "#plans", 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+          <li>
+            <%= link_to t('footer.links.contact'), 
+                "#contact", 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+          <li>
+            <%= link_to t('footer.links.about'), 
+                "#value-proposition", 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+        </ul>
       </nav>
+
+      <%# Column 2: Support & Documentation Links %>
+      <nav aria-label="Enlaces de soporte">
+        <ul class="space-y-3 text-center md:text-left">
+          <li>
+            <%= link_to t('footer.links.documentation'), 
+                "#funcionalidades", 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+          <li>
+            <%= link_to t('footer.links.help'), 
+                "#how-it-works", 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+          <li>
+            <%= link_to t('footer.links.sign_in'), 
+                new_user_session_path, 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+        </ul>
+      </nav>
+
+      <%# Column 3: Legal Links %>
+      <nav aria-label="Enlaces legales">
+        <ul class="space-y-3 text-center md:text-left">
+          <li>
+            <%= link_to t('footer.links.terms'), 
+                terms_path, 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+          <li>
+            <%= link_to t('footer.links.privacy'), 
+                privacy_path, 
+                class: "text-sm text-slate-600 hover:text-slate-900 transition-colors duration-200 hover:underline" %>
+          </li>
+        </ul>
+      </nav>
+
     </div>
+
+    <%# Legal Line - Centered at Bottom %>
+    <div class="border-t border-slate-200 pt-8">
+      <p class="text-center text-xs md:text-sm text-slate-600">
+        <%= t('footer.copyright', year: Time.current.year) %>
+      </p>
+    </div>
+
   </div>
 </footer>

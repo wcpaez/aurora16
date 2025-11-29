@@ -16,6 +16,7 @@ export default class extends Controller {
     this.handleScroll = this.handleScroll.bind(this)
     this.handleResize = this.handleResize.bind(this)
     this.handleClickOutside = this.handleClickOutside.bind(this)
+    this.handleKeyDown = this.handleKeyDown.bind(this)
 
     // Initialize scroll behavior
     this.handleScroll()
@@ -25,6 +26,9 @@ export default class extends Controller {
     // Close mobile menu when clicking outside
     document.addEventListener('click', this.handleClickOutside)
 
+    // Handle keyboard navigation (Escape key to close menu)
+    document.addEventListener('keydown', this.handleKeyDown)
+
     // Initialize active section highlighting
     this.initializeActiveSection()
   }
@@ -33,6 +37,7 @@ export default class extends Controller {
     window.removeEventListener('scroll', this.handleScroll)
     window.removeEventListener('resize', this.handleResize)
     document.removeEventListener('click', this.handleClickOutside)
+    document.removeEventListener('keydown', this.handleKeyDown)
   }
 
   // Toggle mobile menu visibility
@@ -150,6 +155,16 @@ export default class extends Controller {
     if (!this.element.contains(event.target) &&
         !this.mobileMenuTarget.classList.contains('hidden')) {
       this.closeMobileMenu()
+    }
+  }
+
+  // Handle keyboard navigation
+  handleKeyDown(event) {
+    // Close mobile menu on Escape key
+    if (event.key === 'Escape' && this.isMobileMenuOpen) {
+      this.closeMobileMenu()
+      // Return focus to menu button
+      this.mobileMenuButtonTarget.focus()
     }
   }
 
