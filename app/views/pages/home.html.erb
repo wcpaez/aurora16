@@ -37,7 +37,7 @@
 }) %>
 
 <%# Hero Section - Neo-Academia Institucional %>
-<section class="bg-white py-24" aria-labelledby="hero-title">
+<section id="hero" class="bg-white py-24" aria-labelledby="hero-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <div class="grid gap-16 md:grid-cols-2 md:items-center">
 
@@ -183,7 +183,7 @@
 </section>
 
 <%# Workflow Section - Neo-Academia Institucional %>
-<section id="workflow" class="border-y border-slate-200 bg-slate-50 py-16" aria-labelledby="workflow-title">
+<section id="how-it-works" class="border-y border-slate-200 bg-slate-50 py-16" aria-labelledby="workflow-title">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <div class="grid gap-10 md:grid-cols-2">
 
@@ -355,6 +355,69 @@
         </div>
 
       </div>
+    </div>
+  </div>
+</section>
+
+<%# Placeholder sections for future implementation %>
+
+<%# Institutes Section - To be implemented in task 4 %>
+<section id="institutes" class="bg-white py-16" aria-labelledby="institutes-title">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="text-center">
+      <h2 id="institutes-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+        <%= t('landing.institutes.title', default: 'Institutos con planes de estudio disponibles') %>
+      </h2>
+      <p class="text-slate-600">
+        <%= t('landing.institutes.subtitle', default: 'Planes listos para ser usados por los docentes') %>
+      </p>
+    </div>
+  </div>
+</section>
+
+<%# Value Proposition Section - To be implemented in task 5 %>
+<section id="value-proposition" class="bg-slate-50 py-16" aria-labelledby="value-proposition-title">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="text-center">
+      <h2 id="value-proposition-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+        Por qué Aurora16
+      </h2>
+    </div>
+  </div>
+</section>
+
+<%# Testimonials Section - To be implemented in task 8 %>
+<section id="testimonials" class="bg-white py-16" aria-labelledby="testimonials-title">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="text-center">
+      <h2 id="testimonials-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+        <%= t('landing.testimonials.title', default: 'Lo que dicen los docentes') %>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<%# Plans Section - To be implemented in task 9 %>
+<section id="plans" class="bg-slate-50 py-16" aria-labelledby="plans-title">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="text-center">
+      <h2 id="plans-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+        <%= t('landing.plans.title', default: 'Planes') %>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<%# Contact Section - To be implemented in task 11 %>
+<section id="contact" class="bg-white py-16" aria-labelledby="contact-title">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="text-center">
+      <h2 id="contact-title" class="<%= heading_classes(level: 2, serif: true) %> mb-4">
+        <%= t('landing.contact.title', default: 'Contacto') %>
+      </h2>
+      <p class="text-slate-600">
+        <%= t('landing.contact.subtitle', default: 'Estamos aquí para ayudarte. Contáctanos por WhatsApp o correo.') %>
+      </p>
     </div>
   </div>
 </section>

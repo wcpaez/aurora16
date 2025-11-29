@@ -12,97 +12,222 @@ es:
 
   # Landing page content
   landing:
+    # Header / Navigation
+    header:
+      nav_links:
+        home: "Inicio"
+        why: "Por qué Aurora16"
+        how: "Cómo funciona"
+        features: "Funcionalidades"
+        testimonials: "Testimonios"
+        plans: "Planes"
+        institutes: "Institutos"
+        contact: "Contacto"
+      cta: "Iniciar sesión"
+
+    # Hero Section
     hero:
-      badge: "Solución académica para universidades e institutos"
-      title: "Excelencia académica"
-      title_accent: "con asistencia inteligente"
-      subtitle: "Planifica, revisa y estandariza sílabos y unidades didácticas con control institucional y asistencia de IA responsable."
-      body: "Aurora16 combina la autoridad de tus políticas académicas con sugerencias inteligentes supervisadas. Mantén el control total mientras optimizas la calidad educativa y el cumplimiento normativo."
+      badge: "Educación Superior con IA"
+      title: "Tú enseñas. La IA te asiste."
+      title_accent: "con inteligencia artificial"
+      subtitle: "Una plataforma donde el conocimiento docente guía la inteligencia artificial."
+      body: "Genera sílabos y sesiones de aprendizaje basadas en tu orientación en minutos."
+      description: "Genera sílabos y sesiones de aprendizaje basadas en tu orientación en minutos."
+      cta_primary: "Iniciar sesión"
       primary_cta: "Empieza ahora"
       secondary_cta: "Ingresa"
+      cta_secondary: "Crea tu primer sílabo gratis"
       features:
-        - "Control y estandarización institucional"
-        - "Calidad educativa y acreditación"
-        - "IA responsable y supervisada"
+        - "Sílabos estandarizados con criterios institucionales"
+        - "Sesiones de aprendizaje coherentes y completas"
+        - "Ahorra tiempo en planificación académica"
 
+    # AI Insights Panel
     ai_insights:
-      title: "Insight académico generado"
+      title: "Sugerencias de IA"
       items:
-        - "Alinear competencia transversal con evidencia de la Semana 4"
-        - "Añadir rúbrica breve a la evidencia 3 para claridad evaluativa"
-        - "Recalibrar carga horaria en Semana 6 según créditos del plan"
+        - "Optimizar estructura curricular según estándares"
+        - "Agregar conexiones interdisciplinarias"
+        - "Mejorar criterios de evaluación"
       action: "Aplicar optimización"
 
-    features:
-      title: "Capacidades institucionales"
-      subtitle: "Estandarización curricular, calidad educativa y cumplimiento normativo en una plataforma integrada"
-      items:
-        syllabus:
-          title: "Sílabos estandarizados"
-          description: "Formatos institucionales, KPIs pedagógicos y versiones comparables para toda la institución"
-          icon: "book_open"
-        quality:
-          title: "Calidad educativa"
-          description: "Competencias, evidencias, rúbricas y verificación de calidad por semestre"
-          icon: "graduation_cap"
-        units:
-          title: "Unidades didácticas"
-          description: "Estructura clara por semanas con resultados de aprendizaje y actividades alineadas"
-          icon: "layout_template"
-
+    # Workflow Section
     workflow:
-      title: "Flujo institucional con asistencia de IA"
+      title: "Cómo funciona"
       steps:
         - title: "Contexto institucional"
-          description: "Planes de estudio, programas académicos y políticas institucionales"
+          description: "Define tu organización, programa académico y plan de estudios"
         - title: "Generación supervisada"
-          description: "La IA sugiere y tú controlas cada decisión académica"
+          description: "La IA genera contenido basado en tus criterios pedagógicos"
         - title: "Revisión y auditoría"
-          description: "Versionamiento, firmas responsables y trazabilidad completa"
-        - title: "Reportes de calidad"
-          description: "Indicadores de calidad, cumplimiento y mejora continua"
+          description: "Valida y ajusta el contenido generado según tus necesidades"
+        - title: "Reportes"
+          description: "Genera reportes y documentación institucional"
       ai_example:
-        title: "Ejemplo de sugerencias de IA"
-        content: "La IA detecta que la competencia transversal 'Trabajo en equipo' no tiene evidencia asignada en el sílabo. Sugiere añadir una actividad colaborativa en la Semana 4 con rúbrica de evaluación."
-        action: "Aplicar sugerencias"
+        title: "Ejemplo de sugerencia de IA"
+        content: "La IA puede sugerir mejoras en la estructura de tu sílabo basándose en estándares académicos y mejores prácticas educativas."
+        action: "Aplicar sugerencia"
 
+    # Trust Section
     trust:
       title: "Confianza institucional"
-      subtitle: "Cumplimiento normativo, gobernanza académica y preparación para acreditación"
+      subtitle: "Comprometidos con la excelencia académica y el cumplimiento normativo"
       items:
         compliance:
-          title: "Cumplimiento normativo"
-          description: "Políticas académicas, firma responsable del docente y trazabilidad de cambios"
-          icon: "shield_check"
+          title: "Cumplimiento"
+          description: "Alineados con estándares educativos y requisitos de licenciamiento"
         governance:
-          title: "Gobernanza académica"
-          description: "Roles institucionales, permisos, versionamiento y auditoría completa"
-          icon: "building"
+          title: "Gobernanza"
+          description: "Procesos transparentes y control institucional completo"
         accreditation:
-          title: "Preparación para acreditación"
-          description: "Reportes de evidencia de calidad y cumplimiento para procesos externos"
-          icon: "file_check"
+          title: "Acreditación"
+          description: "Soporte para procesos de acreditación y aseguramiento de calidad"
 
+    # CTA Section
     cta:
-      title: "Transforma tu gestión académica"
-      subtitle: "Descubre cómo Aurora16 puede ayudar a tu institución a alcanzar la excelencia educativa con control y asistencia inteligente."
+      title: "Comienza a transformar tu planificación académica"
+      subtitle: "Únete a los docentes que ya están optimizando su trabajo con Aurora16"
       primary_button: "Empieza ahora"
-      secondary_button: "Ver más funciones"
+
+    # Institutos Section
+    institutes:
+      title: "Institutos con planes de estudio disponibles"
+      subtitle: "Planes listos para ser usados por los docentes"
+
+    # Value Proposition Section
+    value_proposition:
+      title: "Aurora16 estandariza la planificación docente y fortalece la calidad educativa del instituto, facilitando los procesos institucionales como el licenciamiento."
+      values:
+        standardization:
+          title: "Estandarización académica"
+          description: "Sílabos y sesiones siguen criterios uniformes y profesionales"
+        teacher_centered:
+          title: "El docente como protagonista"
+          description: "La IA organiza y acelera la planificación a partir del criterio pedagógico del maestro"
+        institutional:
+          title: "Fortalecimiento institucional"
+          description: "Contribuye directamente a la calidad educativa requerida en procesos como el licenciamiento"
+
+    # Cómo Funciona Section
+    how_it_works:
+      title: "Cómo funciona"
+      steps:
+        step1:
+          title: "El docente selecciona lo esencial"
+          description: "El usuario elige su organización, plan de estudios y unidad didáctica"
+        step2:
+          title: "Da las indicaciones desde su experiencia"
+          description: "El docente aporta el enfoque pedagógico y los criterios principales"
+        step3:
+          title: "La IA transforma esas indicaciones en estructura académica"
+          description: "Aurora16 organiza la información en un sílabo claro basado en la guía del docente"
+        step4:
+          title: "El docente valida, ajusta y genera sus sesiones"
+          description: "El docente mantiene siempre el control del contenido"
+
+    # Funcionalidades Section
+    features:
+      title: "Funcionalidades diseñadas para docentes"
+      subtitle: "Todo lo que necesitas para planificar con claridad y calidad."
+      items:
+        standardization:
+          title: "Estandarización institucional"
+          description: "Aurora16 genera sílabos y sesiones alineadas al formato y los criterios institucionales"
+        structured_content:
+          title: "Contenido estructurado basado en tu guía"
+          description: "El docente aporta la experiencia y la IA organiza la información sin reemplazar su criterio"
+        continuity:
+          title: "Continuidad entre sílabo y sesiones"
+          description: "La plataforma evita el trabajo doble al generar sesiones coherentes a partir del sílabo validado por el docente"
+        quick_adjustments:
+          title: "Ajustes rápidos y mejoras instantáneas"
+          description: "El docente puede modificar y regenerar partes específicas manteniendo su intención pedagógica"
+
+    # Testimonios Section
+    testimonials:
+      title: "Lo que dicen los docentes"
+      items:
+        testimonial1:
+          quote: "Antes dedicarme a planificar me tomaba horas. Con Aurora16 siento que la plataforma me acompaña: yo pongo la intención pedagógica y la IA me ayuda a organizarlo. Ahora todo es más claro y puedo dedicar más tiempo a mis estudiantes."
+          attribution: "Docente de Producción Agropecuaria"
+        testimonial2:
+          quote: "Lo que más valoro es que no pierdo mi estilo de enseñanza. Yo guío, la IA ordena y mejora la estructura. Mis sílabos tienen más calidad y claridad, sin que yo tenga que empezar desde cero."
+          attribution: "Docente de Diseño y Programación Web"
+        testimonial3:
+          quote: "Aurora16 me da tranquilidad. No solo ahorro tiempo, también siento que la plataforma entiende lo que quiero lograr como docente. Las sesiones salen alineadas, completas y con sentido pedagógico."
+          attribution: "Docente del IESTP JCP"
+
+    # Planes Section
+    plans:
+      title: "Planes"
+      tiers:
+        free:
+          name: "Free"
+          price: "Gratis"
+          features:
+            - "1 sílabo completo para 1 unidad didáctica"
+            - "Hasta 16 sesiones de aprendizaje"
+          cta: "Crea tu primer sílabo gratis"
+        popular:
+          name: "Plan Popular"
+          price: "S/.39.90"
+          badge: "Más usado"
+          features:
+            - "Hasta 4 unidades didácticas"
+            - "Sesiones asociadas"
+          cta: "Usar este plan"
+        pro:
+          name: "Plan Pro"
+          price: "S/.49.90"
+          features:
+            - "Hasta 6 unidades didácticas"
+            - "Herramientas mejoradas de estructuración"
+            - "Corrección avanzada"
+          cta: "Usar plan Pro"
+        organizational:
+          name: "Plan Organizacional"
+          price: "Contactar"
+          features:
+            - "Licenciamiento para todos los docentes"
+            - "Estandarización total"
+            - "Personalización de formatos"
+            - "Soporte avanzado"
+          cta: "Contactar para integración"
+
+    # CTA Final Section
+    cta_final:
+      title: "Planificar nunca fue tan claro."
+      subtitle: "Comienza hoy con las herramientas que te ayudan a enseñar mejor."
+      cta: "Crear tu primer sílabo gratis"
+
+    # Contacto Section
+    contact:
+      title: "Contacto"
+      subtitle: "Estamos aquí para ayudarte. Contáctanos por WhatsApp o correo."
+      whatsapp_button: "Escribir por WhatsApp"
+      whatsapp_number: "+51999999999"
+      email: "contacto@aurora16.com"
 
   # Navigation menu
   navigation:
-    features: "Funciones"
-    workflow: "Flujo"
+    features: "Funcionalidades"
+    workflow: "Cómo funciona"
     trust: "Confianza"
     sign_up: "Empieza ahora"
-    sign_in: "Ingresa"
-    pricing: "Precios"
+    sign_in: "Iniciar sesión"
+    pricing: "Planes"
     docs: "Documentación"
     get_started: "Comenzar"
     toggle_menu: "Alternar menú"
     home: "Inicio"
     sign_out: "Cerrar Sesión"
     my_account: "Mi Cuenta"
+    why: "Por qué Aurora16"
+    testimonials: "Testimonios"
+    institutes: "Institutos"
+    contact: "Contacto"
+    help: "Ayuda"
+    about: "Sobre Aurora16"
 
   # SEO meta tags
   seo:
@@ -148,19 +273,23 @@ es:
     tagline: "Neo-Academia Institucional"
     copyright: "© %{year} Aurora16. Todos los derechos reservados."
     links:
-      about: "Acerca de"
-      careers: "Carreras"
+      home: "Inicio"
+      plans: "Planes"
       contact: "Contacto"
-      features: "Funciones"
-      workflow: "Flujo"
+      about: "Sobre Aurora16"
+      documentation: "Documentación"
+      help: "Ayuda"
+      sign_in: "Iniciar sesión"
+      terms: "Términos y condiciones"
+      privacy: "Política de privacidad"
+      careers: "Carreras"
+      features: "Funcionalidades"
+      workflow: "Cómo funciona"
       trust: "Confianza"
       demo: "Demo"
       pricing: "Precios"
-      documentation: "Documentación"
       blog: "Blog"
       support: "Soporte"
-      terms: "Términos"
-      privacy: "Privacidad"
 
   # Common UI elements
   ui:

@@ -140,7 +140,7 @@ export default class extends Controller {
   // Handle window resize
   handleResize() {
     // Close mobile menu on desktop
-    if (window.innerWidth >= 768) { // md breakpoint
+    if (window.innerWidth >= 1024) { // lg breakpoint
       this.closeMobileMenu()
     }
   }
@@ -156,9 +156,16 @@ export default class extends Controller {
   // Initialize active section highlighting
   initializeActiveSection() {
     this.sections = [
+      { id: '#hero', element: document.querySelector('#hero') },
+      { id: '#institutes', element: document.querySelector('#institutes') },
+      { id: '#value-proposition', element: document.querySelector('#value-proposition') },
+      { id: '#how-it-works', element: document.querySelector('#how-it-works') },
       { id: '#features', element: document.querySelector('#features') },
-      { id: '#workflow', element: document.querySelector('#workflow') },
-      { id: '#trust', element: document.querySelector('#trust') }
+      { id: '#testimonials', element: document.querySelector('#testimonials') },
+      { id: '#plans', element: document.querySelector('#plans') },
+      { id: '#contact', element: document.querySelector('#contact') },
+      { id: '#trust', element: document.querySelector('#trust') },
+      { id: '#cta', element: document.querySelector('#cta') }
     ].filter(section => section.element) // Only keep sections that exist
   }
 

@@ -12,97 +12,166 @@ en:
 
   # Landing page content
   landing:
+    # Header / Navigation
+    header:
+      nav_links:
+        home: "Home"
+        why: "Why Aurora16"
+        how: "How it works"
+        features: "Features"
+        testimonials: "Testimonials"
+        plans: "Plans"
+        institutes: "Institutes"
+        contact: "Contact"
+      cta: "Sign in"
+
+    # Hero Section
     hero:
-      badge: "Academic solution for universities and institutes"
-      title: "Academic excellence"
-      title_accent: "with intelligent assistance"
-      subtitle: "Plan, review, and standardize syllabi and didactic units with institutional control and responsible AI assistance."
-      body: "Aurora16 combines the authority of your academic policies with supervised intelligent suggestions. Maintain full control while optimizing educational quality and regulatory compliance."
-      primary_cta: "Request demo"
-      secondary_cta: "View features"
-      features:
-        - "Institutional control and standardization"
-        - "Educational quality and accreditation"
-        - "Responsible and supervised AI"
+      title: "You teach. AI assists."
+      subtitle: "A platform where teacher knowledge guides artificial intelligence."
+      description: "Generate syllabi and learning sessions based on your guidance in minutes."
+      cta_primary: "Sign in"
+      cta_secondary: "Create your first syllabus free"
 
-    ai_insights:
-      title: "Generated academic insight"
-      items:
-        - "Align cross-cutting competency with Week 4 evidence"
-        - "Add brief rubric to evidence 3 for evaluative clarity"
-        - "Recalibrate workload in Week 6 according to plan credits"
-      action: "Apply optimization"
+    # Institutos Section
+    institutes:
+      title: "Institutes with available study plans"
+      subtitle: "Plans ready to be used by teachers"
 
-    features:
-      title: "Institutional capabilities"
-      subtitle: "Curricular standardization, educational quality, and regulatory compliance in an integrated platform"
-      items:
-        syllabus:
-          title: "Standardized syllabi"
-          description: "Institutional formats, pedagogical KPIs, and comparable versions for the entire institution"
-          icon: "book_open"
-        quality:
-          title: "Educational quality"
-          description: "Competencies, evidence, rubrics, and quality verification per semester"
-          icon: "graduation_cap"
-        units:
-          title: "Didactic units"
-          description: "Clear structure by weeks with learning outcomes and aligned activities"
-          icon: "layout_template"
+    # Value Proposition Section
+    value_proposition:
+      title: "Aurora16 standardizes teacher planning and strengthens the institute's educational quality, facilitating institutional processes such as licensing."
+      values:
+        standardization:
+          title: "Academic standardization"
+          description: "Syllabi and sessions follow uniform and professional criteria"
+        teacher_centered:
+          title: "The teacher as protagonist"
+          description: "AI organizes and accelerates planning based on the teacher's pedagogical criteria"
+        institutional:
+          title: "Institutional strengthening"
+          description: "Directly contributes to the educational quality required in processes such as licensing"
 
-    workflow:
-      title: "Institutional workflow with AI assistance"
+    # Cómo Funciona Section
+    how_it_works:
+      title: "How it works"
       steps:
-        - title: "Institutional context"
-          description: "Study plans, academic programs, and institutional policies"
-        - title: "Supervised generation"
-          description: "AI suggests and you control every academic decision"
-        - title: "Review and audit"
-          description: "Versioning, responsible signatures, and complete traceability"
-        - title: "Quality reports"
-          description: "Quality indicators, compliance, and continuous improvement"
-      ai_example:
-        title: "Example of AI suggestions"
-        content: "AI detects that the cross-cutting competency 'Teamwork' has no assigned evidence in the syllabus. It suggests adding a collaborative activity in Week 4 with an evaluation rubric."
-        action: "Apply suggestions"
+        step1:
+          title: "The teacher selects the essentials"
+          description: "The user chooses their organization, study plan, and didactic unit"
+        step2:
+          title: "Provides guidance from their experience"
+          description: "The teacher contributes the pedagogical approach and main criteria"
+        step3:
+          title: "AI transforms those indications into academic structure"
+          description: "Aurora16 organizes information into a clear syllabus based on the teacher's guidance"
+        step4:
+          title: "The teacher validates, adjusts, and generates their sessions"
+          description: "The teacher always maintains control of the content"
 
-    trust:
-      title: "Institutional trust"
-      subtitle: "Regulatory compliance, academic governance, and accreditation readiness"
+    # Funcionalidades Section
+    features:
+      title: "Features designed for teachers"
+      subtitle: "Everything you need to plan with clarity and quality."
       items:
-        compliance:
-          title: "Regulatory compliance"
-          description: "Academic policies, responsible teacher signature, and change traceability"
-          icon: "shield_check"
-        governance:
-          title: "Academic governance"
-          description: "Institutional roles, permissions, versioning, and complete audit"
-          icon: "building"
-        accreditation:
-          title: "Accreditation readiness"
-          description: "Quality evidence and compliance reports for external processes"
-          icon: "file_check"
+        standardization:
+          title: "Institutional standardization"
+          description: "Aurora16 generates syllabi and sessions aligned with institutional format and criteria"
+        structured_content:
+          title: "Structured content based on your guidance"
+          description: "The teacher provides experience and AI organizes information without replacing their judgment"
+        continuity:
+          title: "Continuity between syllabus and sessions"
+          description: "The platform avoids double work by generating coherent sessions from the teacher-validated syllabus"
+        quick_adjustments:
+          title: "Quick adjustments and instant improvements"
+          description: "The teacher can modify and regenerate specific parts while maintaining their pedagogical intention"
 
-    cta:
-      title: "Transform your academic management"
-      subtitle: "Discover how Aurora16 can help your institution achieve educational excellence with control and intelligent assistance."
-      primary_button: "Request demo"
-      secondary_button: "View more features"
+    # Testimonios Section
+    testimonials:
+      title: "What teachers say"
+      items:
+        testimonial1:
+          quote: "Planning used to take me hours. With Aurora16 I feel the platform accompanies me: I provide the pedagogical intention and AI helps me organize it. Now everything is clearer and I can dedicate more time to my students."
+          attribution: "Agricultural Production Teacher"
+        testimonial2:
+          quote: "What I value most is that I don't lose my teaching style. I guide, AI orders and improves the structure. My syllabi have more quality and clarity, without having to start from scratch."
+          attribution: "Web Design and Programming Teacher"
+        testimonial3:
+          quote: "Aurora16 gives me peace of mind. Not only do I save time, I also feel the platform understands what I want to achieve as a teacher. The sessions come out aligned, complete, and with pedagogical sense."
+          attribution: "IESTP JCP Teacher"
+
+    # Planes Section
+    plans:
+      title: "Plans"
+      tiers:
+        free:
+          name: "Free"
+          price: "Free"
+          features:
+            - "1 complete syllabus for 1 didactic unit"
+            - "Up to 16 learning sessions"
+          cta: "Create your first syllabus free"
+        popular:
+          name: "Popular Plan"
+          price: "S/.39.90"
+          badge: "Most used"
+          features:
+            - "Up to 4 didactic units"
+            - "Associated sessions"
+          cta: "Use this plan"
+        pro:
+          name: "Pro Plan"
+          price: "S/.49.90"
+          features:
+            - "Up to 6 didactic units"
+            - "Improved structuring tools"
+            - "Advanced correction"
+          cta: "Use Pro plan"
+        organizational:
+          name: "Organizational Plan"
+          price: "Contact"
+          features:
+            - "Licensing for all teachers"
+            - "Total standardization"
+            - "Format customization"
+            - "Advanced support"
+          cta: "Contact for integration"
+
+    # CTA Final Section
+    cta_final:
+      title: "Planning has never been so clear."
+      subtitle: "Start today with the tools that help you teach better."
+      cta: "Create your first syllabus free"
+
+    # Contacto Section
+    contact:
+      title: "Contact"
+      subtitle: "We're here to help. Contact us via WhatsApp or email."
+      whatsapp_button: "Write via WhatsApp"
+      whatsapp_number: "+51999999999"
+      email: "contact@aurora16.com"
 
   # Navigation menu
   navigation:
     features: "Features"
-    workflow: "Workflow"
+    workflow: "How it works"
     trust: "Trust"
     demo: "Demo"
-    pricing: "Pricing"
+    pricing: "Plans"
     docs: "Documentation"
     get_started: "Get Started"
     toggle_menu: "Toggle menu"
     home: "Home"
-    sign_in: "Sign In"
+    sign_in: "Sign in"
     sign_out: "Sign Out"
     my_account: "My Account"
+    why: "Why Aurora16"
+    testimonials: "Testimonials"
+    institutes: "Institutes"
+    contact: "Contact"
+    help: "Help"
+    about: "About Aurora16"
 
   # SEO meta tags
   seo:
@@ -129,19 +198,23 @@ en:
     tagline: "Neo-Academia Institutional"
     copyright: "© %{year} Aurora16. All rights reserved."
     links:
-      about: "About"
-      careers: "Careers"
+      home: "Home"
+      plans: "Plans"
       contact: "Contact"
+      about: "About Aurora16"
+      documentation: "Documentation"
+      help: "Help"
+      sign_in: "Sign in"
+      terms: "Terms and conditions"
+      privacy: "Privacy policy"
+      careers: "Careers"
       features: "Features"
-      workflow: "Workflow"
+      workflow: "How it works"
       trust: "Trust"
       demo: "Demo"
       pricing: "Pricing"
-      documentation: "Documentation"
       blog: "Blog"
       support: "Support"
-      terms: "Terms"
-      privacy: "Privacy"
 
   # Common UI elements
   ui:
