@@ -61,6 +61,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Property-based testing [https://github.com/abargnesi/rantly]
+  gem "rantly", require: false
 end
 
 group :development do

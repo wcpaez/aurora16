@@ -1,25 +1,30 @@
-<%# Breadcrumbs component for hierarchical navigation %>
-<nav aria-label="Breadcrumb" class="mb-6">
-  <ol class="flex items-center space-x-2 text-sm">
+<%# Breadcrumbs component for hierarchical navigation with Schema.org BreadcrumbList %>
+<nav aria-label="<%= t('navigation.breadcrumb_label', default: 'Breadcrumb') %>" class="mb-6">
+  <ol class="flex items-center space-x-2 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
     <% items.each_with_index do |item, index| %>
-      <li class="flex items-center">
+      <li class="flex items-center" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
         <% if index > 0 %>
-          <svg class="w-4 h-4 text-neutral-400 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-neutral-400 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
           </svg>
         <% end %>
 
         <% if item[:active] %>
-          <span class="text-neutral-900 font-medium" aria-current="page">
+          <span class="text-neutral-900 font-medium" aria-current="page" itemprop="name">
             <%= item[:text] %>
           </span>
+          <meta itemprop="position" content="<%= index + 1 %>" />
         <% elsif item[:url] %>
           <%= link_to item[:text], item[:url],
-              class: "text-neutral-600 hover:text-primary-600 transition-colors duration-150" %>
+              class: "text-neutral-600 hover:text-primary-600 transition-colors duration-150",
+              itemprop: "item" %>
+          <meta itemprop="name" content="<%= item[:text] %>" />
+          <meta itemprop="position" content="<%= index + 1 %>" />
         <% else %>
-          <span class="text-neutral-600">
+          <span class="text-neutral-600" itemprop="name">
             <%= item[:text] %>
           </span>
+          <meta itemprop="position" content="<%= index + 1 %>" />
         <% end %>
       </li>
     <% end %>

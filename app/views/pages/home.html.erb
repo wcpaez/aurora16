@@ -372,9 +372,16 @@
           <%= t('landing.trust.items.compliance.title') %>
         </h3>
         <%# Description %>
-        <p class="text-sm leading-relaxed text-slate-600">
+        <p class="mb-4 text-sm leading-relaxed text-slate-600">
           <%= t('landing.trust.items.compliance.description') %>
         </p>
+        <%# Read More Link %>
+        <%= link_to trust_cumplimiento_path, class: "inline-flex items-center text-sm font-medium text-slate-900 hover:text-slate-700", rel: "follow" do %>
+          Leer más
+          <svg class="ml-1 size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        <% end %>
       </article>
 
       <%# Trust Card 2: Gobernanza %>
@@ -391,9 +398,16 @@
           <%= t('landing.trust.items.governance.title') %>
         </h3>
         <%# Description %>
-        <p class="text-sm leading-relaxed text-slate-600">
+        <p class="mb-4 text-sm leading-relaxed text-slate-600">
           <%= t('landing.trust.items.governance.description') %>
         </p>
+        <%# Read More Link %>
+        <%= link_to trust_gobernanza_path, class: "inline-flex items-center text-sm font-medium text-slate-900 hover:text-slate-700", rel: "follow" do %>
+          Leer más
+          <svg class="ml-1 size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        <% end %>
       </article>
 
       <%# Trust Card 3: Acreditación %>
@@ -411,9 +425,16 @@
           <%= t('landing.trust.items.accreditation.title') %>
         </h3>
         <%# Description %>
-        <p class="text-sm leading-relaxed text-slate-600">
+        <p class="mb-4 text-sm leading-relaxed text-slate-600">
           <%= t('landing.trust.items.accreditation.description') %>
         </p>
+        <%# Read More Link %>
+        <%= link_to trust_acreditacion_path, class: "inline-flex items-center text-sm font-medium text-slate-900 hover:text-slate-700", rel: "follow" do %>
+          Leer más
+          <svg class="ml-1 size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        <% end %>
       </article>
     </div>
   </div>
@@ -470,80 +491,32 @@
       </p>
     </div>
 
-    <%# Logo Grid - Responsive: 2 cols mobile, 4 cols tablet, 6 cols desktop %>
-    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 md:gap-12 animate-fade-up">
-      <%# Institute Logo 1 %>
-      <div class="flex items-center justify-center p-4">
-        <div class="w-full h-20 flex items-center justify-center">
-          <%# Placeholder for institute logo - will be replaced with actual logos %>
-          <div class="text-slate-400 text-center">
-            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 1">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span class="text-xs mt-1 block">Instituto 1</span>
-          </div>
+    <%# Institute Cards Grid - Responsive: 1 col mobile, 2 cols tablet, 3 cols desktop %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-up">
+      
+      <%# Institute Card: Jaime Cerrón Palomino %>
+      <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <%# Institute Logo %>
+        <div class="mb-4 flex justify-center">
+          <%= image_tag 'institutes/jaime-cerron-palomino.webp',
+              alt: t('landing.institutes.jaime_cerron.alt_text'),
+              width: 200,
+              height: 200,
+              loading: 'lazy',
+              class: 'h-auto max-w-full' %>
         </div>
-      </div>
+        
+        <%# Institute Heading - h3 with optimized text %>
+        <h3 class="mb-2 font-serif text-lg font-semibold text-slate-900 text-center">
+          <%= t('landing.institutes.jaime_cerron.card_heading') %>
+        </h3>
+        
+        <%# Institute Location %>
+        <p class="text-sm text-slate-600 text-center">
+          <%= t('landing.institutes.jaime_cerron.location') %>
+        </p>
+      </article>
 
-      <%# Institute Logo 2 %>
-      <div class="flex items-center justify-center p-4">
-        <div class="w-full h-20 flex items-center justify-center">
-          <div class="text-slate-400 text-center">
-            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 2">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span class="text-xs mt-1 block">Instituto 2</span>
-          </div>
-        </div>
-      </div>
-
-      <%# Institute Logo 3 %>
-      <div class="flex items-center justify-center p-4">
-        <div class="w-full h-20 flex items-center justify-center">
-          <div class="text-slate-400 text-center">
-            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 3">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span class="text-xs mt-1 block">Instituto 3</span>
-          </div>
-        </div>
-      </div>
-
-      <%# Institute Logo 4 %>
-      <div class="flex items-center justify-center p-4">
-        <div class="w-full h-20 flex items-center justify-center">
-          <div class="text-slate-400 text-center">
-            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 4">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span class="text-xs mt-1 block">Instituto 4</span>
-          </div>
-        </div>
-      </div>
-
-      <%# Institute Logo 5 %>
-      <div class="flex items-center justify-center p-4">
-        <div class="w-full h-20 flex items-center justify-center">
-          <div class="text-slate-400 text-center">
-            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 5">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span class="text-xs mt-1 block">Instituto 5</span>
-          </div>
-        </div>
-      </div>
-
-      <%# Institute Logo 6 %>
-      <div class="flex items-center justify-center p-4">
-        <div class="w-full h-20 flex items-center justify-center">
-          <div class="text-slate-400 text-center">
-            <svg class="w-16 h-16 mx-auto opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-label="Logo de instituto 6">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span class="text-xs mt-1 block">Instituto 6</span>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -638,38 +611,77 @@
     <div class="grid gap-6 md:grid-cols-3">
       
       <%# Testimonial Card 1: Docente de Producción Agropecuaria %>
-      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" <%= microdata_attrs_string(itemtype: 'Review') %>>
+        <%# Hidden itemReviewed for Schema.org %>
+        <meta itemprop="itemReviewed" content="Aurora16" />
+        
+        <%# Avatar Image %>
+        <div class="mb-4 flex justify-center">
+          <%= image_tag 'testimonials/avatar-1.webp',
+              alt: t('landing.testimonials.avatar_alt'),
+              width: 128,
+              height: 128,
+              loading: 'lazy',
+              class: 'rounded-full' %>
+        </div>
+        
         <%# Quote - Sans-serif, Slate-700, Leading Relaxed, Italic %>
-        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700">
+        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700" itemprop="reviewBody">
           "<%= t('landing.testimonials.items.testimonial1.quote') %>"
         </blockquote>
         <%# Attribution - Sans-serif, Slate-600, Small Size, Bold %>
         <footer class="text-sm font-bold text-slate-600">
-          — <%= t('landing.testimonials.items.testimonial1.attribution') %>
+          — <span itemprop="author"><%= t('landing.testimonials.items.testimonial1.author') %></span>
         </footer>
       </article>
 
       <%# Testimonial Card 2: Docente de Diseño y Programación Web %>
-      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.1s;" <%= microdata_attrs_string(itemtype: 'Review') %>>
+        <%# Hidden itemReviewed for Schema.org %>
+        <meta itemprop="itemReviewed" content="Aurora16" />
+        
+        <%# Avatar Image %>
+        <div class="mb-4 flex justify-center">
+          <%= image_tag 'testimonials/avatar-2.webp',
+              alt: t('landing.testimonials.avatar_alt'),
+              width: 128,
+              height: 128,
+              loading: 'lazy',
+              class: 'rounded-full' %>
+        </div>
+        
         <%# Quote - Sans-serif, Slate-700, Leading Relaxed, Italic %>
-        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700">
+        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700" itemprop="reviewBody">
           "<%= t('landing.testimonials.items.testimonial2.quote') %>"
         </blockquote>
         <%# Attribution - Sans-serif, Slate-600, Small Size, Bold %>
         <footer class="text-sm font-bold text-slate-600">
-          — <%= t('landing.testimonials.items.testimonial2.attribution') %>
+          — <span itemprop="author"><%= t('landing.testimonials.items.testimonial2.author') %></span>
         </footer>
       </article>
 
       <%# Testimonial Card 3: Docente del IESTP JCP %>
-      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;">
+      <article class="animate-fade-up rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style="animation-delay: 0.2s;" <%= microdata_attrs_string(itemtype: 'Review') %>>
+        <%# Hidden itemReviewed for Schema.org %>
+        <meta itemprop="itemReviewed" content="Aurora16" />
+        
+        <%# Avatar Image %>
+        <div class="mb-4 flex justify-center">
+          <%= image_tag 'testimonials/avatar-3.webp',
+              alt: t('landing.testimonials.avatar_alt'),
+              width: 128,
+              height: 128,
+              loading: 'lazy',
+              class: 'rounded-full' %>
+        </div>
+        
         <%# Quote - Sans-serif, Slate-700, Leading Relaxed, Italic %>
-        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700">
+        <blockquote class="mb-4 text-base italic leading-relaxed text-slate-700" itemprop="reviewBody">
           "<%= t('landing.testimonials.items.testimonial3.quote') %>"
         </blockquote>
         <%# Attribution - Sans-serif, Slate-600, Small Size, Bold %>
         <footer class="text-sm font-bold text-slate-600">
-          — <%= t('landing.testimonials.items.testimonial3.attribution') %>
+          — <span itemprop="author"><%= t('landing.testimonials.items.testimonial3.author') %></span>
         </footer>
       </article>
 

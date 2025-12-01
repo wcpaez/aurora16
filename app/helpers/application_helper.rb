@@ -81,4 +81,53 @@ module ApplicationHelper
       )
     end
   end
+
+  # Safe translation helper with error handling
+  # Usage: safe_translate('key.path', default: 'Fallback text')
+  def safe_translate(key, options = {})
+    I18n.t(key, **options.merge(raise: true))
+  rescue I18n::MissingTranslationData => e
+    Rails.logger.warn("Missing translation: #{key}")
+    
+    # In test environment, raise exception to catch missing translations early
+    raise e if Rails.env.test?
+    
+    # In development, return placeholder text
+    if Rails.env.development?
+      "[Translation missing: #{key}]"
+    else
+      # In production, return default if provided, otherwise empty string
+      options[:default] || ""
+    end
+  end
+
+  # Safe image tag helper with asset existence check
+  # Usage: safe_image_tag('path/to/image.png', alt: 'Description', width: 100, height: 100)
+  def safe_image_tag(path, options = {})
+    alt = options[:alt] || "Image"
+    
+    # Check if asset exists in the asset pipeline
+    if asset_exists?(path)
+      image_tag(path, **options)
+    else
+      Rails.logger.warn("Missing image asset: #{path}")
+      
+      # Serve placeholder image with descriptive alt text
+      placeholder_alt = "#{alt} (placeholder - original image not found)"
+      image_tag('placeholder.svg', **options.merge(alt: placeholder_alt))
+    end
+  end
+
+  private
+
+  # Check if an asset exists in the asset pipeline
+  def asset_exists?(path)
+    # In Rails 8 with Propshaft, check if the asset can be resolved
+    begin
+      Rails.application.assets.load_path.find(path).present?
+    rescue
+      # Fallback: check if file exists in app/assets/images
+      File.exist?(Rails.root.join('app', 'assets', 'images', path))
+    end
+  end
 end

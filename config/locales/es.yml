@@ -74,13 +74,13 @@ es:
       subtitle: "Comprometidos con la excelencia académica y el cumplimiento normativo"
       items:
         compliance:
-          title: "Cumplimiento"
+          title: "Cumplimiento normativo"
           description: "Alineados con estándares educativos y requisitos de licenciamiento"
         governance:
-          title: "Gobernanza"
+          title: "Gobernanza institucional"
           description: "Procesos transparentes y control institucional completo"
         accreditation:
-          title: "Acreditación"
+          title: "Acreditación y calidad"
           description: "Soporte para procesos de acreditación y aseguramiento de calidad"
 
     # CTA Section
@@ -93,6 +93,13 @@ es:
     institutes:
       title: "Institutos con planes de estudio disponibles"
       subtitle: "Planes listos para ser usados por los docentes"
+      seo_title: "Institutos con planes de estudio disponibles"
+      jaime_cerron:
+        name: "I.E.S.T.P. Jaime Cerrón Palomino"
+        short_name: "Instituto Jaime Cerrón Palomino"
+        location: "Chongos Bajo, Chupaca"
+        alt_text: "Logo del Instituto de Educación Superior Tecnológico Público Jaime Cerrón Palomino – Chongos Bajo, Chupaca"
+        card_heading: "Instituto Jaime Cerrón Palomino – Planificación con Aurora16"
 
     # Value Proposition Section
     value_proposition:
@@ -146,16 +153,23 @@ es:
     # Testimonios Section
     testimonials:
       title: "Lo que dicen los docentes"
+      avatar_alt: "Foto del docente que brinda el testimonio"
       items:
         testimonial1:
+          author: "Prof. María González"
           quote: "Antes dedicarme a planificar me tomaba horas. Con Aurora16 siento que la plataforma me acompaña: yo pongo la intención pedagógica y la IA me ayuda a organizarlo. Ahora todo es más claro y puedo dedicar más tiempo a mis estudiantes."
           attribution: "Docente de Producción Agropecuaria"
+          role: "Docente de Producción Agropecuaria"
         testimonial2:
+          author: "Prof. Carlos Ramírez"
           quote: "Lo que más valoro es que no pierdo mi estilo de enseñanza. Yo guío, la IA ordena y mejora la estructura. Mis sílabos tienen más calidad y claridad, sin que yo tenga que empezar desde cero."
           attribution: "Docente de Diseño y Programación Web"
+          role: "Docente de Diseño y Programación Web"
         testimonial3:
+          author: "Prof. Ana Torres"
           quote: "Aurora16 me da tranquilidad. No solo ahorro tiempo, también siento que la plataforma entiende lo que quiero lograr como docente. Las sesiones salen alineadas, completas y con sentido pedagógico."
           attribution: "Docente del IESTP JCP"
+          role: "Docente del IESTP JCP"
 
     # Planes Section
     plans:
@@ -208,6 +222,87 @@ es:
       whatsapp_number: "+51999999999"
       email: "contacto@aurora16.com"
 
+  # Trust detail pages
+  trust:
+    cumplimiento:
+      seo_title: "Cumplimiento Normativo - Aurora16"
+      meta_description: "Conoce cómo Aurora16 garantiza el cumplimiento de normativas educativas peruanas en la planificación curricular."
+      h1: "Cumplimiento Normativo en Aurora16"
+      intro: "Aurora16 está diseñado para cumplir con las normativas educativas del Perú, garantizando que cada sílabo y sesión de aprendizaje generada se alinee con los estándares institucionales y requisitos de licenciamiento."
+      sections:
+        regulatory_framework:
+          h2: "Marco Normativo"
+          content: "Nuestra plataforma se alinea con las disposiciones del Ministerio de Educación del Perú (MINEDU) y las directivas de la Dirección de Educación Superior Tecnológica y Técnico-Productiva (DESTP)."
+          subsections:
+            minedu_standards:
+              h3: "Estándares MINEDU"
+              content: "Cumplimos con los lineamientos académicos establecidos por el MINEDU para la educación superior tecnológica."
+            licensing_requirements:
+              h3: "Requisitos de Licenciamiento"
+              content: "Aurora16 facilita el cumplimiento de las condiciones básicas de calidad requeridas para el licenciamiento institucional."
+        quality_assurance:
+          h2: "Aseguramiento de Calidad"
+          content: "Implementamos controles de calidad en cada etapa del proceso de generación de contenido académico."
+          subsections:
+            validation_process:
+              h3: "Proceso de Validación"
+              content: "Cada sílabo generado pasa por un proceso de validación que verifica el cumplimiento de estándares académicos."
+            continuous_improvement:
+              h3: "Mejora Continua"
+              content: "Actualizamos constantemente nuestra plataforma para reflejar los cambios en la normativa educativa."
+    gobernanza:
+      seo_title: "Gobernanza Institucional - Aurora16"
+      meta_description: "Descubre cómo Aurora16 promueve la transparencia y el control institucional en la gestión académica."
+      h1: "Gobernanza Institucional en Aurora16"
+      intro: "Aurora16 promueve la transparencia y el control institucional mediante procesos claros y trazabilidad completa de la planificación académica."
+      sections:
+        institutional_control:
+          h2: "Control Institucional"
+          content: "Las instituciones mantienen control total sobre los criterios académicos y formatos utilizados en la generación de contenido."
+          subsections:
+            customization:
+              h3: "Personalización Institucional"
+              content: "Cada institución puede definir sus propios estándares, formatos y criterios de calidad."
+            approval_workflows:
+              h3: "Flujos de Aprobación"
+              content: "Implementamos flujos de trabajo que permiten la revisión y aprobación institucional del contenido generado."
+        transparency:
+          h2: "Transparencia y Trazabilidad"
+          content: "Todos los procesos de generación y modificación de contenido académico son auditables y trazables."
+          subsections:
+            audit_trail:
+              h3: "Registro de Auditoría"
+              content: "Mantenemos un registro completo de todas las acciones realizadas en la plataforma."
+            reporting:
+              h3: "Reportes Institucionales"
+              content: "Generamos reportes detallados para facilitar la supervisión y toma de decisiones institucionales."
+    acreditacion:
+      seo_title: "Acreditación y Calidad - Aurora16"
+      meta_description: "Conoce cómo Aurora16 apoya los procesos de acreditación y aseguramiento de calidad educativa."
+      h1: "Acreditación y Calidad en Aurora16"
+      intro: "Aurora16 está diseñado para facilitar los procesos de acreditación institucional mediante la estandarización y documentación de la planificación académica."
+      sections:
+        accreditation_support:
+          h2: "Soporte para Acreditación"
+          content: "Nuestra plataforma genera la documentación necesaria para los procesos de acreditación institucional."
+          subsections:
+            documentation:
+              h3: "Documentación Estandarizada"
+              content: "Generamos sílabos y sesiones con el formato y contenido requerido por los organismos acreditadores."
+            evidence_generation:
+              h3: "Generación de Evidencias"
+              content: "Facilitamos la recopilación de evidencias para demostrar el cumplimiento de estándares de calidad."
+        quality_standards:
+          h2: "Estándares de Calidad"
+          content: "Implementamos estándares de calidad reconocidos en la educación superior tecnológica."
+          subsections:
+            pedagogical_quality:
+              h3: "Calidad Pedagógica"
+              content: "Aseguramos que el contenido generado cumpla con criterios pedagógicos de excelencia."
+            continuous_evaluation:
+              h3: "Evaluación Continua"
+              content: "Monitoreamos constantemente la calidad del contenido generado para garantizar su pertinencia."
+
   # Navigation menu
   navigation:
     features: "Funcionalidades"
@@ -223,6 +318,7 @@ es:
     sign_out: "Cerrar Sesión"
     my_account: "Mi Cuenta"
     why: "Por qué Aurora16"
+    breadcrumb_label: "Navegación de ruta"
     testimonials: "Testimonios"
     institutes: "Institutos"
     contact: "Contacto"

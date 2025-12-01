@@ -72,6 +72,62 @@ module SeoHelper
     tag.meta(name: "theme-color", content: theme_color)
   end
 
+  # Generate Schema.org Review microdata for testimonials
+  def review_microdata(author:, review_body:, item_reviewed:, image: nil)
+    {
+      "@context": "https://schema.org",
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": author
+      },
+      "reviewBody": review_body,
+      "itemReviewed": {
+        "@type": "Product",
+        "name": item_reviewed
+      },
+      "image": image
+    }.compact
+  end
+
+  # Generate Schema.org Article microdata for trust pages
+  def article_microdata(headline:, description:, author:, publisher_name:, publisher_logo:, date_published: nil, date_modified: nil)
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": headline,
+      "description": description,
+      "author": {
+        "@type": "Organization",
+        "name": author
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": publisher_name,
+        "logo": {
+          "@type": "ImageObject",
+          "url": publisher_logo
+        }
+      },
+      "datePublished": date_published || Time.current.iso8601,
+      "dateModified": date_modified || Time.current.iso8601
+    }.compact
+  end
+
+  # Generate microdata attributes for inline HTML
+  # Returns a hash suitable for use with Rails tag helpers
+  def microdata_attrs(itemtype:, itemprop: nil)
+    attrs = { itemscope: true, itemtype: "https://schema.org/#{itemtype}" }
+    attrs[:itemprop] = itemprop if itemprop
+    attrs
+  end
+
+  # Generate microdata attributes as an HTML string for use in plain HTML tags
+  def microdata_attrs_string(itemtype:, itemprop: nil)
+    attrs = microdata_attrs(itemtype: itemtype, itemprop: itemprop)
+    attrs.map { |k, v| v == true ? k.to_s : "#{k}=\"#{ERB::Util.html_escape(v)}\"" }.join(" ")
+  end
+
   private
 
   # Generate all meta tags for SEO
@@ -173,8 +229,30 @@ module SeoHelper
         "datePublished": data[:date_published],
         "dateModified": data[:date_modified]
       }.compact
+    when :article
+      # If data is already formatted (from article_microdata helper), return as-is
+      if data.is_a?(Hash) && data[:"@type"] == "Article"
+        data
+      else
+        # Otherwise, build Article structured data from raw data
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": data[:headline],
+          "description": data[:description],
+          "author": data[:author],
+          "publisher": data[:publisher],
+          "datePublished": data[:date_published],
+          "dateModified": data[:date_modified]
+        }.compact
+      end
     else
-      {}
+      # If data already has @context and @type, it's pre-formatted structured data
+      if data.is_a?(Hash) && data[:"@context"] && data[:"@type"]
+        data
+      else
+        {}
+      end
     end
   end
 end

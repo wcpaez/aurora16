@@ -1,0 +1,108 @@
+<%# Set SEO meta tags %>
+<% seo_meta_tags(@page_data) %>
+
+<%# Schema.org Article structured data %>
+<% structured_data(:article, article_microdata(
+  headline: t('trust.gobernanza.h1'),
+  description: t('trust.gobernanza.meta_description'),
+  author: t('brand.name'),
+  publisher_name: t('brand.name'),
+  publisher_logo: asset_url('logo.png')
+)) %>
+
+<div class="min-h-screen bg-white">
+  <%# Breadcrumb navigation %>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+    <%= render "shared/breadcrumbs", items: [
+      { text: t('navigation.home'), url: root_path },
+      { text: t('landing.trust.title'), url: root_path(anchor: 'trust') },
+      { text: t('landing.trust.items.governance.title'), active: true }
+    ] %>
+  </div>
+
+  <%# Main content %>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <%# H1 heading %>
+    <header class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-4">
+        <%= t('trust.gobernanza.h1') %>
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed">
+        <%= t('trust.gobernanza.intro') %>
+      </p>
+    </header>
+
+    <%# Section 1: Control Institucional %>
+    <section class="mb-12">
+      <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">
+        <%= t('trust.gobernanza.sections.institutional_control.h2') %>
+      </h2>
+      <p class="text-slate-700 leading-relaxed mb-8">
+        <%= t('trust.gobernanza.sections.institutional_control.content') %>
+      </p>
+
+      <%# Subsection: Personalización Institucional %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.gobernanza.sections.institutional_control.subsections.customization.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.gobernanza.sections.institutional_control.subsections.customization.content') %>
+        </p>
+      </div>
+
+      <%# Subsection: Flujos de Aprobación %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.gobernanza.sections.institutional_control.subsections.approval_workflows.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.gobernanza.sections.institutional_control.subsections.approval_workflows.content') %>
+        </p>
+      </div>
+    </section>
+
+    <%# Section 2: Transparencia y Trazabilidad %>
+    <section class="mb-12">
+      <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">
+        <%= t('trust.gobernanza.sections.transparency.h2') %>
+      </h2>
+      <p class="text-slate-700 leading-relaxed mb-8">
+        <%= t('trust.gobernanza.sections.transparency.content') %>
+      </p>
+
+      <%# Subsection: Registro de Auditoría %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.gobernanza.sections.transparency.subsections.audit_trail.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.gobernanza.sections.transparency.subsections.audit_trail.content') %>
+        </p>
+      </div>
+
+      <%# Subsection: Reportes Institucionales %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.gobernanza.sections.transparency.subsections.reporting.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.gobernanza.sections.transparency.subsections.reporting.content') %>
+        </p>
+      </div>
+    </section>
+
+    <%# Call to action %>
+    <div class="mt-16 p-8 bg-slate-50 rounded-2xl border border-slate-200">
+      <h3 class="text-2xl font-serif font-bold text-slate-900 mb-4">
+        <%= t('landing.cta.title') %>
+      </h3>
+      <p class="text-slate-600 mb-6">
+        <%= t('landing.cta.subtitle') %>
+      </p>
+      <%= link_to t('landing.cta.primary_button'),
+          new_user_registration_path,
+          class: "inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors duration-200" %>
+    </div>
+  </article>
+</div>

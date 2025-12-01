@@ -1,0 +1,108 @@
+<%# Set SEO meta tags %>
+<% seo_meta_tags(@page_data) %>
+
+<%# Schema.org Article structured data %>
+<% structured_data(:article, article_microdata(
+  headline: t('trust.cumplimiento.h1'),
+  description: t('trust.cumplimiento.meta_description'),
+  author: t('brand.name'),
+  publisher_name: t('brand.name'),
+  publisher_logo: asset_url('logo.png')
+)) %>
+
+<div class="min-h-screen bg-white">
+  <%# Breadcrumb navigation %>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+    <%= render "shared/breadcrumbs", items: [
+      { text: t('navigation.home'), url: root_path },
+      { text: t('landing.trust.title'), url: root_path(anchor: 'trust') },
+      { text: t('landing.trust.items.compliance.title'), active: true }
+    ] %>
+  </div>
+
+  <%# Main content %>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <%# H1 heading %>
+    <header class="mb-12">
+      <h1 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 mb-4">
+        <%= t('trust.cumplimiento.h1') %>
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed">
+        <%= t('trust.cumplimiento.intro') %>
+      </p>
+    </header>
+
+    <%# Section 1: Marco Normativo %>
+    <section class="mb-12">
+      <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">
+        <%= t('trust.cumplimiento.sections.regulatory_framework.h2') %>
+      </h2>
+      <p class="text-slate-700 leading-relaxed mb-8">
+        <%= t('trust.cumplimiento.sections.regulatory_framework.content') %>
+      </p>
+
+      <%# Subsection: Estándares MINEDU %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.cumplimiento.sections.regulatory_framework.subsections.minedu_standards.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.cumplimiento.sections.regulatory_framework.subsections.minedu_standards.content') %>
+        </p>
+      </div>
+
+      <%# Subsection: Requisitos de Licenciamiento %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.cumplimiento.sections.regulatory_framework.subsections.licensing_requirements.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.cumplimiento.sections.regulatory_framework.subsections.licensing_requirements.content') %>
+        </p>
+      </div>
+    </section>
+
+    <%# Section 2: Aseguramiento de Calidad %>
+    <section class="mb-12">
+      <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">
+        <%= t('trust.cumplimiento.sections.quality_assurance.h2') %>
+      </h2>
+      <p class="text-slate-700 leading-relaxed mb-8">
+        <%= t('trust.cumplimiento.sections.quality_assurance.content') %>
+      </p>
+
+      <%# Subsection: Proceso de Validación %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.cumplimiento.sections.quality_assurance.subsections.validation_process.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.cumplimiento.sections.quality_assurance.subsections.validation_process.content') %>
+        </p>
+      </div>
+
+      <%# Subsection: Mejora Continua %>
+      <div class="mb-8">
+        <h3 class="text-2xl font-serif font-semibold text-slate-800 mb-4">
+          <%= t('trust.cumplimiento.sections.quality_assurance.subsections.continuous_improvement.h3') %>
+        </h3>
+        <p class="text-slate-700 leading-relaxed">
+          <%= t('trust.cumplimiento.sections.quality_assurance.subsections.continuous_improvement.content') %>
+        </p>
+      </div>
+    </section>
+
+    <%# Call to action %>
+    <div class="mt-16 p-8 bg-slate-50 rounded-2xl border border-slate-200">
+      <h3 class="text-2xl font-serif font-bold text-slate-900 mb-4">
+        <%= t('landing.cta.title') %>
+      </h3>
+      <p class="text-slate-600 mb-6">
+        <%= t('landing.cta.subtitle') %>
+      </p>
+      <%= link_to t('landing.cta.primary_button'),
+          new_user_registration_path,
+          class: "inline-flex items-center px-6 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors duration-200" %>
+    </div>
+  </article>
+</div>

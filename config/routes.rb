@@ -30,6 +30,13 @@ Rails.application.routes.draw do
   get "design-system/typography", to: "design_system#typography", as: :design_system_typography
   get "design-system/components", to: "design_system#components", as: :design_system_components
 
+  # Trust institutional pages
+  scope :confianza, as: :trust do
+    get 'cumplimiento', to: 'trust#cumplimiento', as: :cumplimiento
+    get 'gobernanza', to: 'trust#gobernanza', as: :gobernanza
+    get 'acreditacion', to: 'trust#acreditacion', as: :acreditacion
+  end
+
   # App namespace for authenticated users
   namespace :app do
     root to: "dashboard#index"
@@ -47,8 +54,12 @@ Rails.application.routes.draw do
     end
   end
 
-  # Authenticated root route (for logged-in users)
+  # Root routes - authenticated users go to dashboard, others to landing page
   authenticated :user do
     root to: "app/dashboard#index", as: :authenticated_root
+  end
+  
+  unauthenticated do
+    root to: "pages#home", as: :unauthenticated_root
   end
 end
