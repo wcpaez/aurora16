@@ -491,11 +491,10 @@
       </p>
     </div>
 
-    <%# Institute Cards Grid - Responsive: 1 col mobile, 2 cols tablet, 3 cols desktop %>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-up">
-      
-      <%# Institute Card: Jaime Cerrón Palomino %>
-      <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <%# Institute Cards Grid - Centered when single item, responsive grid when multiple %>
+    <div class="flex justify-center">
+      <%# Institute Card: Jaime Cerrón Palomino - Centered as single item %>
+      <article class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm animate-fade-up max-w-sm w-full">
         <%# Institute Logo %>
         <div class="mb-4 flex justify-center">
           <%= image_tag 'institutes/jaime-cerron-palomino.webp',
@@ -516,7 +515,6 @@
           <%= t('landing.institutes.jaime_cerron.location') %>
         </p>
       </article>
-
     </div>
   </div>
 </section>
