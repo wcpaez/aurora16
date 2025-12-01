@@ -149,8 +149,9 @@ en:
       title: "Contact"
       subtitle: "We're here to help. Contact us via WhatsApp or email."
       whatsapp_button: "Write via WhatsApp"
-      whatsapp_number: "+51999999999"
-      email: "contact@aurora16.com"
+      whatsapp_number: "+51943117402"
+      whatsapp_message: "Hello, I’m interested in Aurora16 and would like to receive more information about the platform. If possible, I would appreciate it if you could contact me by phone. Thank you very much."
+      email: "soporte@aurora16.com"
 
   # Navigation menu
   navigation:

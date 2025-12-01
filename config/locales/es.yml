@@ -163,7 +163,7 @@ es:
           attribution: "Docente de Producción Agropecuaria"
           role: "Docente de Producción Agropecuaria"
         testimonial2:
-          author: "Prof. Carlos Ramírez"
+          author: "Prof. Gustavo Pozo"
           quote: "Lo que más valoro es que no pierdo mi estilo de enseñanza. Yo guío, la IA ordena y mejora la estructura. Mis sílabos tienen más calidad y claridad, sin que yo tenga que empezar desde cero."
           attribution: "Docente de Diseño y Programación Web"
           role: "Docente de Diseño y Programación Web"
@@ -221,8 +221,9 @@ es:
       title: "Contacto"
       subtitle: "Estamos aquí para ayudarte. Contáctanos por WhatsApp o correo."
       whatsapp_button: "Escribir por WhatsApp"
-      whatsapp_number: "+51999999999"
-      email: "contacto@aurora16.com"
+      whatsapp_number: "+51943117402"
+      whatsapp_message: "Hola, estoy interesado en Aurora16 y me gustaría recibir más información sobre la plataforma. Si es posible, agradecería que puedan comunicarse conmigo por teléfono. Muchas gracias."
+      email: "soporte@aurora16.com"
 
   # Trust detail pages
   trust:

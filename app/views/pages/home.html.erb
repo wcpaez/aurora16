@@ -917,7 +917,7 @@
 
       <%# WhatsApp Button - Black Institutional Button with Icon, Centered %>
       <div class="mb-6 flex justify-center animate-fade-up" style="animation-delay: 0.2s;">
-        <%= link_to "https://wa.me/#{t('landing.contact.whatsapp_number').gsub(/[^0-9]/, '')}", 
+        <%= link_to "https://wa.me/#{t('landing.contact.whatsapp_number').gsub(/[^0-9]/, '')}?text=#{ERB::Util.url_encode(t('landing.contact.whatsapp_message'))}",
             target: "_blank",
             rel: "noopener noreferrer",
             class: button_classes(variant: :primary, size: :lg) + " inline-flex items-center gap-2 min-h-[44px] w-full sm:w-auto",
