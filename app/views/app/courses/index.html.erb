@@ -2,14 +2,10 @@
 
 <div class="min-h-screen bg-app-bg">
   <div class="mx-auto max-w-3xl px-4 md:px-6 py-8">
-    <%# Header %>
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-      <div>
-        <h1 class="<%= heading_classes(level: 1) %>"><%= t('app.courses.index.title') %></h1>
-        <p class="text-neutral-500 mt-1">Gestiona tus cursos y genera contenido</p>
-      </div>
-
-      <%= link_to new_app_course_path, class: button_classes(variant: :primary, size: :md) do %>
+    <%# Header - Minimalista %>
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-xl font-semibold text-neutral-900"><%= t('app.courses.index.title') %></h1>
+      <%= link_to new_app_course_path, class: button_classes(variant: :primary, size: :sm) do %>
         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
         </svg>

@@ -3,7 +3,8 @@
 # Aurora16 Design System Helper - Clean & Modern
 module DesignSystemHelper
   # Buttons
-  def button_classes(variant: :primary, size: :md, disabled: false)
+  # Note: magical parameter kept for backwards compatibility but ignored (design system simplified)
+  def button_classes(variant: :primary, size: :md, disabled: false, magical: false)
     base = "inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
 
     variants = {
@@ -12,7 +13,8 @@ module DesignSystemHelper
       outline: "border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 focus:ring-neutral-500",
       ghost: "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 focus:ring-neutral-500",
       danger: "bg-error-600 hover:bg-error-700 text-white focus:ring-error-500",
-      success: "bg-success-600 hover:bg-success-700 text-white focus:ring-success-500"
+      success: "bg-success-600 hover:bg-success-700 text-white focus:ring-success-500",
+      white: "border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 focus:ring-neutral-500"
     }
 
     sizes = {

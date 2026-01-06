@@ -2,8 +2,8 @@
 
 module App
   class CoursesController < BaseController
-    before_action :set_course, only: [:show]
-    before_action :load_active_courses, only: [:show]
+    before_action :set_course, only: [ :show ]
+    before_action :load_active_courses, only: [ :show ]
 
     # GET /app/courses
     # Displays the user's courses dashboard with active and finished courses
