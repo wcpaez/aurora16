@@ -5,6 +5,9 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :confirmable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
+  # Associations
+  has_many :teaching_assignments, dependent: :destroy
+
   # Scopes
   scope :admins, -> { where(admin: true) }
   scope :non_admins, -> { where(admin: false) }

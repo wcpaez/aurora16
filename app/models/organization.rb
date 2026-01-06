@@ -4,6 +4,7 @@ class Organization < ApplicationRecord
 
   # Associations
   has_many :academic_programs, dependent: :restrict_with_error
+  has_many :academic_periods, dependent: :restrict_with_error
 
   # Validations
   validates :name, presence: true, uniqueness: true

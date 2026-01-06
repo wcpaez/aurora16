@@ -23,7 +23,7 @@
     - Add foreign key constraints to course_offerings and users
     - _Requirements: 5.2, 5.4_
 
-- [ ] 2. Implement AcademicPeriod model
+- [x] 2. Implement AcademicPeriod model
   - Create AcademicPeriod model with belongs_to :organization
   - Add has_many :course_offerings association with dependent: :restrict_with_error
   - Add validations: name, code, start_date, end_date presence
@@ -33,7 +33,7 @@
   - Add scopes: by_organization, active_periods, recent_first
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7_
 
-- [ ] 3. Implement CourseOffering model
+- [x] 3. Implement CourseOffering model
   - Create CourseOffering model with belongs_to :academic_period and :didactic_unit
   - Add has_one :teaching_assignment association with dependent: :destroy
   - Add delegations to organization, curriculum_plan, modular_certification
@@ -44,19 +44,19 @@
   - Add helper methods: full_code, has_teacher?
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.7_
 
-- [ ] 4. Implement TeachingAssignment model
+- [x] 4. Implement TeachingAssignment model
   - Create TeachingAssignment model with belongs_to :course_offering and :user
   - Add uniqueness validation for user_id scoped to course_offering_id
   - Add custom validation for course_offering in active period
   - Add scopes: for_user, for_period
   - _Requirements: 5.3, 5.4, 5.5_
 
-- [ ] 5. Add associations to existing models
+- [x] 5. Add associations to existing models
   - Add has_many :academic_periods to Organization model
   - Add has_many :course_offerings to DidacticUnit model
   - _Requirements: 1.1, 2.1_
 
-- [ ] 6. Create TeachingAssignmentService
+- [x] 6. Create TeachingAssignmentService
   - Create service class in app/services/term_delivery/
   - Implement available_offerings method to query offerings without teacher
   - Implement assign_teacher method to create teaching assignment
@@ -64,7 +64,7 @@
   - Add validations for active period and existing assignment
   - _Requirements: 5.1, 5.2, 5.3, 5.5_
 
-- [ ] 7. Create base controller for term delivery
+- [x] 7. Create base controller for term delivery
   - Create App::TermDelivery::BaseController inheriting from App::BaseController
   - Add before_action :require_admin! with exceptions for index and show
   - _Requirements: 6.1, 6.2, 6.3_
