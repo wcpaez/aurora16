@@ -1,0 +1,76 @@
+<%# Course Offerings Index - Admin %>
+<% content_for :title, "Ofertas - #{@academic_period.name}" %>
+<% content_for :page_title, "Ofertas de Cursos" %>
+
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="font-serif text-2xl font-bold text-slate-900"><%= t('term_delivery.course_offerings.title') %></h1>
+      <p class="text-slate-600 mt-1"><%= @academic_period.name %> · <%= @organization.name %></p>
+    </div>
+    <%= link_to new_admin_term_delivery_academic_period_course_offering_path(@academic_period),
+        class: button_classes(variant: :primary, size: :md) do %>
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+      </svg>
+      <%= t('term_delivery.course_offerings.actions.new') %>
+    <% end %>
+  </div>
+
+  <% if @course_offerings.any? %>
+    <% @offerings_by_certification.each do |certification, offerings| %>
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center">
+          <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center mr-3">
+            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-semibold text-slate-900"><%= certification&.name || 'Sin categoría' %></h2>
+            <% if certification&.curriculum_plan %>
+              <p class="text-sm text-slate-500"><%= certification.curriculum_plan.name %></p>
+            <% end %>
+          </div>
+          <span class="ml-auto bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full text-xs font-medium">
+            <%= pluralize(offerings.count, 'oferta') %>
+          </span>
+        </div>
+        <div class="divide-y divide-slate-200">
+          <% offerings.each do |offering| %>
+            <%= link_to admin_term_delivery_academic_period_course_offering_path(@academic_period, offering),
+                class: "block px-6 py-4 hover:bg-slate-50" do %>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <h3 class="font-medium text-slate-900"><%= offering.didactic_unit.name %></h3>
+                    <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs font-medium"><%= offering.section_code %></span>
+                    <% if offering.has_teacher? %>
+                      <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-medium">Con docente</span>
+                    <% else %>
+                      <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded text-xs font-medium">Sin docente</span>
+                    <% end %>
+                  </div>
+                  <p class="text-sm text-slate-500">
+                    <%= t("term_delivery.course_offerings.modalities.#{offering.modality}") %>
+                    <% if offering.capacity.present? %> · Capacidad: <%= offering.capacity %><% end %>
+                  </p>
+                </div>
+                <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="bg-white rounded-xl border border-slate-200 p-10 text-center">
+      <p class="text-slate-500"><%= t('term_delivery.course_offerings.empty_state.title') %></p>
+      <%= link_to t('term_delivery.course_offerings.empty_state.action'),
+          new_admin_term_delivery_academic_period_course_offering_path(@academic_period),
+          class: "#{button_classes(variant: :primary, size: :md)} mt-6 inline-flex" %>
+    </div>
+  <% end %>
+</div>

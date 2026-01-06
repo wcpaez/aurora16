@@ -1,0 +1,20 @@
+<%# Edit Organization - Admin %>
+<% content_for :title, "Editar #{@organization.name}" %>
+<% content_for :page_title, "Editar Organización" %>
+
+<div class="max-w-3xl">
+  <div class="mb-6">
+    <%= link_to admin_curriculum_management_organization_path(@organization), class: "text-sm text-slate-600 hover:text-slate-900 flex items-center" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+      Volver a <%= @organization.name %>
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+    <h1 class="font-serif text-2xl font-bold text-slate-900 mb-2">Editar Organización</h1>
+    <p class="text-slate-600 mb-8">Actualiza la información de <%= @organization.name %></p>
+    <%= render "form", organization: @organization %>
+  </div>
+</div>

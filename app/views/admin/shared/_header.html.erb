@@ -1,0 +1,61 @@
+<%# Admin Header - Neo-Academia Institucional %>
+<header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+  <div class="flex items-center justify-between h-16 px-4 md:px-6 lg:px-8">
+    <%# Mobile menu button %>
+    <button class="lg:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg"
+            data-action="click->admin-sidebar#toggle">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+
+    <%# Page title / breadcrumb area %>
+    <div class="flex-1 lg:flex-none">
+      <% if content_for?(:page_title) %>
+        <h1 class="text-lg font-semibold text-slate-900"><%= yield :page_title %></h1>
+      <% end %>
+    </div>
+
+    <%# Right side actions %>
+    <div class="flex items-center space-x-4">
+      <%# Back to app link %>
+      <%= link_to app_root_path, class: "hidden sm:flex items-center text-sm text-slate-600 hover:text-slate-900" do %>
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Volver a la App
+      <% end %>
+
+      <%# User dropdown %>
+      <div class="relative" data-controller="dropdown">
+        <button class="flex items-center space-x-2 p-2 rounded-lg hover:bg-slate-100 transition-colors"
+                data-action="click->dropdown#toggle">
+          <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center">
+            <span class="text-sm font-medium text-slate-600"><%= current_user.email[0].upcase %></span>
+          </div>
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-slate-200 py-1 hidden"
+             data-dropdown-target="menu">
+          <div class="px-4 py-2 border-b border-slate-100">
+            <p class="text-sm font-medium text-slate-900 truncate"><%= current_user.email %></p>
+            <p class="text-xs text-slate-500">Administrador</p>
+          </div>
+          <%= button_to destroy_user_session_path, method: :delete,
+              class: "w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50",
+              form: { data: { turbo: 'false' } } do %>
+            <span class="flex items-center">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+              </svg>
+              Cerrar sesión
+            </span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

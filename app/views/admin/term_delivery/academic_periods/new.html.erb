@@ -1,0 +1,20 @@
+<%# New Academic Period - Admin %>
+<% content_for :title, "Nuevo Periodo Académico" %>
+<% content_for :page_title, "Nuevo Periodo" %>
+
+<div class="max-w-3xl">
+  <div class="mb-6">
+    <%= link_to admin_term_delivery_organization_academic_periods_path(@organization), class: "text-sm text-slate-600 hover:text-slate-900 flex items-center" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+      Volver a Periodos
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+    <h1 class="font-serif text-2xl font-bold text-slate-900 mb-2"><%= t('term_delivery.academic_periods.new_title') %></h1>
+    <p class="text-slate-600 mb-8"><%= @organization.name %></p>
+    <%= render 'form', academic_period: @academic_period %>
+  </div>
+</div>

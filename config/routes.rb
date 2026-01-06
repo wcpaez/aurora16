@@ -7,15 +7,8 @@ Rails.application.routes.draw do
   # Letter Opener Web for development email preview
   mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?
 
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Health check
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # HighVoltage static pages
   get "/terms", to: "high_voltage/pages#show", id: "terms", as: :terms
@@ -30,8 +23,8 @@ Rails.application.routes.draw do
   get "design-system/typography", to: "design_system#typography", as: :design_system_typography
   get "design-system/components", to: "design_system#components", as: :design_system_components
 
-  # App namespace for authenticated users
-  namespace :app do
+  # Admin namespace - requires admin role
+  namespace :admin do
     root to: "dashboard#index"
 
     # Curriculum Management
@@ -55,6 +48,11 @@ Rails.application.routes.draw do
         resources :course_offerings
       end
     end
+  end
+
+  # App namespace for authenticated users (non-admin features)
+  namespace :app do
+    root to: "dashboard#index"
   end
 
   # Authenticated root route (for logged-in users)

@@ -1,0 +1,165 @@
+<%# Curriculum Plan Show - Admin %>
+<% content_for :title, @curriculum_plan.name %>
+<% content_for :page_title, @curriculum_plan.name %>
+
+<div class="space-y-6">
+  <%# Header %>
+  <div class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <h1 class="font-serif text-2xl font-bold text-slate-900"><%= @curriculum_plan.name %></h1>
+        <span class="<%= @curriculum_plan.active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600' %> px-2 py-1 rounded text-xs font-medium">
+          <%= @curriculum_plan.active ? 'Activo' : 'Histórico' %>
+        </span>
+      </div>
+      <p class="text-sm text-slate-500">
+        <%= link_to @curriculum_plan.academic_program.organization.name, admin_curriculum_management_organization_path(@curriculum_plan.academic_program.organization), class: "hover:text-slate-700" %>
+      </p>
+      <p class="text-slate-600">
+        <%= link_to @curriculum_plan.academic_program.name, admin_curriculum_management_academic_program_path(@curriculum_plan.academic_program), class: "hover:text-slate-800" %>
+      </p>
+    </div>
+    <div class="flex gap-3">
+      <%= link_to edit_admin_curriculum_management_curriculum_plan_path(@curriculum_plan),
+          class: button_classes(variant: :secondary, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+        </svg>
+        Editar
+      <% end %>
+      <%= button_to admin_curriculum_management_curriculum_plan_path(@curriculum_plan),
+          method: :delete,
+          data: { turbo_confirm: "¿Eliminar este plan?" },
+          class: button_classes(variant: :error, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+        Eliminar
+      <% end %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <%# Info Card %>
+    <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="font-serif text-lg font-semibold text-slate-900 mb-4">Información del Plan</h2>
+      <dl class="grid grid-cols-2 gap-4">
+        <div>
+          <dt class="text-sm text-slate-500">Duración</dt>
+          <dd class="text-slate-900 mt-1"><%= @curriculum_plan.duration_years %> años</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-slate-500">Créditos Totales</dt>
+          <dd class="text-slate-900 mt-1"><%= @curriculum_plan.total_credits %></dd>
+        </div>
+        <div class="col-span-2">
+          <dt class="text-sm text-slate-500">Vigencia</dt>
+          <dd class="text-slate-900 mt-1"><%= l(@curriculum_plan.active_from, format: :long) %> - <%= l(@curriculum_plan.active_until, format: :long) %></dd>
+        </div>
+        <% if @curriculum_plan.approved_by.present? %>
+          <div class="col-span-2">
+            <dt class="text-sm text-slate-500">Aprobado por</dt>
+            <dd class="text-slate-900 mt-1">
+              <%= @curriculum_plan.approved_by %>
+              <% if @curriculum_plan.approval_date.present? %>
+                <span class="text-slate-500">el <%= l(@curriculum_plan.approval_date, format: :long) %></span>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+
+    <%# Stats Card %>
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="font-serif text-lg font-semibold text-slate-900 mb-4">Estadísticas</h3>
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500">Módulos Formativos</span>
+          <span class="text-2xl font-bold text-slate-900"><%= @total_modules %></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500">Unidades Didácticas</span>
+          <span class="text-2xl font-bold text-slate-900"><%= @total_units %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Curriculum Structure %>
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <h2 class="font-serif text-lg font-semibold text-slate-900">Estructura Curricular</h2>
+      <%= link_to new_admin_curriculum_management_curriculum_plan_modular_certification_path(@curriculum_plan),
+          class: button_classes(variant: :primary, size: :sm) do %>
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Nuevo Módulo
+      <% end %>
+    </div>
+
+    <% if @modular_certifications.any? %>
+      <div class="divide-y divide-slate-200">
+        <% @modular_certifications.each do |module_cert| %>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center text-sm font-semibold">
+                  <%= module_cert.position %>
+                </span>
+                <div>
+                  <h3 class="font-semibold text-slate-900"><%= module_cert.name %></h3>
+                  <% if module_cert.duration_hours.present? %>
+                    <p class="text-sm text-slate-500"><%= module_cert.duration_hours %> horas</p>
+                  <% end %>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <%= link_to edit_admin_curriculum_management_curriculum_plan_modular_certification_path(@curriculum_plan, module_cert),
+                    class: "text-slate-400 hover:text-slate-600", title: "Editar" do %>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                  </svg>
+                <% end %>
+                <%= link_to new_admin_curriculum_management_modular_certification_didactic_unit_path(module_cert),
+                    class: "text-slate-400 hover:text-slate-600", title: "Agregar Unidad" do %>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                <% end %>
+              </div>
+            </div>
+
+            <% if module_cert.didactic_units.any? %>
+              <div class="ml-11 space-y-2">
+                <% module_cert.didactic_units.each do |unit| %>
+                  <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                    <div>
+                      <p class="font-medium text-slate-900"><%= unit.name %></p>
+                      <p class="text-sm text-slate-500">
+                        <%= unit.code %> · <%= unit.credits %> créditos · <%= unit.total_hours %> horas
+                      </p>
+                    </div>
+                    <%= link_to edit_admin_curriculum_management_modular_certification_didactic_unit_path(module_cert, unit),
+                        class: "text-slate-400 hover:text-slate-600" do %>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                      </svg>
+                    <% end %>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="ml-11 text-sm text-slate-500">Sin unidades didácticas</p>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="px-6 py-10 text-center">
+        <p class="text-slate-500">No hay módulos formativos. Comienza agregando uno.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

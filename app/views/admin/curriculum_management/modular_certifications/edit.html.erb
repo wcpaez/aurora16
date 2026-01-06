@@ -1,0 +1,30 @@
+<%# Edit Modular Certification - Admin %>
+<% content_for :title, "Editar #{@modular_certification.name}" %>
+<% content_for :page_title, "Editar Módulo" %>
+
+<div class="max-w-3xl">
+  <div class="mb-6">
+    <%= link_to admin_curriculum_management_curriculum_plan_path(@curriculum_plan), class: "text-sm text-slate-600 hover:text-slate-900 flex items-center" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+      Volver a <%= @curriculum_plan.name %>
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+    <h1 class="font-serif text-2xl font-bold text-slate-900 mb-2">Editar Módulo Formativo</h1>
+    <p class="text-slate-600 mb-8">Actualiza la información del módulo "<%= @modular_certification.name %>"</p>
+    <%= render "form", modular_certification: @modular_certification %>
+  </div>
+
+  <div class="bg-red-50 rounded-xl border border-red-200 p-6 mt-6">
+    <h3 class="font-semibold text-red-900 mb-2">Zona de Peligro</h3>
+    <p class="text-sm text-red-700 mb-4">Una vez que elimines este módulo, no hay vuelta atrás.</p>
+    <%= button_to "Eliminar Módulo",
+        admin_curriculum_management_curriculum_plan_modular_certification_path(@curriculum_plan, @modular_certification),
+        method: :delete,
+        data: { turbo_confirm: "¿Eliminar este módulo?" },
+        class: button_classes(variant: :error, size: :md) %>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<%# Organizations Index View - Admin %>
+<% content_for :title, t('page_titles.curriculum_management.organizations.index') %>
+<% content_for :page_title, "Organizaciones" %>
+
+<div class="space-y-6">
+  <%# Header %>
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="font-serif text-2xl font-bold text-slate-900">Organizaciones</h1>
+      <p class="text-slate-600 mt-1">Gestiona las instituciones educativas del sistema</p>
+    </div>
+    <%= link_to new_admin_curriculum_management_organization_path,
+                class: button_classes(variant: :primary, size: :md) do %>
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+      </svg>
+      Nueva Organización
+    <% end %>
+  </div>
+
+  <%# Organizations List %>
+  <% if @organizations.any? %>
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Organización</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Programas</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Creada</th>
+            <th class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-slate-200">
+          <% @organizations.each do |organization| %>
+            <tr class="hover:bg-slate-50">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                  <% if organization.logo.attached? %>
+                    <%= image_tag organization.logo.variant(resize_to_limit: [40, 40]),
+                                  class: "w-10 h-10 rounded-lg object-cover" %>
+                  <% else %>
+                    <div class="w-10 h-10 bg-slate-200 rounded-lg flex items-center justify-center">
+                      <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                      </svg>
+                    </div>
+                  <% end %>
+                  <div class="ml-4">
+                    <div class="text-sm font-medium text-slate-900"><%= organization.name %></div>
+                    <% if organization.description.present? %>
+                      <div class="text-sm text-slate-500 truncate max-w-xs"><%= truncate(organization.description, length: 50) %></div>
+                    <% end %>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                <%= organization.academic_programs.count %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
+                <%= l(organization.created_at, format: :short) %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <%= link_to "Ver", admin_curriculum_management_organization_path(organization),
+                    class: "text-slate-600 hover:text-slate-900 mr-3" %>
+                <%= link_to "Editar", edit_admin_curriculum_management_organization_path(organization),
+                    class: "text-slate-600 hover:text-slate-900" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-xl border border-slate-200 p-10 text-center">
+      <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+      </svg>
+      <h3 class="mt-4 font-serif text-lg font-semibold text-slate-900">No hay organizaciones</h3>
+      <p class="mt-2 text-slate-600">Comienza creando tu primera organización educativa.</p>
+      <%= link_to "Crear Organización", new_admin_curriculum_management_organization_path,
+          class: "#{button_classes(variant: :primary, size: :md)} mt-6 inline-flex" %>
+    </div>
+  <% end %>
+</div>

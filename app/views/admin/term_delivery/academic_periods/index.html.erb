@@ -1,0 +1,61 @@
+<%# Academic Periods Index - Admin %>
+<% content_for :title, "Periodos Académicos - #{@organization.name}" %>
+<% content_for :page_title, "Periodos Académicos" %>
+
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="font-serif text-2xl font-bold text-slate-900"><%= t('term_delivery.academic_periods.title') %></h1>
+      <p class="text-slate-600 mt-1"><%= @organization.name %></p>
+    </div>
+    <%= link_to new_admin_term_delivery_organization_academic_period_path(@organization),
+        class: button_classes(variant: :primary, size: :md) do %>
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+      </svg>
+      <%= t('term_delivery.academic_periods.actions.new') %>
+    <% end %>
+  </div>
+
+  <% if @academic_periods.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @academic_periods.each do |period| %>
+        <%= link_to admin_term_delivery_organization_academic_period_path(@organization, period),
+            class: "bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow block" do %>
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-slate-900"><%= period.name %></h3>
+              <p class="text-sm text-slate-500">Código: <%= period.code %></p>
+            </div>
+            <span class="<%= period.active? ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600' %> px-2 py-1 rounded text-xs font-medium">
+              <%= t("term_delivery.academic_periods.statuses.#{period.status}") %>
+            </span>
+          </div>
+          <div class="flex items-center text-sm text-slate-600 mb-4">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <%= l(period.start_date, format: :short) %> - <%= l(period.end_date, format: :short) %>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+            <span class="text-sm text-slate-500"><%= pluralize(period.course_offerings.count, 'oferta') %></span>
+            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-xl border border-slate-200 p-10 text-center">
+      <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+      </svg>
+      <h3 class="mt-4 font-serif text-lg font-semibold text-slate-900"><%= t('term_delivery.academic_periods.empty_state.title') %></h3>
+      <p class="mt-2 text-slate-600"><%= t('term_delivery.academic_periods.empty_state.description') %></p>
+      <%= link_to t('term_delivery.academic_periods.empty_state.action'),
+          new_admin_term_delivery_organization_academic_period_path(@organization),
+          class: "#{button_classes(variant: :primary, size: :md)} mt-6 inline-flex" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,111 @@
+<%# Admin Dashboard - Neo-Academia Institucional %>
+<% content_for :title, "Dashboard" %>
+<% content_for :page_title, "Dashboard" %>
+
+<div class="space-y-8">
+  <%# Welcome section %>
+  <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <h1 class="font-serif text-2xl font-bold text-slate-900 mb-2">
+      Panel de Administración
+    </h1>
+    <p class="text-slate-600">
+      Bienvenido al panel de administración de Aurora16. Gestiona organizaciones, programas académicos y planes de estudio.
+    </p>
+  </div>
+
+  <%# Stats grid %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <%# Organizations %>
+    <%= link_to admin_curriculum_management_organizations_path,
+        class: "bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow" do %>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Organizaciones</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1"><%= @organizations_count %></p>
+        </div>
+        <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Academic Programs %>
+    <%= link_to admin_curriculum_management_academic_programs_path,
+        class: "bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow" do %>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Programas Académicos</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1"><%= @academic_programs_count %></p>
+        </div>
+        <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Curriculum Plans %>
+    <%= link_to admin_curriculum_management_curriculum_plans_path,
+        class: "bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow" do %>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Planes de Estudio</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1"><%= @curriculum_plans_count %></p>
+        </div>
+        <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Users %>
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-slate-500">Usuarios</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1"><%= @users_count %></p>
+        </div>
+        <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center">
+          <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Quick actions %>
+  <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <h2 class="font-serif text-lg font-semibold text-slate-900 mb-4">Acciones Rápidas</h2>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to new_admin_curriculum_management_organization_path,
+          class: button_classes(variant: :primary, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Nueva Organización
+      <% end %>
+
+      <%= link_to new_admin_curriculum_management_academic_program_path,
+          class: button_classes(variant: :secondary, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Nuevo Programa
+      <% end %>
+
+      <%= link_to new_admin_curriculum_management_curriculum_plan_path,
+          class: button_classes(variant: :secondary, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Nuevo Plan de Estudios
+      <% end %>
+    </div>
+  </div>
+</div>

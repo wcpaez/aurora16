@@ -1,0 +1,126 @@
+<%# Academic Period Show - Admin %>
+<% content_for :title, @academic_period.name %>
+<% content_for :page_title, @academic_period.name %>
+
+<div class="space-y-6">
+  <%# Header %>
+  <div class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <h1 class="font-serif text-2xl font-bold text-slate-900"><%= @academic_period.name %></h1>
+        <span class="<%= @academic_period.active? ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600' %> px-2 py-1 rounded text-xs font-medium">
+          <%= t("term_delivery.academic_periods.statuses.#{@academic_period.status}") %>
+        </span>
+      </div>
+      <p class="text-slate-600">Código: <%= @academic_period.code %></p>
+    </div>
+    <div class="flex gap-3">
+      <%= link_to edit_admin_term_delivery_organization_academic_period_path(@organization, @academic_period),
+          class: button_classes(variant: :secondary, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+        </svg>
+        Editar
+      <% end %>
+      <%= button_to admin_term_delivery_organization_academic_period_path(@organization, @academic_period),
+          method: :delete,
+          data: { turbo_confirm: t('term_delivery.academic_periods.confirm_delete') },
+          class: button_classes(variant: :error, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+        Eliminar
+      <% end %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <%# Info Card %>
+    <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="font-serif text-lg font-semibold text-slate-900 mb-4">Información del Periodo</h2>
+      <dl class="grid grid-cols-2 gap-4">
+        <div>
+          <dt class="text-sm text-slate-500"><%= t('term_delivery.academic_periods.fields.start_date') %></dt>
+          <dd class="text-slate-900 mt-1"><%= l(@academic_period.start_date, format: :long) %></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-slate-500"><%= t('term_delivery.academic_periods.fields.end_date') %></dt>
+          <dd class="text-slate-900 mt-1"><%= l(@academic_period.end_date, format: :long) %></dd>
+        </div>
+        <% if @academic_period.description.present? %>
+          <div class="col-span-2">
+            <dt class="text-sm text-slate-500"><%= t('term_delivery.academic_periods.fields.description') %></dt>
+            <dd class="text-slate-900 mt-1"><%= @academic_period.description %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+
+    <%# Stats Card %>
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h3 class="font-serif text-lg font-semibold text-slate-900 mb-4">Estadísticas</h3>
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500">Total Ofertas</span>
+          <span class="text-2xl font-bold text-slate-900"><%= @statistics[:total_offerings] %></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500">Con Docente</span>
+          <span class="text-2xl font-bold text-green-600"><%= @statistics[:with_teacher] %></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500">Sin Docente</span>
+          <span class="text-2xl font-bold text-amber-600"><%= @statistics[:without_teacher] %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Course Offerings %>
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <h2 class="font-serif text-lg font-semibold text-slate-900"><%= t('term_delivery.course_offerings.title') %></h2>
+      <%= link_to new_admin_term_delivery_academic_period_course_offering_path(@academic_period),
+          class: button_classes(variant: :primary, size: :sm) do %>
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        <%= t('term_delivery.course_offerings.actions.new') %>
+      <% end %>
+    </div>
+
+    <% if @course_offerings.any? %>
+      <div class="divide-y divide-slate-200">
+        <% @course_offerings.each do |offering| %>
+          <%= link_to admin_term_delivery_academic_period_course_offering_path(@academic_period, offering),
+              class: "block px-6 py-4 hover:bg-slate-50" do %>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-medium text-slate-900"><%= offering.didactic_unit.name %></h3>
+                  <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs font-medium"><%= offering.section_code %></span>
+                  <% if offering.has_teacher? %>
+                    <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-medium">Con docente</span>
+                  <% else %>
+                    <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded text-xs font-medium">Sin docente</span>
+                  <% end %>
+                </div>
+                <p class="text-sm text-slate-500">
+                  <%= t("term_delivery.course_offerings.modalities.#{offering.modality}") %>
+                  <% if offering.capacity.present? %> · Capacidad: <%= offering.capacity %><% end %>
+                </p>
+              </div>
+              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="px-6 py-10 text-center">
+        <p class="text-slate-500"><%= t('term_delivery.course_offerings.empty_state.title') %></p>
+      </div>
+    <% end %>
+  </div>
+</div>

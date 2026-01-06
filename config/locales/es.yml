@@ -299,7 +299,7 @@ es:
         by_certification: "Por Módulo Formativo"
         uncategorized: "Sin Módulo"
     navigation:
-      term_delivery: "Entrega por Periodo"
+      term_delivery: "Ciclos Académicos"
       academic_periods: "Periodos Académicos"
       course_offerings: "Ofertas de Cursos"
 

@@ -1,0 +1,33 @@
+<%# Edit Didactic Unit - Admin %>
+<% content_for :title, "Editar #{@didactic_unit.name}" %>
+<% content_for :page_title, "Editar Unidad" %>
+
+<div class="max-w-3xl">
+  <div class="mb-6">
+    <%= link_to admin_curriculum_management_curriculum_plan_path(@modular_certification.curriculum_plan), class: "text-sm text-slate-600 hover:text-slate-900 flex items-center" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+      Volver al Plan
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+    <div class="flex items-start justify-between mb-8">
+      <div>
+        <h1 class="font-serif text-2xl font-bold text-slate-900 mb-2">Editar Unidad Didáctica</h1>
+        <p class="text-slate-600">Módulo: <%= @modular_certification.name %></p>
+      </div>
+      <%= button_to admin_curriculum_management_modular_certification_didactic_unit_path(@modular_certification, @didactic_unit),
+          method: :delete,
+          data: { turbo_confirm: "¿Eliminar esta unidad?" },
+          class: button_classes(variant: :error, size: :sm) do %>
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+        Eliminar
+      <% end %>
+    </div>
+    <%= render "form", didactic_unit: @didactic_unit %>
+  </div>
+</div>
