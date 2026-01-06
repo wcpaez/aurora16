@@ -69,8 +69,8 @@
   - Add before_action :require_admin! with exceptions for index and show
   - _Requirements: 6.1, 6.2, 6.3_
 
-- [ ] 8. Create AcademicPeriodsController and views
-  - [ ] 8.1 Create AcademicPeriodsController with CRUD actions
+- [x] 8. Create AcademicPeriodsController and views
+  - [x] 8.1 Create AcademicPeriodsController with CRUD actions
     - Create controller inheriting from TermDelivery::BaseController
     - Implement index, show, new, create, edit, update, destroy actions
     - Add strong parameters for academic_period attributes
@@ -78,7 +78,7 @@
     - Calculate and display statistics in show action
     - _Requirements: 1.1, 1.5, 1.6, 1.7, 4.1, 4.4, 6.1, 6.2_
 
-  - [ ] 8.2 Create academic period views
+  - [x] 8.2 Create academic period views
     - Create index view with period cards ordered by start_date desc
     - Create show view with statistics and course offerings list
     - Create form partial with date pickers and status select
@@ -87,15 +87,15 @@
     - Use Aurora16 design system components
     - _Requirements: 1.6, 4.1, 4.3, 4.4_
 
-- [ ] 9. Create CourseOfferingsController and views
-  - [ ] 9.1 Create CourseOfferingsController with CRUD actions
+- [x] 9. Create CourseOfferingsController and views
+  - [x] 9.1 Create CourseOfferingsController with CRUD actions
     - Create controller with index, show, new, create, edit, update, destroy actions
     - Add strong parameters for course_offering attributes
     - Handle deletion errors for offerings with teaching assignments
     - Implement available_didactic_units helper for form selector
     - _Requirements: 2.1, 2.6, 2.7, 2.8, 6.1, 6.2_
 
-  - [ ] 9.2 Create course offering views
+  - [x] 9.2 Create course offering views
     - Create index view grouped by modular certification
     - Create show view with offering details and teacher status
     - Create form partial with didactic unit selector and modality select

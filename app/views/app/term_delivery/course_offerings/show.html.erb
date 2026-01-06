@@ -1,0 +1,219 @@
+<%# Course Offering Show View - Neo-Academia Institucional %>
+<% content_for :title, t('page_titles.term_delivery.course_offerings.show', name: @course_offering.full_code) %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <%# Breadcrumbs %>
+  <%= render_breadcrumbs([
+    breadcrumb_item("Dashboard", app_root_path),
+    breadcrumb_item(t('term_delivery.navigation.term_delivery'), nil),
+    breadcrumb_item(@organization.name, app_term_delivery_organization_academic_periods_path(@organization)),
+    breadcrumb_item(@academic_period.name, app_term_delivery_organization_academic_period_path(@organization, @academic_period)),
+    breadcrumb_item(t('term_delivery.course_offerings.title'), app_term_delivery_academic_period_course_offerings_path(@academic_period)),
+    breadcrumb_item(@course_offering.full_code, nil, active: true)
+  ]) %>
+
+  <%# Header with Actions %>
+  <div class="flex items-start justify-between mb-8">
+    <div class="flex-1">
+      <div class="flex items-center gap-3 mb-2">
+        <h1 class="<%= heading_classes(level: 1, serif: true) %>">
+          <%= @course_offering.didactic_unit.name %>
+        </h1>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-slate-100 text-slate-800">
+          <%= @course_offering.section_code %>
+        </span>
+      </div>
+      <p class="text-slate-600">
+        <%= @course_offering.full_code %> · <%= @academic_period.name %>
+      </p>
+    </div>
+
+    <% if current_user.admin? %>
+      <div class="flex gap-2">
+        <%= link_to edit_app_term_delivery_academic_period_course_offering_path(@academic_period, @course_offering),
+                    class: button_classes(variant: :outline, size: :md) do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+          <%= t('term_delivery.course_offerings.actions.edit') %>
+        <% end %>
+
+        <%= button_to app_term_delivery_academic_period_course_offering_path(@academic_period, @course_offering),
+                      method: :delete,
+                      form: { data: { turbo_confirm: t('term_delivery.course_offerings.confirm_delete') } },
+                      class: button_classes(variant: :error, size: :md) do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+          </svg>
+          <%= t('term_delivery.course_offerings.actions.delete') %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Main Content Grid %>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <%# Main Information Card %>
+    <div class="lg:col-span-2 space-y-6">
+      <%# Offering Details %>
+      <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
+        <h2 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
+          Información de la Oferta
+        </h2>
+
+        <dl class="space-y-4">
+          <%# Didactic Unit %>
+          <div>
+            <dt class="text-sm font-medium text-slate-500">
+              <%= t('term_delivery.course_offerings.fields.didactic_unit') %>
+            </dt>
+            <dd class="text-base text-slate-900 mt-1">
+              <%= @course_offering.didactic_unit.name %>
+              <span class="text-slate-500">(<%= @course_offering.didactic_unit.code %>)</span>
+            </dd>
+          </div>
+
+          <%# Section Code %>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <dt class="text-sm font-medium text-slate-500">
+                <%= t('term_delivery.course_offerings.fields.section_code') %>
+              </dt>
+              <dd class="text-base text-slate-900 mt-1">
+                <%= @course_offering.section_code %>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm font-medium text-slate-500">
+                <%= t('term_delivery.course_offerings.fields.full_code') %>
+              </dt>
+              <dd class="text-base text-slate-900 mt-1 font-mono">
+                <%= @course_offering.full_code %>
+              </dd>
+            </div>
+          </div>
+
+          <%# Modality and Capacity %>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <dt class="text-sm font-medium text-slate-500">
+                <%= t('term_delivery.course_offerings.fields.modality') %>
+              </dt>
+              <dd class="text-base text-slate-900 mt-1">
+                <%= t("term_delivery.course_offerings.modalities.#{@course_offering.modality}") %>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm font-medium text-slate-500">
+                <%= t('term_delivery.course_offerings.fields.capacity') %>
+              </dt>
+              <dd class="text-base text-slate-900 mt-1">
+                <%= @course_offering.capacity.present? ? @course_offering.capacity : "—" %>
+              </dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+
+      <%# Curriculum Information %>
+      <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
+        <h2 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
+          Información Curricular
+        </h2>
+
+        <dl class="space-y-4">
+          <%# Curriculum Plan %>
+          <div>
+            <dt class="text-sm font-medium text-slate-500">
+              <%= t('term_delivery.course_offerings.fields.curriculum_plan') %>
+            </dt>
+            <dd class="text-base text-slate-900 mt-1">
+              <%= @course_offering.curriculum_plan.name %>
+            </dd>
+          </div>
+
+          <%# Modular Certification %>
+          <div>
+            <dt class="text-sm font-medium text-slate-500">
+              <%= t('term_delivery.course_offerings.fields.modular_certification') %>
+            </dt>
+            <dd class="text-base text-slate-900 mt-1">
+              <%= @course_offering.modular_certification.name %>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <%# Sidebar %>
+    <div class="space-y-6">
+      <%# Teacher Status Card %>
+      <div class="<%= card_classes(variant: @course_offering.has_teacher? ? :success : :warning, padding: :lg, shadow: :md) %>">
+        <h3 class="<%= heading_classes(level: 4, serif: true) %> mb-4">
+          <%= t('term_delivery.course_offerings.fields.teacher_status') %>
+        </h3>
+
+        <% if @course_offering.has_teacher? %>
+          <div class="flex items-center gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-success-200 flex items-center justify-center">
+              <svg class="w-5 h-5 text-success-700" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-success-900">
+                <%= t('term_delivery.course_offerings.teacher_status.assigned') %>
+              </p>
+              <p class="text-sm text-success-700">
+                <%= @course_offering.teaching_assignment.user.email %>
+              </p>
+            </div>
+          </div>
+        <% else %>
+          <div class="flex items-center gap-3">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-warning-200 flex items-center justify-center">
+              <svg class="w-5 h-5 text-warning-700" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-warning-900">
+                <%= t('term_delivery.course_offerings.teacher_status.pending') %>
+              </p>
+              <p class="text-sm text-warning-700">
+                Pendiente de asignación
+              </p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <%# Period Info Card %>
+      <div class="<%= card_classes(variant: :default, padding: :lg, shadow: :md) %>">
+        <h3 class="<%= heading_classes(level: 4, serif: true) %> mb-4">
+          Periodo Académico
+        </h3>
+
+        <dl class="space-y-3">
+          <div>
+            <dt class="text-sm font-medium text-slate-500">Nombre</dt>
+            <dd class="text-base text-slate-900 mt-1">
+              <%= @academic_period.name %>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-slate-500">Fechas</dt>
+            <dd class="text-sm text-slate-900 mt-1">
+              <%= l(@academic_period.start_date, format: :short) %> - <%= l(@academic_period.end_date, format: :short) %>
+            </dd>
+          </div>
+        </dl>
+
+        <%= link_to app_term_delivery_organization_academic_period_path(@organization, @academic_period),
+                    class: "#{button_classes(variant: :outline, size: :sm)} mt-4 w-full justify-center" do %>
+          <%= t('term_delivery.course_offerings.actions.view_period') %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

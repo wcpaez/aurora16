@@ -45,6 +45,16 @@ Rails.application.routes.draw do
         resources :didactic_units, except: [ :index, :show ]
       end
     end
+
+    # Term Delivery
+    namespace :term_delivery do
+      resources :organizations, only: [] do
+        resources :academic_periods
+      end
+      resources :academic_periods, only: [] do
+        resources :course_offerings
+      end
+    end
   end
 
   # Authenticated root route (for logged-in users)

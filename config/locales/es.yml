@@ -206,9 +206,117 @@ es:
         other: "%{count} errores impidieron que este %{resource} se guardara:"
     format: "%{attribute} %{message}"
 
+  # Term Delivery translations
+  term_delivery:
+    academic_periods:
+      title: "Periodos Académicos"
+      new_title: "Nuevo Periodo Académico"
+      edit_title: "Editar Periodo Académico"
+      show_title: "Periodo Académico"
+      fields:
+        name: "Nombre"
+        code: "Código"
+        start_date: "Fecha de Inicio"
+        end_date: "Fecha de Fin"
+        status: "Estado"
+        description: "Descripción"
+      statuses:
+        planned: "Planificado"
+        active: "Activo"
+        finished: "Finalizado"
+      messages:
+        created: "Periodo académico creado exitosamente."
+        updated: "Periodo académico actualizado exitosamente."
+        deleted: "Periodo académico eliminado exitosamente."
+        create_error: "No se pudo crear el periodo académico."
+        update_error: "No se pudo actualizar el periodo académico."
+        delete_error: "No se puede eliminar: existen ofertas de cursos asociadas."
+      statistics:
+        title: "Estadísticas del Periodo"
+        total_offerings: "Total de Ofertas"
+        with_teacher: "Con Docente"
+        without_teacher: "Sin Docente"
+        total_capacity: "Capacidad Total"
+        by_modality: "Por Modalidad"
+      empty_state:
+        title: "No hay periodos académicos"
+        description: "Crea el primer periodo académico para esta organización."
+        action: "Crear Periodo"
+      actions:
+        new: "Nuevo Periodo"
+        edit: "Editar"
+        delete: "Eliminar"
+        back: "Volver"
+        view_offerings: "Ver Ofertas"
+      confirm_delete: "¿Estás seguro de que deseas eliminar este periodo académico?"
+    course_offerings:
+      title: "Ofertas de Cursos"
+      new_title: "Nueva Oferta de Curso"
+      edit_title: "Editar Oferta de Curso"
+      show_title: "Oferta de Curso"
+      fields:
+        didactic_unit: "Unidad Didáctica"
+        section_code: "Código de Sección"
+        capacity: "Capacidad"
+        modality: "Modalidad"
+        curriculum_plan: "Plan de Estudios"
+        modular_certification: "Módulo Formativo"
+        teacher_status: "Estado Docente"
+        full_code: "Código Completo"
+      empty_state:
+        title: "No hay ofertas de cursos"
+        description: "Crea la primera oferta de curso para este periodo."
+        action: "Crear Oferta"
+      modalities:
+        in_person: "Presencial"
+        virtual: "Virtual"
+        hybrid: "Híbrido"
+      teacher_status:
+        assigned: "Con Docente"
+        pending: "Sin Docente"
+      messages:
+        created: "Oferta de curso creada exitosamente."
+        updated: "Oferta de curso actualizada exitosamente."
+        deleted: "Oferta de curso eliminada exitosamente."
+        create_error: "No se pudo crear la oferta de curso."
+        update_error: "No se pudo actualizar la oferta de curso."
+        delete_error_assignment: "No se puede eliminar: existe una asignación docente asociada."
+      actions:
+        new: "Nueva Oferta"
+        edit: "Editar"
+        delete: "Eliminar"
+        back: "Volver"
+        view_period: "Ver Periodo"
+      confirm_delete: "¿Estás seguro de que deseas eliminar esta oferta de curso?"
+      form:
+        select_didactic_unit: "Selecciona una unidad didáctica"
+        select_modality: "Selecciona una modalidad"
+        section_code_hint: "Código único para esta sección (ej: A, B, 01)"
+        capacity_hint: "Número máximo de estudiantes (opcional)"
+        filter_by_plan: "Filtrar por plan de estudios"
+        all_plans: "Todos los planes"
+      grouping:
+        by_certification: "Por Módulo Formativo"
+        uncategorized: "Sin Módulo"
+    navigation:
+      term_delivery: "Entrega por Periodo"
+      academic_periods: "Periodos Académicos"
+      course_offerings: "Ofertas de Cursos"
+
   # Page titles
   page_titles:
     dashboard: "Dashboard"
+    term_delivery:
+      academic_periods:
+        index: "Periodos Académicos - %{organization}"
+        show: "%{name}"
+        new: "Nuevo Periodo Académico"
+        edit: "Editar Periodo Académico"
+      course_offerings:
+        index: "Ofertas de Cursos - %{period}"
+        show: "%{name}"
+        new: "Nueva Oferta de Curso"
+        edit: "Editar Oferta de Curso"
     curriculum_management:
       organizations:
         index: "Organizaciones"
