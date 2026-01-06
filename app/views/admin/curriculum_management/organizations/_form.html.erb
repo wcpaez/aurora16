@@ -35,6 +35,14 @@
         placeholder: "Describe la organización educativa..." %>
   </div>
 
+  <div class="flex items-center gap-3">
+    <%= form.check_box :active, class: "w-4 h-4 text-neutral-900 border-slate-300 rounded focus:ring-neutral-500" %>
+    <%= form.label :active, class: "text-sm font-medium text-slate-900" do %>
+      Activa para onboarding
+      <span class="block text-xs font-normal text-slate-500">Si está activa, los profesores podrán seleccionar esta organización al crear un curso</span>
+    <% end %>
+  </div>
+
   <div data-controller="logo-upload">
     <%= form.label :logo, "Logo", class: "block mb-2 text-sm font-medium text-slate-900" %>
     <div data-logo-upload-target="dropzone"

@@ -81,10 +81,10 @@ class CourseService
     end
 
 
-    # Returns all available organizations with logos
+    # Returns all active organizations with logos for course creation
     # @return [ActiveRecord::Relation<Organization>]
     def available_organizations
-      Organization.all.with_attached_logo.order(:name)
+      Organization.active.with_attached_logo.order(:name)
     end
 
     # Returns active academic periods for an organization

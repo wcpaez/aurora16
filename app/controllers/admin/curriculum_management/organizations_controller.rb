@@ -57,7 +57,7 @@ module Admin
       end
 
       def organization_params
-        params.require(:organization).permit(:name, :description, :logo)
+        params.require(:organization).permit(:name, :description, :logo, :active)
       end
     end
   end
