@@ -14,7 +14,8 @@ module DesignSystemHelper
       ghost: "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 focus:ring-neutral-500",
       danger: "bg-error-600 hover:bg-error-700 text-white focus:ring-error-500",
       success: "bg-success-600 hover:bg-success-700 text-white focus:ring-success-500",
-      white: "border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 focus:ring-neutral-500"
+      white: "border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 focus:ring-neutral-500",
+      ai: "bg-[#8627e5] hover:bg-[#7321cc] text-white focus:ring-[#8627e5]"
     }
 
     sizes = {
@@ -63,8 +64,9 @@ module DesignSystemHelper
   end
 
   # Headings
-  def heading_classes(level: 1, color: :default)
-    base = "font-semibold tracking-tight"
+  def heading_classes(level: 1, color: :default, serif: false)
+    font_class = serif ? "font-serif font-semibold" : "font-semibold"
+    base = "#{font_class} tracking-tight"
 
     levels = {
       1 => "text-3xl md:text-4xl",
@@ -204,5 +206,14 @@ module DesignSystemHelper
     else
       "text-sm text-neutral-400"
     end
+  end
+
+  # AI Components
+  def ai_insight_panel_classes
+    "relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6"
+  end
+
+  def ai_glow_spot_classes
+    "absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#8627e5]/10 blur-3xl"
   end
 end
