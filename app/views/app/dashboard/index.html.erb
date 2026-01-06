@@ -1,15 +1,41 @@
 <% content_for :title, t('page_titles.dashboard') %>
 
-<%# Dashboard - Neo-Academia Institucional %>
-<div class="bg-white py-8">
-  <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="mb-10">
-      <h1 class="<%= heading_classes(level: 1, serif: true) %> mb-3">
-        Bienvenido a Aurora16
-      </h1>
-      <p class="text-lg text-slate-600">
-        Plataforma de gestión curricular con asistencia inteligente
-      </p>
+<div class="min-h-screen bg-app-bg">
+  <div class="mx-auto max-w-6xl px-4 md:px-6 py-8">
+    <div class="mb-8">
+      <h1 class="<%= heading_classes(level: 1) %>">Bienvenido a Aurora16</h1>
+      <p class="text-neutral-500 mt-2">Genera syllabus y sesiones de aprendizaje con IA</p>
+    </div>
+
+    <%# Quick actions %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <%= link_to app_courses_path, class: "#{card_classes(padding: :lg, shadow: :sm, interactive: true)} group" do %>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-neutral-100 flex items-center justify-center group-hover:bg-neutral-200 transition-colors">
+            <svg class="w-6 h-6 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-neutral-900 group-hover:text-neutral-700 transition-colors">Mis Cursos</h3>
+            <p class="text-sm text-neutral-500">Gestiona tus cursos activos</p>
+          </div>
+        </div>
+      <% end %>
+
+      <%= link_to new_app_course_path, class: "#{card_classes(padding: :lg, shadow: :sm, interactive: true)} group" do %>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-success-100 flex items-center justify-center group-hover:bg-success-200 transition-colors">
+            <svg class="w-6 h-6 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-neutral-900 group-hover:text-neutral-700 transition-colors">Nuevo Curso</h3>
+            <p class="text-sm text-neutral-500">Crea un nuevo curso</p>
+          </div>
+        </div>
+      <% end %>
     </div>
   </div>
 </div>

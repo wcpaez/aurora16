@@ -1,18 +1,16 @@
 <% content_for :title, t('app.courses.index.title') %>
 
-<%# Courses Dashboard - Neo-Academia Institucional %>
-<div class="bg-white min-h-screen">
-  <div class="mx-auto max-w-7xl px-4 md:px-6 py-8">
-    <%# Header with title and create button %>
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-10">
+<div class="min-h-screen bg-app-bg">
+  <div class="mx-auto max-w-3xl px-4 md:px-6 py-8">
+    <%# Header %>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
       <div>
-        <h1 class="<%= heading_classes(level: 1, serif: true) %> mb-2">
-          <%= t('app.courses.index.title') %>
-        </h1>
+        <h1 class="<%= heading_classes(level: 1) %>"><%= t('app.courses.index.title') %></h1>
+        <p class="text-neutral-500 mt-1">Gestiona tus cursos y genera contenido</p>
       </div>
 
       <%= link_to new_app_course_path, class: button_classes(variant: :primary, size: :md) do %>
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
         </svg>
         <%= t('app.courses.index.create_button') %>
@@ -20,40 +18,55 @@
     </div>
 
     <% if @active_courses.empty? && @finished_courses.empty? %>
-      <%# Empty state when user has no courses %>
-      <%= render "app/shared/empty_state",
-          title: t('app.courses.empty_state.title'),
-          description: t('app.courses.empty_state.description'),
-          action_text: t('app.courses.empty_state.action'),
-          action_path: new_app_course_path %>
+      <%# Empty state %>
+      <div class="<%= card_classes(padding: :lg, shadow: :sm) %> text-center py-16">
+        <div class="w-16 h-16 bg-neutral-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-neutral-900 mb-2"><%= t('app.courses.empty_state.title') %></h3>
+        <p class="text-neutral-500 mb-6 max-w-sm mx-auto"><%= t('app.courses.empty_state.description') %></p>
+        <%= link_to new_app_course_path, class: button_classes(variant: :primary, size: :md) do %>
+          <%= t('app.courses.empty_state.action') %>
+        <% end %>
+      </div>
     <% else %>
-      <%# Active courses section %>
-      <% if @active_courses.any? %>
-        <section class="mb-12">
-          <h2 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
-            <%= t('app.courses.index.active_section') %>
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <%# Active courses %>
+      <section class="mb-10">
+        <h2 class="text-sm font-medium text-neutral-500 uppercase tracking-wider mb-4">
+          <%= t('app.courses.index.active_section') %>
+        </h2>
+        <% if @active_courses.any? %>
+          <div class="flex flex-col gap-3">
             <% @active_courses.each do |course| %>
-              <%= render "app/courses/course_card", course: course %>
+              <%= render "app/courses/course_card", course: course, show_status: false %>
             <% end %>
           </div>
-        </section>
-      <% end %>
+        <% else %>
+          <div class="<%= card_classes(padding: :md, shadow: :sm) %> text-center py-8">
+            <p class="text-neutral-500">No tienes cursos activos</p>
+          </div>
+        <% end %>
+      </section>
 
-      <%# Finished courses section %>
-      <% if @finished_courses.any? %>
-        <section>
-          <h2 class="<%= heading_classes(level: 3, serif: true) %> mb-6">
-            <%= t('app.courses.index.finished_section') %>
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <%# Finished courses %>
+      <section>
+        <h2 class="text-sm font-medium text-neutral-500 uppercase tracking-wider mb-4">
+          <%= t('app.courses.index.finished_section') %>
+        </h2>
+        <% if @finished_courses.any? %>
+          <div class="flex flex-col gap-3">
             <% @finished_courses.each do |course| %>
-              <%= render "app/courses/course_card", course: course %>
+              <%= render "app/courses/course_card", course: course, show_status: false %>
             <% end %>
           </div>
-        </section>
-      <% end %>
+        <% else %>
+          <div class="<%= card_classes(padding: :md, shadow: :sm) %> text-center py-8">
+            <p class="text-neutral-500">No tienes cursos finalizados</p>
+          </div>
+        <% end %>
+      </section>
     <% end %>
   </div>
 </div>

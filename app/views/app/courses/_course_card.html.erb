@@ -1,50 +1,54 @@
-<%# Course Card Component %>
-<%# Displays a course card with organization logo, unit name, period name, and status badge %>
-<%#
-  Local variables:
-  - course: (required) TeachingAssignment object
-%>
-
-<div class="<%= card_classes(padding: :lg, shadow: :md, border: true) %> hover:shadow-lg transition-shadow relative group">
-  <div class="flex items-start justify-between">
-    <div class="flex items-center space-x-4">
-      <%# Organization logo %>
-      <div class="w-12 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
+<%# Course Card - Clean & Modern %>
+<% show_status = local_assigns.fetch(:show_status, true) %>
+<%= link_to app_course_path(course), class: "#{card_classes(padding: :none, shadow: :sm, interactive: true)} block group" do %>
+  <div class="p-5">
+    <div class="flex items-center gap-5">
+      <%# Logo container - matches card height with object-contain for any aspect ratio %>
+      <div class="w-16 h-16 rounded-xl bg-neutral-50 border border-neutral-200 flex-shrink-0 flex items-center justify-center p-2">
         <% if course.organization.logo.attached? %>
-          <%= image_tag course.organization.logo, class: "w-full h-full object-cover", alt: course.organization_name %>
+          <%= image_tag course.organization.logo, class: "max-w-full max-h-full object-contain", alt: course.organization_name %>
         <% else %>
-          <div class="w-full h-full flex items-center justify-center text-slate-400">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-            </svg>
-          </div>
+          <svg class="w-8 h-8 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
         <% end %>
       </div>
 
-      <div class="min-w-0 flex-1">
-        <h3 class="<%= heading_classes(level: 4, serif: true) %> truncate">
+      <%# Content %>
+      <div class="flex-1 min-w-0">
+        <%# Didactic Unit Name - Most prominent %>
+        <h3 class="font-semibold text-neutral-900 group-hover:text-neutral-700 transition-colors truncate">
           <%= course.didactic_unit_name %>
         </h3>
-        <p class="text-sm text-slate-600 mt-1 truncate">
-          <%= course.organization_name %> · <%= course.academic_period_name %>
+
+        <%# Organization %>
+        <p class="text-sm text-neutral-500 truncate mt-0.5">
+          <%= course.organization_name %>
         </p>
+
+        <%# Period badge - clearly visible %>
+        <div class="flex items-center gap-2 mt-2">
+          <span class="inline-flex items-center gap-1 text-xs font-medium text-neutral-600 bg-neutral-100 px-2 py-1 rounded-md">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <%= course.academic_period_name %>
+          </span>
+
+          <% if show_status %>
+            <% if course.active? %>
+              <span class="<%= badge_classes(variant: :success, size: :sm) %>">Activo</span>
+            <% else %>
+              <span class="<%= badge_classes(variant: :default, size: :sm) %>">Finalizado</span>
+            <% end %>
+          <% end %>
+        </div>
       </div>
+
+      <%# Arrow %>
+      <svg class="w-5 h-5 text-neutral-400 group-hover:text-neutral-600 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
     </div>
-
-    <%# Status badge %>
-    <% if course.active? %>
-      <span class="<%= badge_classes(variant: :success, size: :sm) %> flex-shrink-0">
-        <%= t('app.courses.card.active') %>
-      </span>
-    <% else %>
-      <span class="<%= badge_classes(variant: :default, size: :sm) %> flex-shrink-0">
-        <%= t('app.courses.card.finished') %>
-      </span>
-    <% end %>
   </div>
-
-  <%# Clickable overlay %>
-  <%= link_to app_course_path(course), class: "absolute inset-0 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" do %>
-    <span class="sr-only"><%= t('app.courses.show.title') %>: <%= course.display_name %></span>
-  <% end %>
-</div>
+<% end %>

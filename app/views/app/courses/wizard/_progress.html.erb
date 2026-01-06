@@ -1,81 +1,54 @@
-<%# Wizard progress indicator - Vertical numbered steps with visual progress %>
-<%# Neo-Academia Institucional design: slate colors, clean lines %>
-
-<div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
-  <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-6">
+<%# Wizard Progress - Clean & Modern %>
+<div class="bg-white rounded-xl p-5 border border-neutral-200">
+  <p class="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-5">
     <%= t('app.courses.new.progress') %>
-  </h2>
+  </p>
 
-  <div class="flex flex-col">
-    <%# Step 1: Organization %>
-    <div class="flex items-start">
+  <div class="space-y-4">
+    <%# Step 1 %>
+    <div class="flex items-center gap-3">
       <% if current_step > 1 %>
-        <%# Completed step - clickable to go back %>
-        <%= link_to new_app_course_path(step: 1), class: "flex items-center group" do %>
-          <div class="<%= wizard_step_circle_classes(1, current_step) %> group-hover:ring-2 group-hover:ring-slate-300">
+        <%= link_to new_app_course_path(step: 1), class: "flex items-center gap-3 group" do %>
+          <div class="<%= wizard_step_classes(1, current_step) %>">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
             </svg>
           </div>
-          <span class="ml-3 <%= wizard_step_label_classes(1, current_step) %> group-hover:text-slate-900">
-            <%= t('app.courses.new.step_1') %>
-          </span>
+          <span class="<%= wizard_step_label_classes(1, current_step) %> group-hover:text-neutral-700"><%= t('app.courses.new.step_1') %></span>
         <% end %>
       <% else %>
-        <div class="flex items-center">
-          <div class="<%= wizard_step_circle_classes(1, current_step) %>">1</div>
-          <span class="ml-3 <%= wizard_step_label_classes(1, current_step) %>">
-            <%= t('app.courses.new.step_1') %>
-          </span>
-        </div>
+        <div class="<%= wizard_step_classes(1, current_step) %>">1</div>
+        <span class="<%= wizard_step_label_classes(1, current_step) %>"><%= t('app.courses.new.step_1') %></span>
       <% end %>
     </div>
 
-    <%# Connector 1-2 %>
-    <div class="<%= wizard_step_connector_classes(1, current_step) %>"></div>
+    <%# Connector %>
+    <div class="ml-4 w-0.5 h-4 <%= current_step > 1 ? 'bg-neutral-900' : 'bg-neutral-200' %>"></div>
 
-    <%# Step 2: Academic Period %>
-    <div class="flex items-start">
+    <%# Step 2 %>
+    <div class="flex items-center gap-3">
       <% if current_step > 2 %>
-        <%# Completed step - clickable to go back %>
-        <%= link_to new_app_course_path(step: 2), class: "flex items-center group" do %>
-          <div class="<%= wizard_step_circle_classes(2, current_step) %> group-hover:ring-2 group-hover:ring-slate-300">
+        <%= link_to new_app_course_path(step: 2), class: "flex items-center gap-3 group" do %>
+          <div class="<%= wizard_step_classes(2, current_step) %>">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
             </svg>
           </div>
-          <span class="ml-3 <%= wizard_step_label_classes(2, current_step) %> group-hover:text-slate-900">
-            <%= t('app.courses.new.step_2') %>
-          </span>
+          <span class="<%= wizard_step_label_classes(2, current_step) %> group-hover:text-neutral-700"><%= t('app.courses.new.step_2') %></span>
         <% end %>
-      <% elsif current_step == 2 %>
-        <div class="flex items-center">
-          <div class="<%= wizard_step_circle_classes(2, current_step) %>">2</div>
-          <span class="ml-3 <%= wizard_step_label_classes(2, current_step) %>">
-            <%= t('app.courses.new.step_2') %>
-          </span>
-        </div>
       <% else %>
-        <div class="flex items-center">
-          <div class="<%= wizard_step_circle_classes(2, current_step) %>">2</div>
-          <span class="ml-3 <%= wizard_step_label_classes(2, current_step) %>">
-            <%= t('app.courses.new.step_2') %>
-          </span>
-        </div>
+        <div class="<%= wizard_step_classes(2, current_step) %>">2</div>
+        <span class="<%= wizard_step_label_classes(2, current_step) %>"><%= t('app.courses.new.step_2') %></span>
       <% end %>
     </div>
 
-    <%# Connector 2-3 %>
-    <div class="<%= wizard_step_connector_classes(2, current_step) %>"></div>
+    <%# Connector %>
+    <div class="ml-4 w-0.5 h-4 <%= current_step > 2 ? 'bg-neutral-900' : 'bg-neutral-200' %>"></div>
 
-    <%# Step 3: Didactic Unit %>
-    <div class="flex items-start">
-      <div class="flex items-center">
-        <div class="<%= wizard_step_circle_classes(3, current_step) %>">3</div>
-        <span class="ml-3 <%= wizard_step_label_classes(3, current_step) %>">
-          <%= t('app.courses.new.step_3') %>
-        </span>
-      </div>
+    <%# Step 3 %>
+    <div class="flex items-center gap-3">
+      <div class="<%= wizard_step_classes(3, current_step) %>">3</div>
+      <span class="<%= wizard_step_label_classes(3, current_step) %>"><%= t('app.courses.new.step_3') %></span>
     </div>
   </div>
 </div>
