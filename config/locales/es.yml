@@ -177,6 +177,7 @@ es:
         unit: "Unidad Didáctica"
         status: "Estado"
         back_to_courses: "Volver a Mis Cursos"
+        curriculum_plan: "Plan de Estudios"
       new:
         title: "Crear Nuevo Curso"
         step_1: "Organización"
