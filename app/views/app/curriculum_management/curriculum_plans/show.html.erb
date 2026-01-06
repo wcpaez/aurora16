@@ -6,7 +6,8 @@
   <%= render_breadcrumbs([
     breadcrumb_item("Dashboard", app_root_path),
     breadcrumb_item("Gestión Curricular", nil),
-    breadcrumb_item("Planes de Estudio", app_curriculum_management_curriculum_plans_path),
+    breadcrumb_item(@curriculum_plan.academic_program.organization.name, app_curriculum_management_organization_path(@curriculum_plan.academic_program.organization)),
+    breadcrumb_item(@curriculum_plan.academic_program.name, app_curriculum_management_academic_program_path(@curriculum_plan.academic_program)),
     breadcrumb_item(@curriculum_plan.name, nil, active: true)
   ]) %>
 
@@ -27,6 +28,11 @@
           </span>
         <% end %>
       </div>
+      <p class="<%= text_classes(size: :sm, color: :muted) %> mb-1">
+        <%= link_to @curriculum_plan.academic_program.organization.name,
+                    app_curriculum_management_organization_path(@curriculum_plan.academic_program.organization),
+                    class: "text-slate-600 hover:text-slate-800 transition-colors" %>
+      </p>
       <p class="<%= text_classes(size: :base, color: :muted) %>">
         <%= link_to @curriculum_plan.academic_program.name,
                     app_curriculum_management_academic_program_path(@curriculum_plan.academic_program),
@@ -66,6 +72,17 @@
         </h2>
 
         <dl class="space-y-4">
+          <div>
+            <dt class="<%= text_classes(size: :sm, weight: :medium, color: :muted) %>">
+              Organización
+            </dt>
+            <dd class="<%= text_classes(size: :base, color: :default) %> mt-1">
+              <%= link_to @curriculum_plan.academic_program.organization.name,
+                          app_curriculum_management_organization_path(@curriculum_plan.academic_program.organization),
+                          class: "text-primary-600 hover:text-primary-700 transition-colors" %>
+            </dd>
+          </div>
+
           <div>
             <dt class="<%= text_classes(size: :sm, weight: :medium, color: :muted) %>">
               Programa Académico

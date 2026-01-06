@@ -53,7 +53,10 @@
                 <h3 class="<%= text_classes(size: :lg, weight: :semibold, color: :default) %>">
                   <%= plan.name %>
                 </h3>
-                <p class="<%= text_classes(size: :sm, color: :muted) %> mt-1">
+                <p class="<%= text_classes(size: :xs, color: :muted) %> mt-1">
+                  <%= plan.academic_program.organization.name %>
+                </p>
+                <p class="<%= text_classes(size: :sm, color: :muted) %>">
                   <%= plan.academic_program.name %>
                 </p>
               </div>
@@ -131,7 +134,10 @@
                 <h3 class="<%= text_classes(size: :lg, weight: :semibold, color: :default) %>">
                   <%= plan.name %>
                 </h3>
-                <p class="<%= text_classes(size: :sm, color: :muted) %> mt-1">
+                <p class="<%= text_classes(size: :xs, color: :muted) %> mt-1">
+                  <%= plan.academic_program.organization.name %>
+                </p>
+                <p class="<%= text_classes(size: :sm, color: :muted) %>">
                   <%= plan.academic_program.name %>
                 </p>
               </div>

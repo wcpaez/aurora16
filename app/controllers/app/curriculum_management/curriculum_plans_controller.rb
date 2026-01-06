@@ -8,11 +8,11 @@ module App
       # GET /app/curriculum_management/curriculum_plans
       def index
         @active_plans = CurriculumPlan.active
-                                      .includes(:academic_program)
+                                      .includes(academic_program: :organization)
                                       .order("academic_programs.name", :name)
                                       .references(:academic_programs)
         @historical_plans = CurriculumPlan.historical
-                                          .includes(:academic_program)
+                                          .includes(academic_program: :organization)
                                           .order("academic_programs.name", :name)
                                           .references(:academic_programs)
       end
@@ -80,7 +80,7 @@ module App
       private
 
       def set_curriculum_plan
-        @curriculum_plan = CurriculumPlan.find(params[:id])
+        @curriculum_plan = CurriculumPlan.includes(academic_program: :organization).find(params[:id])
       end
 
       def curriculum_plan_params
