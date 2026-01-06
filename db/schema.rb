@@ -10,9 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_10_25_150643) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_06_002849) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "academic_periods", force: :cascade do |t|
+    t.string "code", null: false
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.date "end_date", null: false
+    t.string "name", null: false
+    t.bigint "organization_id", null: false
+    t.date "start_date", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id", "code"], name: "index_academic_periods_on_organization_id_and_code", unique: true
+    t.index ["organization_id", "status"], name: "index_academic_periods_on_organization_id_and_status"
+    t.index ["organization_id"], name: "index_academic_periods_on_organization_id"
+    t.index ["start_date"], name: "index_academic_periods_on_start_date"
+  end
 
   create_table "academic_programs", force: :cascade do |t|
     t.boolean "active", default: true, null: false
@@ -53,6 +69,19 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_25_150643) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "course_offerings", force: :cascade do |t|
+    t.bigint "academic_period_id", null: false
+    t.integer "capacity"
+    t.datetime "created_at", null: false
+    t.bigint "didactic_unit_id", null: false
+    t.integer "modality", default: 0, null: false
+    t.string "section_code", null: false
+    t.datetime "updated_at", null: false
+    t.index ["academic_period_id", "didactic_unit_id", "section_code"], name: "idx_course_offerings_unique", unique: true
+    t.index ["academic_period_id"], name: "index_course_offerings_on_academic_period_id"
+    t.index ["didactic_unit_id"], name: "index_course_offerings_on_didactic_unit_id"
   end
 
   create_table "curriculum_plans", force: :cascade do |t|
@@ -107,6 +136,16 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_25_150643) do
     t.index ["name"], name: "index_organizations_on_name", unique: true
   end
 
+  create_table "teaching_assignments", force: :cascade do |t|
+    t.datetime "assigned_at", null: false
+    t.bigint "course_offering_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["course_offering_id"], name: "index_teaching_assignments_on_course_offering_id", unique: true
+    t.index ["user_id"], name: "index_teaching_assignments_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.boolean "admin", default: false, null: false
     t.datetime "confirmation_sent_at"
@@ -128,11 +167,16 @@ ActiveRecord::Schema[8.1].define(version: 2025_10_25_150643) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "academic_periods", "organizations"
   add_foreign_key "academic_programs", "organizations"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "course_offerings", "academic_periods"
+  add_foreign_key "course_offerings", "didactic_units"
   add_foreign_key "curriculum_plans", "academic_programs"
   add_foreign_key "didactic_units", "curriculum_plans"
   add_foreign_key "didactic_units", "modular_certifications"
   add_foreign_key "modular_certifications", "curriculum_plans"
+  add_foreign_key "teaching_assignments", "course_offerings"
+  add_foreign_key "teaching_assignments", "users"
 end

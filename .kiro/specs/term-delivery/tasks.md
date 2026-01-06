@@ -1,7 +1,7 @@
 # Implementation Plan
 
-- [-] 1. Create database schema for term delivery
-  - [-] 1.1 Create academic_periods table migration
+- [x] 1. Create database schema for term delivery
+  - [x] 1.1 Create academic_periods table migration
     - Create migration with name, code, start_date, end_date, status, description, organization_id
     - Add unique composite index on organization_id and code
     - Add composite index on organization_id and status
@@ -9,14 +9,14 @@
     - Add foreign key constraint to organizations
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [ ] 1.2 Create course_offerings table migration
+  - [x] 1.2 Create course_offerings table migration
     - Create migration with section_code, capacity, modality, academic_period_id, didactic_unit_id
     - Add unique composite index on academic_period_id, didactic_unit_id, and section_code
     - Add index on didactic_unit_id
     - Add foreign key constraints to academic_periods and didactic_units
     - _Requirements: 2.1, 2.2, 2.3_
 
-  - [ ] 1.3 Create teaching_assignments table migration
+  - [x] 1.3 Create teaching_assignments table migration
     - Create migration with course_offering_id, user_id, assigned_at
     - Add unique index on course_offering_id (one teacher per offering)
     - Add index on user_id
