@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_06_002849) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_06_220659) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -154,6 +154,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_06_002849) do
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
+    t.bigint "last_active_course_id"
     t.string "provider"
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
@@ -163,6 +164,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_06_002849) do
     t.datetime "updated_at", null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["last_active_course_id"], name: "index_users_on_last_active_course_id"
     t.index ["provider", "uid"], name: "index_users_on_provider_and_uid", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -179,4 +181,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_06_002849) do
   add_foreign_key "modular_certifications", "curriculum_plans"
   add_foreign_key "teaching_assignments", "course_offerings"
   add_foreign_key "teaching_assignments", "users"
+  add_foreign_key "users", "teaching_assignments", column: "last_active_course_id", on_delete: :nullify
 end

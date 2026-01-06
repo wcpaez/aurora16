@@ -7,6 +7,7 @@ class User < ApplicationRecord
 
   # Associations
   has_many :teaching_assignments, dependent: :destroy
+  belongs_to :last_active_course, class_name: "TeachingAssignment", optional: true
 
   # Scopes
   scope :admins, -> { where(admin: true) }
@@ -33,5 +34,11 @@ class User < ApplicationRecord
 
   def revoke_admin!
     update!(admin: false)
+  end
+
+  # Updates the last active course for quick access after login
+  def update_last_active_course!(teaching_assignment)
+    return if last_active_course_id == teaching_assignment.id
+    update_column(:last_active_course_id, teaching_assignment.id)
   end
 end

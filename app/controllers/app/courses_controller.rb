@@ -68,6 +68,7 @@ module App
 
     def set_course
       @course = current_user_courses.find(params[:id])
+      current_user.update_last_active_course!(@course)
     rescue ActiveRecord::RecordNotFound
       redirect_to app_courses_path, alert: t("app.courses.not_found")
     end
