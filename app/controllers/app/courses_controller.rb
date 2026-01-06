@@ -113,6 +113,7 @@ module App
         if @period
           @organization = @period.organization
           @units = CourseService.available_units_for(@period)
+          @taken_unit_ids = CourseService.taken_unit_ids_for(user: current_user, period: @period)
         else
           # Period not found, reset to step 2
           @wizard_step = 2

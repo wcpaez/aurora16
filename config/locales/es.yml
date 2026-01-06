@@ -209,6 +209,7 @@ es:
         credits_count:
           one: "%{count} crédito"
           other: "%{count} créditos"
+        already_enrolled: "Ya inscrito"
       create:
         success: "Curso creado exitosamente."
         error: "No se pudo crear el curso."

@@ -27,7 +27,7 @@
           <% when 2 %>
             <%= render 'app/courses/wizard/step_2_period', organization: @organization, periods: @periods %>
           <% when 3 %>
-            <%= render 'app/courses/wizard/step_3_unit', organization: @organization, period: @period, units: @units %>
+            <%= render 'app/courses/wizard/step_3_unit', organization: @organization, period: @period, units: @units, taken_unit_ids: @taken_unit_ids %>
           <% end %>
         </div>
       </div>

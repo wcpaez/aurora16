@@ -77,7 +77,7 @@ class CourseService
     rescue ActiveRecord::RecordInvalid => e
       Result.new(success: false, error: e.message)
     rescue ActiveRecord::RecordNotUnique
-      Result.new(success: false, error: "Ya existe una asignación para este curso")
+      Result.new(success: false, error: "Ya tienes un curso para esta unidad didáctica en este periodo")
     end
 
 
@@ -106,15 +106,27 @@ class CourseService
         .order("curriculum_plans.name, didactic_units.name")
     end
 
+    # Returns IDs of didactic units already taken by user in a specific period
+    # @param user [User] the user
+    # @param period [AcademicPeriod] the academic period
+    # @return [Array<Integer>] array of didactic_unit_ids
+    def taken_unit_ids_for(user:, period:)
+      TeachingAssignment
+        .for_user(user.id)
+        .joins(:course_offering)
+        .where(course_offerings: { academic_period_id: period.id })
+        .pluck("course_offerings.didactic_unit_id")
+    end
+
     private
 
     def find_or_create_course_offering(academic_period_id:, didactic_unit_id:)
-      CourseOffering.find_or_create_by!(
+      # Always create a new section for each teacher
+      CourseOffering.create!(
         academic_period_id: academic_period_id,
-        didactic_unit_id: didactic_unit_id
-      ) do |offering|
-        offering.section_code = generate_section_code
-      end
+        didactic_unit_id: didactic_unit_id,
+        section_code: generate_section_code
+      )
     end
 
     def generate_section_code
