@@ -53,6 +53,12 @@ Rails.application.routes.draw do
   # App namespace for authenticated users (non-admin features)
   namespace :app do
     root to: "dashboard#index"
+
+    resources :courses, only: [ :index, :show, :new, :create ] do
+      collection do
+        post :set_wizard_step
+      end
+    end
   end
 
   # Authenticated root route (for logged-in users)

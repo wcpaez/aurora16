@@ -1,0 +1,109 @@
+<%# Course Switcher Dropdown - Neo-Academia Institucional %>
+<%# Only visible when the user is inside a course view %>
+<% if @current_course.present? %>
+  <div class="relative" data-controller="dropdown">
+    <button class="flex items-center space-x-2 px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2"
+            data-action="click->dropdown#toggle"
+            aria-haspopup="true"
+            aria-label="<%= t('app.courses.switcher.label', default: 'Cambiar curso') %>">
+      <%# Organization logo %>
+      <div class="w-6 h-6 rounded bg-slate-100 flex-shrink-0 overflow-hidden">
+        <% if @current_course.organization.logo.attached? %>
+          <%= image_tag @current_course.organization.logo, class: "w-full h-full object-cover", alt: @current_course.organization_name %>
+        <% else %>
+          <div class="w-full h-full flex items-center justify-center text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+          </div>
+        <% end %>
+      </div>
+
+      <%# Current course name %>
+      <span class="text-sm font-medium text-slate-700 max-w-[200px] truncate">
+        <%= @current_course.display_name %>
+      </span>
+
+      <%# Dropdown arrow %>
+      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+    </button>
+
+    <%# Dropdown menu %>
+    <div class="absolute left-0 mt-2 w-72 bg-white rounded-lg shadow-lg border border-slate-200 py-1 hidden z-50"
+         data-dropdown-target="menu"
+         role="menu"
+         aria-orientation="vertical">
+      <%# Header %>
+      <div class="px-3 py-2 border-b border-slate-100">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">
+          <%= t('app.courses.switcher.active_courses', default: 'Mis Cursos Activos') %>
+        </p>
+      </div>
+
+      <%# Active courses list %>
+      <% if @active_courses.present? %>
+        <div class="max-h-64 overflow-y-auto">
+          <% @active_courses.each do |course| %>
+            <%= link_to app_course_path(course),
+                class: "block px-3 py-2 hover:bg-slate-50 transition-colors #{course.id == @current_course.id ? 'bg-slate-50' : ''}",
+                role: "menuitem" do %>
+              <div class="flex items-center space-x-3">
+                <%# Organization logo %>
+                <div class="w-8 h-8 rounded bg-slate-100 flex-shrink-0 overflow-hidden">
+                  <% if course.organization.logo.attached? %>
+                    <%= image_tag course.organization.logo, class: "w-full h-full object-cover", alt: course.organization_name %>
+                  <% else %>
+                    <div class="w-full h-full flex items-center justify-center text-slate-400">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                      </svg>
+                    </div>
+                  <% end %>
+                </div>
+
+                <%# Course info %>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-slate-900 truncate">
+                    <%= course.didactic_unit_name %>
+                  </p>
+                  <p class="text-xs text-slate-500 truncate">
+                    <%= course.organization_name %>
+                  </p>
+                </div>
+
+                <%# Current course indicator %>
+                <% if course.id == @current_course.id %>
+                  <svg class="w-4 h-4 text-slate-900 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                <% end %>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="px-3 py-4 text-center">
+          <p class="text-sm text-slate-500">
+            <%= t('app.courses.switcher.no_active_courses', default: 'No tienes otros cursos activos') %>
+          </p>
+        </div>
+      <% end %>
+
+      <%# Footer link to all courses %>
+      <div class="border-t border-slate-100 mt-1 pt-1">
+        <%= link_to app_courses_path,
+            class: "block px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors",
+            role: "menuitem" do %>
+          <span class="flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+            </svg>
+            <%= t('app.courses.switcher.view_all', default: 'Ver todos los cursos') %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

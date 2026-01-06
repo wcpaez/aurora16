@@ -1,0 +1,41 @@
+<% content_for :title, t('app.courses.new.title') %>
+
+<%# Wizard for creating a new course - Neo-Academia Institucional %>
+<div class="bg-white min-h-screen py-8">
+  <div class="mx-auto max-w-5xl px-4 md:px-6">
+    <%# Header %>
+    <div class="mb-8">
+      <%= link_to app_courses_path, class: "inline-flex items-center text-sm text-slate-600 hover:text-slate-900 transition-colors mb-4" do %>
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        <%= t('app.courses.show.back_to_courses') %>
+      <% end %>
+      <h1 class="<%= heading_classes(level: 2, serif: true) %>">
+        <%= t('app.courses.new.title') %>
+      </h1>
+    </div>
+
+    <%# Two-column layout: progress on left, content on right %>
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+      <%# Left column - Progress indicator %>
+      <div class="lg:w-64 flex-shrink-0">
+        <%= render 'app/courses/wizard/progress', current_step: @wizard_step %>
+      </div>
+
+      <%# Right column - Step content %>
+      <div class="flex-1">
+        <div class="<%= card_classes(padding: :lg, shadow: :md, border: true) %>">
+          <% case @wizard_step %>
+          <% when 1 %>
+            <%= render 'app/courses/wizard/step_1_organization', organizations: @organizations %>
+          <% when 2 %>
+            <%= render 'app/courses/wizard/step_2_period', organization: @organization, periods: @periods %>
+          <% when 3 %>
+            <%= render 'app/courses/wizard/step_3_unit', organization: @organization, period: @period, units: @units %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -615,4 +615,51 @@ module DesignSystemHelper
   def ai_glow_spot_classes
     "pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-[#8627e5]/18 blur-3xl"
   end
+
+  # Wizard step circle classes - for numbered step indicators in wizard flows
+  # Returns appropriate styling based on step state (completed, current, upcoming)
+  def wizard_step_circle_classes(step, current_step)
+    base_classes = "flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold transition-colors duration-200"
+
+    if step < current_step
+      # Completed step - filled with checkmark styling
+      "#{base_classes} bg-slate-900 text-white"
+    elsif step == current_step
+      # Current step - highlighted with ring
+      "#{base_classes} bg-slate-900 text-white ring-2 ring-slate-900 ring-offset-2"
+    else
+      # Upcoming step - muted appearance
+      "#{base_classes} bg-slate-100 text-slate-400 border border-slate-200"
+    end
+  end
+
+  # Wizard step label classes - for step text labels in wizard flows
+  # Returns appropriate styling based on step state (completed, current, upcoming)
+  def wizard_step_label_classes(step, current_step)
+    base_classes = "text-sm font-medium transition-colors duration-200"
+
+    if step < current_step
+      # Completed step - normal text
+      "#{base_classes} text-slate-700"
+    elsif step == current_step
+      # Current step - emphasized
+      "#{base_classes} text-slate-900 font-semibold"
+    else
+      # Upcoming step - muted
+      "#{base_classes} text-slate-400"
+    end
+  end
+
+  # Wizard step connector classes - for the vertical line between steps
+  def wizard_step_connector_classes(step, current_step)
+    base_classes = "ml-4 w-0.5 h-8 transition-colors duration-200"
+
+    if step < current_step
+      # Completed connector - filled
+      "#{base_classes} bg-slate-900"
+    else
+      # Upcoming connector - muted
+      "#{base_classes} bg-slate-200"
+    end
+  end
 end

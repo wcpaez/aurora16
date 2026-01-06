@@ -162,6 +162,70 @@ es:
       terms: "Términos"
       privacy: "Privacidad"
 
+  # App namespace translations (teacher-facing)
+  app:
+    courses:
+      index:
+        title: "Mis Cursos"
+        active_section: "Cursos Activos"
+        finished_section: "Cursos Finalizados"
+        create_button: "Crear Curso"
+      show:
+        title: "Detalle del Curso"
+        organization: "Organización"
+        period: "Periodo Académico"
+        unit: "Unidad Didáctica"
+        status: "Estado"
+        back_to_courses: "Volver a Mis Cursos"
+      new:
+        title: "Crear Nuevo Curso"
+        step_1: "Organización"
+        step_2: "Periodo Académico"
+        step_3: "Unidad Didáctica"
+        select_organization: "Selecciona una organización"
+        select_period: "Selecciona un periodo académico"
+        select_unit: "Selecciona una unidad didáctica"
+        next: "Siguiente"
+        back: "Volver"
+        confirm: "Crear Curso"
+        no_organizations: "No hay organizaciones disponibles en el sistema."
+        no_periods: "Esta organización no tiene periodos académicos activos en este momento."
+        no_units: "No hay unidades didácticas disponibles para este periodo."
+        progress: "Progreso"
+        organization_description: "Selecciona la institución educativa para tu nuevo curso."
+        period_description: "Selecciona el periodo académico activo para tu curso."
+        unit_description: "Selecciona la unidad didáctica que deseas enseñar."
+        no_organizations_title: "Sin organizaciones"
+        no_periods_title: "Sin periodos activos"
+        no_units_title: "Sin unidades didácticas"
+        select_other_organization: "Seleccionar otra organización"
+        select_other_period: "Seleccionar otro periodo"
+        curriculum_plan: "Plan de Estudios"
+        code_label: "Código"
+        academic_programs_count:
+          one: "%{count} programa académico"
+          other: "%{count} programas académicos"
+        credits_count:
+          one: "%{count} crédito"
+          other: "%{count} créditos"
+      create:
+        success: "Curso creado exitosamente."
+        error: "No se pudo crear el curso."
+      not_found: "Curso no encontrado."
+      empty_state:
+        title: "Aún no tienes cursos"
+        description: "Crea tu primer curso para comenzar a planificar tus sesiones de aprendizaje con asistencia inteligente."
+        action: "Crear mi primer curso"
+      card:
+        active: "Activo"
+        finished: "Finalizado"
+      switcher:
+        title: "Mis Cursos Activos"
+        view_all: "Ver todos los cursos"
+        label: "Cambiar curso"
+        active_courses: "Mis Cursos Activos"
+        no_active_courses: "No tienes otros cursos activos"
+
   # Common UI elements
   ui:
     loading: "Cargando..."
@@ -306,6 +370,11 @@ es:
   # Page titles
   page_titles:
     dashboard: "Dashboard"
+    app:
+      courses:
+        index: "Mis Cursos"
+        show: "%{name}"
+        new: "Crear Nuevo Curso"
     term_delivery:
       academic_periods:
         index: "Periodos Académicos - %{organization}"

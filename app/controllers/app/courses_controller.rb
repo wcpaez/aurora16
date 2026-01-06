@@ -1,0 +1,130 @@
+# frozen_string_literal: true
+
+module App
+  class CoursesController < BaseController
+    before_action :set_course, only: [:show]
+    before_action :load_active_courses, only: [:show]
+
+    # GET /app/courses
+    # Displays the user's courses dashboard with active and finished courses
+    def index
+      courses = CourseService.list_user_courses(current_user)
+      @active_courses = courses.active
+      @finished_courses = courses.finished
+    end
+
+    # GET /app/courses/:id
+    # Displays a single course detail page
+    def show
+      # @course is set by before_action
+      # @active_courses is loaded for course switcher
+    end
+
+    # GET /app/courses/new
+    # Displays the wizard for creating a new course
+    def new
+      @wizard_step = determine_wizard_step
+      load_wizard_data
+    end
+
+    # POST /app/courses
+    # Creates a new course using CourseService
+    def create
+      result = CourseService.create_course(
+        user: current_user,
+        organization_id: session[:wizard_organization_id],
+        academic_period_id: session[:wizard_period_id],
+        didactic_unit_id: params[:didactic_unit_id]
+      )
+
+      if result.success?
+        clear_wizard_session
+        redirect_to app_course_path(result.course), notice: t("app.courses.create.success")
+      else
+        flash[:alert] = result.error
+        redirect_to new_app_course_path(step: 3)
+      end
+    end
+
+    # POST /app/courses/set_wizard_step
+    # Handles wizard step navigation and saves selections
+    def set_wizard_step
+      case params[:step].to_i
+      when 1
+        # Save organization selection and move to step 2
+        session[:wizard_organization_id] = params[:organization_id]
+        session.delete(:wizard_period_id) # Clear subsequent selections
+        redirect_to new_app_course_path(step: 2)
+      when 2
+        # Save period selection and move to step 3
+        session[:wizard_period_id] = params[:academic_period_id]
+        redirect_to new_app_course_path(step: 3)
+      else
+        redirect_to new_app_course_path
+      end
+    end
+
+    private
+
+    def set_course
+      @course = current_user_courses.find(params[:id])
+    rescue ActiveRecord::RecordNotFound
+      redirect_to app_courses_path, alert: t("app.courses.not_found")
+    end
+
+    def load_active_courses
+      @active_courses = current_user_courses.active
+      @current_course = @course
+    end
+
+    def current_user_courses
+      CourseService.list_user_courses(current_user)
+    end
+
+    def determine_wizard_step
+      requested_step = params[:step]&.to_i || 1
+
+      # Validate step progression - can't skip ahead
+      case requested_step
+      when 2
+        session[:wizard_organization_id].present? ? 2 : 1
+      when 3
+        session[:wizard_period_id].present? ? 3 : (session[:wizard_organization_id].present? ? 2 : 1)
+      else
+        1
+      end
+    end
+
+    def load_wizard_data
+      case @wizard_step
+      when 1
+        @organizations = CourseService.available_organizations
+      when 2
+        @organization = Organization.find_by(id: session[:wizard_organization_id])
+        if @organization
+          @periods = CourseService.active_periods_for(@organization)
+        else
+          # Organization not found, reset to step 1
+          @wizard_step = 1
+          @organizations = CourseService.available_organizations
+        end
+      when 3
+        @period = AcademicPeriod.find_by(id: session[:wizard_period_id])
+        if @period
+          @organization = @period.organization
+          @units = CourseService.available_units_for(@period)
+        else
+          # Period not found, reset to step 2
+          @wizard_step = 2
+          @organization = Organization.find_by(id: session[:wizard_organization_id])
+          @periods = @organization ? CourseService.active_periods_for(@organization) : []
+        end
+      end
+    end
+
+    def clear_wizard_session
+      session.delete(:wizard_organization_id)
+      session.delete(:wizard_period_id)
+    end
+  end
+end

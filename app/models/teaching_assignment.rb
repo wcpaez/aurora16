@@ -5,6 +5,12 @@ class TeachingAssignment < ApplicationRecord
   belongs_to :course_offering
   belongs_to :user
 
+  # Delegations
+  delegate :organization, :didactic_unit, :academic_period, to: :course_offering
+  delegate :name, to: :organization, prefix: true
+  delegate :name, to: :didactic_unit, prefix: true
+  delegate :name, to: :academic_period, prefix: true
+
   # Validations
   validates :user_id, uniqueness: {
     scope: :course_offering_id,
@@ -15,6 +21,29 @@ class TeachingAssignment < ApplicationRecord
   # Scopes
   scope :for_user, ->(user_id) { where(user_id: user_id) }
   scope :for_period, ->(period_id) { joins(:course_offering).where(course_offerings: { academic_period_id: period_id }) }
+
+  scope :active, -> {
+    joins(course_offering: :academic_period)
+      .where(academic_periods: { status: :active })
+  }
+
+  scope :finished, -> {
+    joins(course_offering: :academic_period)
+      .where(academic_periods: { status: :finished })
+  }
+
+  # Helper methods
+  def active?
+    academic_period&.active?
+  end
+
+  def finished?
+    academic_period&.finished?
+  end
+
+  def display_name
+    didactic_unit_name
+  end
 
   private
 

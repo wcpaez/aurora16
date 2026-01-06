@@ -165,3 +165,67 @@ en:
       access_denied: "Access denied"
       server_error: "Server error"
       validation_failed: "Validation failed"
+
+  # App namespace translations (teacher-facing)
+  app:
+    courses:
+      index:
+        title: "My Courses"
+        active_section: "Active Courses"
+        finished_section: "Finished Courses"
+        create_button: "Create Course"
+      show:
+        title: "Course Details"
+        organization: "Organization"
+        period: "Academic Period"
+        unit: "Didactic Unit"
+        status: "Status"
+        back_to_courses: "Back to My Courses"
+      new:
+        title: "Create New Course"
+        step_1: "Organization"
+        step_2: "Academic Period"
+        step_3: "Didactic Unit"
+        select_organization: "Select an organization"
+        select_period: "Select an academic period"
+        select_unit: "Select a didactic unit"
+        next: "Next"
+        back: "Back"
+        confirm: "Create Course"
+        no_organizations: "No organizations available in the system."
+        no_periods: "This organization has no active academic periods at this time."
+        no_units: "No didactic units available for this period."
+        progress: "Progress"
+        organization_description: "Select the educational institution for your new course."
+        period_description: "Select the active academic period for your course."
+        unit_description: "Select the didactic unit you want to teach."
+        no_organizations_title: "No organizations"
+        no_periods_title: "No active periods"
+        no_units_title: "No didactic units"
+        select_other_organization: "Select another organization"
+        select_other_period: "Select another period"
+        curriculum_plan: "Curriculum Plan"
+        code_label: "Code"
+        academic_programs_count:
+          one: "%{count} academic program"
+          other: "%{count} academic programs"
+        credits_count:
+          one: "%{count} credit"
+          other: "%{count} credits"
+      create:
+        success: "Course created successfully."
+        error: "Could not create the course."
+      not_found: "Course not found."
+      empty_state:
+        title: "You don't have any courses yet"
+        description: "Create your first course to start planning your learning sessions with intelligent assistance."
+        action: "Create my first course"
+      card:
+        active: "Active"
+        finished: "Finished"
+      switcher:
+        title: "My Active Courses"
+        view_all: "View all courses"
+        label: "Switch course"
+        active_courses: "My Active Courses"
+        no_active_courses: "You have no other active courses"

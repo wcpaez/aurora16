@@ -1,0 +1,36 @@
+<%# Empty State Component %>
+<%# Displays a centered empty state with illustration, message, and CTA button %>
+<%#
+  Local variables:
+  - title: (required) Main heading text
+  - description: (required) Supporting description text
+  - action_text: (required) Button text
+  - action_path: (required) Button link path
+  - icon: (optional) Custom icon SVG, defaults to book icon
+%>
+
+<div class="text-center py-16">
+  <div class="mx-auto w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mb-6">
+    <% if local_assigns[:icon] %>
+      <%= icon %>
+    <% else %>
+      <svg class="w-12 h-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+      </svg>
+    <% end %>
+  </div>
+
+  <h2 class="<%= heading_classes(level: 3, serif: true) %> mb-2">
+    <%= title %>
+  </h2>
+  <p class="text-slate-600 mb-8 max-w-md mx-auto">
+    <%= description %>
+  </p>
+
+  <%= link_to action_path, class: button_classes(variant: :primary, size: :lg) do %>
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+    </svg>
+    <%= action_text %>
+  <% end %>
+</div>
