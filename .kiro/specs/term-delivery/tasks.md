@@ -104,18 +104,18 @@
     - Use Aurora16 design system components
     - _Requirements: 2.6, 2.7, 3.1, 3.2, 3.3, 4.2, 4.3_
 
-- [ ] 10. Add term delivery routes
+- [x] 10. Add term delivery routes
   - Add namespace for app/term_delivery
   - Add nested resources: organizations > academic_periods > course_offerings
   - _Requirements: All_
 
-- [ ] 11. Add navigation links to term delivery
+- [x] 11. Add navigation links to term delivery
   - Add term delivery section to app navigation
   - Add breadcrumbs for hierarchical navigation
   - Ensure links are only visible to admin users
   - _Requirements: 6.1_
 
-- [ ] 12. Create seed data for development
+- [x] 12. Create seed data for development
   - Create sample academic periods for existing organizations
   - Create sample course offerings linked to existing didactic units
   - Create sample teaching assignments for testing

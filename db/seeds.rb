@@ -414,12 +414,352 @@ DidacticUnit.find_or_create_by!(curriculum_plan: plan3, code: "ED-103") do |unit
   unit.learning_outcomes = "Diseñar experiencias de aprendizaje digital efectivas y motivadoras."
 end
 
+# ============================================
+# TERM DELIVERY SEED DATA
+# ============================================
+
+puts "\n📅 Creating academic periods..."
+
+# Academic Periods for org1 (Instituto Superior Tecnológico Aurora)
+period1_org1 = AcademicPeriod.find_or_create_by!(organization: org1, code: "2026-I") do |period|
+  period.name = "Semestre 2026-I"
+  period.start_date = Date.new(2026, 3, 1)
+  period.end_date = Date.new(2026, 7, 31)
+  period.status = :active
+  period.description = "Primer semestre académico 2026"
+end
+puts "  ✅ Created: #{period1_org1.name} (#{period1_org1.code}) - #{period1_org1.status}"
+
+period2_org1 = AcademicPeriod.find_or_create_by!(organization: org1, code: "2025-II") do |period|
+  period.name = "Semestre 2025-II"
+  period.start_date = Date.new(2025, 8, 1)
+  period.end_date = Date.new(2025, 12, 20)
+  period.status = :finished
+  period.description = "Segundo semestre académico 2025"
+end
+puts "  ✅ Created: #{period2_org1.name} (#{period2_org1.code}) - #{period2_org1.status}"
+
+period3_org1 = AcademicPeriod.find_or_create_by!(organization: org1, code: "2026-II") do |period|
+  period.name = "Semestre 2026-II"
+  period.start_date = Date.new(2026, 8, 1)
+  period.end_date = Date.new(2026, 12, 20)
+  period.status = :planned
+  period.description = "Segundo semestre académico 2026 (planificado)"
+end
+puts "  ✅ Created: #{period3_org1.name} (#{period3_org1.code}) - #{period3_org1.status}"
+
+# Academic Periods for org2 (Universidad Nacional de Ingeniería)
+period1_org2 = AcademicPeriod.find_or_create_by!(organization: org2, code: "2026-1") do |period|
+  period.name = "Ciclo Académico 2026-1"
+  period.start_date = Date.new(2026, 3, 15)
+  period.end_date = Date.new(2026, 7, 15)
+  period.status = :active
+  period.description = "Primer ciclo académico universitario 2026"
+end
+puts "  ✅ Created: #{period1_org2.name} (#{period1_org2.code}) - #{period1_org2.status}"
+
+period2_org2 = AcademicPeriod.find_or_create_by!(organization: org2, code: "2025-2") do |period|
+  period.name = "Ciclo Académico 2025-2"
+  period.start_date = Date.new(2025, 8, 15)
+  period.end_date = Date.new(2025, 12, 15)
+  period.status = :finished
+  period.description = "Segundo ciclo académico universitario 2025"
+end
+puts "  ✅ Created: #{period2_org2.name} (#{period2_org2.code}) - #{period2_org2.status}"
+
+# Academic Periods for org3 (Instituto de Educación Superior Pedagógico)
+period1_org3 = AcademicPeriod.find_or_create_by!(organization: org3, code: "2026-A") do |period|
+  period.name = "Periodo Académico 2026-A"
+  period.start_date = Date.new(2026, 3, 1)
+  period.end_date = Date.new(2026, 6, 30)
+  period.status = :active
+  period.description = "Primer periodo académico 2026"
+end
+puts "  ✅ Created: #{period1_org3.name} (#{period1_org3.code}) - #{period1_org3.status}"
+
+puts "\n📚 Creating course offerings..."
+
+# Get didactic units for creating offerings
+units_plan1 = DidacticUnit.where(curriculum_plan: plan1)
+units_plan2 = DidacticUnit.where(curriculum_plan: plan2)
+units_plan3 = DidacticUnit.where(curriculum_plan: plan3)
+
+# Course Offerings for period1_org1 (active period - Desarrollo de Software)
+if units_plan1.any?
+  # Introducción a la Programación - 2 sections
+  unit_fp101 = units_plan1.find_by(code: "FP-101")
+  if unit_fp101
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp101, section_code: "A") do |offering|
+      offering.capacity = 30
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_fp101.code}-A (presencial, 30 estudiantes)"
+
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp101, section_code: "B") do |offering|
+      offering.capacity = 25
+      offering.modality = :hybrid
+    end
+    puts "    ✅ #{unit_fp101.code}-B (híbrido, 25 estudiantes)"
+  end
+
+  # Algoritmos y Estructuras de Datos - 1 section
+  unit_fp102 = units_plan1.find_by(code: "FP-102")
+  if unit_fp102
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp102, section_code: "A") do |offering|
+      offering.capacity = 28
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_fp102.code}-A (presencial, 28 estudiantes)"
+  end
+
+  # Programación Orientada a Objetos - 2 sections
+  unit_fp103 = units_plan1.find_by(code: "FP-103")
+  if unit_fp103
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp103, section_code: "A") do |offering|
+      offering.capacity = 30
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_fp103.code}-A (presencial, 30 estudiantes)"
+
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp103, section_code: "B") do |offering|
+      offering.capacity = 40
+      offering.modality = :virtual
+    end
+    puts "    ✅ #{unit_fp103.code}-B (virtual, 40 estudiantes)"
+  end
+
+  # HTML, CSS y JavaScript - 1 section
+  unit_dw201 = units_plan1.find_by(code: "DW-201")
+  if unit_dw201
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dw201, section_code: "A") do |offering|
+      offering.capacity = 35
+      offering.modality = :hybrid
+    end
+    puts "    ✅ #{unit_dw201.code}-A (híbrido, 35 estudiantes)"
+  end
+
+  # Frameworks Frontend - 1 section
+  unit_dw202 = units_plan1.find_by(code: "DW-202")
+  if unit_dw202
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dw202, section_code: "A") do |offering|
+      offering.capacity = 25
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_dw202.code}-A (presencial, 25 estudiantes)"
+  end
+
+  # Backend con Node.js - 1 section
+  unit_dw203 = units_plan1.find_by(code: "DW-203")
+  if unit_dw203
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dw203, section_code: "A") do |offering|
+      offering.capacity = 25
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_dw203.code}-A (presencial, 25 estudiantes)"
+  end
+
+  # Git y Control de Versiones - 2 sections
+  unit_dc401 = units_plan1.find_by(code: "DC-401")
+  if unit_dc401
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dc401, section_code: "A") do |offering|
+      offering.capacity = 40
+      offering.modality = :virtual
+    end
+    puts "    ✅ #{unit_dc401.code}-A (virtual, 40 estudiantes)"
+
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dc401, section_code: "B") do |offering|
+      offering.capacity = 40
+      offering.modality = :virtual
+    end
+    puts "    ✅ #{unit_dc401.code}-B (virtual, 40 estudiantes)"
+  end
+end
+
+# Course Offerings for period1_org2 (active period - Ingeniería de Sistemas)
+if units_plan2.any?
+  unit_is101 = units_plan2.find_by(code: "IS-101")
+  if unit_is101
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is101, section_code: "01") do |offering|
+      offering.capacity = 50
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_is101.code}-01 (presencial, 50 estudiantes)"
+
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is101, section_code: "02") do |offering|
+      offering.capacity = 50
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_is101.code}-02 (presencial, 50 estudiantes)"
+  end
+
+  unit_is102 = units_plan2.find_by(code: "IS-102")
+  if unit_is102
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is102, section_code: "01") do |offering|
+      offering.capacity = 45
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_is102.code}-01 (presencial, 45 estudiantes)"
+  end
+
+  unit_is201 = units_plan2.find_by(code: "IS-201")
+  if unit_is201
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is201, section_code: "01") do |offering|
+      offering.capacity = 35
+      offering.modality = :hybrid
+    end
+    puts "    ✅ #{unit_is201.code}-01 (híbrido, 35 estudiantes)"
+  end
+end
+
+# Course Offerings for period1_org3 (active period - Educación Digital)
+if units_plan3.any?
+  unit_ed101 = units_plan3.find_by(code: "ED-101")
+  if unit_ed101
+    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed101, section_code: "A") do |offering|
+      offering.capacity = 30
+      offering.modality = :hybrid
+    end
+    puts "    ✅ #{unit_ed101.code}-A (híbrido, 30 estudiantes)"
+  end
+
+  unit_ed102 = units_plan3.find_by(code: "ED-102")
+  if unit_ed102
+    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed102, section_code: "A") do |offering|
+      offering.capacity = 25
+      offering.modality = :virtual
+    end
+    puts "    ✅ #{unit_ed102.code}-A (virtual, 25 estudiantes)"
+  end
+
+  unit_ed103 = units_plan3.find_by(code: "ED-103")
+  if unit_ed103
+    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed103, section_code: "A") do |offering|
+      offering.capacity = 28
+      offering.modality = :in_person
+    end
+    puts "    ✅ #{unit_ed103.code}-A (presencial, 28 estudiantes)"
+  end
+end
+
+puts "\n👨‍🏫 Creating teacher users and teaching assignments..."
+
+# Create teacher users
+teacher1 = User.find_or_initialize_by(email: "profesor.garcia@aurora16.com")
+if teacher1.new_record?
+  teacher1.password = "password123"
+  teacher1.password_confirmation = "password123"
+  teacher1.admin = false
+  teacher1.skip_confirmation!
+  teacher1.save!
+  puts "  ✅ Teacher created: #{teacher1.email}"
+else
+  puts "  ✅ Teacher already exists: #{teacher1.email}"
+end
+
+teacher2 = User.find_or_initialize_by(email: "profesor.martinez@aurora16.com")
+if teacher2.new_record?
+  teacher2.password = "password123"
+  teacher2.password_confirmation = "password123"
+  teacher2.admin = false
+  teacher2.skip_confirmation!
+  teacher2.save!
+  puts "  ✅ Teacher created: #{teacher2.email}"
+else
+  puts "  ✅ Teacher already exists: #{teacher2.email}"
+end
+
+teacher3 = User.find_or_initialize_by(email: "profesor.lopez@aurora16.com")
+if teacher3.new_record?
+  teacher3.password = "password123"
+  teacher3.password_confirmation = "password123"
+  teacher3.admin = false
+  teacher3.skip_confirmation!
+  teacher3.save!
+  puts "  ✅ Teacher created: #{teacher3.email}"
+else
+  puts "  ✅ Teacher already exists: #{teacher3.email}"
+end
+
+teacher4 = User.find_or_initialize_by(email: "profesor.rodriguez@aurora16.com")
+if teacher4.new_record?
+  teacher4.password = "password123"
+  teacher4.password_confirmation = "password123"
+  teacher4.admin = false
+  teacher4.skip_confirmation!
+  teacher4.save!
+  puts "  ✅ Teacher created: #{teacher4.email}"
+else
+  puts "  ✅ Teacher already exists: #{teacher4.email}"
+end
+
+# Create teaching assignments for active periods only
+puts "\n  📝 Assigning teachers to course offerings..."
+
+# Assign teachers to some offerings in period1_org1 (active)
+offerings_org1 = CourseOffering.joins(:academic_period)
+                               .where(academic_periods: { id: period1_org1.id })
+
+offerings_org1.each_with_index do |offering, index|
+  # Assign teachers to about half of the offerings (to test both states)
+  next if index.even? && index > 2
+
+  teacher = [ teacher1, teacher2, teacher3, teacher4 ][index % 4]
+
+  assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
+  if assignment.new_record?
+    assignment.user = teacher
+    assignment.assigned_at = Time.current
+    assignment.save!
+    puts "    ✅ #{offering.full_code} → #{teacher.email}"
+  else
+    puts "    ✅ #{offering.full_code} → already assigned"
+  end
+end
+
+# Assign teachers to offerings in period1_org2 (active)
+offerings_org2 = CourseOffering.joins(:academic_period)
+                               .where(academic_periods: { id: period1_org2.id })
+
+offerings_org2.limit(2).each_with_index do |offering, index|
+  teacher = [ teacher3, teacher4 ][index % 2]
+
+  assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
+  if assignment.new_record?
+    assignment.user = teacher
+    assignment.assigned_at = Time.current
+    assignment.save!
+    puts "    ✅ #{offering.full_code} → #{teacher.email}"
+  else
+    puts "    ✅ #{offering.full_code} → already assigned"
+  end
+end
+
+# Assign one teacher to period1_org3 (active)
+offerings_org3 = CourseOffering.joins(:academic_period)
+                               .where(academic_periods: { id: period1_org3.id })
+
+if offerings_org3.any?
+  offering = offerings_org3.first
+  assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
+  if assignment.new_record?
+    assignment.user = teacher1
+    assignment.assigned_at = Time.current
+    assignment.save!
+    puts "    ✅ #{offering.full_code} → #{teacher1.email}"
+  else
+    puts "    ✅ #{offering.full_code} → already assigned"
+  end
+end
+
 puts "\n✅ Seed data created successfully!"
 puts "\n📊 Summary:"
-puts "  - #{User.count} users"
+puts "  - #{User.count} users (#{User.admins.count} admins, #{User.non_admins.count} regular)"
 puts "  - #{Organization.count} organizations"
 puts "  - #{AcademicProgram.count} academic programs"
 puts "  - #{CurriculumPlan.count} curriculum plans"
 puts "  - #{ModularCertification.count} modular certifications"
 puts "  - #{DidacticUnit.count} didactic units"
+puts "  - #{AcademicPeriod.count} academic periods"
+puts "  - #{CourseOffering.count} course offerings"
+puts "  - #{TeachingAssignment.count} teaching assignments"
 puts "\n🎉 Done!"
