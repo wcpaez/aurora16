@@ -27,6 +27,8 @@ Rails.application.routes.draw do
   namespace :admin do
     root to: "dashboard#index"
 
+    resources :users, only: [ :index ]
+
     # Curriculum Management
     namespace :curriculum_management do
       resources :organizations

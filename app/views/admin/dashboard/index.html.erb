@@ -64,7 +64,8 @@
     <% end %>
 
     <%# Users %>
-    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <%= link_to admin_users_path,
+        class: "bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow" do %>
       <div class="flex items-center justify-between">
         <div>
           <p class="text-sm font-medium text-slate-500">Usuarios</p>
@@ -76,7 +77,7 @@
           </svg>
         </div>
       </div>
-    </div>
+    <% end %>
   </div>
 
   <%# Quick actions %>
