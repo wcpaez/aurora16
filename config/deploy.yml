@@ -7,7 +7,7 @@ image: ghcr.io/wcpaez/aurora16
 # Deploy to these servers.
 servers:
   web:
-    - 91.99.207.190
+    - 37.27.80.31
   #job:
   #  hosts:
   #    - 91.99.207.190
@@ -49,7 +49,7 @@ env:
 accessories:
   postgres:
     image: postgres:18.0
-    host: 91.99.207.190
+    host: 37.27.80.31
     port: 5432
     env:
       clear:
