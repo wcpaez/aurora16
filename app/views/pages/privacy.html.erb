@@ -6,7 +6,7 @@
     <div class="max-w-4xl mx-auto px-6">
       <!-- Page header -->
       <div class="text-center mb-12">
-        <h1 class="<%= text_classes(variant: :heading, size: '4xl', weight: :bold) %> mb-4">
+        <h1 class="<%= heading_classes(level: 1) %> mb-4">
           <%= t('static_pages.privacy.title') %>
         </h1>
         <p class="<%= text_classes(color: :muted) %>">
@@ -15,7 +15,7 @@
       </div>
 
       <!-- Privacy content -->
-      <div class="<%= card_classes(padding: :xl, shadow: :sm) %> prose prose-lg max-w-none">
+      <div class="<%= card_classes(padding: :lg, shadow: :sm) %> prose prose-lg max-w-none">
         <h2>1. Información que Recopilamos</h2>
         <p>
           Recopilamos información que usted nos proporciona directamente, como cuando crea una cuenta,
