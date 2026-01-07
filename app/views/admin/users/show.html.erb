@@ -1,0 +1,62 @@
+<%# User Show - Admin %>
+<% content_for :title, @user.display_name %>
+<% content_for :page_title, "Usuario" %>
+
+<div class="space-y-6">
+  <%# Header %>
+  <div class="flex items-start justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-2xl font-semibold text-slate-600">
+        <%= @user.email[0].upcase %>
+      </div>
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900"><%= @user.display_name %></h1>
+        <p class="text-slate-500"><%= @user.email %></p>
+        <div class="flex items-center gap-2 mt-2">
+          <% if @user.admin? %>
+            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-800">Admin</span>
+          <% end %>
+          <% if @user.confirmed_at.present? %>
+            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800">Confirmado</span>
+          <% else %>
+            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-yellow-100 text-yellow-800">Pendiente</span>
+          <% end %>
+          <% if @user.provider.present? %>
+            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800">
+              <%= @user.provider.gsub('_oauth2', '').capitalize %>
+            </span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <%= link_to edit_admin_user_path(@user), class: button_classes(variant: :secondary, size: :md) do %>
+      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+      </svg>
+      Editar
+    <% end %>
+  </div>
+
+  <%# Details %>
+  <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <h2 class="text-lg font-semibold text-slate-900 mb-4">Información</h2>
+    <dl class="grid grid-cols-2 gap-4 text-sm">
+      <div>
+        <dt class="text-slate-500">Nombre</dt>
+        <dd class="text-slate-900 mt-1"><%= @user.first_name.presence || "—" %></dd>
+      </div>
+      <div>
+        <dt class="text-slate-500">Apellido</dt>
+        <dd class="text-slate-900 mt-1"><%= @user.last_name.presence || "—" %></dd>
+      </div>
+      <div>
+        <dt class="text-slate-500">Registrado</dt>
+        <dd class="text-slate-900 mt-1"><%= l(@user.created_at, format: :long) %></dd>
+      </div>
+      <div>
+        <dt class="text-slate-500">Última actualización</dt>
+        <dd class="text-slate-900 mt-1"><%= l(@user.updated_at, format: :long) %></dd>
+      </div>
+    </dl>
+  </div>
+</div>

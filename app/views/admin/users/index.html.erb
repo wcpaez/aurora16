@@ -35,14 +35,15 @@
         <% @users.each do |user| %>
           <tr class="hover:bg-slate-50">
             <td class="px-6 py-4 whitespace-nowrap">
-              <div class="flex items-center">
+              <%= link_to admin_user_path(user), class: "flex items-center group" do %>
                 <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-sm font-medium text-slate-600">
                   <%= user.email[0].upcase %>
                 </div>
                 <div class="ml-3">
-                  <p class="text-sm font-medium text-slate-900"><%= user.email %></p>
+                  <p class="text-sm font-medium text-slate-900 group-hover:text-slate-700"><%= user.display_name %></p>
+                  <p class="text-xs text-slate-500"><%= user.email %></p>
                 </div>
-              </div>
+              <% end %>
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
               <% if user.provider.present? %>

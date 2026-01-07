@@ -16,11 +16,31 @@ class User < ApplicationRecord
   # OAuth user creation method
   # Handles user creation or retrieval based on provider and uid
   def self.from_omniauth(auth)
-    where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
-      user.email = auth.info.email
-      user.password = Devise.friendly_token[0, 20]
-      user.skip_confirmation! # OAuth users are pre-verified
+    user = where(provider: auth.provider, uid: auth.uid).first_or_initialize do |u|
+      u.email = auth.info.email
+      u.password = Devise.friendly_token[0, 20]
+      u.skip_confirmation! # OAuth users are pre-verified
     end
+
+    # Update name fields from OAuth (even for existing users if blank)
+    if user.first_name.blank? && auth.info.first_name.present?
+      user.first_name = auth.info.first_name
+    end
+    if user.last_name.blank? && auth.info.last_name.present?
+      user.last_name = auth.info.last_name
+    end
+
+    user.save!
+    user
+  end
+
+  # Full name helper
+  def full_name
+    [ first_name, last_name ].compact_blank.join(" ").presence
+  end
+
+  def display_name
+    full_name || email.split("@").first
   end
 
   # Admin helper methods
