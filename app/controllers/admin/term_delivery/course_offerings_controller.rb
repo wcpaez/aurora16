@@ -78,6 +78,7 @@ module Admin
       def available_didactic_units
         DidacticUnit
           .joins(curriculum_plan: { academic_program: :organization })
+          .left_joins(:modular_certification)
           .where(organizations: { id: @academic_period.organization_id })
           .where(curriculum_plans: { active: true })
           .includes(:modular_certification, :curriculum_plan)
