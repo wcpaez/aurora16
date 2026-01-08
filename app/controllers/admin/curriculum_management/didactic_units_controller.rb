@@ -55,7 +55,8 @@ module Admin
 
       def didactic_unit_params
         params.require(:didactic_unit).permit(
-          :name, :code, :credits, :total_hours, :recommended_semester, :learning_outcomes
+          :name, :code, :credits, :total_hours, :recommended_semester, :learning_outcomes,
+          indicators_attributes: [ :description, :contents ]
         )
       end
     end

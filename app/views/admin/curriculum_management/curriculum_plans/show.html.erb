@@ -139,6 +139,9 @@
                       <p class="font-medium text-slate-900"><%= unit.name %></p>
                       <p class="text-sm text-slate-500">
                         <%= unit.code %> · <%= unit.credits %> créditos · <%= unit.total_hours %> horas
+                        <% if unit.indicators.any? %>
+                          · <%= unit.indicators.size %> indicador<%= unit.indicators.size == 1 ? '' : 'es' %>
+                        <% end %>
                       </p>
                     </div>
                     <%= link_to edit_admin_curriculum_management_modular_certification_didactic_unit_path(module_cert, unit),

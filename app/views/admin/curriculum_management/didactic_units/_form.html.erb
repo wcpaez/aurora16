@@ -65,6 +65,85 @@
         placeholder: "Describe los resultados de aprendizaje esperados..." %>
   </div>
 
+  <%# Indicadores dinámicos %>
+  <div data-controller="nested-fields" data-nested-fields-field-name-value="indicators">
+    <label class="block text-sm font-medium text-slate-900 mb-4">Indicadores de Logro</label>
+
+    <div data-nested-fields-target="container" class="space-y-4">
+      <% didactic_unit.indicators.each_with_index do |indicator, index| %>
+        <div data-nested-item class="p-4 border border-neutral-200 rounded-lg bg-neutral-50">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-sm font-semibold" data-nested-fields-target="number"><%= index + 1 %></span>
+            <button type="button" data-action="nested-fields#remove"
+                    class="text-sm text-neutral-400 hover:text-red-500 transition-colors">
+              Eliminar
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Descripción</label>
+              <%= text_area_tag "didactic_unit[indicators_attributes][#{index}][description]",
+                  indicator["description"],
+                  rows: 2,
+                  data: { controller: "auto-resize", action: "input->auto-resize#input" },
+                  class: "#{input_classes(state: :default, size: :md)} resize-none overflow-hidden",
+                  placeholder: "Descripción del indicador..." %>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Contenidos</label>
+              <%= text_area_tag "didactic_unit[indicators_attributes][#{index}][contents]",
+                  indicator["contents"],
+                  rows: 2,
+                  data: { controller: "auto-resize", action: "input->auto-resize#input" },
+                  class: "#{input_classes(state: :default, size: :md)} resize-none overflow-hidden",
+                  placeholder: "Contenidos asociados al indicador..." %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <template data-nested-fields-target="template">
+      <div data-nested-item class="p-4 border border-neutral-200 rounded-lg bg-neutral-50">
+        <div class="flex items-center justify-between mb-3">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-200 text-slate-700 text-sm font-semibold" data-nested-fields-target="number"></span>
+          <button type="button" data-action="nested-fields#remove"
+                  class="text-sm text-neutral-400 hover:text-red-500 transition-colors">
+            Eliminar
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Descripción</label>
+            <textarea name="didactic_unit[indicators_attributes][NEW_INDEX][description]"
+                      rows="2"
+                      data-controller="auto-resize"
+                      data-action="input->auto-resize#input"
+                      class="<%= input_classes(state: :default, size: :md) %> resize-none overflow-hidden"
+                      placeholder="Descripción del indicador..."></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Contenidos</label>
+            <textarea name="didactic_unit[indicators_attributes][NEW_INDEX][contents]"
+                      rows="2"
+                      data-controller="auto-resize"
+                      data-action="input->auto-resize#input"
+                      class="<%= input_classes(state: :default, size: :md) %> resize-none overflow-hidden"
+                      placeholder="Contenidos asociados al indicador..."></textarea>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <button type="button" data-action="nested-fields#add"
+            class="<%= button_classes(variant: :outline, size: :sm) %> mt-4">
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      Agregar Indicador
+    </button>
+  </div>
+
   <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
     <%= link_to "Cancelar", admin_curriculum_management_curriculum_plan_path(@modular_certification.curriculum_plan),
         class: button_classes(variant: :ghost, size: :md) %>
