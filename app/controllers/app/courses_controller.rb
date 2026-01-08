@@ -42,7 +42,7 @@ module App
         redirect_to app_course_path(result.course), notice: t("app.courses.create.success")
       else
         flash[:alert] = result.error
-        redirect_to new_app_course_path(step: 3)
+        redirect_to new_app_course_path(step: 4)
       end
     end
 
@@ -53,12 +53,18 @@ module App
       when 1
         # Save organization selection and move to step 2
         session[:wizard_organization_id] = params[:organization_id]
-        session.delete(:wizard_period_id) # Clear subsequent selections
+        session.delete(:wizard_period_id)
+        session.delete(:wizard_curriculum_plan_id)
         redirect_to new_app_course_path(step: 2)
       when 2
         # Save period selection and move to step 3
         session[:wizard_period_id] = params[:academic_period_id]
+        session.delete(:wizard_curriculum_plan_id)
         redirect_to new_app_course_path(step: 3)
+      when 3
+        # Save curriculum plan selection and move to step 4
+        session[:wizard_curriculum_plan_id] = params[:curriculum_plan_id]
+        redirect_to new_app_course_path(step: 4)
       else
         redirect_to new_app_course_path
       end
@@ -91,6 +97,16 @@ module App
         session[:wizard_organization_id].present? ? 2 : 1
       when 3
         session[:wizard_period_id].present? ? 3 : (session[:wizard_organization_id].present? ? 2 : 1)
+      when 4
+        if session[:wizard_curriculum_plan_id].present?
+          4
+        elsif session[:wizard_period_id].present?
+          3
+        elsif session[:wizard_organization_id].present?
+          2
+        else
+          1
+        end
       else
         1
       end
@@ -105,7 +121,6 @@ module App
         if @organization
           @periods = CourseService.active_periods_for(@organization)
         else
-          # Organization not found, reset to step 1
           @wizard_step = 1
           @organizations = CourseService.available_organizations
         end
@@ -113,13 +128,24 @@ module App
         @period = AcademicPeriod.find_by(id: session[:wizard_period_id])
         if @period
           @organization = @period.organization
-          @units = CourseService.available_units_for(@period)
-          @taken_unit_ids = CourseService.taken_unit_ids_for(user: current_user, period: @period)
+          @curriculum_plans = CourseService.available_curriculum_plans_for(@period)
         else
-          # Period not found, reset to step 2
           @wizard_step = 2
           @organization = Organization.find_by(id: session[:wizard_organization_id])
           @periods = @organization ? CourseService.active_periods_for(@organization) : []
+        end
+      when 4
+        @curriculum_plan = CurriculumPlan.find_by(id: session[:wizard_curriculum_plan_id])
+        @period = AcademicPeriod.find_by(id: session[:wizard_period_id])
+        if @curriculum_plan && @period
+          @organization = @period.organization
+          @units = CourseService.available_units_for_plan(@curriculum_plan)
+          @taken_unit_ids = CourseService.taken_unit_ids_for(user: current_user, period: @period)
+        else
+          @wizard_step = 3
+          @period = AcademicPeriod.find_by(id: session[:wizard_period_id])
+          @organization = @period&.organization
+          @curriculum_plans = @period ? CourseService.available_curriculum_plans_for(@period) : []
         end
       end
     end
@@ -127,6 +153,7 @@ module App
     def clear_wizard_session
       session.delete(:wizard_organization_id)
       session.delete(:wizard_period_id)
+      session.delete(:wizard_curriculum_plan_id)
     end
   end
 end
