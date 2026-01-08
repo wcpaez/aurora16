@@ -1,7 +1,7 @@
 <%# Step 2: Academic Period Selection %>
 <div>
   <%# Context - breadcrumb simple %>
-  <p class="text-sm text-neutral-500 mb-6">
+  <p class="text-xs text-neutral-500 mb-6">
     <span class="text-neutral-700 font-medium"><%= organization&.name %></span>
   </p>
 
@@ -47,15 +47,18 @@
       <% end %>
     </div>
   <% else %>
-    <div class="text-center py-12 bg-warning-50 rounded-xl border border-warning-200">
-      <div class="w-14 h-14 bg-warning-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-        <svg class="w-7 h-7 text-warning-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+    <div class="text-center py-12">
+      <div class="w-14 h-14 bg-neutral-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
         </svg>
       </div>
-      <h3 class="font-semibold text-warning-900 mb-1"><%= t('app.courses.new.no_periods_title') %></h3>
-      <p class="text-warning-700 text-sm mb-4"><%= t('app.courses.new.no_periods') %></p>
-      <%= link_to new_app_course_path(step: 1), class: button_classes(variant: :outline, size: :sm) do %>
+      <h3 class="font-semibold text-neutral-900 mb-1"><%= t('app.courses.new.no_periods_title') %></h3>
+      <p class="text-neutral-500 text-sm mb-5"><%= t('app.courses.new.no_periods') %></p>
+      <%= link_to new_app_course_path(step: 1), class: "inline-flex items-center text-sm text-neutral-600 hover:text-neutral-900" do %>
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
         <%= t('app.courses.new.select_other_organization') %>
       <% end %>
     </div>
