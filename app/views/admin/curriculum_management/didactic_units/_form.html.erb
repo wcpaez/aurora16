@@ -59,10 +59,10 @@
   </div>
 
   <div>
-    <%= f.label :learning_outcomes, "Resultados de Aprendizaje", class: "block text-sm font-medium text-slate-900 mb-2" %>
+    <%= f.label :learning_outcomes, "Capacidades de Empleabilidad", class: "block text-sm font-medium text-slate-900 mb-2" %>
     <%= f.text_area :learning_outcomes, rows: 4,
         class: input_classes(state: didactic_unit.errors[:learning_outcomes].any? ? :error : :default, size: :md),
-        placeholder: "Describe los resultados de aprendizaje esperados..." %>
+        placeholder: "Describe las capacidades de empleabilidad esperadas..." %>
   </div>
 
   <%# Indicadores dinámicos %>
