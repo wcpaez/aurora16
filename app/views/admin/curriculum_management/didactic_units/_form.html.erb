@@ -5,7 +5,8 @@
                    admin_curriculum_management_modular_certification_didactic_units_path(@modular_certification),
               method: didactic_unit.persisted? ? :patch : :post,
               local: true,
-              class: "space-y-6") do |f| %>
+              class: "space-y-6",
+              data: { controller: "totals" }) do |f| %>
 
   <% if didactic_unit.errors.any? %>
     <div class="rounded-lg border border-red-200 bg-red-50 p-4">
@@ -43,26 +44,79 @@
     </div>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div>
-      <%= f.label :credits, "Créditos", class: "block text-sm font-medium text-slate-900 mb-2" %>
-      <%= f.number_field :credits, min: 0,
-          class: input_classes(state: didactic_unit.errors[:credits].any? ? :error : :default, size: :md),
-          placeholder: "Ej: 4" %>
+  <%# Créditos desglosados %>
+  <div class="space-y-4">
+    <label class="block text-sm font-medium text-slate-900">Créditos</label>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <%= f.label :theoretical_credits, "Teóricos", class: "block text-sm text-slate-600 mb-1" %>
+        <%= f.number_field :theoretical_credits, min: 0,
+            class: input_classes(state: didactic_unit.errors[:theoretical_credits].any? ? :error : :default, size: :md),
+            placeholder: "0",
+            data: { action: "input->totals#calculate", totals_target: "theoreticalCredits" } %>
+      </div>
+      <div>
+        <%= f.label :practical_credits, "Prácticos", class: "block text-sm text-slate-600 mb-1" %>
+        <%= f.number_field :practical_credits, min: 0,
+            class: input_classes(state: didactic_unit.errors[:practical_credits].any? ? :error : :default, size: :md),
+            placeholder: "0",
+            data: { action: "input->totals#calculate", totals_target: "practicalCredits" } %>
+      </div>
+      <div>
+        <span class="block text-sm text-slate-600 mb-1">Total</span>
+        <div class="px-4 py-2.5 bg-neutral-100 border border-neutral-200 rounded-lg text-slate-900 font-medium"
+             data-totals-target="totalCredits">
+          <%= (didactic_unit.theoretical_credits || 0) + (didactic_unit.practical_credits || 0) %>
+        </div>
+      </div>
     </div>
-    <div>
-      <%= f.label :total_hours, "Horas Totales", class: "block text-sm font-medium text-slate-900 mb-2" %>
-      <%= f.number_field :total_hours, min: 0,
-          class: input_classes(state: didactic_unit.errors[:total_hours].any? ? :error : :default, size: :md),
-          placeholder: "Ej: 80" %>
+  </div>
+
+  <%# Horas desglosadas %>
+  <div class="space-y-4">
+    <label class="block text-sm font-medium text-slate-900">Horas</label>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <%= f.label :theoretical_hours, "Teóricas", class: "block text-sm text-slate-600 mb-1" %>
+        <%= f.number_field :theoretical_hours, min: 0,
+            class: input_classes(state: didactic_unit.errors[:theoretical_hours].any? ? :error : :default, size: :md),
+            placeholder: "0",
+            data: { action: "input->totals#calculate", totals_target: "theoreticalHours" } %>
+      </div>
+      <div>
+        <%= f.label :practical_hours, "Prácticas", class: "block text-sm text-slate-600 mb-1" %>
+        <%= f.number_field :practical_hours, min: 0,
+            class: input_classes(state: didactic_unit.errors[:practical_hours].any? ? :error : :default, size: :md),
+            placeholder: "0",
+            data: { action: "input->totals#calculate", totals_target: "practicalHours" } %>
+      </div>
+      <div>
+        <span class="block text-sm text-slate-600 mb-1">Total</span>
+        <div class="px-4 py-2.5 bg-neutral-100 border border-neutral-200 rounded-lg text-slate-900 font-medium"
+             data-totals-target="totalHours">
+          <%= (didactic_unit.theoretical_hours || 0) + (didactic_unit.practical_hours || 0) %>
+        </div>
+      </div>
     </div>
   </div>
 
   <div>
-    <%= f.label :learning_outcomes, "Capacidades de Empleabilidad", class: "block text-sm font-medium text-slate-900 mb-2" %>
-    <%= f.text_area :learning_outcomes, rows: 4,
-        class: input_classes(state: didactic_unit.errors[:learning_outcomes].any? ? :error : :default, size: :md),
-        placeholder: "Describe las capacidades de empleabilidad esperadas..." %>
+    <%= f.label :capacity_type, "Tipo de Capacidad", class: "block text-sm font-medium text-slate-900 mb-2" %>
+    <%= f.select :capacity_type,
+        [
+          ["Capacidades Técnicas o Específicas", "technical"],
+          ["Capacidades de Empleabilidad", "employability"]
+        ],
+        { prompt: "Seleccionar tipo de capacidad" },
+        class: input_classes(state: didactic_unit.errors[:capacity_type].any? ? :error : :default, size: :md),
+        required: true %>
+  </div>
+
+  <div>
+    <%= f.label :capacity_description, "Descripción de la Capacidad", class: "block text-sm font-medium text-slate-900 mb-2" %>
+    <%= f.text_area :capacity_description, rows: 4,
+        class: input_classes(state: didactic_unit.errors[:capacity_description].any? ? :error : :default, size: :md),
+        placeholder: "Describe la capacidad técnica o de empleabilidad esperada..." %>
   </div>
 
   <%# Indicadores dinámicos %>

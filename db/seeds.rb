@@ -165,28 +165,31 @@ puts "  📦 Module 1: #{mod1.name}"
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "FP-101") do |unit|
   unit.name = "Introducción a la Programación"
   unit.modular_certification = mod1
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 1
-  unit.learning_outcomes = "Comprender conceptos básicos de programación, variables, tipos de datos y estructuras de control."
+  unit.capacity_description = "Comprender conceptos básicos de programación, variables, tipos de datos y estructuras de control."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "FP-102") do |unit|
   unit.name = "Algoritmos y Estructuras de Datos"
   unit.modular_certification = mod1
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 1
-  unit.learning_outcomes = "Diseñar e implementar algoritmos eficientes utilizando estructuras de datos apropiadas."
+  unit.capacity_description = "Diseñar e implementar algoritmos eficientes utilizando estructuras de datos apropiadas."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "FP-103") do |unit|
   unit.name = "Programación Orientada a Objetos"
   unit.modular_certification = mod1
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 2
-  unit.learning_outcomes = "Aplicar principios de POO: encapsulamiento, herencia, polimorfismo y abstracción."
+  unit.capacity_description = "Aplicar principios de POO: encapsulamiento, herencia, polimorfismo y abstracción."
 end
 
 # Módulo 2: Desarrollo Web
@@ -200,37 +203,41 @@ puts "  📦 Module 2: #{mod2.name}"
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DW-201") do |unit|
   unit.name = "HTML, CSS y JavaScript"
   unit.modular_certification = mod2
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 2
-  unit.learning_outcomes = "Crear interfaces web responsivas utilizando HTML5, CSS3 y JavaScript vanilla."
+  unit.capacity_description = "Crear interfaces web responsivas utilizando HTML5, CSS3 y JavaScript vanilla."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DW-202") do |unit|
   unit.name = "Frameworks Frontend (React/Vue)"
   unit.modular_certification = mod2
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 3
-  unit.learning_outcomes = "Desarrollar aplicaciones web SPA utilizando frameworks modernos de JavaScript."
+  unit.capacity_description = "Desarrollar aplicaciones web SPA utilizando frameworks modernos de JavaScript."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DW-203") do |unit|
   unit.name = "Backend con Node.js y Express"
   unit.modular_certification = mod2
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 3
-  unit.learning_outcomes = "Implementar APIs RESTful y servicios backend escalables con Node.js."
+  unit.capacity_description = "Implementar APIs RESTful y servicios backend escalables con Node.js."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DW-204") do |unit|
   unit.name = "Bases de Datos SQL y NoSQL"
   unit.modular_certification = mod2
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 4
-  unit.learning_outcomes = "Diseñar y gestionar bases de datos relacionales y no relacionales."
+  unit.capacity_description = "Diseñar y gestionar bases de datos relacionales y no relacionales."
 end
 
 # Módulo 3: Desarrollo Móvil
@@ -244,28 +251,31 @@ puts "  📦 Module 3: #{mod3.name}"
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DM-301") do |unit|
   unit.name = "Desarrollo Android con Kotlin"
   unit.modular_certification = mod3
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 4
-  unit.learning_outcomes = "Desarrollar aplicaciones nativas para Android utilizando Kotlin y Android Studio."
+  unit.capacity_description = "Desarrollar aplicaciones nativas para Android utilizando Kotlin y Android Studio."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DM-302") do |unit|
   unit.name = "Desarrollo iOS con Swift"
   unit.modular_certification = mod3
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 5
-  unit.learning_outcomes = "Crear aplicaciones nativas para iOS utilizando Swift y Xcode."
+  unit.capacity_description = "Crear aplicaciones nativas para iOS utilizando Swift y Xcode."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DM-303") do |unit|
   unit.name = "React Native / Flutter"
   unit.modular_certification = mod3
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 5
-  unit.learning_outcomes = "Desarrollar aplicaciones móviles multiplataforma con frameworks modernos."
+  unit.capacity_description = "Desarrollar aplicaciones móviles multiplataforma con frameworks modernos."
 end
 
 # Módulo 4: DevOps y Cloud
@@ -279,37 +289,41 @@ puts "  📦 Module 4: #{mod4.name}"
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DC-401") do |unit|
   unit.name = "Git y Control de Versiones"
   unit.modular_certification = mod4
+  unit.capacity_type = :employability
   unit.credits = 3
   unit.total_hours = 64
   unit.recommended_semester = 2
-  unit.learning_outcomes = "Gestionar código fuente utilizando Git y plataformas de colaboración."
+  unit.capacity_description = "Gestionar código fuente utilizando Git y plataformas de colaboración."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DC-402") do |unit|
   unit.name = "Docker y Contenedores"
   unit.modular_certification = mod4
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 5
-  unit.learning_outcomes = "Containerizar aplicaciones y gestionar contenedores con Docker."
+  unit.capacity_description = "Containerizar aplicaciones y gestionar contenedores con Docker."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DC-403") do |unit|
   unit.name = "CI/CD y Automatización"
   unit.modular_certification = mod4
+  unit.capacity_type = :employability
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 6
-  unit.learning_outcomes = "Implementar pipelines de integración y despliegue continuo."
+  unit.capacity_description = "Implementar pipelines de integración y despliegue continuo."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DC-404") do |unit|
   unit.name = "AWS / Azure Cloud Services"
   unit.modular_certification = mod4
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 6
-  unit.learning_outcomes = "Desplegar y gestionar aplicaciones en plataformas cloud."
+  unit.capacity_description = "Desplegar y gestionar aplicaciones en plataformas cloud."
 end
 
 # Create Modules and Units for Plan 2 (Ingeniería de Sistemas)
@@ -326,28 +340,31 @@ puts "  📦 Module 1: #{mod5.name}"
 DidacticUnit.find_or_create_by!(curriculum_plan: plan2, code: "IS-101") do |unit|
   unit.name = "Introducción a la Ingeniería de Sistemas"
   unit.modular_certification = mod5
+  unit.capacity_type = :employability
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 1
-  unit.learning_outcomes = "Comprender el rol del ingeniero de sistemas en la sociedad moderna."
+  unit.capacity_description = "Comprender el rol del ingeniero de sistemas en la sociedad moderna."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan2, code: "IS-102") do |unit|
   unit.name = "Matemática Discreta"
   unit.modular_certification = mod5
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 1
-  unit.learning_outcomes = "Aplicar conceptos de lógica, conjuntos, grafos y teoría de números."
+  unit.capacity_description = "Aplicar conceptos de lógica, conjuntos, grafos y teoría de números."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan2, code: "IS-103") do |unit|
   unit.name = "Cálculo I"
   unit.modular_certification = mod5
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 1
-  unit.learning_outcomes = "Resolver problemas utilizando límites, derivadas e integrales."
+  unit.capacity_description = "Resolver problemas utilizando límites, derivadas e integrales."
 end
 
 # Módulo 2: Arquitectura de Software
@@ -361,19 +378,21 @@ puts "  📦 Module 2: #{mod6.name}"
 DidacticUnit.find_or_create_by!(curriculum_plan: plan2, code: "IS-201") do |unit|
   unit.name = "Patrones de Diseño"
   unit.modular_certification = mod6
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 5
-  unit.learning_outcomes = "Aplicar patrones de diseño GoF en soluciones de software."
+  unit.capacity_description = "Aplicar patrones de diseño GoF en soluciones de software."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan2, code: "IS-202") do |unit|
   unit.name = "Arquitecturas de Microservicios"
   unit.modular_certification = mod6
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 6
-  unit.learning_outcomes = "Diseñar sistemas distribuidos basados en microservicios."
+  unit.capacity_description = "Diseñar sistemas distribuidos basados en microservicios."
 end
 
 # Create Modules and Units for Plan 3 (Educación Digital)
@@ -390,28 +409,31 @@ puts "  📦 Module 1: #{mod7.name}"
 DidacticUnit.find_or_create_by!(curriculum_plan: plan3, code: "ED-101") do |unit|
   unit.name = "Fundamentos de Pedagogía Digital"
   unit.modular_certification = mod7
+  unit.capacity_type = :employability
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 1
-  unit.learning_outcomes = "Comprender teorías del aprendizaje aplicadas al entorno digital."
+  unit.capacity_description = "Comprender teorías del aprendizaje aplicadas al entorno digital."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan3, code: "ED-102") do |unit|
   unit.name = "Herramientas Digitales para la Educación"
   unit.modular_certification = mod7
+  unit.capacity_type = :technical
   unit.credits = 4
   unit.total_hours = 80
   unit.recommended_semester = 1
-  unit.learning_outcomes = "Utilizar plataformas LMS y herramientas colaborativas en educación."
+  unit.capacity_description = "Utilizar plataformas LMS y herramientas colaborativas en educación."
 end
 
 DidacticUnit.find_or_create_by!(curriculum_plan: plan3, code: "ED-103") do |unit|
   unit.name = "Diseño Instruccional Digital"
   unit.modular_certification = mod7
+  unit.capacity_type = :technical
   unit.credits = 5
   unit.total_hours = 96
   unit.recommended_semester = 2
-  unit.learning_outcomes = "Diseñar experiencias de aprendizaje digital efectivas y motivadoras."
+  unit.capacity_description = "Diseñar experiencias de aprendizaje digital efectivas y motivadoras."
 end
 
 # ============================================

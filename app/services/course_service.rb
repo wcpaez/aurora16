@@ -117,6 +117,16 @@ class CourseService
         .order("academic_programs.name, curriculum_plans.name")
     end
 
+    # Returns available academic programs for a period's organization
+    # @param period [AcademicPeriod] the academic period
+    # @return [ActiveRecord::Relation<AcademicProgram>]
+    def available_academic_programs_for(period)
+      AcademicProgram
+        .where(organization_id: period.organization_id)
+        .active
+        .order(:name)
+    end
+
     # Returns available didactic units for a specific curriculum plan
     # @param curriculum_plan [CurriculumPlan] the curriculum plan
     # @return [ActiveRecord::Relation<DidacticUnit>]
@@ -124,6 +134,18 @@ class CourseService
       DidacticUnit
         .where(curriculum_plan_id: curriculum_plan.id)
         .order(:name)
+    end
+
+    # Returns available didactic units for an academic program, grouped by curriculum plan
+    # @param academic_program [AcademicProgram] the academic program
+    # @return [Hash<CurriculumPlan, Array<DidacticUnit>>]
+    def available_units_for_program(academic_program)
+      DidacticUnit
+        .joins(:curriculum_plan)
+        .where(curriculum_plans: { academic_program_id: academic_program.id })
+        .includes(:curriculum_plan)
+        .order("curriculum_plans.name, didactic_units.name")
+        .group_by(&:curriculum_plan)
     end
 
     # Returns IDs of didactic units already taken by user in a specific period

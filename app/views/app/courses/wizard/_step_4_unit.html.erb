@@ -6,61 +6,71 @@
     <span class="mx-2">›</span>
     <span class="text-neutral-700 font-medium"><%= period&.name %></span>
     <span class="mx-2">›</span>
-    <span class="text-neutral-700 font-medium"><%= curriculum_plan&.name %></span>
+    <span class="text-neutral-700 font-medium"><%= academic_program&.name %></span>
   </p>
 
   <h2 class="<%= heading_classes(level: 3) %> mb-2"><%= t('app.courses.new.select_unit') %></h2>
   <p class="text-neutral-500 mb-6"><%= t('app.courses.new.unit_description') %></p>
 
-  <% if units.any? %>
-    <div class="flex flex-col gap-3">
-      <% units.each do |unit| %>
-        <% is_taken = taken_unit_ids.include?(unit.id) %>
-        <% if is_taken %>
-          <%# Disabled card for already taken units %>
-          <div class="<%= card_classes(padding: :md, shadow: :none) %> w-full text-left opacity-60 cursor-not-allowed bg-neutral-50">
-            <div class="flex items-center gap-4">
-              <div class="flex-1 min-w-0">
-                <h4 class="font-semibold text-neutral-500"><%= unit.name %></h4>
-                <div class="flex items-center gap-3 text-sm text-neutral-400">
-                  <% if unit.code.present? %>
-                    <span><%= unit.code %></span>
-                  <% end %>
-                  <% if unit.credits.present? && unit.credits > 0 %>
-                    <span><%= t('app.courses.new.credits_count', count: unit.credits) %></span>
-                  <% end %>
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-lg bg-neutral-200 text-neutral-500 text-sm font-medium flex-shrink-0">
-                <%= t('app.courses.new.already_enrolled') %>
-              </span>
-            </div>
-          </div>
-        <% else %>
-          <%= form_with url: app_courses_path, method: :post, local: true, class: "block" do |f| %>
-            <%= f.hidden_field :didactic_unit_id, value: unit.id %>
+  <% if units_by_plan.any? %>
+    <div class="space-y-6">
+      <% units_by_plan.each do |curriculum_plan, units| %>
+        <div>
+          <p class="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-3">
+            <%= curriculum_plan&.name || t('app.courses.new.curriculum_plan') %>
+          </p>
 
-            <button type="submit"
-                    class="<%= card_classes(padding: :md, shadow: :sm, interactive: true) %> group w-full text-left focus:outline-none focus:ring-2 focus:ring-neutral-500">
-              <div class="flex items-center gap-4">
-                <div class="flex-1 min-w-0">
-                  <h4 class="font-semibold text-neutral-900 group-hover:text-neutral-700 transition-colors"><%= unit.name %></h4>
-                  <div class="flex items-center gap-3 text-sm text-neutral-500">
-                    <% if unit.code.present? %>
-                      <span><%= unit.code %></span>
-                    <% end %>
-                    <% if unit.credits.present? && unit.credits > 0 %>
-                      <span><%= t('app.courses.new.credits_count', count: unit.credits) %></span>
-                    <% end %>
+          <div class="flex flex-col gap-3">
+            <% units.each do |unit| %>
+              <% is_taken = taken_unit_ids.include?(unit.id) %>
+              <% if is_taken %>
+                <%# Disabled card for already taken units %>
+                <div class="<%= card_classes(padding: :md, shadow: :none) %> w-full text-left opacity-60 cursor-not-allowed bg-neutral-50">
+                  <div class="flex items-center gap-4">
+                    <div class="flex-1 min-w-0">
+                      <h4 class="font-semibold text-neutral-500"><%= unit.name %></h4>
+                      <div class="flex items-center gap-3 text-sm text-neutral-400">
+                        <% if unit.code.present? %>
+                          <span><%= unit.code %></span>
+                        <% end %>
+                        <% if unit.credits.present? && unit.credits > 0 %>
+                          <span><%= t('app.courses.new.credits_count', count: unit.credits) %></span>
+                        <% end %>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-lg bg-neutral-200 text-neutral-500 text-sm font-medium flex-shrink-0">
+                      <%= t('app.courses.new.already_enrolled') %>
+                    </span>
                   </div>
                 </div>
-                <span class="px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-600 text-sm font-medium group-hover:bg-neutral-900 group-hover:text-white transition-colors flex-shrink-0">
-                  <%= t('app.courses.new.confirm') %>
-                </span>
-              </div>
-            </button>
-          <% end %>
-        <% end %>
+              <% else %>
+                <%= form_with url: app_courses_path, method: :post, local: true, class: "block" do |f| %>
+                  <%= f.hidden_field :didactic_unit_id, value: unit.id %>
+
+                  <button type="submit"
+                          class="<%= card_classes(padding: :md, shadow: :sm, interactive: true) %> group w-full text-left focus:outline-none focus:ring-2 focus:ring-neutral-500">
+                    <div class="flex items-center gap-4">
+                      <div class="flex-1 min-w-0">
+                        <h4 class="font-semibold text-neutral-900 group-hover:text-neutral-700 transition-colors"><%= unit.name %></h4>
+                        <div class="flex items-center gap-3 text-sm text-neutral-500">
+                          <% if unit.code.present? %>
+                            <span><%= unit.code %></span>
+                          <% end %>
+                          <% if unit.credits.present? && unit.credits > 0 %>
+                            <span><%= t('app.courses.new.credits_count', count: unit.credits) %></span>
+                          <% end %>
+                        </div>
+                      </div>
+                      <span class="px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-600 text-sm font-medium group-hover:bg-neutral-900 group-hover:text-white transition-colors flex-shrink-0">
+                        <%= t('app.courses.new.confirm') %>
+                      </span>
+                    </div>
+                  </button>
+                <% end %>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
       <% end %>
     </div>
 
@@ -85,7 +95,7 @@
         <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
         </svg>
-        <%= t('app.courses.new.select_other_curriculum_plan') %>
+        <%= t('app.courses.new.select_other_academic_program') %>
       <% end %>
     </div>
   <% end %>

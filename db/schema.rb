@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_07_195052) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_07_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -101,15 +101,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_07_195052) do
   end
 
   create_table "didactic_units", force: :cascade do |t|
+    t.text "capacity_description"
+    t.integer "capacity_type", default: 0, null: false
     t.string "code", null: false
     t.datetime "created_at", null: false
     t.integer "credits"
     t.bigint "curriculum_plan_id", null: false
     t.jsonb "indicators", default: []
-    t.text "learning_outcomes"
     t.bigint "modular_certification_id", null: false
     t.string "name", null: false
+    t.integer "practical_credits", default: 0
+    t.integer "practical_hours", default: 0
     t.integer "recommended_semester"
+    t.integer "theoretical_credits", default: 0
+    t.integer "theoretical_hours", default: 0
     t.integer "total_hours"
     t.datetime "updated_at", null: false
     t.index ["curriculum_plan_id", "code"], name: "index_didactic_units_on_curriculum_plan_id_and_code", unique: true
