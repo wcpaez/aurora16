@@ -83,3 +83,14 @@ Variantes: `primary`, `secondary`, `outline`, `ghost`, `danger`, `success`
 4. Textos secundarios: `text-neutral-500`
 5. Sin efectos "mágicos", glows ni gradientes
 6. Animaciones sutiles: `transition-colors`, `animate-fade-in`
+
+## Rutas del Design System
+
+Documentación visual disponible en:
+- `/design-system` - Overview
+- `/design-system/buttons` - Botones
+- `/design-system/inputs` - Inputs
+- `/design-system/cards` - Cards
+- `/design-system/modals` - Modales
+- `/design-system/typography` - Tipografía
+- `/design-system/components` - Componentes

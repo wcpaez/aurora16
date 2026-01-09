@@ -1,7 +1,7 @@
 # Technology Stack
 
 ## Core Framework
-- **Rails**: 8.0.3
+- **Rails**: 8.1
 - **Ruby**: 3.4.7
 - **Database**: PostgreSQL with pg gem
 
@@ -12,20 +12,21 @@
 - **Hotwire**: Turbo Rails + Stimulus for SPA-like experience
 - **PWA**: Service worker and manifest support
 
+## Authentication
+- **Devise**: Flexible authentication with confirmable
+- **OmniAuth**: Google OAuth2 integration
+- **Authorization**: Role-based (admin flag on User model)
+
 ## Design System (Aurora16)
 - **Design Tokens**: Defined in `config/design_tokens.rb` and `app/assets/tailwind/application.css`
 - **Helper Methods**: `app/helpers/design_system_helper.rb` provides utility methods for components
+- **Style**: Clean, minimal design inspired by Notion/Linear
 - **Color Palette**:
-  - Primary: Aurora Purple (#8627e5)
-  - Secondary: Cyan (#06b6d4)
-  - Semantic colors: success, warning, error, info
+  - Primary: Neutral/Black (neutral-900 #18181b)
+  - Semantic colors: success (green), warning (yellow), error (red), info (blue)
   - Neutral: Pure grayscale (50-950)
-- **Typography**:
-  - Primary: Inter (body text)
-  - Heading: Plus Jakarta Sans (headings)
-  - Mono: JetBrains Mono, Fira Code (code)
+- **Typography**: Inter (sans-serif) for everything
 - **Components**: Buttons, Cards, Inputs, Modals, Badges, Alerts
-- **Magical Effects**: Gradients (aurora, cosmic, learning, magical), glows, animations
 - **Spacing**: 8px grid system
 - **Accessibility**: WCAG compliant, reduced motion support
 
@@ -34,14 +35,28 @@
 - **Caching**: Solid Cache (database-backed)
 - **WebSockets**: Solid Cable (database-backed)
 - **Web Server**: Puma
+- **HTTP Acceleration**: Thruster
+
+## Storage
+- **Active Storage**: For file uploads
+- **AWS S3**: Cloud storage backend (aws-sdk-s3)
+- **Image Processing**: image_processing gem
+
+## Monitoring & Error Tracking
+- **Sentry**: Error tracking and performance monitoring (sentry-ruby, sentry-rails)
+
+## Email
+- **Letter Opener Web**: Email preview in development
+
+## Static Pages
+- **High Voltage**: Static page management
 
 ## Internationalization (i18n)
 - **Primary Language**: Spanish (es)
+- **Fallback Language**: English (en)
 - **Locale Files**: `config/locales/es.yml` (primary), `config/locales/en.yml` (fallback)
 - **Default Locale**: `:es` configured in `config/application.rb`
-- **Date/Time Formats**: Spanish formats defined in `config/locales/es.yml`
-- **Translation Keys**: All user-facing text must use i18n keys with Spanish translations
-- **Naming Convention**: Use descriptive keys like `page_titles.curriculum_management.organizations.index`
+- **Timezone**: Lima (America/Lima)
 
 ## Development & Deployment
 - **Containerization**: Docker with multi-stage builds

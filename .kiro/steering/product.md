@@ -1,37 +1,66 @@
 # Product Overview
 
-Aurora16 is an AI-powered web application designed for teachers to generate syllabi and learning sessions.
+Aurora16 es una aplicación web para gestión curricular y planificación académica de instituciones educativas técnicas.
 
-## Purpose
-- Assist teachers in automated creation of educational syllabi
-- Generate personalized learning sessions using AI
-- Optimize academic planning time
-- Provide structured, high-quality educational content
+## Propósito
+- Gestión de planes curriculares y certificaciones modulares
+- Administración de períodos académicos y ofertas de cursos
+- Asignación de docentes a cursos
+- Planificación de sesiones de aprendizaje
 
-## Key Features
-- **AI-Powered Syllabus Generation**: Automated creation of complete educational syllabi
-- **Learning Sessions**: Generation of personalized sessions adapted to educational context
-- **Educational Design System**: "Magical" design system with attractive visual effects (Aurora16 Design System)
-- **Modern Rails 8 Application**: Built with Hotwire (Turbo + Stimulus) for SPA-like experience
-- **PostgreSQL Database**: Multiple database support (primary, queue, cable, cache)
-- **Solid Queue**: Database-backed background job processing
-- **Solid Cache**: Database-backed caching system
-- **Solid Cable**: Database-backed WebSocket connections
-- **PWA**: Progressive Web App capabilities with service worker support
-- **Docker Containerization**: Kamal deployment for easy orchestration
-- **Responsive**: Fully responsive design for mobile and tablets
+## Módulos Principales
 
-## Visual Identity
-- **Primary Colors**: Aurora Purple (#8627e5) and Cyan (#06b6d4)
-- **Magical Effects**: Gradients, glows, and animations to create engaging educational experience
-- **Typography**: Inter (body text), Plus Jakarta Sans (headings), JetBrains Mono (code)
-- **Theme**: "Magical and educational" with visual effects that inspire creativity
+### Admin - Curriculum Management
+Gestión de la estructura curricular:
+- **Organizations**: Instituciones educativas
+- **Academic Programs**: Programas de estudio (carreras técnicas)
+- **Curriculum Plans**: Planes curriculares con vigencia
+- **Modular Certifications**: Certificaciones modulares dentro de un plan
+- **Didactic Units**: Unidades didácticas (cursos) con créditos y horas
 
-## Technical Architecture
-- Monolithic Rails application
-- Multi-database setup (primary, queue, cable, cache)
-- Background job processing with Solid Queue integrated in Puma
-- Asset pipeline using Propshaft
-- Import maps for JavaScript management
-- AI integration for educational content generation
-- Docker containerization with Kamal deployment
+### Admin - Term Delivery
+Gestión de la ejecución académica:
+- **Academic Periods**: Semestres/ciclos académicos
+- **Course Offerings**: Ofertas de cursos por período (secciones)
+- **Teaching Assignments**: Asignación de docentes a cursos
+
+### App (Usuarios)
+Funcionalidades para docentes:
+- **Dashboard**: Vista principal del usuario
+- **Courses**: Gestión de cursos asignados (wizard de creación)
+
+## Modelo de Datos
+
+```
+Organization
+├── Academic Programs
+│   └── Curriculum Plans
+│       ├── Modular Certifications
+│       │   └── Didactic Units
+│       └── Didactic Units
+└── Academic Periods
+    └── Course Offerings
+        └── Teaching Assignments → User
+```
+
+## Roles de Usuario
+- **Admin**: Acceso completo a gestión curricular y de períodos
+- **User (Docente)**: Acceso a sus cursos asignados
+
+## Autenticación
+- Devise con confirmación por email
+- Google OAuth2 para login social
+
+## Características Técnicas
+- Rails 8.1 con Hotwire (Turbo + Stimulus)
+- PostgreSQL con múltiples bases de datos
+- Solid Queue/Cache/Cable
+- Active Storage con S3
+- Sentry para monitoreo
+- Docker + Kamal para deployment
+- PWA ready
+
+## Idioma
+- Interfaz en español (es)
+- Fallback a inglés (en)
+- Timezone: Lima
