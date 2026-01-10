@@ -63,8 +63,8 @@
     - Create recovery weeks (17 and 18)
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5_
 
-- [ ] 4. Create background job for generation
-  - [ ] 4.1 Create SyllabusGenerationJob
+- [x] 4. Create background job for generation
+  - [x] 4.1 Create SyllabusGenerationJob
     - Create `app/jobs/syllabus_generation_job.rb`
     - Handle errors and update syllabus status on failure
     - _Requirements: 5.5, 13.1_
