@@ -131,7 +131,9 @@
           <div class="hidden mt-3 print:hidden" data-section-editor-target="editForm">
             <textarea class="<%= textarea_classes(state: :default, size: :md) %> min-h-[150px]"
                       data-section-editor-target="textarea"
-                      data-controller="auto-resize"><%= section.content %></textarea>
+                      data-controller="auto-resize"
+                      data-action="keydown->section-editor#keydown"><%= section.content %></textarea>
+            <p class="text-xs text-neutral-400 mt-1"><%= t('app.syllabus.section.edit_hint') %></p>
             <div class="flex justify-end gap-2 mt-3">
               <button type="button"
                       class="<%= button_classes(variant: :ghost, size: :sm) %>"

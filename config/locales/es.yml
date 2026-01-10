@@ -302,6 +302,7 @@ es:
         waiting: "Esperando generación..."
         generation_error: "Ocurrió un error al generar esta sección."
         edited_at: "Editado %{time}"
+        edit_hint: "Ctrl+Enter para guardar, Esc para cancelar"
       weeks:
         week: "Semana"
         date: "Fecha"
