@@ -1,31 +1,31 @@
 # Implementation Plan
 
-- [ ] 1. Set up database models and migrations
-  - [ ] 1.1 Create migration for syllabuses table
+- [x] 1. Set up database models and migrations
+  - [x] 1.1 Create migration for syllabuses table
     - Create `db/migrate/XXXXXX_create_syllabuses.rb` with fields: teaching_assignment_id, start_date, academic_approach, status, llm_model, generation_duration_seconds, completed_at
     - Add unique index on teaching_assignment_id
     - _Requirements: 13.1, 13.2, 13.4_
 
-  - [ ] 1.2 Create migration for syllabus_sections table
+  - [x] 1.2 Create migration for syllabus_sections table
     - Create `db/migrate/XXXXXX_create_syllabus_sections.rb` with fields: syllabus_id, section_type, position, status, content, error_message, generated_at, edited_at
     - Add unique index on [syllabus_id, section_type]
     - _Requirements: 3.2, 15.3_
 
-  - [ ] 1.3 Create migration for syllabus_weeks table
+  - [x] 1.3 Create migration for syllabus_weeks table
     - Create `db/migrate/XXXXXX_create_syllabus_weeks.rb` with fields: syllabus_id, week_number, week_type, start_date, end_date, capacity_indicator, learning_session, content_description, session_indicators, evaluation_instrument, edited_at
     - Add unique index on [syllabus_id, week_number]
     - _Requirements: 9.3, 9.6_
 
-  - [ ] 1.4 Create Syllabus model
+  - [x] 1.4 Create Syllabus model
     - Create `app/models/syllabus.rb` with associations, enums, and validations
     - Add `has_one :syllabus` to TeachingAssignment model
     - _Requirements: 13.2, 13.4_
 
-  - [ ] 1.5 Create SyllabusSection model
+  - [x] 1.5 Create SyllabusSection model
     - Create `app/models/syllabus_section.rb` with associations, enums for section_type and status
     - _Requirements: 3.1, 3.2_
 
-  - [ ] 1.6 Create SyllabusWeek model
+  - [x] 1.6 Create SyllabusWeek model
     - Create `app/models/syllabus_week.rb` with associations, enums for week_type, validations
     - _Requirements: 9.1, 9.2_
 

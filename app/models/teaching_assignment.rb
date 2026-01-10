@@ -4,6 +4,7 @@ class TeachingAssignment < ApplicationRecord
   # Associations
   belongs_to :course_offering
   belongs_to :user
+  has_one :syllabus, dependent: :destroy
 
   # Delegations
   delegate :organization, :didactic_unit, :academic_period, to: :course_offering

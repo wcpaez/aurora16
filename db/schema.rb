@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_07_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_09_000003) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -144,6 +144,53 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_07_220000) do
     t.index ["name"], name: "index_organizations_on_name", unique: true
   end
 
+  create_table "syllabus_sections", force: :cascade do |t|
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.datetime "edited_at"
+    t.text "error_message"
+    t.datetime "generated_at"
+    t.integer "position", null: false
+    t.integer "section_type", null: false
+    t.integer "status", default: 0, null: false
+    t.bigint "syllabus_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["syllabus_id", "position"], name: "index_syllabus_sections_on_syllabus_id_and_position"
+    t.index ["syllabus_id", "section_type"], name: "index_syllabus_sections_on_syllabus_id_and_section_type", unique: true
+    t.index ["syllabus_id"], name: "index_syllabus_sections_on_syllabus_id"
+  end
+
+  create_table "syllabus_weeks", force: :cascade do |t|
+    t.text "capacity_indicator"
+    t.text "content_description"
+    t.datetime "created_at", null: false
+    t.datetime "edited_at"
+    t.date "end_date", null: false
+    t.string "evaluation_instrument"
+    t.string "learning_session"
+    t.text "session_indicators"
+    t.date "start_date", null: false
+    t.bigint "syllabus_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "week_number", null: false
+    t.integer "week_type", default: 0, null: false
+    t.index ["syllabus_id", "week_number"], name: "index_syllabus_weeks_on_syllabus_id_and_week_number", unique: true
+    t.index ["syllabus_id"], name: "index_syllabus_weeks_on_syllabus_id"
+  end
+
+  create_table "syllabuses", force: :cascade do |t|
+    t.text "academic_approach"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.integer "generation_duration_seconds"
+    t.string "llm_model"
+    t.date "start_date", null: false
+    t.integer "status", default: 0, null: false
+    t.bigint "teaching_assignment_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["teaching_assignment_id"], name: "index_syllabuses_on_teaching_assignment_id", unique: true
+  end
+
   create_table "teaching_assignments", force: :cascade do |t|
     t.datetime "assigned_at", null: false
     t.bigint "course_offering_id", null: false
@@ -189,6 +236,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_07_220000) do
   add_foreign_key "didactic_units", "curriculum_plans"
   add_foreign_key "didactic_units", "modular_certifications"
   add_foreign_key "modular_certifications", "curriculum_plans"
+  add_foreign_key "syllabus_sections", "syllabuses"
+  add_foreign_key "syllabus_weeks", "syllabuses"
+  add_foreign_key "syllabuses", "teaching_assignments"
   add_foreign_key "teaching_assignments", "course_offerings"
   add_foreign_key "teaching_assignments", "users"
   add_foreign_key "users", "teaching_assignments", column: "last_active_course_id", on_delete: :nullify
