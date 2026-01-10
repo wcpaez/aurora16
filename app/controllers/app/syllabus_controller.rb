@@ -1,0 +1,123 @@
+# frozen_string_literal: true
+
+module App
+  class SyllabusController < BaseController
+    before_action :set_course
+    before_action :set_syllabus, only: [ :show, :regenerate, :update_section ]
+    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section ]
+
+    # GET /app/courses/:course_id/syllabus
+    # Displays the syllabus for a course
+    # Requirements: 1.1, 1.2, 14.1, 14.2
+    def show
+      @sections = @syllabus.syllabus_sections.order(:position)
+      @weeks = @syllabus.syllabus_weeks.order(:week_number)
+    end
+
+    # GET /app/courses/:course_id/syllabus/new
+    # Displays the modal form for starting syllabus generation
+    # Requirements: 2.1, 2.2, 2.3
+    def new
+      # Redirect to show if syllabus already exists
+      if @course.syllabus.present?
+        redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.already_exists")
+        return
+      end
+
+      @syllabus = @course.build_syllabus
+      # Pre-populate start_date with academic period start date (Requirement 2.2)
+      @syllabus.start_date = @course.academic_period.start_date
+    end
+
+    # POST /app/courses/:course_id/syllabus
+    # Creates a new syllabus and starts generation
+    # Requirements: 2.4, 13.1, 13.2
+    def create
+      # Prevent duplicate syllabus creation
+      if @course.syllabus.present?
+        redirect_to app_course_syllabus_path(@course), alert: t("app.syllabus.already_exists")
+        return
+      end
+
+      @syllabus = @course.build_syllabus(syllabus_params)
+
+      if @syllabus.save
+        # Enqueue background job for generation
+        SyllabusGenerationJob.perform_later(@syllabus.id)
+        redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.generation_started")
+      else
+        render :new, status: :unprocessable_entity
+      end
+    end
+
+    # POST /app/courses/:course_id/syllabus/regenerate
+    # Regenerates an existing syllabus
+    # Requirements: 1.2, 13.4
+    def regenerate
+      @syllabus.transaction do
+        # Reset syllabus status
+        @syllabus.update!(status: :generating, completed_at: nil)
+        # Reset all sections to pending
+        @syllabus.syllabus_sections.update_all(status: :pending, content: nil, generated_at: nil, error_message: nil)
+        # Remove all weeks (will be regenerated)
+        @syllabus.syllabus_weeks.destroy_all
+      end
+
+      # Enqueue background job for regeneration
+      SyllabusGenerationJob.perform_later(@syllabus.id)
+      redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.regeneration_started")
+    end
+
+    # PATCH /app/courses/:course_id/syllabus/sections/:id
+    # Updates a single section's content
+    # Requirements: 15.1, 15.2
+    def update_section
+      @section = @syllabus.syllabus_sections.find(params[:id])
+
+      if @section.update(content: params[:content], edited_at: Time.current)
+        respond_to do |format|
+          format.html { redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.section_updated") }
+          format.turbo_stream
+          format.json { head :ok }
+        end
+      else
+        respond_to do |format|
+          format.html { redirect_to app_course_syllabus_path(@course), alert: t("app.syllabus.section_update_failed") }
+          format.json { render json: { error: @section.errors.full_messages }, status: :unprocessable_entity }
+        end
+      end
+    end
+
+    private
+
+    # Sets the course (teaching assignment) from the URL parameter
+    # Ensures the current user owns this teaching assignment (Requirement 1.3)
+    def set_course
+      @course = current_user_courses.find(params[:course_id])
+    rescue ActiveRecord::RecordNotFound
+      redirect_to app_courses_path, alert: t("app.courses.not_found")
+    end
+
+    # Sets the syllabus for the current course
+    def set_syllabus
+      @syllabus = @course.syllabus
+    end
+
+    # Ensures a syllabus exists before accessing show/regenerate/update_section
+    def ensure_syllabus_exists
+      return if @syllabus.present?
+
+      redirect_to new_app_course_syllabus_path(@course)
+    end
+
+    # Returns the current user's courses (teaching assignments)
+    def current_user_courses
+      CourseService.list_user_courses(current_user)
+    end
+
+    # Strong parameters for syllabus creation
+    def syllabus_params
+      params.require(:syllabus).permit(:start_date, :academic_approach)
+    end
+  end
+end

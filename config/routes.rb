@@ -60,6 +60,12 @@ Rails.application.routes.draw do
       collection do
         post :set_wizard_step
       end
+
+      # Syllabus generation (singular resource - one syllabus per course)
+      resource :syllabus, only: [ :show, :new, :create ], controller: "syllabus" do
+        post :regenerate
+        patch "sections/:id", to: "syllabus#update_section", as: :update_section
+      end
     end
   end
 

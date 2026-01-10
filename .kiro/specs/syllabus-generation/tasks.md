@@ -69,13 +69,13 @@
     - Handle errors and update syllabus status on failure
     - _Requirements: 5.5, 13.1_
 
-- [ ] 5. Implement controller and routes
-  - [ ] 5.1 Add routes for syllabus resource
+- [x] 5. Implement controller and routes
+  - [x] 5.1 Add routes for syllabus resource
     - Add nested resource under courses in `config/routes.rb`
     - Include show, new, create, regenerate, and update_section actions
     - _Requirements: 1.1, 2.4_
 
-  - [ ] 5.2 Create App::SyllabusController
+  - [x] 5.2 Create App::SyllabusController
     - Create `app/controllers/app/syllabus_controller.rb`
     - Implement show, new, create, regenerate, update_section actions
     - Add authorization checks for teaching assignment ownership
