@@ -367,6 +367,23 @@ es:
         methodology: "VI. Metodología"
         resources: "VII. Ambientes y Recursos"
         evaluation: "VIII. Evaluación"
+      general_info:
+        academic_program: "Programa de Estudios"
+        modular_certification: "Módulo Formativo"
+        didactic_unit: "Unidad Didáctica"
+        credits: "Créditos Académicos"
+        semester_hours: "Horas Semestral"
+        weekly_hours: "Horas Semanales"
+        academic_term: "Periodo Lectivo"
+        semester: "Periodo Académico"
+        date_range: "Fecha de Inicio y Término"
+        shift: "Turno"
+        teacher: "Docente"
+        email: "Correo Electrónico"
+        shifts:
+          in_person: "Diurno"
+          virtual: "Virtual"
+          hybrid: "Mixto"
       section:
         edit: "Editar"
         save: "Guardar"

@@ -349,6 +349,23 @@ en:
         methodology: "VI. Methodology"
         resources: "VII. Environments and Resources"
         evaluation: "VIII. Evaluation"
+      general_info:
+        academic_program: "Study Program"
+        modular_certification: "Training Module"
+        didactic_unit: "Didactic Unit"
+        credits: "Academic Credits"
+        semester_hours: "Semester Hours"
+        weekly_hours: "Weekly Hours"
+        academic_term: "Academic Term"
+        semester: "Academic Period"
+        date_range: "Start and End Date"
+        shift: "Shift"
+        teacher: "Teacher"
+        email: "Email"
+        shifts:
+          in_person: "Day"
+          virtual: "Virtual"
+          hybrid: "Mixed"
       section:
         edit: "Edit"
         save: "Save"

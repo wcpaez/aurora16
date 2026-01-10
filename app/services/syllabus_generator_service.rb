@@ -92,7 +92,9 @@ class SyllabusGeneratorService
   def generate_static_content(section_type)
     case section_type
     when :general_info
-      generate_general_info
+      # General info is displayed directly from database relationships
+      # No content needs to be stored - the view pulls data from course/teaching_assignment
+      nil
     else
       ""
     end
@@ -118,45 +120,6 @@ class SyllabusGeneratorService
     else
       ""
     end
-  end
-
-  # Section I: Información General (static content from existing data)
-  # Generates from: course, didactic_unit, modular_certification, curriculum_plan, academic_program
-  # Requirements: 4.1, 4.2, 4.3
-  def generate_general_info
-    modality_text = case course_offering.modality
-    when "in_person" then "Presencial"
-    when "virtual" then "Virtual"
-    when "hybrid" then "Híbrido"
-    else course_offering.modality.humanize
-    end
-
-    capacity_type_text = didactic_unit.capacity_type_technical? ? "Técnica" : "Empleabilidad"
-
-    {
-      programa_estudios: academic_program.name,
-      codigo_programa: academic_program.code,
-      plan_curricular: curriculum_plan.name,
-      certificacion_modular: modular_certification.name,
-      unidad_didactica: didactic_unit.name,
-      codigo_unidad: didactic_unit.code,
-      creditos: didactic_unit.credits || 0,
-      creditos_teoricos: didactic_unit.theoretical_credits || 0,
-      creditos_practicos: didactic_unit.practical_credits || 0,
-      horas_totales: didactic_unit.total_hours || 0,
-      horas_teoricas: didactic_unit.theoretical_hours || 0,
-      horas_practicas: didactic_unit.practical_hours || 0,
-      semestre_recomendado: didactic_unit.recommended_semester,
-      tipo_capacidad: capacity_type_text,
-      modalidad: modality_text,
-      periodo_academico: academic_period.name,
-      codigo_periodo: academic_period.code,
-      fecha_inicio_periodo: academic_period.start_date,
-      fecha_fin_periodo: academic_period.end_date,
-      fecha_inicio_silabo: syllabus.start_date,
-      seccion: course_offering.section_code,
-      docente: format_teacher_name
-    }.to_json
   end
 
   # Formats teacher name from user record
@@ -230,20 +193,32 @@ class SyllabusGeneratorService
 
   # Broadcasts section update via Turbo Streams
   def broadcast_section_update(section, status_message = nil)
+    partial = if section.general_info?
+                "app/syllabus/general_info"
+    else
+                "app/syllabus/section"
+    end
+
     Turbo::StreamsChannel.broadcast_replace_to(
       @syllabus,
       target: "syllabus_section_#{section.id}",
-      partial: "app/syllabus/section",
+      partial: partial,
       locals: { section: section, course: @teaching_assignment, status_message: status_message }
     )
   end
 
   # Broadcasts section error via Turbo Streams
   def broadcast_section_error(section, error_message)
+    partial = if section.general_info?
+                "app/syllabus/general_info"
+    else
+                "app/syllabus/section"
+    end
+
     Turbo::StreamsChannel.broadcast_replace_to(
       @syllabus,
       target: "syllabus_section_#{section.id}",
-      partial: "app/syllabus/section",
+      partial: partial,
       locals: { section: section, course: @teaching_assignment, error_message: error_message }
     )
   end

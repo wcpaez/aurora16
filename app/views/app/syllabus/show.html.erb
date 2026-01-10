@@ -82,7 +82,12 @@
       <%# Sections %>
       <div class="space-y-8 print:space-y-6" id="syllabus_sections">
         <% @sections.each do |section| %>
-          <% if section.weekly_schedule? %>
+          <% if section.general_info? %>
+            <%# General Info - Fixed data from database (not LLM generated) %>
+            <div id="syllabus_section_<%= section.id %>">
+              <%= render "app/syllabus/general_info", section: section, course: @course %>
+            </div>
+          <% elsif section.weekly_schedule? %>
             <%# Weekly Schedule Table rendered in its correct position (V) %>
             <div id="syllabus_section_<%= section.id %>">
               <%= render "app/syllabus/weekly_schedule", weeks: @weeks, syllabus: @syllabus, section: section %>
