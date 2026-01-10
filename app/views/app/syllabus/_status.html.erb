@@ -1,0 +1,48 @@
+<%#
+  Syllabus Status Banner
+  Requirements: 5.3
+
+  Shows generation status with appropriate styling:
+  - Generating: Purple banner with spinner
+  - Failed: Red banner with error message
+  - Completed: Hidden (no banner)
+%>
+
+<% if syllabus.generating? %>
+  <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-6 print:hidden">
+    <div class="flex items-center gap-3">
+      <div class="animate-spin w-5 h-5 border-2 border-purple-600 border-t-transparent rounded-full" aria-hidden="true"></div>
+      <div class="flex-1">
+        <p class="text-purple-700 font-medium"><%= t('app.syllabus.status.generating') %></p>
+        <p class="text-purple-600 text-sm mt-0.5" id="syllabus_status_message">
+          <%= local_assigns[:message] || t('app.syllabus.generation_messages.analyzing') %>
+        </p>
+      </div>
+    </div>
+  </div>
+<% elsif syllabus.failed? %>
+  <div class="bg-error-50 border border-error-200 rounded-lg p-4 mb-6 print:hidden">
+    <div class="flex items-center gap-3">
+      <svg class="w-5 h-5 text-error-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+      </svg>
+      <div class="flex-1">
+        <p class="text-error-700 font-medium"><%= t('app.syllabus.status.failed') %></p>
+        <p class="text-error-600 text-sm mt-0.5"><%= t('app.syllabus.generation_messages.failed') %></p>
+      </div>
+    </div>
+  </div>
+<% elsif syllabus.pending? %>
+  <div class="bg-neutral-50 border border-neutral-200 rounded-lg p-4 mb-6 print:hidden">
+    <div class="flex items-center gap-3">
+      <svg class="w-5 h-5 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <div class="flex-1">
+        <p class="text-neutral-700 font-medium"><%= t('app.syllabus.status.pending') %></p>
+        <p class="text-neutral-500 text-sm mt-0.5"><%= t('app.syllabus.generation_messages.pending') %></p>
+      </div>
+    </div>
+  </div>
+<% end %>
+<%# Completed status shows no banner %>

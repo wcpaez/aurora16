@@ -81,37 +81,37 @@
     - Add authorization checks for teaching assignment ownership
     - _Requirements: 1.3, 2.4, 15.1, 15.2_
 
-- [ ] 6. Build UI components and views
-  - [ ] 6.1 Update course show page with syllabus CTA
+- [x] 6. Build UI components and views
+  - [x] 6.1 Update course show page with syllabus CTA
     - Modify `app/views/app/courses/show.html.erb` to show "Generar Sílabo" or "Ver Sílabo" based on existence
     - Wire up modal trigger for generation
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 6.2 Create generation modal partial
+  - [x] 6.2 Create generation modal partial
     - Create `app/views/app/syllabus/_generation_modal.html.erb`
     - Include start_date and academic_approach fields
     - Pre-populate start_date with academic period start date
     - _Requirements: 2.1, 2.2, 2.3_
 
-  - [ ] 6.3 Create syllabus show view with real-time updates
+  - [x] 6.3 Create syllabus show view with real-time updates
     - Create `app/views/app/syllabus/show.html.erb`
     - Display status banner during generation
     - Render all sections with status indicators
     - _Requirements: 5.1, 5.3, 14.1_
 
-  - [ ] 6.4 Create section partial with inline editing
+  - [x] 6.4 Create section partial with inline editing
     - Create `app/views/app/syllabus/_section.html.erb`
     - Show section title, status, and content
     - Enable inline editing when completed
     - _Requirements: 15.1, 15.2_
 
-  - [ ] 6.5 Create weekly schedule table
+  - [x] 6.5 Create weekly schedule table
     - Create `app/views/app/syllabus/_weekly_schedule.html.erb`
     - Render responsive table with all week columns
     - Create `app/views/app/syllabus/_week_row.html.erb` partial
     - _Requirements: 14.2, 9.3_
 
-  - [ ] 6.6 Add print-friendly styles
+  - [x] 6.6 Add print-friendly styles
     - Add print CSS in `app/assets/tailwind/application.css`
     - Ensure proper page breaks and table formatting
     - _Requirements: 14.3_

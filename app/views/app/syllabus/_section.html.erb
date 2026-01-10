@@ -1,0 +1,152 @@
+<%#
+  Syllabus Section Partial
+  Requirements: 15.1, 15.2
+
+  Displays:
+  - Section title with Roman numeral
+  - Status indicator (pending, generating, completed, error)
+  - Content (editable when completed)
+  - Inline editing capability
+%>
+
+<%
+  # Section title mapping
+  section_titles = {
+    'general_info' => t('app.syllabus.sections.general_info'),
+    'summary' => t('app.syllabus.sections.summary'),
+    'competency_unit' => t('app.syllabus.sections.competency_unit'),
+    'capabilities' => t('app.syllabus.sections.capabilities'),
+    'weekly_schedule' => t('app.syllabus.sections.weekly_schedule'),
+    'methodology' => t('app.syllabus.sections.methodology'),
+    'resources' => t('app.syllabus.sections.resources'),
+    'evaluation' => t('app.syllabus.sections.evaluation')
+  }
+
+  section_title = section_titles[section.section_type] || section.section_type.humanize
+%>
+
+<div class="syllabus-section" data-section-id="<%= section.id %>">
+  <%# Section Header %>
+  <div class="flex items-center justify-between mb-3 print:mb-2">
+    <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
+      <%= section_title %>
+    </h3>
+
+    <%# Status Badge (hidden on print) %>
+    <div class="flex items-center gap-2 print:hidden">
+      <% case section.status %>
+      <% when 'pending' %>
+        <span class="<%= badge_classes(variant: :default, size: :sm) %>">
+          <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <%= t('app.syllabus.status.pending') %>
+        </span>
+      <% when 'generating' %>
+        <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">
+          <svg class="w-3 h-3 mr-1 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <%= t('app.syllabus.status.generating') %>
+        </span>
+      <% when 'completed' %>
+        <span class="<%= badge_classes(variant: :success, size: :sm) %>">
+          <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+          <%= t('app.syllabus.status.completed') %>
+        </span>
+      <% when 'error' %>
+        <span class="<%= badge_classes(variant: :error, size: :sm) %>">
+          <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+          <%= t('app.syllabus.status.error') %>
+        </span>
+      <% end %>
+
+      <%# Edit indicator if section was manually edited %>
+      <% if section.edited_at.present? %>
+        <span class="text-xs text-neutral-400" title="<%= t('app.syllabus.section.edited_at', time: l(section.edited_at, format: :short)) %>">
+          <svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Section Content %>
+  <div class="section-content">
+    <% if section.pending? || section.generating? %>
+      <%# Placeholder for pending/generating sections %>
+      <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">
+        <% if section.generating? %>
+          <div class="flex items-center gap-2 text-neutral-500">
+            <div class="animate-pulse flex space-x-1">
+              <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+              <div class="w-2 h-2 bg-purple-400 rounded-full animation-delay-200"></div>
+              <div class="w-2 h-2 bg-purple-400 rounded-full animation-delay-400"></div>
+            </div>
+            <span class="text-sm"><%= local_assigns[:status_message] || t("app.syllabus.generation_messages.#{section.section_type}") %></span>
+          </div>
+        <% else %>
+          <p class="text-neutral-400 text-sm"><%= t('app.syllabus.section.waiting') %></p>
+        <% end %>
+      </div>
+    <% elsif section.error? %>
+      <%# Error state %>
+      <div class="bg-error-50 rounded-lg p-4 border border-error-200">
+        <p class="text-error-700 text-sm"><%= section.error_message || t('app.syllabus.section.generation_error') %></p>
+      </div>
+    <% else %>
+      <%# Completed content with inline editing %>
+      <div class="prose prose-neutral max-w-none print:prose-sm"
+           data-controller="section-editor"
+           data-section-editor-url-value="<%= app_course_syllabus_update_section_path(course, section) %>"
+           data-section-editor-section-id-value="<%= section.id %>">
+
+        <%# Content display %>
+        <div class="section-content-display"
+             data-section-editor-target="display">
+          <%= simple_format(section.content, {}, wrapper_tag: 'div', class: 'whitespace-pre-wrap') %>
+        </div>
+
+        <%# Edit button (hidden on print) %>
+        <% if section.completed? %>
+          <div class="mt-3 print:hidden">
+            <button type="button"
+                    class="text-sm text-neutral-500 hover:text-neutral-700 inline-flex items-center gap-1"
+                    data-action="click->section-editor#startEdit"
+                    data-section-editor-target="editButton">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+              </svg>
+              <%= t('app.syllabus.section.edit') %>
+            </button>
+          </div>
+
+          <%# Edit form (hidden by default) %>
+          <div class="hidden mt-3 print:hidden" data-section-editor-target="editForm">
+            <textarea class="<%= textarea_classes(state: :default, size: :md) %> min-h-[150px]"
+                      data-section-editor-target="textarea"
+                      data-controller="auto-resize"><%= section.content %></textarea>
+            <div class="flex justify-end gap-2 mt-3">
+              <button type="button"
+                      class="<%= button_classes(variant: :ghost, size: :sm) %>"
+                      data-action="click->section-editor#cancelEdit">
+                <%= t('ui.cancel') %>
+              </button>
+              <button type="button"
+                      class="<%= button_classes(variant: :primary, size: :sm) %>"
+                      data-action="click->section-editor#saveEdit">
+                <%= t('ui.save') %>
+              </button>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<%#
+  Week Row Partial
+  Requirements: 9.3
+
+  Displays a single week row in the schedule table:
+  - Week number
+  - Date range
+  - Capacity indicator
+  - Learning session
+  - Content description
+  - Session indicators
+  - Evaluation instrument
+%>
+
+<%
+  # Determine row styling based on week type
+  row_class = case week.week_type
+  when 'recovery_process'
+    'bg-warning-50'
+  when 'recovery_evaluation'
+    'bg-info-50'
+  else
+    ''
+  end
+
+  # Week type label for recovery weeks
+  week_label = case week.week_type
+  when 'recovery_process'
+    t('app.syllabus.weeks.recovery_process')
+  when 'recovery_evaluation'
+    t('app.syllabus.weeks.recovery_evaluation')
+  else
+    nil
+  end
+%>
+
+<tr id="syllabus_week_<%= week.id %>" class="<%= row_class %> hover:bg-neutral-50 print:hover:bg-transparent">
+  <%# Week Number %>
+  <td class="px-3 py-3 whitespace-nowrap print:px-1 print:py-1">
+    <div class="flex items-center gap-2">
+      <span class="font-medium text-neutral-900"><%= week.week_number %></span>
+      <% if week_label %>
+        <span class="text-xs text-neutral-500 print:hidden">(<%= week_label %>)</span>
+      <% end %>
+    </div>
+  </td>
+
+  <%# Date Range %>
+  <td class="px-3 py-3 whitespace-nowrap text-sm text-neutral-600 print:px-1 print:py-1">
+    <% if week.start_date && week.end_date %>
+      <%= l(week.start_date, format: :short) %> - <%= l(week.end_date, format: :short) %>
+    <% end %>
+  </td>
+
+  <%# Capacity Indicator %>
+  <td class="px-3 py-3 text-sm text-neutral-700 print:px-1 print:py-1">
+    <div class="max-w-xs">
+      <%= truncate(week.capacity_indicator, length: 150) if week.capacity_indicator.present? %>
+    </div>
+  </td>
+
+  <%# Learning Session %>
+  <td class="px-3 py-3 text-sm text-neutral-700 print:px-1 print:py-1">
+    <div class="max-w-xs font-medium">
+      <%= week.learning_session %>
+    </div>
+  </td>
+
+  <%# Content Description %>
+  <td class="px-3 py-3 text-sm text-neutral-600 print:px-1 print:py-1">
+    <div class="max-w-sm">
+      <%= truncate(week.content_description, length: 200) if week.content_description.present? %>
+    </div>
+  </td>
+
+  <%# Session Indicators %>
+  <td class="px-3 py-3 text-sm text-neutral-600 print:px-1 print:py-1">
+    <div class="max-w-xs">
+      <%= truncate(week.session_indicators, length: 150) if week.session_indicators.present? %>
+    </div>
+  </td>
+
+  <%# Evaluation Instrument %>
+  <td class="px-3 py-3 text-sm text-neutral-600 print:px-1 print:py-1">
+    <div class="max-w-xs">
+      <%= week.evaluation_instrument %>
+    </div>
+  </td>
+</tr>

@@ -101,3 +101,178 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* ============================================
+   Print Styles for Syllabus
+   Requirements: 14.3
+   ============================================ */
+
+@media print {
+  /* Reset page margins and background */
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+
+  /* Hide non-essential elements */
+  .print\:hidden,
+  nav,
+  header,
+  footer,
+  .flash-messages,
+  button[onclick*="print"],
+  [data-action*="modal"],
+  dialog {
+    display: none !important;
+  }
+
+  /* Reset backgrounds and shadows */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Remove shadows and borders for cleaner print */
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* Ensure proper page breaks */
+  .syllabus-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Allow table to break across pages but keep rows together */
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  /* Ensure links are visible */
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Table styling for print */
+  .syllabus-weekly-schedule table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9pt !important;
+  }
+
+  .syllabus-weekly-schedule th,
+  .syllabus-weekly-schedule td {
+    border: 1px solid #d4d4d8 !important;
+    padding: 4px 6px !important;
+    vertical-align: top !important;
+  }
+
+  .syllabus-weekly-schedule th {
+    background-color: #f4f4f5 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Recovery week highlighting */
+  .syllabus-weekly-schedule tr.bg-warning-50 {
+    background-color: #fffbeb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .syllabus-weekly-schedule tr.bg-info-50 {
+    background-color: #eff6ff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Section content styling */
+  .section-content {
+    font-size: 10pt !important;
+  }
+
+  /* Prose styling for print */
+  .prose {
+    max-width: none !important;
+    font-size: 10pt !important;
+  }
+
+  .prose p {
+    margin-bottom: 0.5em !important;
+  }
+
+  /* Card styling for print */
+  .bg-white {
+    background: white !important;
+  }
+
+  /* Ensure text is black for readability */
+  .text-neutral-900,
+  .text-neutral-800,
+  .text-neutral-700,
+  .text-neutral-600 {
+    color: black !important;
+  }
+
+  .text-neutral-500,
+  .text-neutral-400 {
+    color: #52525b !important;
+  }
+
+  /* Hide edit buttons and status badges */
+  [data-section-editor-target="editButton"],
+  [data-section-editor-target="editForm"],
+  .badge,
+  [class*="badge_classes"] {
+    display: none !important;
+  }
+
+  /* Ensure headings are properly sized */
+  h1 { font-size: 18pt !important; }
+  h2 { font-size: 14pt !important; }
+  h3 { font-size: 12pt !important; }
+
+  /* Remove hover effects */
+  tr:hover {
+    background-color: transparent !important;
+  }
+
+  /* Ensure max-width constraints don't apply */
+  .max-w-5xl,
+  .max-w-xs,
+  .max-w-sm {
+    max-width: none !important;
+  }
+
+  /* Animation delay classes for loading dots */
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+}
+
+/* Animation delay classes (also needed for screen) */
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}

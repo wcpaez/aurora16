@@ -1,0 +1,93 @@
+<%#
+  Syllabus Show View
+  Requirements: 5.1, 5.3, 14.1
+
+  Displays:
+  - Status banner during generation
+  - All sections with status indicators
+  - Real-time updates via Turbo Streams
+%>
+
+<% content_for :title, "#{t('app.syllabus.show.title')} - #{@course.display_name}" %>
+
+<%# Turbo Stream subscription for real-time updates %>
+<%= turbo_stream_from @syllabus %>
+
+<div class="min-h-screen bg-app-bg print:bg-white print:min-h-0">
+  <div class="mx-auto max-w-5xl px-4 md:px-6 py-8 print:px-0 print:py-0 print:max-w-none">
+
+    <%# Header with back link and actions (hidden on print) %>
+    <div class="flex items-center justify-between mb-6 print:hidden">
+      <%= link_to app_course_path(@course), class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900" do %>
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        <%= t('app.syllabus.show.back_to_course') %>
+      <% end %>
+
+      <div class="flex items-center gap-3">
+        <%# Print button %>
+        <button type="button"
+                onclick="window.print()"
+                class="<%= button_classes(variant: :outline, size: :sm) %>">
+          <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          <%= t('app.syllabus.show.print') %>
+        </button>
+
+        <%# Regenerate button (only if completed or failed) %>
+        <% if @syllabus.completed? || @syllabus.failed? %>
+          <%= button_to regenerate_app_course_syllabus_path(@course),
+              method: :post,
+              class: button_classes(variant: :secondary, size: :sm),
+              data: { turbo_confirm: t('app.syllabus.show.regenerate_confirm') } do %>
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <%= t('app.syllabus.show.regenerate') %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Status Banner (shown during generation) %>
+    <div id="syllabus_status">
+      <%= render "app/syllabus/status", syllabus: @syllabus %>
+    </div>
+
+    <%# Main Syllabus Card %>
+    <div class="<%= card_classes(padding: :lg, shadow: :sm) %> print:shadow-none print:border-0">
+
+      <%# Print Header (only visible on print) %>
+      <div class="hidden print:block mb-8 text-center">
+        <h1 class="text-2xl font-bold text-neutral-900 mb-2">SÍLABO</h1>
+        <p class="text-lg text-neutral-700"><%= @course.display_name %></p>
+        <p class="text-sm text-neutral-500"><%= @course.organization_name %></p>
+      </div>
+
+      <%# Course Title (hidden on print since we have print header) %>
+      <div class="mb-6 print:hidden">
+        <h1 class="<%= heading_classes(level: 2) %>"><%= t('app.syllabus.show.title') %></h1>
+        <p class="text-neutral-500 mt-1"><%= @course.display_name %></p>
+      </div>
+
+      <%# Sections %>
+      <div class="space-y-8 print:space-y-6" id="syllabus_sections">
+        <% @sections.each do |section| %>
+          <%# Skip weekly_schedule section type - it's rendered separately %>
+          <% next if section.weekly_schedule? %>
+
+          <div id="syllabus_section_<%= section.id %>">
+            <%= render "app/syllabus/section", section: section, course: @course %>
+          </div>
+        <% end %>
+      </div>
+
+      <%# Weekly Schedule Table %>
+      <div class="mt-8 print:mt-6" id="syllabus_weekly_schedule">
+        <%= render "app/syllabus/weekly_schedule", weeks: @weeks, syllabus: @syllabus %>
+      </div>
+    </div>
+  </div>
+</div>

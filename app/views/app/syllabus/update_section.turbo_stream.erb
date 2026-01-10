@@ -1,0 +1,4 @@
+<%# Turbo Stream response for section update %>
+<%= turbo_stream.replace "syllabus_section_#{@section.id}" do %>
+  <%= render "app/syllabus/section", section: @section, course: @course %>
+<% end %>

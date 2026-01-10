@@ -178,6 +178,12 @@ es:
         status: "Estado"
         back_to_courses: "Volver a Mis Cursos"
         curriculum_plan: "Plan de Estudios"
+        create_syllabus: "Crea tu sílabo con IA"
+        create_syllabus_description: "Genera un sílabo completo en minutos con asistencia inteligente"
+        generate_syllabus: "Comenzar"
+        syllabus_ready: "Tu sílabo está listo"
+        syllabus_ready_description: "Revisa y edita tu sílabo generado con IA"
+        view_syllabus: "Ver Sílabo"
       new:
         title: "Crear Nuevo Curso"
         step_1: "Organización"
@@ -248,6 +254,18 @@ es:
       section_updated: "Sección actualizada exitosamente."
       section_update_failed: "No se pudo actualizar la sección."
       not_found: "Sílabo no encontrado."
+      generation_messages:
+        analyzing: "Analizando currícula y preparando contenido..."
+        pending: "La generación comenzará en breve..."
+        failed: "Ocurrió un error durante la generación. Puedes intentar regenerar el sílabo."
+        general_info: "Completando información general..."
+        summary: "Generando sumilla..."
+        competency_unit: "Definiendo unidad de competencia..."
+        capabilities: "Elaborando capacidades e indicadores..."
+        weekly_schedule: "Generando programación semanal..."
+        methodology: "Definiendo metodología..."
+        resources: "Identificando ambientes y recursos..."
+        evaluation: "Estableciendo criterios de evaluación..."
       new:
         title: "Generar Sílabo"
         start_date: "Fecha de inicio"
@@ -279,6 +297,11 @@ es:
         methodology: "VI. Metodología"
         resources: "VII. Ambientes y Recursos"
         evaluation: "VIII. Evaluación"
+      section:
+        edit: "Editar"
+        waiting: "Esperando generación..."
+        generation_error: "Ocurrió un error al generar esta sección."
+        edited_at: "Editado %{time}"
       weeks:
         week: "Semana"
         date: "Fecha"
@@ -289,6 +312,7 @@ es:
         evaluation_instrument: "Instrumento"
         recovery_process: "Proceso de recuperación"
         recovery_evaluation: "Evaluación de recuperación"
+        no_weeks: "No hay programación semanal disponible."
 
   # Common UI elements
   ui:

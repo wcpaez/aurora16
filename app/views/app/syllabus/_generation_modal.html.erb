@@ -1,0 +1,109 @@
+<%#
+  Syllabus Generation Modal
+  Requirements: 2.1, 2.2, 2.3
+
+  Displays a modal with:
+  - start_date field (required, pre-populated with academic period start date)
+  - academic_approach field (optional, max 2000 characters)
+%>
+
+<%
+  # Build a new syllabus with pre-populated start_date
+  syllabus = course.build_syllabus
+  syllabus.start_date = course.academic_period.start_date
+%>
+
+<dialog id="syllabus-generation-modal"
+        class="modal-dialog"
+        data-controller="modal"
+        aria-labelledby="syllabus-generation-modal-title"
+        aria-describedby="syllabus-generation-modal-description">
+
+  <%# Backdrop %>
+  <div class="fixed inset-0 bg-neutral-900/50 z-40"
+       data-modal-target="backdrop"
+       data-action="click->modal#close"></div>
+
+  <%# Modal Container %>
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="relative bg-white rounded-xl shadow-lg w-full max-w-lg max-h-[90vh] overflow-hidden"
+         data-modal-target="container"
+         role="document">
+
+      <%# Header %>
+      <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"></path>
+            </svg>
+          </div>
+          <h2 id="syllabus-generation-modal-title" class="text-lg font-semibold text-neutral-900">
+            <%= t('app.syllabus.new.title') %>
+          </h2>
+        </div>
+        <button type="button"
+                class="p-2 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 rounded-lg transition-colors"
+                data-action="click->modal#close"
+                aria-label="<%= t('ui.close') %>">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <%# Body %>
+      <div id="syllabus-generation-modal-description" class="px-6 py-5">
+        <%= form_with model: syllabus,
+            url: app_course_syllabus_path(course),
+            method: :post,
+            data: { turbo_frame: "_top" },
+            class: "space-y-5" do |f| %>
+
+          <%# Start Date Field (Required) - Requirement 2.2 %>
+          <div class="form-group">
+            <label for="syllabus_start_date" class="form-label">
+              <%= t('app.syllabus.new.start_date') %>
+              <span class="text-error-500 ml-1">*</span>
+            </label>
+            <%= f.date_field :start_date,
+                class: input_classes(state: :default, size: :md),
+                required: true,
+                id: "syllabus_start_date" %>
+            <p class="text-sm text-neutral-500 mt-1">
+              <%= t('app.syllabus.new.start_date_hint') %>
+            </p>
+          </div>
+
+          <%# Academic Approach Field (Optional) - Requirement 2.3 %>
+          <div class="form-group">
+            <label for="syllabus_academic_approach" class="form-label">
+              <%= t('app.syllabus.new.academic_approach') %>
+            </label>
+            <%= f.text_area :academic_approach,
+                class: textarea_classes(state: :default, size: :md),
+                rows: 5,
+                maxlength: 2000,
+                placeholder: t('app.syllabus.new.academic_approach_placeholder'),
+                id: "syllabus_academic_approach",
+                data: { controller: "auto-resize" } %>
+            <p class="text-sm text-neutral-500 mt-1">
+              <%= t('app.syllabus.new.academic_approach_hint') %>
+            </p>
+          </div>
+
+          <%# Footer Actions %>
+          <div class="flex justify-end gap-3 pt-2">
+            <button type="button"
+                    data-action="click->modal#close"
+                    class="<%= button_classes(variant: :ghost, size: :md) %>">
+              <%= t('app.syllabus.new.cancel') %>
+            </button>
+            <%= f.submit t('app.syllabus.new.submit'),
+                class: button_classes(variant: :ai, size: :md) %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</dialog>

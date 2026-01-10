@@ -1,0 +1,65 @@
+<%#
+  Weekly Schedule Table
+  Requirements: 14.2, 9.3
+
+  Displays:
+  - Responsive table with all week columns
+  - 18 weeks (16 regular + 2 recovery)
+  - Real-time updates via Turbo Streams
+%>
+
+<div class="syllabus-weekly-schedule">
+  <h3 class="text-lg font-semibold text-neutral-900 mb-4 print:text-base print:mb-2">
+    <%= t('app.syllabus.show.weekly_schedule') %>
+  </h3>
+
+  <% if weeks.any? %>
+    <div class="overflow-x-auto -mx-6 px-6 print:mx-0 print:px-0 print:overflow-visible">
+      <table class="min-w-full divide-y divide-neutral-200 print:text-xs">
+        <thead class="bg-neutral-50 print:bg-neutral-100">
+          <tr>
+            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider whitespace-nowrap print:px-1 print:py-1">
+              <%= t('app.syllabus.weeks.week') %>
+            </th>
+            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider whitespace-nowrap print:px-1 print:py-1">
+              <%= t('app.syllabus.weeks.date') %>
+            </th>
+            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider print:px-1 print:py-1">
+              <%= t('app.syllabus.weeks.capacity_indicator') %>
+            </th>
+            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider print:px-1 print:py-1">
+              <%= t('app.syllabus.weeks.learning_session') %>
+            </th>
+            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider print:px-1 print:py-1">
+              <%= t('app.syllabus.weeks.content') %>
+            </th>
+            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider print:px-1 print:py-1">
+              <%= t('app.syllabus.weeks.session_indicators') %>
+            </th>
+            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider print:px-1 print:py-1">
+              <%= t('app.syllabus.weeks.evaluation_instrument') %>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="syllabus_weeks" class="bg-white divide-y divide-neutral-200">
+          <% weeks.each do |week| %>
+            <%= render "app/syllabus/week_row", week: week %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% elsif syllabus.generating? %>
+    <%# Placeholder while generating %>
+    <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200 border-dashed">
+      <div class="flex items-center justify-center gap-3 text-neutral-500">
+        <div class="animate-spin w-5 h-5 border-2 border-purple-600 border-t-transparent rounded-full"></div>
+        <span><%= t('app.syllabus.generation_messages.weekly_schedule') %></span>
+      </div>
+    </div>
+  <% else %>
+    <%# Empty state %>
+    <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
+      <p class="text-neutral-500 text-center"><%= t('app.syllabus.weeks.no_weeks') %></p>
+    </div>
+  <% end %>
+</div>
