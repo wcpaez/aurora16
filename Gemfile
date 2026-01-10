@@ -79,3 +79,6 @@ gem "high_voltage"
 # Error tracking and performance monitoring [https://sentry.io]
 gem "sentry-ruby"
 gem "sentry-rails"
+
+# LLM integration for AI-powered features [https://github.com/crmne/ruby_llm]
+gem "ruby_llm"

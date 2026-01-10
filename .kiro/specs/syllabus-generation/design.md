@@ -6,8 +6,7 @@ Este documento describe el diseño técnico para la funcionalidad de generación
 
 La arquitectura se basa en:
 - **RubyLLM** para integración con modelos de lenguaje
-- **ActionCable** para streaming de actualizaciones en tiempo real
-- **Turbo Streams** para actualización dinámica de la UI
+- **Turbo Streams** para streaming de actualizaciones en tiempo real (sin canales ActionCable custom)
 - **Background Jobs** para procesamiento asíncrono de generación
 
 ## Architecture
@@ -16,12 +15,11 @@ La arquitectura se basa en:
 flowchart TB
     subgraph Browser
         UI[Syllabus UI]
-        WS[WebSocket Client]
+        TS[Turbo Stream Subscription]
     end
 
     subgraph Rails
         Controller[SyllabusController]
-        Channel[SyllabusChannel]
         Job[SyllabusGenerationJob]
         Service[SyllabusGeneratorService]
     end
@@ -43,9 +41,8 @@ flowchart TB
     Service -->|5. Stream| LLM
     Service -->|6. Save Section| Sections
     Service -->|7. Save Week| Weeks
-    Service -->|8. Broadcast| Channel
-    Channel -->|9. Push Update| WS
-    WS -->|10. Update DOM| UI
+    Service -->|8. Broadcast via Turbo| TS
+    TS -->|9. Update DOM| UI
 ```
 
 ## Components and Interfaces
@@ -171,22 +168,46 @@ module App
 end
 ```
 
-### 3. ActionCable Channel
+### 3. Turbo Stream Broadcasts
+
+En lugar de un canal ActionCable custom, usamos Turbo Streams directamente:
 
 ```ruby
-# app/channels/syllabus_channel.rb
-class SyllabusChannel < ApplicationCable::Channel
-  def subscribed
-    syllabus = Syllabus.find(params[:syllabus_id])
-    # Verify user owns this syllabus
-    if syllabus.teaching_assignment.user_id == current_user.id
-      stream_for syllabus
-    else
-      reject
-    end
-  end
-end
+# En el servicio de generación, para actualizar secciones:
+Turbo::StreamsChannel.broadcast_replace_to(
+  syllabus,
+  target: "syllabus_section_#{section.id}",
+  partial: "app/syllabus/section",
+  locals: { section: section }
+)
+
+# Para actualizar el status general:
+Turbo::StreamsChannel.broadcast_replace_to(
+  syllabus,
+  target: "syllabus_status",
+  partial: "app/syllabus/status",
+  locals: { syllabus: syllabus, message: "Generando sumilla..." }
+)
+
+# Para agregar filas de semanas:
+Turbo::StreamsChannel.broadcast_append_to(
+  syllabus,
+  target: "syllabus_weeks",
+  partial: "app/syllabus/week_row",
+  locals: { week: week }
+)
 ```
+
+En la vista, la suscripción es automática:
+```erb
+<%# app/views/app/syllabus/show.html.erb %>
+<%= turbo_stream_from @syllabus %>
+```
+
+No se requiere:
+- Archivos en `app/channels/`
+- Consumer JavaScript custom
+- Configuración de ActionCable en importmap
 
 ### 4. Background Job
 
@@ -288,30 +309,30 @@ class SyllabusGeneratorService
   end
 
   def broadcast_status(message)
-    SyllabusChannel.broadcast_to(@syllabus, {
-      type: "status",
-      message: message
-    })
+    Turbo::StreamsChannel.broadcast_replace_to(
+      @syllabus,
+      target: "syllabus_status",
+      partial: "app/syllabus/status",
+      locals: { syllabus: @syllabus, message: message }
+    )
   end
 
   def broadcast_section_status(section, message)
-    SyllabusChannel.broadcast_to(@syllabus, {
-      type: "section_status",
-      section_id: section.id,
-      section_type: section.section_type,
-      status: section.status,
-      message: message
-    })
+    Turbo::StreamsChannel.broadcast_replace_to(
+      @syllabus,
+      target: "syllabus_section_#{section.id}",
+      partial: "app/syllabus/section",
+      locals: { section: section, status_message: message }
+    )
   end
 
   def broadcast_section_update(section)
-    SyllabusChannel.broadcast_to(@syllabus, {
-      type: "section_update",
-      section_id: section.id,
-      section_type: section.section_type,
-      content: section.content,
-      status: "completed"
-    })
+    Turbo::StreamsChannel.broadcast_replace_to(
+      @syllabus,
+      target: "syllabus_section_#{section.id}",
+      partial: "app/syllabus/section",
+      locals: { section: section }
+    )
   end
 end
 ```
@@ -534,9 +555,9 @@ erDiagram
 - After 3 consecutive failures, mark syllabus as failed and notify user
 
 ### WebSocket Disconnection
-- Client auto-reconnects using ActionCable's built-in reconnection
-- On reconnect, fetch current syllabus state via HTTP
-- Display "Reconectando..." message during disconnection
+- Turbo auto-reconnects using built-in reconnection logic
+- On reconnect, Turbo re-subscribes automatically
+- Display "Reconectando..." message during disconnection (handled by Turbo)
 
 ### Validation Errors
 - Modal form validates start_date and academic_approach client-side
@@ -557,7 +578,7 @@ erDiagram
 
 ### Integration Tests
 - Full generation flow with mocked LLM responses
-- ActionCable broadcast verification
+- Turbo Stream broadcast verification
 - Section update and editing
 
 ### System Tests
@@ -609,30 +630,25 @@ erDiagram
 <% end %>
 ```
 
-### Syllabus View with Real-time Updates
+### Syllabus View with Real-time Updates (Turbo Streams)
 ```erb
 <%# app/views/app/syllabus/show.html.erb %>
-<div data-controller="syllabus"
-     data-syllabus-id-value="<%= @syllabus.id %>"
-     data-syllabus-status-value="<%= @syllabus.status %>">
 
+<%# Turbo Stream subscription - handles all real-time updates automatically %>
+<%= turbo_stream_from @syllabus %>
+
+<div id="syllabus_container">
   <%# Status Banner %>
-  <div data-syllabus-target="statusBanner"
-       class="<%= 'hidden' if @syllabus.completed? %>">
-    <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-6">
-      <div class="flex items-center gap-3">
-        <div class="animate-spin w-5 h-5 border-2 border-purple-600 border-t-transparent rounded-full"></div>
-        <span data-syllabus-target="statusMessage" class="text-purple-700">
-          Generando sílabo...
-        </span>
-      </div>
-    </div>
+  <div id="syllabus_status">
+    <%= render "app/syllabus/status", syllabus: @syllabus, message: "Generando sílabo..." unless @syllabus.completed? %>
   </div>
 
   <%# Sections %>
   <div class="space-y-6">
     <% @syllabus.syllabus_sections.order(:position).each do |section| %>
-      <%= render "app/syllabus/section", section: section %>
+      <div id="syllabus_section_<%= section.id %>">
+        <%= render "app/syllabus/section", section: section %>
+      </div>
     <% end %>
   </div>
 
@@ -652,7 +668,7 @@ erDiagram
             <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 uppercase">Instrumento</th>
           </tr>
         </thead>
-        <tbody data-syllabus-target="weeksTable" class="divide-y divide-neutral-200">
+        <tbody id="syllabus_weeks" class="divide-y divide-neutral-200">
           <% @syllabus.syllabus_weeks.order(:week_number).each do |week| %>
             <%= render "app/syllabus/week_row", week: week %>
           <% end %>
@@ -663,85 +679,22 @@ erDiagram
 </div>
 ```
 
-### Stimulus Controller for Real-time Updates
-```javascript
-// app/javascript/controllers/syllabus_controller.js
-import { Controller } from "@hotwired/stimulus"
-import { createConsumer } from "@rails/actioncable"
-
-export default class extends Controller {
-  static targets = ["statusBanner", "statusMessage", "weeksTable"]
-  static values = { id: Number, status: String }
-
-  connect() {
-    if (this.statusValue !== "completed") {
-      this.subscribeToChannel()
-    }
-  }
-
-  disconnect() {
-    if (this.subscription) {
-      this.subscription.unsubscribe()
-    }
-  }
-
-  subscribeToChannel() {
-    this.subscription = createConsumer().subscriptions.create(
-      { channel: "SyllabusChannel", syllabus_id: this.idValue },
-      {
-        received: (data) => this.handleUpdate(data)
-      }
-    )
-  }
-
-  handleUpdate(data) {
-    switch (data.type) {
-      case "status":
-        this.updateStatus(data.message)
-        break
-      case "section_status":
-        this.updateSectionStatus(data)
-        break
-      case "section_update":
-        this.updateSectionContent(data)
-        break
-      case "week_update":
-        this.addWeekRow(data)
-        break
-      case "completed":
-        this.handleCompleted()
-        break
-    }
-  }
-
-  updateStatus(message) {
-    this.statusMessageTarget.textContent = message
-  }
-
-  updateSectionStatus(data) {
-    const section = document.querySelector(`[data-section-id="${data.section_id}"]`)
-    if (section) {
-      const statusEl = section.querySelector("[data-section-status]")
-      statusEl.textContent = data.message
-      statusEl.className = this.statusClass(data.status)
-    }
-  }
-
-  updateSectionContent(data) {
-    const section = document.querySelector(`[data-section-id="${data.section_id}"]`)
-    if (section) {
-      const contentEl = section.querySelector("[data-section-content]")
-      contentEl.innerHTML = data.content
-      section.querySelector("[data-section-status]").classList.add("hidden")
-    }
-  }
-
-  handleCompleted() {
-    this.statusBannerTarget.classList.add("hidden")
-    this.subscription.unsubscribe()
-  }
-}
+### Status Partial
+```erb
+<%# app/views/app/syllabus/_status.html.erb %>
+<% if syllabus.generating? %>
+  <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="animate-spin w-5 h-5 border-2 border-purple-600 border-t-transparent rounded-full"></div>
+      <span class="text-purple-700"><%= message %></span>
+    </div>
+  </div>
+<% elsif syllabus.completed? %>
+  <%# Empty - status banner hidden when complete %>
+<% end %>
 ```
+
+No se requiere Stimulus controller custom para las actualizaciones en tiempo real - Turbo Streams maneja todo automáticamente.
 
 ## LLM Prompts
 

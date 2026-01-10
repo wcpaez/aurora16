@@ -29,19 +29,17 @@
     - Create `app/models/syllabus_week.rb` with associations, enums for week_type, validations
     - _Requirements: 9.1, 9.2_
 
-- [ ] 2. Configure RubyLLM and ActionCable
-  - [ ] 2.1 Add ruby_llm gem and configure
+- [x] 2. Configure RubyLLM and Turbo Streams
+  - [x] 2.1 Add ruby_llm gem and configure
     - Add `gem "ruby_llm"` to Gemfile
     - Create `config/initializers/ruby_llm.rb` with OpenAI configuration
     - _Requirements: 5.1_
 
-  - [ ] 2.2 Create SyllabusChannel for real-time updates
-    - Create `app/channels/syllabus_channel.rb` with subscription and authorization
+  - [x] 2.2 Verify Turbo Streams is ready for real-time updates
+    - Turbo Streams comes with turbo-rails gem (already installed)
+    - No custom ActionCable channels needed - use `Turbo::StreamsChannel.broadcast_*` methods
+    - No JavaScript consumer setup needed - `turbo_stream_from` helper handles subscriptions
     - _Requirements: 5.2, 5.3_
-
-  - [ ] 2.3 Add ActionCable JavaScript consumer setup
-    - Ensure ActionCable consumer is properly configured in importmap
-    - _Requirements: 5.2_
 
 - [ ] 3. Implement syllabus generation service
   - [ ] 3.1 Create SyllabusGeneratorService base structure
@@ -118,19 +116,13 @@
     - Ensure proper page breaks and table formatting
     - _Requirements: 14.3_
 
-- [ ] 7. Create Stimulus controller for real-time updates
-  - [ ] 7.1 Create syllabus_controller.js
-    - Create `app/javascript/controllers/syllabus_controller.js`
-    - Subscribe to SyllabusChannel on connect
-    - Handle status, section_status, section_update, week_update, completed events
-    - Update DOM elements based on received data
-    - _Requirements: 5.2, 5.3, 5.4_
-
-  - [ ] 7.2 Create section_editor_controller.js for inline editing
+- [ ] 7. Create Stimulus controllers for UI interactions
+  - [ ] 7.1 Create section_editor_controller.js for inline editing
     - Create `app/javascript/controllers/section_editor_controller.js`
     - Enable contenteditable on edit click
     - Save changes via PATCH request
     - _Requirements: 15.1, 15.2_
+    - Note: Real-time updates are handled by Turbo Streams automatically (no custom controller needed)
 
 - [ ] 8. Add localization strings
   - [ ] 8.1 Add Spanish translations for syllabus feature

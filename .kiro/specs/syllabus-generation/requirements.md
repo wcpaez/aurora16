@@ -15,7 +15,7 @@ Este documento define los requisitos para la funcionalidad de generación de sí
 - **Academic_Program**: Programa de estudios (carrera técnica).
 - **LLM**: Large Language Model, modelo de lenguaje para generación de contenido.
 - **RubyLLM**: Gem de Ruby para integración con modelos de lenguaje.
-- **ActionCable**: WebSocket framework de Rails para comunicación en tiempo real.
+- **Turbo Streams**: Mecanismo de Rails/Hotwire para actualizaciones en tiempo real via WebSocket sin necesidad de canales custom.
 - **Syllabus_Section**: Sección individual del sílabo (sumilla, metodología, etc.).
 - **Weekly_Schedule**: Programación semanal del curso (18 semanas total).
 
@@ -69,7 +69,7 @@ Este documento define los requisitos para la funcionalidad de generación de sí
 #### Acceptance Criteria
 
 1. WHEN generation starts, THE Syllabus_Generator SHALL immediately display the complete syllabus structure with placeholder content for sections pending generation.
-2. THE Syllabus_Generator SHALL use ActionCable to stream updates to the browser as each section is generated.
+2. THE Syllabus_Generator SHALL use Turbo Streams to broadcast updates to the browser as each section is generated.
 3. THE Syllabus_Generator SHALL display status indicators for each section: "Pendiente", "Generando...", "Completado".
 4. THE Syllabus_Generator SHALL show contextual messages during generation: "Analizando currícula", "Completando sumilla", "Generando programación semanal", "Definiendo metodología de evaluación".
 5. IF the LLM service fails during generation, THEN THE Syllabus_Generator SHALL mark the affected section as "Error" and allow retry.

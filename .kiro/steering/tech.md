@@ -37,6 +37,14 @@
 - **Web Server**: Puma
 - **HTTP Acceleration**: Thruster
 
+## Real-time Updates (Turbo Streams)
+- **Approach**: Use Turbo Streams for all real-time UI updates
+- **No custom ActionCable channels**: Turbo handles WebSocket subscriptions automatically
+- **No JavaScript consumer setup**: `turbo-rails` includes everything needed
+- **Server broadcasts**: Use `Turbo::StreamsChannel.broadcast_*` methods
+- **View subscriptions**: Use `turbo_stream_from @model` helper in views
+- **Signed streams**: Turbo uses signed stream names for security (no manual auth needed)
+
 ## Storage
 - **Active Storage**: For file uploads
 - **AWS S3**: Cloud storage backend (aws-sdk-s3)
