@@ -254,6 +254,75 @@ es:
       section_updated: "Sección actualizada exitosamente."
       section_update_failed: "No se pudo actualizar la sección."
       not_found: "Sílabo no encontrado."
+      # Service-level broadcast messages
+      service:
+        starting: "Iniciando generación del sílabo..."
+        completed: "¡Sílabo generado exitosamente!"
+        error: "Error en la generación: %{message}"
+        generating_section: "Generando %{section}..."
+      # Section titles for service
+      section_titles:
+        general_info: "Información General"
+        summary: "Sumilla"
+        competency_unit: "Unidad de Competencia"
+        capabilities: "Capacidades e Indicadores"
+        weekly_schedule: "Programación Semanal"
+        methodology: "Metodología"
+        resources: "Ambientes y Recursos"
+        evaluation: "Evaluación"
+      # Modality options
+      modalities:
+        in_person: "Presencial"
+        virtual: "Virtual"
+        hybrid: "Híbrido"
+      # Capacity types
+      capacity_types:
+        technical: "Técnica"
+        employability: "Empleabilidad"
+      # Recovery weeks content
+      recovery:
+        week_17:
+          capacity_indicator: "Proceso de recuperación"
+          learning_session: "Reforzamiento y nivelación"
+          content_description: "Revisión de contenidos con dificultades identificadas. Retroalimentación personalizada. Actividades de refuerzo."
+          session_indicators: "Identifica áreas de mejora y aplica estrategias de reforzamiento"
+          evaluation_instrument: "Rúbrica de seguimiento"
+        week_18:
+          capacity_indicator: "Evaluación de recuperación"
+          learning_session: "Evaluación de recuperación"
+          content_description: "Evaluación integral de competencias no logradas. Demostración de aprendizajes recuperados."
+          session_indicators: "Demuestra logro de competencias en evaluación de recuperación"
+          evaluation_instrument: "Prueba de recuperación"
+      # Default week content (fallback)
+      default_week:
+        learning_session: "Sesión de aprendizaje %{week_num}"
+        content_description: "Contenido a definir según indicadores del curso"
+        session_indicators: "Indicadores a definir"
+        evaluation_instrument: "Por definir"
+      # General info field labels
+      general_info_fields:
+        programa_estudios: "Programa de Estudios"
+        codigo_programa: "Código del Programa"
+        plan_curricular: "Plan Curricular"
+        certificacion_modular: "Certificación Modular"
+        unidad_didactica: "Unidad Didáctica"
+        codigo_unidad: "Código de Unidad"
+        creditos: "Créditos"
+        creditos_teoricos: "Créditos Teóricos"
+        creditos_practicos: "Créditos Prácticos"
+        horas_totales: "Horas Totales"
+        horas_teoricas: "Horas Teóricas"
+        horas_practicas: "Horas Prácticas"
+        semestre_recomendado: "Semestre Recomendado"
+        tipo_capacidad: "Tipo de Capacidad"
+        modalidad: "Modalidad"
+        periodo_academico: "Período Académico"
+        codigo_periodo: "Código del Período"
+        fecha_inicio_periodo: "Fecha de Inicio del Período"
+        fecha_fin_periodo: "Fecha de Fin del Período"
+        fecha_inicio_silabo: "Fecha de Inicio del Sílabo"
+        seccion: "Sección"
+        docente: "Docente"
       generation_messages:
         analyzing: "Analizando currícula y preparando contenido..."
         pending: "La generación comenzará en breve..."
@@ -282,6 +351,7 @@ es:
         print: "Imprimir"
         back_to_course: "Volver al curso"
         weekly_schedule: "V. Programación Semanal"
+        print_header: "SÍLABO"
       status:
         pending: "Pendiente"
         generating: "Generando..."
@@ -299,10 +369,13 @@ es:
         evaluation: "VIII. Evaluación"
       section:
         edit: "Editar"
+        save: "Guardar"
+        cancel: "Cancelar"
         waiting: "Esperando generación..."
         generation_error: "Ocurrió un error al generar esta sección."
         edited_at: "Editado %{time}"
         edit_hint: "Ctrl+Enter para guardar, Esc para cancelar"
+        retry: "Reintentar"
       weeks:
         week: "Semana"
         date: "Fecha"
@@ -314,6 +387,7 @@ es:
         recovery_process: "Proceso de recuperación"
         recovery_evaluation: "Evaluación de recuperación"
         no_weeks: "No hay programación semanal disponible."
+        generating: "Generando programación semanal..."
 
   # Common UI elements
   ui:

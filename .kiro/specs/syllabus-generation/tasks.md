@@ -124,8 +124,8 @@
     - _Requirements: 15.1, 15.2_
     - Note: Real-time updates are handled by Turbo Streams automatically (no custom controller needed)
 
-- [ ] 8. Add localization strings
-  - [ ] 8.1 Add Spanish translations for syllabus feature
+- [x] 8. Add localization strings
+  - [x] 8.1 Add Spanish translations for syllabus feature
     - Update `config/locales/es.yml` with all syllabus-related strings
     - Include section titles, status messages, button labels
     - _Requirements: All UI requirements_

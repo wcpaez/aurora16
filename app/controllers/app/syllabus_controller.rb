@@ -15,18 +15,10 @@ module App
     end
 
     # GET /app/courses/:course_id/syllabus/new
-    # Displays the modal form for starting syllabus generation
+    # Redirects to course page where the modal is displayed
     # Requirements: 2.1, 2.2, 2.3
     def new
-      # Redirect to show if syllabus already exists
-      if @course.syllabus.present?
-        redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.already_exists")
-        return
-      end
-
-      @syllabus = @course.build_syllabus
-      # Pre-populate start_date with academic period start date (Requirement 2.2)
-      @syllabus.start_date = @course.academic_period.start_date
+      redirect_to app_course_path(@course)
     end
 
     # POST /app/courses/:course_id/syllabus
@@ -107,7 +99,7 @@ module App
     def ensure_syllabus_exists
       return if @syllabus.present?
 
-      redirect_to new_app_course_syllabus_path(@course)
+      redirect_to app_course_path(@course)
     end
 
     # Returns the current user's courses (teaching assignments)
