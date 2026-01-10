@@ -234,7 +234,7 @@ class SyllabusGeneratorService
       @syllabus,
       target: "syllabus_section_#{section.id}",
       partial: "app/syllabus/section",
-      locals: { section: section, status_message: status_message }
+      locals: { section: section, course: @teaching_assignment, status_message: status_message }
     )
   end
 
@@ -244,7 +244,7 @@ class SyllabusGeneratorService
       @syllabus,
       target: "syllabus_section_#{section.id}",
       partial: "app/syllabus/section",
-      locals: { section: section, error_message: error_message }
+      locals: { section: section, course: @teaching_assignment, error_message: error_message }
     )
   end
 
