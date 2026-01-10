@@ -41,22 +41,22 @@
     - No JavaScript consumer setup needed - `turbo_stream_from` helper handles subscriptions
     - _Requirements: 5.2, 5.3_
 
-- [ ] 3. Implement syllabus generation service
-  - [ ] 3.1 Create SyllabusGeneratorService base structure
+- [x] 3. Implement syllabus generation service
+  - [x] 3.1 Create SyllabusGeneratorService base structure
     - Create `app/services/syllabus_generator_service.rb` with section configuration and initialization
     - Implement section placeholder creation and broadcast methods
     - _Requirements: 5.1, 5.4_
 
-  - [ ] 3.2 Implement static content generation (Información General)
+  - [x] 3.2 Implement static content generation (Información General)
     - Generate Section I from existing data: course, didactic_unit, modular_certification, curriculum_plan, academic_program
     - _Requirements: 4.1, 4.2, 4.3_
 
-  - [ ] 3.3 Implement LLM-based section generation
+  - [x] 3.3 Implement LLM-based section generation
     - Create prompts for: Sumilla, Unidad de Competencia, Capacidades, Metodología, Ambientes y Recursos, Evaluación
     - Implement generate_with_llm method with RubyLLM
     - _Requirements: 6.1, 6.2, 6.3, 7.1, 7.2, 8.1, 8.2, 8.3, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2_
 
-  - [ ] 3.4 Create WeeklyScheduleGenerator service
+  - [x] 3.4 Create WeeklyScheduleGenerator service
     - Create `app/services/syllabus/weekly_schedule_generator.rb`
     - Implement indicator distribution across 16 weeks
     - Generate week content with LLM
