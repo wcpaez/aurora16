@@ -3,6 +3,7 @@
 module App
   class SyllabusController < BaseController
     before_action :set_course
+    before_action :load_active_courses
     before_action :set_syllabus, only: [ :show, :regenerate, :update_section ]
     before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section ]
 
@@ -105,6 +106,12 @@ module App
     # Returns the current user's courses (teaching assignments)
     def current_user_courses
       CourseService.list_user_courses(current_user)
+    end
+
+    # Loads active courses for the course switcher dropdown
+    def load_active_courses
+      @active_courses = current_user_courses.active
+      @current_course = @course
     end
 
     # Strong parameters for syllabus creation
