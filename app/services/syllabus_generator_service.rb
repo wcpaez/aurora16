@@ -7,12 +7,14 @@ class SyllabusGeneratorService
   SECTIONS = [
     { type: :general_info, position: 1, requires_llm: false, title: "Información General" },
     { type: :summary, position: 2, requires_llm: true, title: "Sumilla" },
-    { type: :competency_unit, position: 3, requires_llm: false, title: "Unidad de Competencia" },
-    { type: :capabilities, position: 4, requires_llm: false, title: "Capacidades e Indicadores" },
-    { type: :weekly_schedule, position: 5, requires_llm: true, title: "Programación Semanal" },
+    { type: :competency_unit, position: 3, requires_llm: false, title: "Unidad de Competencia del Módulo" },
+    { type: :capabilities, position: 4, requires_llm: false, title: "Capacidades e Indicadores de Logro" },
+    { type: :weekly_schedule, position: 5, requires_llm: true, title: "Organización de Actividades de Aprendizaje" },
     { type: :methodology, position: 6, requires_llm: true, title: "Metodología" },
     { type: :resources, position: 7, requires_llm: true, title: "Ambientes y Recursos" },
-    { type: :evaluation, position: 8, requires_llm: true, title: "Evaluación" }
+    { type: :evaluation, position: 8, requires_llm: true, title: "Evaluación" },
+    { type: :evaluation_instruments, position: 9, requires_llm: true, title: "Técnicas e Instrumentos de Evaluación" },
+    { type: :bibliography, position: 10, requires_llm: true, title: "Fuentes de Información / Bibliografías" }
   ].freeze
 
   attr_reader :syllabus, :teaching_assignment, :didactic_unit, :modular_certification,
@@ -119,6 +121,10 @@ class SyllabusGeneratorService
       generate_resources
     when :evaluation
       generate_evaluation
+    when :evaluation_instruments
+      generate_evaluation_instruments
+    when :bibliography
+      generate_bibliography
     else
       ""
     end
@@ -199,6 +205,18 @@ class SyllabusGeneratorService
   # Requirements: 12.1, 12.2
   def generate_evaluation
     prompt = build_evaluation_prompt
+    call_llm(prompt)
+  end
+
+  # Section IX: Técnicas e Instrumentos de Evaluación (LLM generated)
+  def generate_evaluation_instruments
+    prompt = build_evaluation_instruments_prompt
+    call_llm(prompt)
+  end
+
+  # Section X: Fuentes de Información / Bibliografías (LLM generated)
+  def generate_bibliography
+    prompt = build_bibliography_prompt
     call_llm(prompt)
   end
 
@@ -374,6 +392,51 @@ class SyllabusGeneratorService
       - Mencionar evaluación de recuperación (semanas 17-18)
       - Idioma: Español formal académico
       - Formato: Puede incluir tablas o listas estructuradas
+    PROMPT
+  end
+
+  # Builds prompt for Section IX: Técnicas e Instrumentos de Evaluación
+  def build_evaluation_instruments_prompt
+    indicators_text = format_indicators_for_prompt
+    capacity_type = didactic_unit.capacity_type_technical? ? "técnica" : "empleabilidad"
+
+    <<~PROMPT
+      Genera las técnicas e instrumentos de evaluación para el siguiente curso:
+
+      Curso: #{didactic_unit.name}
+      Tipo de capacidad: #{capacity_type}
+      Descripción de capacidad: #{didactic_unit.capacity_description}
+      Indicadores de logro:
+      #{indicators_text}
+
+      Requisitos:
+      - Listar técnicas de evaluación apropiadas (observación, pruebas, proyectos, etc.)
+      - Especificar instrumentos para cada técnica (rúbricas, listas de cotejo, cuestionarios, etc.)
+      - Relacionar técnicas/instrumentos con los indicadores de logro
+      - Considerar el tipo de capacidad (#{capacity_type})
+      - Idioma: Español formal académico
+      - Formato: Lista estructurada o tabla
+    PROMPT
+  end
+
+  # Builds prompt for Section X: Fuentes de Información / Bibliografías
+  def build_bibliography_prompt
+    <<~PROMPT
+      Genera las fuentes de información y bibliografía para el siguiente curso:
+
+      Curso: #{didactic_unit.name}
+      Programa: #{academic_program.name}
+      Descripción de capacidad: #{didactic_unit.capacity_description}
+
+      Requisitos:
+      - Incluir bibliografía básica (libros fundamentales)
+      - Incluir bibliografía complementaria
+      - Incluir recursos digitales y enlaces web relevantes
+      - Usar formato APA para las referencias
+      - Priorizar fuentes actualizadas (últimos 5-10 años cuando sea posible)
+      - Incluir recursos en español e inglés si aplica
+      - Idioma: Español formal académico
+      - Formato: Listas organizadas por categoría (Básica, Complementaria, Recursos digitales)
     PROMPT
   end
 
