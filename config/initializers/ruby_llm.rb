@@ -4,12 +4,12 @@
 # https://github.com/crmne/ruby_llm
 
 RubyLLM.configure do |config|
-  # OpenAI API key from environment variable
-  config.openai_api_key = ENV["OPENAI_API_KEY"]
+  # Gemini API key from environment variable
+  config.gemini_api_key = ENV["GEMINI_API_KEY"]
 
   # Default model for syllabus generation
-  # gpt-4o-mini provides good quality at lower cost
-  config.default_model = "gpt-4o-mini"
+  # gemini-3-flash-preview - latest flash model with good balance of speed/quality
+  config.default_model = "gemini-3-flash-preview"
 
   # Request timeout in seconds (60s per LLM call as per design)
   config.request_timeout = 60

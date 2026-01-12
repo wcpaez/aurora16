@@ -105,7 +105,7 @@
     <% else %>
       <%# Completed content %>
       <% is_editable = !section.competency_unit? %>
-      <div class="prose prose-neutral max-w-none print:prose-sm"
+      <div class="prose prose-sm prose-neutral max-w-none"
            <% if is_editable %>
            data-controller="section-editor"
            data-section-editor-url-value="<%= update_section_app_course_syllabus_path(course, section) %>"
@@ -113,9 +113,9 @@
            <% end %>>
 
         <%# Content display %>
-        <div class="section-content-display"
+        <div class="section-content-display text-justify space-y-3"
              <% if is_editable %>data-section-editor-target="display"<% end %>>
-          <%= simple_format(section.content, {}, wrapper_tag: 'div', class: 'whitespace-pre-wrap') %>
+          <%= simple_format(section.content, {}, wrapper_tag: 'div') %>
         </div>
 
         <%# Edit button (hidden on print, only for editable sections) %>

@@ -282,9 +282,11 @@ class SyllabusGeneratorService
   end
 
   # Calls the LLM API with the given prompt
+  # Returns the text content from the LLM response
   def call_llm(prompt)
     chat = RubyLLM.chat(model: RubyLLM.config.default_model)
-    chat.ask(prompt)
+    response = chat.ask(prompt)
+    response.content
   end
 
   # ============================================
@@ -293,28 +295,31 @@ class SyllabusGeneratorService
 
   # Builds prompt for Section II: Sumilla
   # Requirements: 6.1, 6.2, 6.3
+  # Based on MINEDU guidelines for Peruvian Technical Higher Education Institutes
   def build_summary_prompt
-    indicators_text = format_indicators_for_prompt
+    indicators_with_contents = format_indicators_with_contents_for_summary
 
     <<~PROMPT
-      Genera una sumilla académica para el siguiente curso:
+      Actúa como un especialista en diseño curricular para Institutos de Educación Superior Tecnológicos del Perú.
 
-      Curso: #{didactic_unit.name}
-      Código: #{didactic_unit.code}
-      Programa: #{academic_program.name}
-      Módulo: #{modular_certification.name}
-      Competencias del módulo: #{modular_certification.competencies}
-      Descripción de capacidad: #{didactic_unit.capacity_description}
-      Indicadores: #{indicators_text}
-      #{academic_approach_context}
+      Redacta la SUMILLA de la Unidad Didáctica "#{didactic_unit.name}", perteneciente al módulo formativo "#{modular_certification.name}", del programa de estudios "#{academic_program.name}".
 
-      Requisitos:
-      - Extensión: 150-250 palabras
-      - Idioma: Español formal académico
-      - Incluir: objetivos del curso, contenidos principales, metodología general
-      - No incluir: listas con viñetas, títulos de sección, numeración
-      - Redactar en tercera persona
-      - Enfocarse en las competencias que el estudiante desarrollará
+      INDICADORES DE LOGRO Y CONTENIDOS (usa EXCLUSIVAMENTE esta información como base):
+      #{indicators_with_contents}
+
+      INSTRUCCIONES DE REDACCIÓN:
+      - Usa EXCLUSIVAMENTE como base los INDICADORES DE LOGRO y sus CONTENIDOS proporcionados arriba.
+      - Integra los contenidos de forma coherente y progresiva.
+      - NO agregues temas, herramientas o tecnologías que no estén presentes en los indicadores.
+      - Mantén carácter teórico-práctico.
+      - Relaciona la unidad con el perfil del egresado del programa "#{academic_program.name}".
+      - Usa redacción formal, clara e institucional.
+      - Extensión: 1 a 2 párrafos.
+      - Redacta en prosa académica, sin listas ni viñetas.
+      - Redacta en tercera persona.
+      #{academic_approach_context.present? ? "\nEnfoque adicional del docente: #{syllabus.academic_approach}" : ""}
+
+      Genera ÚNICAMENTE el texto de la sumilla, sin títulos ni encabezados.
     PROMPT
   end
 
@@ -453,6 +458,21 @@ class SyllabusGeneratorService
       contents = indicator["contents"] || indicator[:contents]
       "#{index}. #{description}#{contents.present? ? " - Contenidos: #{contents}" : ""}"
     end.join("\n")
+  end
+
+  # Formats indicators with contents specifically for summary generation
+  # Emphasizes the contents as the primary source for the sumilla
+  def format_indicators_with_contents_for_summary
+    return "No hay indicadores de logro definidos para esta unidad didáctica." if didactic_unit.indicators.blank?
+
+    didactic_unit.indicators.map.with_index(1) do |indicator, index|
+      description = indicator["description"] || indicator[:description]
+      contents = indicator["contents"] || indicator[:contents]
+
+      parts = [ "Indicador #{index}: #{description}" ]
+      parts << "  Contenidos: #{contents}" if contents.present?
+      parts.join("\n")
+    end.join("\n\n")
   end
 
   # Returns academic approach context if provided
