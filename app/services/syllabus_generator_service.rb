@@ -8,7 +8,7 @@ class SyllabusGeneratorService
     { type: :general_info, position: 1, requires_llm: false, title: "Información General" },
     { type: :summary, position: 2, requires_llm: true, title: "Sumilla" },
     { type: :competency_unit, position: 3, requires_llm: false, title: "Unidad de Competencia" },
-    { type: :capabilities, position: 4, requires_llm: true, title: "Capacidades e Indicadores" },
+    { type: :capabilities, position: 4, requires_llm: false, title: "Capacidades e Indicadores" },
     { type: :weekly_schedule, position: 5, requires_llm: true, title: "Programación Semanal" },
     { type: :methodology, position: 6, requires_llm: true, title: "Metodología" },
     { type: :resources, position: 7, requires_llm: true, title: "Ambientes y Recursos" },
@@ -98,6 +98,9 @@ class SyllabusGeneratorService
     when :competency_unit
       # Competency unit comes directly from modular_certification.competencies
       generate_competency_unit_static
+    when :capabilities
+      # Capabilities and indicators come directly from didactic_unit
+      generate_capabilities_static
     else
       ""
     end
@@ -108,8 +111,6 @@ class SyllabusGeneratorService
     case section_type
     when :summary
       generate_summary
-    when :capabilities
-      generate_capabilities
     when :weekly_schedule
       generate_weekly_schedule
     when :methodology
@@ -149,11 +150,28 @@ class SyllabusGeneratorService
     modular_certification.competencies.presence || ""
   end
 
-  # Section IV: Capacidades e Indicadores (LLM enhanced)
+  # Section IV: Capacidades e Indicadores (Static - from didactic_unit)
   # Requirements: 8.1, 8.2, 8.3
-  def generate_capabilities
-    prompt = build_capabilities_prompt
-    call_llm(prompt)
+  # Stores capacity_description and indicators directly from didactic_unit
+  def generate_capabilities_static
+    capacity = didactic_unit.capacity_description.presence || ""
+    indicators = format_indicators_descriptions
+
+    # Store as JSON for structured display in view
+    {
+      capacity_description: capacity,
+      indicators: indicators
+    }.to_json
+  end
+
+  # Formats indicators descriptions as array of strings (only description field)
+  def format_indicators_descriptions
+    return [] if didactic_unit.indicators.blank?
+
+    didactic_unit.indicators.filter_map do |indicator|
+      description = indicator["description"] || indicator[:description]
+      description.presence
+    end
   end
 
   # Section V: Programación Semanal (delegated to WeeklyScheduleGenerator)
@@ -198,6 +216,8 @@ class SyllabusGeneratorService
   def broadcast_section_update(section, status_message = nil)
     partial = if section.general_info?
                 "app/syllabus/general_info"
+    elsif section.capabilities?
+                "app/syllabus/capabilities"
     else
                 "app/syllabus/section"
     end
@@ -214,6 +234,8 @@ class SyllabusGeneratorService
   def broadcast_section_error(section, error_message)
     partial = if section.general_info?
                 "app/syllabus/general_info"
+    elsif section.capabilities?
+                "app/syllabus/capabilities"
     else
                 "app/syllabus/section"
     end
@@ -275,34 +297,6 @@ class SyllabusGeneratorService
       - No incluir: listas con viñetas, títulos de sección, numeración
       - Redactar en tercera persona
       - Enfocarse en las competencias que el estudiante desarrollará
-    PROMPT
-  end
-
-  # Builds prompt for Section IV: Capacidades e Indicadores
-  # Requirements: 8.1, 8.2, 8.3
-  def build_capabilities_prompt
-    indicators_text = format_indicators_for_prompt
-    capacity_type = didactic_unit.capacity_type_technical? ? "Capacidades Técnicas" : "Capacidades de Empleabilidad"
-
-    <<~PROMPT
-      Mejora y formatea las capacidades e indicadores para el siguiente curso:
-
-      Curso: #{didactic_unit.name}
-      Tipo: #{capacity_type}
-      Descripción de capacidad: #{didactic_unit.capacity_description}
-
-      Indicadores existentes:
-      #{indicators_text}
-
-      Requisitos:
-      - Mejorar la redacción y claridad de los indicadores existentes
-      - Mantener el contenido técnico original
-      - Formato: Lista estructurada con indicadores numerados
-      - Cada indicador debe ser medible y observable
-      - Usar verbos de acción en infinitivo
-      - Idioma: Español formal académico
-      - Distinguir claramente entre capacidades técnicas y de empleabilidad si aplica
-      - Incluir los contenidos asociados a cada indicador
     PROMPT
   end
 

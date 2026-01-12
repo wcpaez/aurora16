@@ -88,6 +88,9 @@
           <% elsif section.weekly_schedule? %>
             <%# Weekly Schedule Table rendered in its correct position (V) %>
             <%= render "app/syllabus/weekly_schedule", weeks: @weeks, syllabus: @syllabus, section: section %>
+          <% elsif section.capabilities? %>
+            <%# Capabilities - Two column table from database %>
+            <%= render "app/syllabus/capabilities", section: section, course: @course %>
           <% else %>
             <%= render "app/syllabus/section", section: section, course: @course %>
           <% end %>
