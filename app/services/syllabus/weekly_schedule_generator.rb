@@ -92,11 +92,12 @@ module Syllabus
 
       # Week 18: Recovery Evaluation
       week_18_start = start_date + (17 * 7).days
+      week_18_end = week_18_start + 6.days
       week_18 = @syllabus.syllabus_weeks.create!(
         week_number: 18,
         week_type: :recovery_evaluation,
         start_date: week_18_start,
-        end_date: week_18_start + 6.days,
+        end_date: week_18_end,
         capacity_indicator: "Evaluación de recuperación",
         learning_session: "Evaluación de recuperación",
         content_description: "Evaluación integral de competencias no logradas. " \
@@ -105,6 +106,9 @@ module Syllabus
         evaluation_instrument: "Prueba de recuperación"
       )
       broadcast_week_update(week_18)
+
+      # Cache end_date in syllabus
+      @syllabus.update!(end_date: week_18_end)
     end
 
     # Generates content for a single week using LLM

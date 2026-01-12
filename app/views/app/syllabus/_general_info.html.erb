@@ -10,6 +10,7 @@
   - Didactic Unit: course.didactic_unit
   - Academic Period: course.academic_period
   - User (Teacher): course.user
+  - Syllabus: course.syllabus (for start_date)
 %>
 
 <%
@@ -20,6 +21,7 @@
   academic_program = curriculum_plan.academic_program
   academic_period = course.academic_period
   teacher = course.user
+  syllabus = course.syllabus
 
   # Calculate weekly hours (theoretical + practical)
   theoretical_hours = didactic_unit.theoretical_hours || 0
@@ -38,8 +40,10 @@
     else didactic_unit.recommended_semester&.to_s || "-"
   end
 
-  # Format dates
-  date_range = "#{l(academic_period.start_date, format: :short)} – #{l(academic_period.end_date, format: :short)}"
+  # Get dates from syllabus (fallback for existing syllabuses without end_date)
+  start_date = syllabus.start_date
+  end_date = syllabus.end_date || (start_date + 18.weeks - 1.day)
+  date_range = "#{l(start_date, format: :long)} – #{l(end_date, format: :long)}"
 %>
 
 <div class="syllabus-section" data-section-id="<%= section.id %>" data-controller="inline-edit" data-inline-edit-url-value="<%= update_instructor_info_app_course_syllabus_path(course) %>">
@@ -60,8 +64,8 @@
     </div>
   </div>
 
-  <%# General Information Table with indent %>
-  <div class="section-content ml-4 print:ml-2">
+  <%# General Information Table %>
+  <div class="section-content">
     <div class="border border-neutral-200 rounded-lg overflow-hidden">
       <table class="w-full text-sm">
         <tbody class="divide-y divide-neutral-200">
