@@ -50,6 +50,7 @@ org3 = Organization.find_or_create_by!(name: "Instituto de Educación Superior P
 end
 puts "✅ Created: #{org3.name}"
 
+
 # Create Academic Programs
 puts "\n📚 Creating academic programs..."
 
@@ -59,6 +60,28 @@ prog1 = AcademicProgram.find_or_create_by!(code: "DS-2024") do |prog|
   prog.description = "Programa profesional técnico en desarrollo de aplicaciones web y móviles con tecnologías modernas."
   prog.organization = org1
   prog.active = true
+  prog.graduation_profile = "El egresado del programa de Desarrollo de Software es un profesional técnico competente en el diseño, desarrollo e implementación de soluciones de software. Posee sólidos conocimientos en programación, bases de datos, desarrollo web y móvil, así como en metodologías ágiles."
+  prog.specific_competencies = [
+    "Desarrollar aplicaciones web responsivas utilizando frameworks modernos de frontend y backend",
+    "Diseñar e implementar bases de datos relacionales y no relacionales optimizadas",
+    "Crear aplicaciones móviles nativas y multiplataforma para iOS y Android",
+    "Implementar prácticas DevOps y desplegar aplicaciones en plataformas cloud",
+    "Aplicar metodologías ágiles en el desarrollo de proyectos de software"
+  ]
+  prog.employability_competencies = [
+    { "title" => "Comunicación efectiva", "description" => "Comunicar ideas técnicas de manera clara y precisa a diferentes audiencias." },
+    { "title" => "Trabajo en equipo", "description" => "Colaborar eficientemente en equipos multidisciplinarios." },
+    { "title" => "Resolución de problemas", "description" => "Analizar situaciones complejas e identificar soluciones innovadoras." },
+    { "title" => "Aprendizaje continuo", "description" => "Mantenerse actualizado en tecnologías emergentes." },
+    { "title" => "Ética profesional", "description" => "Actuar con integridad y responsabilidad en el ejercicio profesional." }
+  ]
+  prog.performance_scopes = [
+    "Empresas de desarrollo de software y consultoría tecnológica",
+    "Startups y emprendimientos tecnológicos",
+    "Áreas de TI de empresas de diversos sectores",
+    "Instituciones públicas y gubernamentales",
+    "Freelance y trabajo remoto internacional"
+  ]
 end
 puts "✅ Created: #{prog1.name} (#{prog1.code})"
 
@@ -67,6 +90,26 @@ prog2 = AcademicProgram.find_or_create_by!(code: "RS-2024") do |prog|
   prog.description = "Programa técnico especializado en administración de redes, seguridad informática y telecomunicaciones."
   prog.organization = org1
   prog.active = true
+  prog.graduation_profile = "El egresado del programa de Redes y Comunicaciones es un profesional técnico capacitado para diseñar, implementar y administrar infraestructuras de red empresariales."
+  prog.specific_competencies = [
+    "Diseñar e implementar redes LAN, WAN y WLAN según estándares internacionales",
+    "Administrar servidores y servicios de red en entornos Windows y Linux",
+    "Implementar políticas de seguridad informática y gestionar incidentes de ciberseguridad",
+    "Configurar y mantener equipos de telecomunicaciones y sistemas VoIP",
+    "Gestionar infraestructura cloud y servicios de virtualización"
+  ]
+  prog.employability_competencies = [
+    { "title" => "Pensamiento analítico", "description" => "Diagnosticar problemas de red complejos mediante análisis sistemático." },
+    { "title" => "Gestión del tiempo", "description" => "Priorizar tareas y gestionar múltiples incidentes bajo presión." },
+    { "title" => "Documentación técnica", "description" => "Elaborar documentación clara de configuraciones y procedimientos." }
+  ]
+  prog.performance_scopes = [
+    "Proveedores de servicios de internet (ISP)",
+    "Empresas de telecomunicaciones",
+    "Centros de datos y hosting",
+    "Departamentos de TI corporativos",
+    "Empresas de seguridad informática"
+  ]
 end
 puts "✅ Created: #{prog2.name} (#{prog2.code})"
 
@@ -76,6 +119,28 @@ prog3 = AcademicProgram.find_or_create_by!(code: "IS-2024") do |prog|
   prog.description = "Carrera universitaria enfocada en el diseño, desarrollo e implementación de sistemas de información empresariales."
   prog.organization = org2
   prog.active = true
+  prog.graduation_profile = "El Ingeniero de Sistemas es un profesional con sólida formación científica y tecnológica, capaz de liderar proyectos de transformación digital."
+  prog.specific_competencies = [
+    "Diseñar arquitecturas de software empresariales aplicando patrones de diseño",
+    "Liderar equipos de desarrollo utilizando metodologías ágiles y DevOps",
+    "Modelar y optimizar procesos de negocio mediante técnicas de ingeniería de software",
+    "Desarrollar soluciones de inteligencia de negocios y análisis de datos",
+    "Gestionar proyectos de TI aplicando estándares PMI y SCRUM"
+  ]
+  prog.employability_competencies = [
+    { "title" => "Liderazgo", "description" => "Dirigir equipos técnicos y gestionar conflictos de manera constructiva." },
+    { "title" => "Pensamiento estratégico", "description" => "Alinear soluciones tecnológicas con objetivos de negocio." },
+    { "title" => "Negociación", "description" => "Gestionar expectativas de stakeholders y negociar alcances de proyectos." },
+    { "title" => "Innovación", "description" => "Proponer soluciones creativas que generen valor para la organización." }
+  ]
+  prog.performance_scopes = [
+    "Gerencias y jefaturas de TI",
+    "Consultoras de tecnología y transformación digital",
+    "Empresas de desarrollo de software",
+    "Banca y sector financiero",
+    "Sector público y gobierno digital",
+    "Emprendimiento tecnológico"
+  ]
 end
 puts "✅ Created: #{prog3.name} (#{prog3.code})"
 
@@ -84,6 +149,27 @@ prog4 = AcademicProgram.find_or_create_by!(code: "IA-2024") do |prog|
   prog.description = "Programa de pregrado en IA, machine learning y ciencia de datos aplicada."
   prog.organization = org2
   prog.active = true
+  prog.graduation_profile = "El profesional en Inteligencia Artificial domina técnicas avanzadas de machine learning, deep learning y procesamiento de datos."
+  prog.specific_competencies = [
+    "Desarrollar modelos de machine learning supervisado y no supervisado",
+    "Implementar redes neuronales profundas para visión por computadora y NLP",
+    "Diseñar pipelines de datos y arquitecturas de MLOps",
+    "Aplicar técnicas de análisis estadístico y visualización de datos",
+    "Desarrollar sistemas de IA responsable considerando ética y sesgos algorítmicos"
+  ]
+  prog.employability_competencies = [
+    { "title" => "Pensamiento científico", "description" => "Aplicar el método científico en la validación de modelos de IA." },
+    { "title" => "Comunicación de insights", "description" => "Traducir resultados técnicos en recomendaciones accionables." },
+    { "title" => "Curiosidad intelectual", "description" => "Explorar continuamente nuevas técnicas y avances en IA." }
+  ]
+  prog.performance_scopes = [
+    "Equipos de Data Science y Analytics",
+    "Laboratorios de investigación en IA",
+    "Empresas de tecnología y Big Tech",
+    "Sector salud y biotecnología",
+    "Fintech y trading algorítmico",
+    "Industria automotriz y robótica"
+  ]
 end
 puts "✅ Created: #{prog4.name} (#{prog4.code})"
 
@@ -93,13 +179,42 @@ prog5 = AcademicProgram.find_or_create_by!(code: "ED-2024") do |prog|
   prog.description = "Formación docente especializada en tecnologías educativas y pedagogía digital."
   prog.organization = org3
   prog.active = true
+  prog.graduation_profile = "El docente especializado en Educación Digital integra pedagogía y tecnología para crear experiencias de aprendizaje innovadoras."
+  prog.specific_competencies = [
+    "Diseñar experiencias de aprendizaje digital aplicando principios de diseño instruccional",
+    "Implementar y administrar plataformas de gestión del aprendizaje (LMS)",
+    "Crear contenidos educativos multimedia interactivos y accesibles",
+    "Evaluar el aprendizaje utilizando herramientas digitales y analíticas educativas",
+    "Facilitar comunidades de aprendizaje virtual y trabajo colaborativo en línea"
+  ]
+  prog.employability_competencies = [
+    { "title" => "Adaptabilidad tecnológica", "description" => "Aprender y adoptar rápidamente nuevas herramientas educativas." },
+    { "title" => "Empatía digital", "description" => "Comprender las necesidades de estudiantes en entornos virtuales." },
+    { "title" => "Creatividad pedagógica", "description" => "Diseñar actividades innovadoras que motiven a los estudiantes." },
+    { "title" => "Gestión del aula virtual", "description" => "Moderar espacios de aprendizaje en línea de manera efectiva." }
+  ]
+  prog.performance_scopes = [
+    "Instituciones educativas de todos los niveles",
+    "Empresas de e-learning y EdTech",
+    "Áreas de capacitación corporativa",
+    "Organismos gubernamentales de educación",
+    "Consultoría en transformación educativa",
+    "Creación de contenidos educativos freelance"
+  ]
 end
 puts "✅ Created: #{prog5.name} (#{prog5.code})"
+
+
+# Update existing programs with competency data
+puts "\n🔄 Updating academic programs with competency data..."
+[prog1, prog2, prog3, prog4, prog5].each do |prog|
+  prog.save! if prog.changed?
+  puts "  ✅ Updated: #{prog.name}"
+end
 
 # Create Curriculum Plans
 puts "\n📋 Creating curriculum plans..."
 
-# Plan for Desarrollo de Software
 plan1 = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2024 - Desarrollo de Software") do |plan|
   plan.academic_program = prog1
   plan.duration_years = 3
@@ -112,7 +227,6 @@ plan1 = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2024 - Desarrol
 end
 puts "✅ Created: #{plan1.name}"
 
-# Historical plan for Desarrollo de Software
 plan1_old = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2021 - Desarrollo de Software") do |plan|
   plan.academic_program = prog1
   plan.duration_years = 3
@@ -125,7 +239,6 @@ plan1_old = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2021 - Desa
 end
 puts "✅ Created: #{plan1_old.name} (historical)"
 
-# Plan for Ingeniería de Sistemas
 plan2 = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2024 - Ingeniería de Sistemas") do |plan|
   plan.academic_program = prog3
   plan.duration_years = 5
@@ -138,7 +251,6 @@ plan2 = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2024 - Ingenier
 end
 puts "✅ Created: #{plan2.name}"
 
-# Plan for Educación Digital
 plan3 = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2024 - Educación Digital") do |plan|
   plan.academic_program = prog5
   plan.duration_years = 4
@@ -151,10 +263,9 @@ plan3 = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2024 - Educaci�
 end
 puts "✅ Created: #{plan3.name}"
 
-# Create Modular Certifications and Didactic Units for Plan 1 (Desarrollo de Software)
+# Create Modular Certifications and Didactic Units for Plan 1
 puts "\n📦 Creating modules and units for Desarrollo de Software..."
 
-# Módulo 1: Fundamentos de Programación
 mod1 = ModularCertification.find_or_create_by!(curriculum_plan: plan1, position: 1) do |mod|
   mod.name = "Fundamentos de Programación"
   mod.duration_hours = 480
@@ -192,7 +303,6 @@ DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "FP-103") do |unit
   unit.capacity_description = "Aplicar principios de POO: encapsulamiento, herencia, polimorfismo y abstracción."
 end
 
-# Módulo 2: Desarrollo Web
 mod2 = ModularCertification.find_or_create_by!(curriculum_plan: plan1, position: 2) do |mod|
   mod.name = "Desarrollo Web Full Stack"
   mod.duration_hours = 640
@@ -240,7 +350,7 @@ DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DW-204") do |unit
   unit.capacity_description = "Diseñar y gestionar bases de datos relacionales y no relacionales."
 end
 
-# Módulo 3: Desarrollo Móvil
+
 mod3 = ModularCertification.find_or_create_by!(curriculum_plan: plan1, position: 3) do |mod|
   mod.name = "Desarrollo de Aplicaciones Móviles"
   mod.duration_hours = 480
@@ -278,7 +388,6 @@ DidacticUnit.find_or_create_by!(curriculum_plan: plan1, code: "DM-303") do |unit
   unit.capacity_description = "Desarrollar aplicaciones móviles multiplataforma con frameworks modernos."
 end
 
-# Módulo 4: DevOps y Cloud
 mod4 = ModularCertification.find_or_create_by!(curriculum_plan: plan1, position: 4) do |mod|
   mod.name = "DevOps y Computación en la Nube"
   mod.duration_hours = 400
@@ -329,7 +438,6 @@ end
 # Create Modules and Units for Plan 2 (Ingeniería de Sistemas)
 puts "\n📦 Creating modules and units for Ingeniería de Sistemas..."
 
-# Módulo 1: Fundamentos de Ingeniería
 mod5 = ModularCertification.find_or_create_by!(curriculum_plan: plan2, position: 1) do |mod|
   mod.name = "Fundamentos de Ingeniería de Sistemas"
   mod.duration_hours = 800
@@ -367,7 +475,6 @@ DidacticUnit.find_or_create_by!(curriculum_plan: plan2, code: "IS-103") do |unit
   unit.capacity_description = "Resolver problemas utilizando límites, derivadas e integrales."
 end
 
-# Módulo 2: Arquitectura de Software
 mod6 = ModularCertification.find_or_create_by!(curriculum_plan: plan2, position: 2) do |mod|
   mod.name = "Arquitectura y Diseño de Software"
   mod.duration_hours = 640
@@ -395,10 +502,10 @@ DidacticUnit.find_or_create_by!(curriculum_plan: plan2, code: "IS-202") do |unit
   unit.capacity_description = "Diseñar sistemas distribuidos basados en microservicios."
 end
 
+
 # Create Modules and Units for Plan 3 (Educación Digital)
 puts "\n📦 Creating modules and units for Educación Digital..."
 
-# Módulo 1: Pedagogía Digital
 mod7 = ModularCertification.find_or_create_by!(curriculum_plan: plan3, position: 1) do |mod|
   mod.name = "Pedagogía y Tecnología Educativa"
   mod.duration_hours = 560
@@ -442,7 +549,6 @@ end
 
 puts "\n📅 Creating academic periods..."
 
-# Academic Periods for org1 (Instituto Superior Tecnológico Aurora)
 period1_org1 = AcademicPeriod.find_or_create_by!(organization: org1, code: "2026-I") do |period|
   period.name = "Semestre 2026-I"
   period.start_date = Date.new(2026, 3, 1)
@@ -470,7 +576,6 @@ period3_org1 = AcademicPeriod.find_or_create_by!(organization: org1, code: "2026
 end
 puts "  ✅ Created: #{period3_org1.name} (#{period3_org1.code}) - #{period3_org1.status}"
 
-# Academic Periods for org2 (Universidad Nacional de Ingeniería)
 period1_org2 = AcademicPeriod.find_or_create_by!(organization: org2, code: "2026-1") do |period|
   period.name = "Ciclo Académico 2026-1"
   period.start_date = Date.new(2026, 3, 15)
@@ -489,7 +594,6 @@ period2_org2 = AcademicPeriod.find_or_create_by!(organization: org2, code: "2025
 end
 puts "  ✅ Created: #{period2_org2.name} (#{period2_org2.code}) - #{period2_org2.status}"
 
-# Academic Periods for org3 (Instituto de Educación Superior Pedagógico)
 period1_org3 = AcademicPeriod.find_or_create_by!(organization: org3, code: "2026-A") do |period|
   period.name = "Periodo Académico 2026-A"
   period.start_date = Date.new(2026, 3, 1)
@@ -501,171 +605,139 @@ puts "  ✅ Created: #{period1_org3.name} (#{period1_org3.code}) - #{period1_org
 
 puts "\n📚 Creating course offerings..."
 
-# Get didactic units for creating offerings
 units_plan1 = DidacticUnit.where(curriculum_plan: plan1)
 units_plan2 = DidacticUnit.where(curriculum_plan: plan2)
 units_plan3 = DidacticUnit.where(curriculum_plan: plan3)
 
-# Course Offerings for period1_org1 (active period - Desarrollo de Software)
+# Course Offerings for period1_org1
 if units_plan1.any?
-  # Introducción a la Programación - 2 sections
   unit_fp101 = units_plan1.find_by(code: "FP-101")
   if unit_fp101
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp101, section_code: "A") do |offering|
-      offering.capacity = 30
-      offering.modality = :in_person
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp101, section_code: "A") do |o|
+      o.capacity = 30
+      o.modality = :in_person
     end
-    puts "    ✅ #{unit_fp101.code}-A (presencial, 30 estudiantes)"
+    puts "    ✅ #{unit_fp101.code}-A"
 
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp101, section_code: "B") do |offering|
-      offering.capacity = 25
-      offering.modality = :hybrid
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp101, section_code: "B") do |o|
+      o.capacity = 25
+      o.modality = :hybrid
     end
-    puts "    ✅ #{unit_fp101.code}-B (híbrido, 25 estudiantes)"
+    puts "    ✅ #{unit_fp101.code}-B"
   end
 
-  # Algoritmos y Estructuras de Datos - 1 section
   unit_fp102 = units_plan1.find_by(code: "FP-102")
   if unit_fp102
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp102, section_code: "A") do |offering|
-      offering.capacity = 28
-      offering.modality = :in_person
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp102, section_code: "A") do |o|
+      o.capacity = 28
+      o.modality = :in_person
     end
-    puts "    ✅ #{unit_fp102.code}-A (presencial, 28 estudiantes)"
+    puts "    ✅ #{unit_fp102.code}-A"
   end
 
-  # Programación Orientada a Objetos - 2 sections
   unit_fp103 = units_plan1.find_by(code: "FP-103")
   if unit_fp103
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp103, section_code: "A") do |offering|
-      offering.capacity = 30
-      offering.modality = :in_person
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp103, section_code: "A") do |o|
+      o.capacity = 30
+      o.modality = :in_person
     end
-    puts "    ✅ #{unit_fp103.code}-A (presencial, 30 estudiantes)"
+    puts "    ✅ #{unit_fp103.code}-A"
 
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp103, section_code: "B") do |offering|
-      offering.capacity = 40
-      offering.modality = :virtual
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_fp103, section_code: "B") do |o|
+      o.capacity = 40
+      o.modality = :virtual
     end
-    puts "    ✅ #{unit_fp103.code}-B (virtual, 40 estudiantes)"
+    puts "    ✅ #{unit_fp103.code}-B"
   end
 
-  # HTML, CSS y JavaScript - 1 section
   unit_dw201 = units_plan1.find_by(code: "DW-201")
   if unit_dw201
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dw201, section_code: "A") do |offering|
-      offering.capacity = 35
-      offering.modality = :hybrid
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dw201, section_code: "A") do |o|
+      o.capacity = 35
+      o.modality = :hybrid
     end
-    puts "    ✅ #{unit_dw201.code}-A (híbrido, 35 estudiantes)"
+    puts "    ✅ #{unit_dw201.code}-A"
   end
 
-  # Frameworks Frontend - 1 section
-  unit_dw202 = units_plan1.find_by(code: "DW-202")
-  if unit_dw202
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dw202, section_code: "A") do |offering|
-      offering.capacity = 25
-      offering.modality = :in_person
-    end
-    puts "    ✅ #{unit_dw202.code}-A (presencial, 25 estudiantes)"
-  end
-
-  # Backend con Node.js - 1 section
-  unit_dw203 = units_plan1.find_by(code: "DW-203")
-  if unit_dw203
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dw203, section_code: "A") do |offering|
-      offering.capacity = 25
-      offering.modality = :in_person
-    end
-    puts "    ✅ #{unit_dw203.code}-A (presencial, 25 estudiantes)"
-  end
-
-  # Git y Control de Versiones - 2 sections
   unit_dc401 = units_plan1.find_by(code: "DC-401")
   if unit_dc401
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dc401, section_code: "A") do |offering|
-      offering.capacity = 40
-      offering.modality = :virtual
+    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dc401, section_code: "A") do |o|
+      o.capacity = 40
+      o.modality = :virtual
     end
-    puts "    ✅ #{unit_dc401.code}-A (virtual, 40 estudiantes)"
-
-    CourseOffering.find_or_create_by!(academic_period: period1_org1, didactic_unit: unit_dc401, section_code: "B") do |offering|
-      offering.capacity = 40
-      offering.modality = :virtual
-    end
-    puts "    ✅ #{unit_dc401.code}-B (virtual, 40 estudiantes)"
+    puts "    ✅ #{unit_dc401.code}-A"
   end
 end
 
-# Course Offerings for period1_org2 (active period - Ingeniería de Sistemas)
+
+# Course Offerings for period1_org2
 if units_plan2.any?
   unit_is101 = units_plan2.find_by(code: "IS-101")
   if unit_is101
-    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is101, section_code: "01") do |offering|
-      offering.capacity = 50
-      offering.modality = :in_person
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is101, section_code: "01") do |o|
+      o.capacity = 50
+      o.modality = :in_person
     end
-    puts "    ✅ #{unit_is101.code}-01 (presencial, 50 estudiantes)"
+    puts "    ✅ #{unit_is101.code}-01"
 
-    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is101, section_code: "02") do |offering|
-      offering.capacity = 50
-      offering.modality = :in_person
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is101, section_code: "02") do |o|
+      o.capacity = 50
+      o.modality = :in_person
     end
-    puts "    ✅ #{unit_is101.code}-02 (presencial, 50 estudiantes)"
+    puts "    ✅ #{unit_is101.code}-02"
   end
 
   unit_is102 = units_plan2.find_by(code: "IS-102")
   if unit_is102
-    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is102, section_code: "01") do |offering|
-      offering.capacity = 45
-      offering.modality = :in_person
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is102, section_code: "01") do |o|
+      o.capacity = 45
+      o.modality = :in_person
     end
-    puts "    ✅ #{unit_is102.code}-01 (presencial, 45 estudiantes)"
+    puts "    ✅ #{unit_is102.code}-01"
   end
 
   unit_is201 = units_plan2.find_by(code: "IS-201")
   if unit_is201
-    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is201, section_code: "01") do |offering|
-      offering.capacity = 35
-      offering.modality = :hybrid
+    CourseOffering.find_or_create_by!(academic_period: period1_org2, didactic_unit: unit_is201, section_code: "01") do |o|
+      o.capacity = 35
+      o.modality = :hybrid
     end
-    puts "    ✅ #{unit_is201.code}-01 (híbrido, 35 estudiantes)"
+    puts "    ✅ #{unit_is201.code}-01"
   end
 end
 
-# Course Offerings for period1_org3 (active period - Educación Digital)
+# Course Offerings for period1_org3
 if units_plan3.any?
   unit_ed101 = units_plan3.find_by(code: "ED-101")
   if unit_ed101
-    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed101, section_code: "A") do |offering|
-      offering.capacity = 30
-      offering.modality = :hybrid
+    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed101, section_code: "A") do |o|
+      o.capacity = 30
+      o.modality = :hybrid
     end
-    puts "    ✅ #{unit_ed101.code}-A (híbrido, 30 estudiantes)"
+    puts "    ✅ #{unit_ed101.code}-A"
   end
 
   unit_ed102 = units_plan3.find_by(code: "ED-102")
   if unit_ed102
-    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed102, section_code: "A") do |offering|
-      offering.capacity = 25
-      offering.modality = :virtual
+    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed102, section_code: "A") do |o|
+      o.capacity = 25
+      o.modality = :virtual
     end
-    puts "    ✅ #{unit_ed102.code}-A (virtual, 25 estudiantes)"
+    puts "    ✅ #{unit_ed102.code}-A"
   end
 
   unit_ed103 = units_plan3.find_by(code: "ED-103")
   if unit_ed103
-    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed103, section_code: "A") do |offering|
-      offering.capacity = 28
-      offering.modality = :in_person
+    CourseOffering.find_or_create_by!(academic_period: period1_org3, didactic_unit: unit_ed103, section_code: "A") do |o|
+      o.capacity = 28
+      o.modality = :in_person
     end
-    puts "    ✅ #{unit_ed103.code}-A (presencial, 28 estudiantes)"
+    puts "    ✅ #{unit_ed103.code}-A"
   end
 end
 
 puts "\n👨‍🏫 Creating teacher users and teaching assignments..."
 
-# Create teacher users
 teacher1 = User.find_or_initialize_by(email: "profesor.garcia@aurora16.com")
 if teacher1.new_record?
   teacher1.password = "password123"
@@ -714,52 +786,34 @@ else
   puts "  ✅ Teacher already exists: #{teacher4.email}"
 end
 
-# Create teaching assignments for active periods only
 puts "\n  📝 Assigning teachers to course offerings..."
 
-# Assign teachers to some offerings in period1_org1 (active)
-offerings_org1 = CourseOffering.joins(:academic_period)
-                               .where(academic_periods: { id: period1_org1.id })
-
+offerings_org1 = CourseOffering.joins(:academic_period).where(academic_periods: { id: period1_org1.id })
 offerings_org1.each_with_index do |offering, index|
-  # Assign teachers to about half of the offerings (to test both states)
   next if index.even? && index > 2
-
-  teacher = [ teacher1, teacher2, teacher3, teacher4 ][index % 4]
-
+  teacher = [teacher1, teacher2, teacher3, teacher4][index % 4]
   assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
   if assignment.new_record?
     assignment.user = teacher
     assignment.assigned_at = Time.current
     assignment.save!
     puts "    ✅ #{offering.full_code} → #{teacher.email}"
-  else
-    puts "    ✅ #{offering.full_code} → already assigned"
   end
 end
 
-# Assign teachers to offerings in period1_org2 (active)
-offerings_org2 = CourseOffering.joins(:academic_period)
-                               .where(academic_periods: { id: period1_org2.id })
-
+offerings_org2 = CourseOffering.joins(:academic_period).where(academic_periods: { id: period1_org2.id })
 offerings_org2.limit(2).each_with_index do |offering, index|
-  teacher = [ teacher3, teacher4 ][index % 2]
-
+  teacher = [teacher3, teacher4][index % 2]
   assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
   if assignment.new_record?
     assignment.user = teacher
     assignment.assigned_at = Time.current
     assignment.save!
     puts "    ✅ #{offering.full_code} → #{teacher.email}"
-  else
-    puts "    ✅ #{offering.full_code} → already assigned"
   end
 end
 
-# Assign one teacher to period1_org3 (active)
-offerings_org3 = CourseOffering.joins(:academic_period)
-                               .where(academic_periods: { id: period1_org3.id })
-
+offerings_org3 = CourseOffering.joins(:academic_period).where(academic_periods: { id: period1_org3.id })
 if offerings_org3.any?
   offering = offerings_org3.first
   assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
@@ -768,8 +822,6 @@ if offerings_org3.any?
     assignment.assigned_at = Time.current
     assignment.save!
     puts "    ✅ #{offering.full_code} → #{teacher1.email}"
-  else
-    puts "    ✅ #{offering.full_code} → already assigned"
   end
 end
 
