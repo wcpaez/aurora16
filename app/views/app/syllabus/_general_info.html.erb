@@ -20,7 +20,6 @@
   academic_program = curriculum_plan.academic_program
   academic_period = course.academic_period
   teacher = course.user
-  course_offering = course.course_offering
 
   # Calculate weekly hours (theoretical + practical)
   theoretical_hours = didactic_unit.theoretical_hours || 0
@@ -43,7 +42,7 @@
   date_range = "#{l(academic_period.start_date, format: :short)} – #{l(academic_period.end_date, format: :short)}"
 %>
 
-<div class="syllabus-section" data-section-id="<%= section.id %>">
+<div class="syllabus-section" data-section-id="<%= section.id %>" data-controller="inline-edit" data-inline-edit-url-value="<%= update_instructor_info_app_course_syllabus_path(course) %>">
   <%# Section Header %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
     <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
@@ -156,33 +155,108 @@
             </td>
           </tr>
 
-          <%# 1.10 Turno %>
+          <%# 1.10 Turno (Editable) %>
           <tr>
             <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
               1.10. <%= t('app.syllabus.general_info.shift') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
-              <%= t("app.syllabus.general_info.shifts.#{course_offering.modality}") %>
+            <td class="px-4 py-2.5 text-neutral-900 print:block">
+              <span class="hidden print:inline"><%= course.display_shift %></span>
+              <div class="print:hidden" data-inline-edit-target="field" data-field="shift">
+                <span data-inline-edit-target="display" class="cursor-pointer hover:bg-neutral-100 px-1 -mx-1 rounded inline-flex items-center gap-1.5">
+                  <%= course.display_shift %>
+                  <svg class="w-3 h-3 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                  </svg>
+                </span>
+                <div data-inline-edit-target="editor" class="hidden items-center gap-2">
+                  <input type="text"
+                         data-inline-edit-target="input"
+                         class="<%= input_classes(size: :sm) %> flex-1"
+                         value="<%= course.shift %>"
+                         placeholder="<%= t("app.syllabus.general_info.shifts.#{course.course_offering.modality}") %>">
+                  <button type="button" data-inline-edit-target="saveBtn" class="p-1 text-green-600 hover:bg-green-50 rounded" title="Guardar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </button>
+                  <button type="button" data-inline-edit-target="cancelBtn" class="p-1 text-neutral-400 hover:bg-neutral-100 rounded" title="Cancelar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </td>
           </tr>
 
-          <%# 1.11 Docente %>
+          <%# 1.11 Docente (Editable) %>
           <tr>
             <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
               1.11. <%= t('app.syllabus.general_info.teacher') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
-              <%= teacher.display_name %>
+            <td class="px-4 py-2.5 text-neutral-900 print:block">
+              <span class="hidden print:inline"><%= course.display_formal_name %></span>
+              <div class="print:hidden" data-inline-edit-target="field" data-field="formal_name">
+                <span data-inline-edit-target="display" class="cursor-pointer hover:bg-neutral-100 px-1 -mx-1 rounded inline-flex items-center gap-1.5">
+                  <%= course.display_formal_name %>
+                  <svg class="w-3 h-3 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                  </svg>
+                </span>
+                <div data-inline-edit-target="editor" class="hidden items-center gap-2">
+                  <input type="text"
+                         data-inline-edit-target="input"
+                         class="<%= input_classes(size: :sm) %> flex-1"
+                         value="<%= course.formal_name %>"
+                         placeholder="<%= teacher.display_name %>">
+                  <button type="button" data-inline-edit-target="saveBtn" class="p-1 text-green-600 hover:bg-green-50 rounded" title="Guardar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </button>
+                  <button type="button" data-inline-edit-target="cancelBtn" class="p-1 text-neutral-400 hover:bg-neutral-100 rounded" title="Cancelar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </td>
           </tr>
 
-          <%# 1.12 Correo electrónico %>
+          <%# 1.12 Correo electrónico (Editable) %>
           <tr>
             <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
               1.12. <%= t('app.syllabus.general_info.email') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
-              <%= teacher.email %>
+            <td class="px-4 py-2.5 text-neutral-900 print:block">
+              <span class="hidden print:inline"><%= course.display_work_email %></span>
+              <div class="print:hidden" data-inline-edit-target="field" data-field="work_email">
+                <span data-inline-edit-target="display" class="cursor-pointer hover:bg-neutral-100 px-1 -mx-1 rounded inline-flex items-center gap-1.5">
+                  <%= course.display_work_email %>
+                  <svg class="w-3 h-3 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                  </svg>
+                </span>
+                <div data-inline-edit-target="editor" class="hidden items-center gap-2">
+                  <input type="email"
+                         data-inline-edit-target="input"
+                         class="<%= input_classes(size: :sm) %> flex-1"
+                         value="<%= course.work_email %>"
+                         placeholder="<%= teacher.email %>">
+                  <button type="button" data-inline-edit-target="saveBtn" class="p-1 text-green-600 hover:bg-green-50 rounded" title="Guardar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </button>
+                  <button type="button" data-inline-edit-target="cancelBtn" class="p-1 text-neutral-400 hover:bg-neutral-100 rounded" title="Cancelar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </td>
           </tr>
         </tbody>

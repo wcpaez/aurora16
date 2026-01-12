@@ -10,6 +10,9 @@ Rails.application.routes.draw do
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # Public academic program profile (no auth required)
+  resources :academic_programs, only: [ :show ], path: "programas"
+
   # HighVoltage static pages
   get "/terms", to: "high_voltage/pages#show", id: "terms", as: :terms
   get "/privacy", to: "high_voltage/pages#show", id: "privacy", as: :privacy
@@ -65,6 +68,7 @@ Rails.application.routes.draw do
       resource :syllabus, only: [ :show, :new, :create ], controller: "syllabus" do
         post :regenerate
         patch "sections/:id", to: "syllabus#update_section", as: :update_section
+        patch :update_instructor_info
       end
     end
   end

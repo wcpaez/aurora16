@@ -178,6 +178,8 @@ es:
         status: "Estado"
         back_to_courses: "Volver a Mis Cursos"
         curriculum_plan: "Plan de Estudios"
+        academic_program: "Programa Académico"
+        view_program: "Ver programa"
         create_syllabus: "Crea tu sílabo con IA"
         create_syllabus_description: "Genera un sílabo completo en minutos con asistencia inteligente"
         generate_syllabus: "Comenzar"
@@ -253,6 +255,7 @@ es:
       regeneration_started: "Regeneración del sílabo iniciada. Verás el progreso en tiempo real."
       section_updated: "Sección actualizada exitosamente."
       section_update_failed: "No se pudo actualizar la sección."
+      instructor_info_updated: "Información del docente actualizada."
       not_found: "Sílabo no encontrado."
       # Service-level broadcast messages
       service:

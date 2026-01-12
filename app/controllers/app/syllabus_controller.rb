@@ -4,8 +4,8 @@ module App
   class SyllabusController < BaseController
     before_action :set_course
     before_action :load_active_courses
-    before_action :set_syllabus, only: [ :show, :regenerate, :update_section ]
-    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section ]
+    before_action :set_syllabus, only: [ :show, :regenerate, :update_section, :update_instructor_info ]
+    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section, :update_instructor_info ]
 
     # GET /app/courses/:course_id/syllabus
     # Displays the syllabus for a course
@@ -81,6 +81,22 @@ module App
       end
     end
 
+    # PATCH /app/courses/:course_id/syllabus/update_instructor_info
+    # Updates instructor info (shift, formal_name, work_email)
+    def update_instructor_info
+      if @course.update(instructor_info_params)
+        respond_to do |format|
+          format.html { redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.instructor_info_updated") }
+          format.json { render json: { success: true } }
+        end
+      else
+        respond_to do |format|
+          format.html { redirect_to app_course_syllabus_path(@course), alert: @course.errors.full_messages.join(", ") }
+          format.json { render json: { error: @course.errors.full_messages }, status: :unprocessable_entity }
+        end
+      end
+    end
+
     private
 
     # Sets the course (teaching assignment) from the URL parameter
@@ -117,6 +133,11 @@ module App
     # Strong parameters for syllabus creation
     def syllabus_params
       params.require(:syllabus).permit(:start_date, :academic_approach)
+    end
+
+    # Strong parameters for instructor info
+    def instructor_info_params
+      params.require(:teaching_assignment).permit(:shift, :formal_name, :work_email)
     end
   end
 end

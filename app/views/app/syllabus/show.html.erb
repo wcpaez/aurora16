@@ -60,9 +60,9 @@
     <div class="<%= card_classes(padding: :lg, shadow: :sm) %> print:shadow-none print:border-0">
 
       <%# Header with Logo and Organization %>
-      <div class="mb-6">
+      <div class="mb-8">
         <%# Logo and Organization Name - Centered %>
-        <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="flex items-center justify-center gap-3 mb-2">
           <% if @course.organization.logo.attached? %>
             <%= image_tag @course.organization.logo, class: "h-18 w-auto object-contain", alt: @course.organization_name %>
           <% else %>

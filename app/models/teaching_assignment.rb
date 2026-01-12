@@ -17,7 +17,21 @@ class TeachingAssignment < ApplicationRecord
     scope: :course_offering_id,
     message: "ya está asignado a esta oferta de curso"
   }
+  validates :work_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validate :course_offering_must_be_in_active_period, on: :create
+
+  # Instructor info methods (fallback to user data if not set)
+  def display_shift
+    shift.presence || I18n.t("app.syllabus.general_info.shifts.#{course_offering.modality}")
+  end
+
+  def display_formal_name
+    formal_name.presence || user.display_name
+  end
+
+  def display_work_email
+    work_email.presence || user.email
+  end
 
   # Scopes
   scope :for_user, ->(user_id) { where(user_id: user_id) }

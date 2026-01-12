@@ -93,6 +93,26 @@
               <p class="font-medium text-neutral-900"><%= @course.didactic_unit.curriculum_plan.name %></p>
             </div>
           <% end %>
+
+          <%# Academic Program %>
+          <% if @course.didactic_unit.curriculum_plan&.academic_program.present? %>
+            <% academic_program = @course.didactic_unit.curriculum_plan.academic_program %>
+            <div class="sm:col-span-2">
+              <p class="text-sm text-neutral-500 mb-1"><%= t('app.courses.show.academic_program') %></p>
+              <div class="flex items-center justify-between">
+                <p class="font-medium text-neutral-900"><%= academic_program.name %></p>
+                <%= link_to academic_program_path(academic_program),
+                    target: "_blank",
+                    class: "inline-flex items-center gap-1 text-sm text-neutral-600 hover:text-neutral-900 transition-colors" do %>
+                  <%= t('app.courses.show.view_program') %>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                <% end %>
+              </div>
+              <p class="text-sm text-neutral-500 mt-1">Código: <%= academic_program.code %></p>
+            </div>
+          <% end %>
         </div>
       </div>
     </div>
