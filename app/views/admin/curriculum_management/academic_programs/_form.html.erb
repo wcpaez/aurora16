@@ -63,6 +63,114 @@
     </div>
   </div>
 
+  <%# Perfil de Egreso %>
+  <div>
+    <%= f.label :graduation_profile, "Perfil de Egreso", class: "block text-sm font-medium text-slate-900 mb-2" %>
+    <%= f.text_area :graduation_profile, rows: 5,
+        class: input_classes(state: :default, size: :md),
+        placeholder: "Describe el perfil de egreso del programa..." %>
+  </div>
+
+  <%# Competencias Específicas (Unidades de Competencia) %>
+  <div data-controller="array-field">
+    <label class="block text-sm font-medium text-slate-900 mb-2">Competencias Específicas (Unidades de Competencia)</label>
+    <div data-array-field-target="container" class="space-y-2">
+      <% (academic_program.specific_competencies.presence || [""]).each_with_index do |comp, index| %>
+        <div class="flex gap-2" data-array-field-target="item">
+          <input type="text" name="academic_program[specific_competencies][]" value="<%= comp %>"
+                 class="<%= input_classes(state: :default, size: :md) %> flex-1"
+                 placeholder="Ej: Desarrollar aplicaciones web...">
+          <button type="button" data-action="array-field#remove" class="<%= button_classes(variant: :ghost, size: :md) %> text-red-500 hover:text-red-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      <% end %>
+    </div>
+    <button type="button" data-action="array-field#add" class="<%= button_classes(variant: :outline, size: :sm) %> mt-2">
+      + Agregar competencia
+    </button>
+    <template data-array-field-target="template">
+      <div class="flex gap-2" data-array-field-target="item">
+        <input type="text" name="academic_program[specific_competencies][]" value=""
+               class="<%= input_classes(state: :default, size: :md) %> flex-1"
+               placeholder="Ej: Desarrollar aplicaciones web...">
+        <button type="button" data-action="array-field#remove" class="<%= button_classes(variant: :ghost, size: :md) %> text-red-500 hover:text-red-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </template>
+  </div>
+
+  <%# Competencias para la Empleabilidad %>
+  <div data-controller="employability-field">
+    <label class="block text-sm font-medium text-slate-900 mb-2">Competencias para la Empleabilidad</label>
+    <div data-employability-field-target="container" class="space-y-3">
+      <% (academic_program.employability_competencies.presence || [{"title" => "", "description" => ""}]).each_with_index do |comp, index| %>
+        <div class="p-3 border border-slate-200 rounded-lg space-y-2" data-employability-field-target="item">
+          <div class="flex gap-2">
+            <input type="text" name="academic_program[employability_competencies][][title]" value="<%= comp["title"] %>"
+                   class="<%= input_classes(state: :default, size: :md) %> flex-1"
+                   placeholder="Título de la competencia">
+            <button type="button" data-action="employability-field#remove" class="<%= button_classes(variant: :ghost, size: :md) %> text-red-500 hover:text-red-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <textarea name="academic_program[employability_competencies][][description]" rows="2"
+                    class="<%= input_classes(state: :default, size: :md) %>"
+                    placeholder="Descripción de la competencia..."><%= comp["description"] %></textarea>
+        </div>
+      <% end %>
+    </div>
+    <button type="button" data-action="employability-field#add" class="<%= button_classes(variant: :outline, size: :sm) %> mt-2">
+      + Agregar competencia de empleabilidad
+    </button>
+    <template data-employability-field-target="template">
+      <div class="p-3 border border-slate-200 rounded-lg space-y-2" data-employability-field-target="item">
+        <div class="flex gap-2">
+          <input type="text" name="academic_program[employability_competencies][][title]" value=""
+                 class="<%= input_classes(state: :default, size: :md) %> flex-1"
+                 placeholder="Título de la competencia">
+          <button type="button" data-action="employability-field#remove" class="<%= button_classes(variant: :ghost, size: :md) %> text-red-500 hover:text-red-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <textarea name="academic_program[employability_competencies][][description]" rows="2"
+                  class="<%= input_classes(state: :default, size: :md) %>"
+                  placeholder="Descripción de la competencia..."></textarea>
+      </div>
+    </template>
+  </div>
+
+  <%# Ámbitos de Desempeño %>
+  <div data-controller="array-field">
+    <label class="block text-sm font-medium text-slate-900 mb-2">Ámbitos de Desempeño</label>
+    <div data-array-field-target="container" class="space-y-2">
+      <% (academic_program.performance_scopes.presence || [""]).each_with_index do |scope, index| %>
+        <div class="flex gap-2" data-array-field-target="item">
+          <input type="text" name="academic_program[performance_scopes][]" value="<%= scope %>"
+                 class="<%= input_classes(state: :default, size: :md) %> flex-1"
+                 placeholder="Ej: Empresas de desarrollo de software...">
+          <button type="button" data-action="array-field#remove" class="<%= button_classes(variant: :ghost, size: :md) %> text-red-500 hover:text-red-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      <% end %>
+    </div>
+    <button type="button" data-action="array-field#add" class="<%= button_classes(variant: :outline, size: :sm) %> mt-2">
+      + Agregar ámbito
+    </button>
+    <template data-array-field-target="template">
+      <div class="flex gap-2" data-array-field-target="item">
+        <input type="text" name="academic_program[performance_scopes][]" value=""
+               class="<%= input_classes(state: :default, size: :md) %> flex-1"
+               placeholder="Ej: Empresas de desarrollo de software...">
+        <button type="button" data-action="array-field#remove" class="<%= button_classes(variant: :ghost, size: :md) %> text-red-500 hover:text-red-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </template>
+  </div>
+
   <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
     <%= link_to "Cancelar",
         academic_program.persisted? ? admin_curriculum_management_academic_program_path(academic_program) : admin_curriculum_management_academic_programs_path,

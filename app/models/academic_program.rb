@@ -11,4 +11,17 @@ class AcademicProgram < ApplicationRecord
   # Scopes
   scope :active, -> { where(active: true) }
   scope :by_organization, ->(org_id) { where(organization_id: org_id) }
+
+  # JSONB attribute accessors with defaults
+  def specific_competencies
+    super || []
+  end
+
+  def employability_competencies
+    super || []
+  end
+
+  def performance_scopes
+    super || []
+  end
 end

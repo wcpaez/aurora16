@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_09_000003) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_11_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -35,8 +35,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_09_000003) do
     t.string "code", null: false
     t.datetime "created_at", null: false
     t.text "description"
+    t.jsonb "employability_competencies", default: []
+    t.text "graduation_profile"
     t.string "name", null: false
     t.bigint "organization_id", null: false
+    t.jsonb "performance_scopes", default: []
+    t.jsonb "specific_competencies", default: []
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_academic_programs_on_code", unique: true
     t.index ["organization_id", "active"], name: "index_academic_programs_on_organization_id_and_active"

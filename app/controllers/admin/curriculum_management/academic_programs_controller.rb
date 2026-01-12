@@ -65,7 +65,18 @@ module Admin
       end
 
       def academic_program_params
-        params.require(:academic_program).permit(:name, :code, :description, :active, :organization_id)
+        permitted = params.require(:academic_program).permit(
+          :name, :code, :description, :active, :organization_id,
+          :graduation_profile, specific_competencies: [], performance_scopes: [],
+          employability_competencies: [ :title, :description ]
+        )
+
+        # Clean up empty values from arrays
+        permitted[:specific_competencies] = permitted[:specific_competencies]&.reject(&:blank?) || []
+        permitted[:performance_scopes] = permitted[:performance_scopes]&.reject(&:blank?) || []
+        permitted[:employability_competencies] = permitted[:employability_competencies]&.reject { |c| c[:title].blank? && c[:description].blank? } || []
+
+        permitted
       end
     end
   end
