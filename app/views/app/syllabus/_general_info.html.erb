@@ -46,7 +46,7 @@
   date_range = "#{l(start_date, format: :long)} – #{l(end_date, format: :long)}"
 %>
 
-<div class="syllabus-section" data-section-id="<%= section.id %>" data-controller="inline-edit" data-inline-edit-url-value="<%= update_instructor_info_app_course_syllabus_path(course) %>">
+<div id="syllabus_section_<%= section.id %>" class="syllabus-section" data-section-id="<%= section.id %>" data-controller="inline-edit" data-inline-edit-url-value="<%= update_instructor_info_app_course_syllabus_path(course) %>">
   <%# Section Header %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
     <h3 class="text-lg font-semibold text-neutral-900 print:text-base">

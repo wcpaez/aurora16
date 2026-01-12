@@ -7,7 +7,7 @@ class SyllabusGeneratorService
   SECTIONS = [
     { type: :general_info, position: 1, requires_llm: false, title: "Información General" },
     { type: :summary, position: 2, requires_llm: true, title: "Sumilla" },
-    { type: :competency_unit, position: 3, requires_llm: true, title: "Unidad de Competencia" },
+    { type: :competency_unit, position: 3, requires_llm: false, title: "Unidad de Competencia" },
     { type: :capabilities, position: 4, requires_llm: true, title: "Capacidades e Indicadores" },
     { type: :weekly_schedule, position: 5, requires_llm: true, title: "Programación Semanal" },
     { type: :methodology, position: 6, requires_llm: true, title: "Metodología" },
@@ -95,6 +95,9 @@ class SyllabusGeneratorService
       # General info is displayed directly from database relationships
       # No content needs to be stored - the view pulls data from course/teaching_assignment
       nil
+    when :competency_unit
+      # Competency unit comes directly from modular_certification.competencies
+      generate_competency_unit_static
     else
       ""
     end
@@ -105,8 +108,6 @@ class SyllabusGeneratorService
     case section_type
     when :summary
       generate_summary
-    when :competency_unit
-      generate_competency_unit
     when :capabilities
       generate_capabilities
     when :weekly_schedule
@@ -139,11 +140,13 @@ class SyllabusGeneratorService
     call_llm(prompt)
   end
 
-  # Section III: Unidad de Competencia (LLM generated)
+  # Section III: Unidad de Competencia (Static - from modular_certification)
   # Requirements: 7.1, 7.2
-  def generate_competency_unit
-    prompt = build_competency_unit_prompt
-    call_llm(prompt)
+  # Pulls competencies directly from the modular_certification record
+  def generate_competency_unit_static
+    return "" if modular_certification.blank?
+
+    modular_certification.competencies.presence || ""
   end
 
   # Section IV: Capacidades e Indicadores (LLM enhanced)
@@ -272,28 +275,6 @@ class SyllabusGeneratorService
       - No incluir: listas con viñetas, títulos de sección, numeración
       - Redactar en tercera persona
       - Enfocarse en las competencias que el estudiante desarrollará
-    PROMPT
-  end
-
-  # Builds prompt for Section III: Unidad de Competencia
-  # Requirements: 7.1, 7.2
-  def build_competency_unit_prompt
-    <<~PROMPT
-      Genera la unidad de competencia para el siguiente curso:
-
-      Curso: #{didactic_unit.name}
-      Módulo: #{modular_certification.name}
-      Competencias del módulo: #{modular_certification.competencies}
-      Descripción de capacidad: #{didactic_unit.capacity_description}
-      Tipo de capacidad: #{didactic_unit.capacity_type_technical? ? "Técnica" : "Empleabilidad"}
-
-      Requisitos:
-      - Formato: Una declaración clara de competencia
-      - Idioma: Español formal académico
-      - Estructura: "Al finalizar la unidad didáctica, el estudiante será capaz de..."
-      - Incluir: verbos de acción medibles, contexto de aplicación, criterios de desempeño
-      - Extensión: 2-4 oraciones
-      - No incluir: listas, viñetas, numeración
     PROMPT
   end
 

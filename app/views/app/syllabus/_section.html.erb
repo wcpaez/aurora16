@@ -25,7 +25,7 @@
   section_title = section_titles[section.section_type] || section.section_type.humanize
 %>
 
-<div class="syllabus-section" data-section-id="<%= section.id %>">
+<div id="syllabus_section_<%= section.id %>" class="syllabus-section" data-section-id="<%= section.id %>">
   <%# Section Header %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
     <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
@@ -101,20 +101,23 @@
         <p class="text-error-700 text-sm"><%= section.error_message || t('app.syllabus.section.generation_error') %></p>
       </div>
     <% else %>
-      <%# Completed content with inline editing %>
+      <%# Completed content %>
+      <% is_editable = !section.competency_unit? %>
       <div class="prose prose-neutral max-w-none print:prose-sm"
+           <% if is_editable %>
            data-controller="section-editor"
-           data-section-editor-url-value="<%= app_course_syllabus_update_section_path(course, section) %>"
-           data-section-editor-section-id-value="<%= section.id %>">
+           data-section-editor-url-value="<%= update_section_app_course_syllabus_path(course, section) %>"
+           data-section-editor-section-id-value="<%= section.id %>"
+           <% end %>>
 
         <%# Content display %>
         <div class="section-content-display"
-             data-section-editor-target="display">
+             <% if is_editable %>data-section-editor-target="display"<% end %>>
           <%= simple_format(section.content, {}, wrapper_tag: 'div', class: 'whitespace-pre-wrap') %>
         </div>
 
-        <%# Edit button (hidden on print) %>
-        <% if section.completed? %>
+        <%# Edit button (hidden on print, only for editable sections) %>
+        <% if section.completed? && is_editable %>
           <div class="mt-3 print:hidden">
             <button type="button"
                     class="text-sm text-neutral-500 hover:text-neutral-700 inline-flex items-center gap-1"

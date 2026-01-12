@@ -35,6 +35,8 @@ module App
       @syllabus = @course.build_syllabus(syllabus_params)
 
       if @syllabus.save
+        # Create section placeholders synchronously so they appear immediately
+        create_section_placeholders(@syllabus)
         # Enqueue background job for generation
         SyllabusGenerationJob.perform_later(@syllabus.id)
         redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.generation_started")
@@ -138,6 +140,17 @@ module App
     # Strong parameters for instructor info
     def instructor_info_params
       params.require(:teaching_assignment).permit(:shift, :formal_name, :work_email)
+    end
+
+    # Creates placeholder sections so they appear immediately in the UI
+    # The background job will then generate the content for each section
+    def create_section_placeholders(syllabus)
+      SyllabusGeneratorService::SECTIONS.each do |config|
+        syllabus.syllabus_sections.find_or_create_by!(section_type: config[:type]) do |section|
+          section.position = config[:position]
+          section.status = :pending
+        end
+      end
     end
   end
 end

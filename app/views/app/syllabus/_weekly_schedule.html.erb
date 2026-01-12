@@ -9,7 +9,7 @@
   - Real-time updates via Turbo Streams
 %>
 
-<div class="syllabus-weekly-schedule syllabus-section" data-section-id="<%= local_assigns[:section]&.id %>">
+<div id="syllabus_section_<%= local_assigns[:section]&.id %>" class="syllabus-weekly-schedule syllabus-section" data-section-id="<%= local_assigns[:section]&.id %>">
   <%# Section Header %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
     <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
