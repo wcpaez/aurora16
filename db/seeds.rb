@@ -825,6 +825,127 @@ if offerings_org3.any?
   end
 end
 
+# ============================================
+# DISEÑO Y PROGRAMACIÓN WEB - INSTITUTO AURORA
+# ============================================
+
+puts "\n🎨 Creating Diseño y Programación Web program..."
+
+prog_dpw = AcademicProgram.find_or_create_by!(code: "DPW-2024") do |prog|
+  prog.name = "Diseño y Programación Web"
+  prog.description = "Programa profesional técnico en diseño y desarrollo de sitios web responsivos con tecnologías modernas."
+  prog.organization = org1
+  prog.active = true
+  prog.graduation_profile = "El egresado del programa de Diseño y Programación Web es un profesional técnico competente en el diseño, maquetación e implementación de sitios web responsivos y aplicaciones web modernas."
+  prog.specific_competencies = [
+    "Diseñar interfaces web responsivas utilizando HTML5, CSS3 y frameworks de frontend",
+    "Desarrollar sitios web interactivos aplicando principios de UX/UI",
+    "Implementar sistemas de información web siguiendo estándares internacionales de TI",
+    "Aplicar buenas prácticas de programación y políticas de seguridad",
+    "Gestionar proyectos de desarrollo web utilizando metodologías ágiles"
+  ]
+  prog.employability_competencies = [
+    { "title" => "Comunicación visual", "description" => "Comunicar ideas de diseño de manera clara y efectiva." },
+    { "title" => "Trabajo colaborativo", "description" => "Colaborar eficientemente en equipos de desarrollo web." },
+    { "title" => "Creatividad", "description" => "Proponer soluciones de diseño innovadoras y funcionales." },
+    { "title" => "Adaptabilidad tecnológica", "description" => "Mantenerse actualizado en frameworks y tendencias web." }
+  ]
+  prog.performance_scopes = [
+    "Agencias de diseño y desarrollo web",
+    "Empresas de marketing digital",
+    "Áreas de TI y comunicaciones de empresas",
+    "Startups y emprendimientos digitales",
+    "Freelance y trabajo remoto"
+  ]
+end
+puts "✅ Created: #{prog_dpw.name} (#{prog_dpw.code})"
+
+puts "\n📋 Creating curriculum plan for Diseño y Programación Web..."
+
+plan_dpw = CurriculumPlan.find_or_create_by!(name: "Plan Curricular 2024 - Diseño y Programación Web") do |plan|
+  plan.academic_program = prog_dpw
+  plan.duration_years = 3
+  plan.total_credits = 120
+  plan.active_from = Date.new(2024, 3, 1)
+  plan.active_until = Date.new(2027, 12, 31)
+  plan.active = true
+  plan.approved_by = "Consejo Directivo IST Aurora"
+  plan.approval_date = Date.new(2024, 2, 15)
+end
+puts "✅ Created: #{plan_dpw.name}"
+
+puts "\n📦 Creating module: Construcción de Sistemas de Información y Manejo de TICs..."
+
+mod_construccion_tics = ModularCertification.find_or_create_by!(curriculum_plan: plan_dpw, position: 1) do |mod|
+  mod.name = "Construcción de Sistemas de Información y Manejo de TICs"
+  mod.duration_hours = 480
+  mod.competencies = "Desarrollar la construcción de programas de los sistemas de información, de acuerdo con el diseño funcional, estándares internacionales de TI, buenas prácticas de programación y políticas de seguridad de la organización."
+end
+puts "  📦 Module 1: #{mod_construccion_tics.name}"
+
+puts "\n📖 Creating didactic unit: Maquetación y Diseño Web..."
+
+unit_maquetacion = DidacticUnit.find_or_create_by!(curriculum_plan: plan_dpw, code: "MDW-101") do |unit|
+  unit.name = "Maquetación y Diseño Web"
+  unit.modular_certification = mod_construccion_tics
+  unit.capacity_type = :technical
+  unit.theoretical_credits = 2
+  unit.practical_credits = 2
+  unit.theoretical_hours = 32
+  unit.practical_hours = 64
+  unit.recommended_semester = 2
+  unit.capacity_description = "Construir sitios web responsivos utilizando plantillas y componentes de un framework de desarrollo front-end."
+  unit.indicators = [
+    {
+      "description" => "Creación de páginas web utilizando HTML5 y Bootstrap de manera correcta.",
+      "contents" => "Introducción a HTML5: estructura básica, etiquetas semánticas, formularios. Introducción a Bootstrap: sistema de grillas, clases utilitarias, configuración inicial."
+    },
+    {
+      "description" => "Organiza y estructura el contenido de una página web utilizando HTML5 y Bootstrap de manera correcta.",
+      "contents" => "Estructura semántica HTML5: header, nav, main, section, article, aside, footer. Sistema de grillas Bootstrap: containers, rows, columns, breakpoints responsivos."
+    },
+    {
+      "description" => "Utiliza elementos de Bootstrap para el diseño web de manera profesional.",
+      "contents" => "Tipografía y colores en Bootstrap. Tablas responsivas. Imágenes y figuras. Utilidades de espaciado, display y flexbox. Formularios y validación."
+    },
+    {
+      "description" => "Utiliza componentes de Bootstrap para el diseño web de manera profesional.",
+      "contents" => "Componentes de navegación: navbar, breadcrumbs, pagination. Componentes de contenido: cards, carousel, accordion, modals. Componentes de feedback: alerts, toasts, progress bars, spinners."
+    },
+    {
+      "description" => "Implementa la interactividad del usuario con el sitio web utilizando el framework de desarrollo de manera correcta.",
+      "contents" => "JavaScript y Bootstrap: inicialización de componentes, eventos. Interactividad con modals, tooltips, popovers, collapse. Validación de formularios con JavaScript. Integración con APIs y fetch para contenido dinámico."
+    }
+  ]
+end
+puts "  ✅ Created: #{unit_maquetacion.name} (#{unit_maquetacion.code})"
+puts "     - Créditos: #{unit_maquetacion.credits} (#{unit_maquetacion.theoretical_credits}T + #{unit_maquetacion.practical_credits}P)"
+puts "     - Horas: #{unit_maquetacion.total_hours} (#{unit_maquetacion.theoretical_hours}T + #{unit_maquetacion.practical_hours}P)"
+puts "     - Indicadores de logro: #{unit_maquetacion.indicators.count}"
+
+puts "\n📅 Creating academic period 2025-II for Diseño y Programación Web..."
+
+period_dpw_2025_ii = AcademicPeriod.find_or_create_by!(organization: org1, code: "2025-II-DPW") do |period|
+  period.name = "Periodo Lectivo 2025-II"
+  period.start_date = Date.new(2025, 8, 25)
+  period.end_date = Date.new(2025, 12, 26)
+  period.status = :active
+  period.description = "Periodo Lectivo 2025-II - Periodo Académico II"
+end
+puts "  ✅ Created: #{period_dpw_2025_ii.name} (#{period_dpw_2025_ii.code})"
+
+puts "\n📚 Creating course offering for Maquetación y Diseño Web..."
+
+offering_maquetacion = CourseOffering.find_or_create_by!(
+  academic_period: period_dpw_2025_ii,
+  didactic_unit: unit_maquetacion,
+  section_code: "A"
+) do |o|
+  o.capacity = 30
+  o.modality = :in_person
+end
+puts "  ✅ Created: #{offering_maquetacion.full_code}"
+
 puts "\n✅ Seed data created successfully!"
 puts "\n📊 Summary:"
 puts "  - #{User.count} users (#{User.admins.count} admins, #{User.non_admins.count} regular)"
