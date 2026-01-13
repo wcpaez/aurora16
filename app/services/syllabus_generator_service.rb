@@ -35,7 +35,6 @@ class SyllabusGeneratorService
   def generate
     @start_time = Time.current
     @syllabus.update!(status: :generating, llm_model: RubyLLM.config.default_model)
-    create_section_placeholders
     broadcast_status("Iniciando generación del sílabo...", current_section: 0, total_sections: SECTIONS.size)
 
     SECTIONS.each_with_index do |section_config, index|
@@ -63,15 +62,6 @@ class SyllabusGeneratorService
   end
 
   private
-
-  def create_section_placeholders
-    SECTIONS.each do |config|
-      @syllabus.syllabus_sections.find_or_create_by!(section_type: config[:type]) do |section|
-        section.position = config[:position]
-        section.status = :pending
-      end
-    end
-  end
 
   def generate_section(config)
     section = @syllabus.syllabus_sections.find_by!(section_type: config[:type])

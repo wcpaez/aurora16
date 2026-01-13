@@ -20,7 +20,7 @@
      data-section-id="<%= local_assigns[:section]&.id %>"
      <% if is_regenerable %>
      data-controller="section-regenerate"
-     data-section-regenerate-url-value="<%= regenerate_section_app_course_syllabus_path(syllabus.teaching_assignment, section) %>"
+     data-section-regenerate-url-value="<%= regenerate_section_app_course_syllabus_path(section.syllabus.teaching_assignment, section) %>"
      data-section-regenerate-section-name-value="<%= section_title %>"
      <% end %>>
   <%# Section Header %>
