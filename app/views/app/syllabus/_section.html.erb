@@ -25,17 +25,26 @@
   }
 
   section_title = section_titles[section.section_type] || section.section_type.humanize
+  is_editable = section.completed? && !section.competency_unit?
 %>
 
-<div id="syllabus_section_<%= section.id %>" class="syllabus-section" data-section-id="<%= section.id %>">
+<div id="syllabus_section_<%= section.id %>"
+     class="syllabus-section"
+     data-section-id="<%= section.id %>"
+     <% if is_editable %>
+     data-controller="section-editor"
+     data-section-editor-url-value="<%= update_section_app_course_syllabus_path(course, section) %>"
+     data-section-editor-section-id-value="<%= section.id %>"
+     <% end %>>
+
   <%# Section Header %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
     <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
       <%= section_title %>
     </h3>
 
-    <%# Status Badge (hidden on print) %>
     <div class="flex items-center gap-2 print:hidden">
+      <%# Status Badge - only show for non-completed states %>
       <% case section.status %>
       <% when 'pending' %>
         <span class="<%= badge_classes(variant: :default, size: :sm) %>">
@@ -52,13 +61,6 @@
           </svg>
           <%= t('app.syllabus.status.generating') %>
         </span>
-      <% when 'completed' %>
-        <span class="<%= badge_classes(variant: :success, size: :sm) %>">
-          <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-          </svg>
-          <%= t('app.syllabus.status.completed') %>
-        </span>
       <% when 'error' %>
         <span class="<%= badge_classes(variant: :error, size: :sm) %>">
           <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -68,13 +70,17 @@
         </span>
       <% end %>
 
-      <%# Edit indicator if section was manually edited %>
-      <% if section.edited_at.present? %>
-        <span class="text-xs text-neutral-400" title="<%= t('app.syllabus.section.edited_at', time: l(section.edited_at, format: :short)) %>">
-          <svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+      <%# Edit button (only for completed editable sections) %>
+      <% if is_editable %>
+        <button type="button"
+                class="text-sm text-neutral-400 hover:text-neutral-600 inline-flex items-center gap-1"
+                data-action="click->section-editor#startEdit"
+                data-section-editor-target="editButton">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
           </svg>
-        </span>
+          <%= t('app.syllabus.section.edit') %>
+        </button>
       <% end %>
     </div>
   </div>
@@ -103,56 +109,35 @@
         <p class="text-error-700 text-sm"><%= section.error_message || t('app.syllabus.section.generation_error') %></p>
       </div>
     <% else %>
-      <%# Completed content %>
-      <% is_editable = !section.competency_unit? %>
-      <div <% if is_editable %>
-           data-controller="section-editor"
-           data-section-editor-url-value="<%= update_section_app_course_syllabus_path(course, section) %>"
-           data-section-editor-section-id-value="<%= section.id %>"
-           <% end %>>
-
-        <%# Content display %>
-        <div class="prose prose-sm prose-neutral max-w-none">
-          <div class="section-content-display text-justify space-y-3"
-               <% if is_editable %>data-section-editor-target="display"<% end %>>
-            <%= simple_format(section.content, {}, wrapper_tag: 'div') %>
-          </div>
+      <%# Completed content - Display %>
+      <div class="prose prose-sm prose-neutral max-w-none"
+           <% if is_editable %>data-section-editor-target="display"<% end %>>
+        <div class="section-content-display text-justify space-y-3">
+          <%= simple_format(section.content, {}, wrapper_tag: 'div') %>
         </div>
+      </div>
 
-        <%# Edit button (hidden on print, only for editable sections) %>
-        <% if section.completed? && is_editable %>
-          <div class="mt-3 print:hidden" data-section-editor-target="editButton">
+      <%# Edit form (hidden by default, only for editable sections) %>
+      <% if is_editable %>
+        <div class="hidden mt-3 print:hidden" data-section-editor-target="editForm">
+          <textarea class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base text-neutral-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 min-h-[250px] resize-none"
+                    data-section-editor-target="textarea"
+                    data-controller="auto-resize"
+                    data-action="input->auto-resize#resize keydown->section-editor#keydown"><%= section.content %></textarea>
+          <div class="flex justify-end gap-2 mt-3">
             <button type="button"
-                    class="text-sm text-neutral-500 hover:text-neutral-700 inline-flex items-center gap-1"
-                    data-action="click->section-editor#startEdit">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-              </svg>
-              <%= t('app.syllabus.section.edit') %>
+                    class="<%= button_classes(variant: :ghost, size: :sm) %>"
+                    data-action="click->section-editor#cancelEdit">
+              <%= t('ui.cancel') %>
+            </button>
+            <button type="button"
+                    class="<%= button_classes(variant: :primary, size: :sm) %>"
+                    data-action="click->section-editor#saveEdit">
+              <%= t('ui.save') %>
             </button>
           </div>
-
-          <%# Edit form (hidden by default) %>
-          <div class="hidden mt-3 print:hidden" data-section-editor-target="editForm">
-            <textarea class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base text-neutral-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 min-h-[250px] resize-y"
-                      data-section-editor-target="textarea"
-                      data-controller="auto-resize"
-                      data-action="keydown->section-editor#keydown"><%= section.content %></textarea>
-            <div class="flex justify-end gap-2 mt-3">
-              <button type="button"
-                      class="<%= button_classes(variant: :ghost, size: :sm) %>"
-                      data-action="click->section-editor#cancelEdit">
-                <%= t('ui.cancel') %>
-              </button>
-              <button type="button"
-                      class="<%= button_classes(variant: :primary, size: :sm) %>"
-                      data-action="click->section-editor#saveEdit">
-                <%= t('ui.save') %>
-              </button>
-            </div>
-          </div>
-        <% end %>
-      </div>
+        </div>
+      <% end %>
     <% end %>
   </div>
 </div>

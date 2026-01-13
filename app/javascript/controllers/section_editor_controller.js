@@ -36,8 +36,14 @@ export default class extends Controller {
       this.textareaTarget.value.length
     )
 
-    // Trigger auto-resize if controller is connected
-    this.textareaTarget.dispatchEvent(new Event("input"))
+    // Trigger auto-resize now that textarea is visible
+    this.resizeTextarea()
+  }
+
+  // Resize textarea to fit content
+  resizeTextarea() {
+    this.textareaTarget.style.height = "auto"
+    this.textareaTarget.style.height = this.textareaTarget.scrollHeight + "px"
   }
 
   // Cancel editing and restore original content
