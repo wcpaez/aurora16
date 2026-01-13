@@ -83,27 +83,36 @@
         </span>
       <% end %>
 
-      <%# Regenerate with AI button (for completed regenerable sections) %>
-      <% if is_regenerable %>
-        <button type="button"
-                class="text-sm text-purple-500 hover:text-purple-700 inline-flex items-center gap-1"
-                data-action="click->section-regenerate#open">
-          <%= render "shared/icons/sparkle", width: 16, height: 16, stroke_width: 2 %>
-          <%= t('app.syllabus.section.regenerate_with_ai') %>
-        </button>
-      <% end %>
+      <%# Action buttons for completed sections %>
+      <% if is_regenerable || is_editable %>
+        <div class="flex items-center gap-3 text-sm">
+          <%# Regenerate with AI (for LLM sections) %>
+          <% if is_regenerable %>
+            <button type="button"
+                    class="inline-flex items-center gap-1 text-purple-600 hover:text-purple-800 transition-colors"
+                    data-action="click->section-regenerate#open">
+              <%= render "shared/icons/sparkle", width: 15, height: 15, stroke_width: 2 %>
+              <span><%= t('app.syllabus.section.regenerate_with_ai') %></span>
+            </button>
+          <% end %>
 
-      <%# Edit button (only for completed editable sections) %>
-      <% if is_editable %>
-        <button type="button"
-                class="text-sm text-neutral-400 hover:text-neutral-600 inline-flex items-center gap-1"
-                data-action="click->section-editor#startEdit"
-                data-section-editor-target="editButton">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
-          </svg>
-          <%= t('app.syllabus.section.edit') %>
-        </button>
+          <% if is_regenerable && is_editable %>
+            <span class="text-neutral-300">·</span>
+          <% end %>
+
+          <%# Edit manually %>
+          <% if is_editable %>
+            <button type="button"
+                    class="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors"
+                    data-action="click->section-editor#startEdit"
+                    data-section-editor-target="editButton">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+              </svg>
+              <span><%= t('app.syllabus.section.edit') %></span>
+            </button>
+          <% end %>
+        </div>
       <% end %>
     </div>
   </div>
