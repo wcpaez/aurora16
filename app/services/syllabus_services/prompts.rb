@@ -1,0 +1,249 @@
+# frozen_string_literal: true
+
+module SyllabusServices
+  # Single source of truth for all syllabus-related prompts
+  # Used by both generation and regeneration services
+  class Prompts
+    attr_reader :syllabus, :didactic_unit, :modular_certification,
+                :curriculum_plan, :academic_program, :course_offering
+
+    def initialize(syllabus)
+      @syllabus = syllabus
+      @teaching_assignment = syllabus.teaching_assignment
+      @course_offering = @teaching_assignment.course_offering
+      @didactic_unit = @course_offering.didactic_unit
+      @modular_certification = @didactic_unit.modular_certification
+      @curriculum_plan = @didactic_unit.curriculum_plan
+      @academic_program = @curriculum_plan.academic_program
+    end
+
+    # ============================================
+    # SECTION PROMPTS
+    # ============================================
+
+    def summary
+      <<~PROMPT
+        Actúa como un especialista en diseño curricular para Institutos de Educación Superior Tecnológicos del Perú.
+
+        Redacta la SUMILLA de la Unidad Didáctica "#{@didactic_unit.name}", perteneciente al módulo formativo "#{@modular_certification.name}", del programa de estudios "#{@academic_program.name}".
+
+        INDICADORES DE LOGRO Y CONTENIDOS (usa EXCLUSIVAMENTE esta información como base):
+        #{indicators_with_contents}
+
+        INSTRUCCIONES DE REDACCIÓN:
+        - Usa EXCLUSIVAMENTE como base los INDICADORES DE LOGRO y sus CONTENIDOS proporcionados arriba.
+        - Integra los contenidos de forma coherente y progresiva.
+        - NO agregues temas, herramientas o tecnologías que no estén presentes en los indicadores.
+        - Mantén carácter teórico-práctico.
+        - Relaciona la unidad con el perfil del egresado del programa "#{@academic_program.name}".
+        - Usa redacción formal, clara e institucional.
+        - Extensión: 1 a 2 párrafos.
+        - Redacta en prosa académica, sin listas ni viñetas.
+        - Redacta en tercera persona.
+        #{academic_approach_instruction}
+
+        Genera ÚNICAMENTE el texto de la sumilla, sin títulos ni encabezados.
+      PROMPT
+    end
+
+    def methodology
+      <<~PROMPT
+        Genera la metodología de enseñanza para el siguiente curso:
+
+        Curso: #{@didactic_unit.name}
+        Tipo de capacidad: #{capacity_type_label}
+        Horas teóricas: #{@didactic_unit.theoretical_hours || 0}
+        Horas prácticas: #{@didactic_unit.practical_hours || 0}
+        Modalidad: #{@course_offering.modality}
+        #{academic_approach_instruction}
+
+        Requisitos:
+        - Incluir metodología para sesiones teóricas
+        - Incluir metodología para sesiones prácticas
+        - Considerar el tipo de capacidad (#{capacity_type_label})
+        - Proponer estrategias didácticas específicas
+        - Incluir técnicas de enseñanza-aprendizaje
+        - Mencionar recursos didácticos a utilizar
+        - Idioma: Español formal académico
+        - Formato: Párrafos descriptivos, puede incluir listas cuando sea apropiado
+      PROMPT
+    end
+
+    def resources
+      <<~PROMPT
+        Genera los ambientes de aprendizaje y recursos para el siguiente curso:
+
+        Curso: #{@didactic_unit.name}
+        Tipo de capacidad: #{capacity_type_label}
+        Descripción de capacidad: #{@didactic_unit.capacity_description}
+        Modalidad: #{@course_offering.modality}
+        Horas teóricas: #{@didactic_unit.theoretical_hours || 0}
+        Horas prácticas: #{@didactic_unit.practical_hours || 0}
+
+        Requisitos:
+        - Categorizar en: Espacios físicos, Equipamiento, Software, Materiales bibliográficos
+        - Ser específico según el tipo de curso
+        - Considerar la modalidad (#{@course_offering.modality})
+        - Incluir recursos digitales si aplica
+        - Idioma: Español formal académico
+        - Formato: Listas organizadas por categoría
+      PROMPT
+    end
+
+    def evaluation
+      <<~PROMPT
+        Genera la estrategia de evaluación para el siguiente curso:
+
+        Curso: #{@didactic_unit.name}
+        Duración: 18 semanas (16 regulares + 2 de recuperación)
+        Indicadores de capacidad:
+        #{indicators_list}
+
+        Requisitos:
+        - Incluir criterios de evaluación alineados con los indicadores
+        - Proponer pesos/porcentajes para cada tipo de evaluación
+        - Considerar evaluación formativa y sumativa
+        - Incluir instrumentos de evaluación sugeridos
+        - Alinear con la programación de 18 semanas
+        - Mencionar evaluación de recuperación (semanas 17-18)
+        - Idioma: Español formal académico
+        - Formato: Puede incluir tablas o listas estructuradas
+      PROMPT
+    end
+
+    def evaluation_instruments
+      <<~PROMPT
+        Genera las técnicas e instrumentos de evaluación para el siguiente curso:
+
+        Curso: #{@didactic_unit.name}
+        Tipo de capacidad: #{capacity_type_label}
+        Descripción de capacidad: #{@didactic_unit.capacity_description}
+        Indicadores de logro:
+        #{indicators_list}
+
+        Requisitos:
+        - Listar técnicas de evaluación apropiadas (observación, pruebas, proyectos, etc.)
+        - Especificar instrumentos para cada técnica (rúbricas, listas de cotejo, cuestionarios, etc.)
+        - Relacionar técnicas/instrumentos con los indicadores de logro
+        - Considerar el tipo de capacidad (#{capacity_type_label})
+        - Idioma: Español formal académico
+        - Formato: Lista estructurada o tabla
+      PROMPT
+    end
+
+    def bibliography
+      <<~PROMPT
+        Genera las fuentes de información y bibliografía para el siguiente curso:
+
+        Curso: #{@didactic_unit.name}
+        Programa: #{@academic_program.name}
+        Descripción de capacidad: #{@didactic_unit.capacity_description}
+
+        Requisitos:
+        - Incluir bibliografía básica (libros fundamentales)
+        - Incluir bibliografía complementaria
+        - Incluir recursos digitales y enlaces web relevantes
+        - Usar formato APA para las referencias
+        - Priorizar fuentes actualizadas (últimos 5-10 años cuando sea posible)
+        - Incluir recursos en español e inglés si aplica
+        - Idioma: Español formal académico
+        - Formato: Listas organizadas por categoría (Básica, Complementaria, Recursos digitales)
+      PROMPT
+    end
+
+    # ============================================
+    # WEEKLY SCHEDULE PROMPT
+    # ============================================
+
+    def weekly_schedule(week_number, indicators_for_week)
+      indicators_text = indicators_for_week.map do |ind|
+        description = ind["description"] || ind[:description]
+        contents = ind["contents"] || ind[:contents]
+        contents.present? ? "Indicador: #{description}\nContenidos: #{contents}" : "Indicador: #{description}"
+      end.join("\n\n")
+
+      <<~PROMPT
+        Genera contenido para Semana #{week_number} de un sílabo de educación técnica en Perú.
+
+        CURSO: #{@didactic_unit.name}
+        Programa: #{@academic_program&.name || "N/A"} | Módulo: #{@modular_certification&.name || "N/A"}
+        Capacidad: #{@didactic_unit.capacity_description || "N/A"}
+        Horas: T#{@didactic_unit.theoretical_hours || 0} P#{@didactic_unit.practical_hours || 0}
+
+        INDICADOR DE LOGRO:
+        #{indicators_text}
+
+        GENERA:
+        1. learning_session: "Actividad #{format("%02d", week_number)}: [Título técnico específico]"
+        2. content_description: Temas separados por guiones, basados en Contenidos
+        3. session_indicators: Verbo tercera persona + acción observable
+        4. evaluation_instrument: Lista de cotejo, Rúbrica, o Prueba práctica
+
+        RESPONDE SOLO JSON:
+        {"learning_session":"Actividad #{format("%02d", week_number)}: ...","content_description":"...","session_indicators":"...","evaluation_instrument":"..."}
+      PROMPT
+    end
+
+    # ============================================
+    # PROMPT MODIFIERS (for regeneration)
+    # ============================================
+
+    def with_context(base_prompt, user_context: nil, previous_content: nil)
+      parts = [ base_prompt ]
+
+      if previous_content.present?
+        parts << <<~CONTEXT
+
+          CONTENIDO ANTERIOR (para referencia):
+          #{previous_content}
+        CONTEXT
+      end
+
+      if user_context.present?
+        parts << <<~FEEDBACK
+
+          INSTRUCCIONES ADICIONALES DEL DOCENTE:
+          #{user_context}
+
+          Considera estas instrucciones al regenerar el contenido. El docente quiere ajustes específicos.
+        FEEDBACK
+      end
+
+      parts.join("\n")
+    end
+
+    private
+
+    def capacity_type_label
+      @didactic_unit.capacity_type_technical? ? "técnica" : "empleabilidad"
+    end
+
+    def academic_approach_instruction
+      return "" if @syllabus.academic_approach.blank?
+      "Enfoque del docente: #{@syllabus.academic_approach}"
+    end
+
+    def indicators_list
+      return "No hay indicadores definidos" if @didactic_unit.indicators.blank?
+
+      @didactic_unit.indicators.map.with_index(1) do |indicator, index|
+        description = indicator["description"] || indicator[:description]
+        contents = indicator["contents"] || indicator[:contents]
+        "#{index}. #{description}#{contents.present? ? " - Contenidos: #{contents}" : ""}"
+      end.join("\n")
+    end
+
+    def indicators_with_contents
+      return "No hay indicadores de logro definidos para esta unidad didáctica." if @didactic_unit.indicators.blank?
+
+      @didactic_unit.indicators.map.with_index(1) do |indicator, index|
+        description = indicator["description"] || indicator[:description]
+        contents = indicator["contents"] || indicator[:contents]
+
+        parts = [ "Indicador #{index}: #{description}" ]
+        parts << "  Contenidos: #{contents}" if contents.present?
+        parts.join("\n")
+      end.join("\n\n")
+    end
+  end
+end
