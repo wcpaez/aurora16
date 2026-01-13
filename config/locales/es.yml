@@ -330,6 +330,7 @@ es:
         docente: "Docente"
       generation_messages:
         analyzing: "Analizando currícula y preparando contenido..."
+        generating_section: "Generando: %{section_name}"
         pending: "La generación comenzará en breve..."
         failed: "Ocurrió un error durante la generación. Puedes intentar regenerar el sílabo."
         general_info: "Completando información general..."

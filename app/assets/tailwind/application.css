@@ -276,3 +276,46 @@
 .animation-delay-400 {
   animation-delay: 0.4s;
 }
+
+/* Sparkle animations for AI generation status */
+.animate-sparkle-main {
+  animation: sparkle-main 1.5s ease-in-out infinite;
+}
+
+.animate-sparkle-sm {
+  animation: sparkle-sm 2s ease-in-out infinite;
+}
+
+.animate-sparkle-sm-delayed {
+  animation: sparkle-sm 2s ease-in-out infinite 0.7s;
+}
+
+@keyframes sparkle-main {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85) rotate(10deg);
+  }
+}
+
+@keyframes sparkle-sm {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sparkle-main,
+  .animate-sparkle-sm,
+  .animate-sparkle-sm-delayed {
+    animation: none;
+  }
+}

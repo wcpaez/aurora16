@@ -39,7 +39,7 @@ module App
         create_section_placeholders(@syllabus)
         # Enqueue background job for generation
         SyllabusGenerationJob.perform_later(@syllabus.id)
-        redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.generation_started")
+        redirect_to app_course_syllabus_path(@course)
       else
         render :new, status: :unprocessable_entity
       end
@@ -60,7 +60,7 @@ module App
 
       # Enqueue background job for regeneration
       SyllabusGenerationJob.perform_later(@syllabus.id)
-      redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.regeneration_started")
+      redirect_to app_course_syllabus_path(@course)
     end
 
     # PATCH /app/courses/:course_id/syllabus/sections/:id

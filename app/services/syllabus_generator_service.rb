@@ -36,9 +36,14 @@ class SyllabusGeneratorService
     @start_time = Time.current
     @syllabus.update!(status: :generating, llm_model: RubyLLM.config.default_model)
     create_section_placeholders
-    broadcast_status("Iniciando generación del sílabo...")
+    broadcast_status("Iniciando generación del sílabo...", current_section: 0, total_sections: SECTIONS.size)
 
-    SECTIONS.each do |section_config|
+    SECTIONS.each_with_index do |section_config, index|
+      broadcast_status(
+        section_config[:title],
+        current_section: index + 1,
+        total_sections: SECTIONS.size
+      )
       generate_section(section_config)
     end
 
@@ -48,9 +53,11 @@ class SyllabusGeneratorService
       completed_at: Time.current,
       generation_duration_seconds: duration
     )
+    @syllabus.reload
     broadcast_status("¡Sílabo generado exitosamente!")
   rescue StandardError => e
     @syllabus.update!(status: :failed)
+    @syllabus.reload
     broadcast_status("Error en la generación: #{e.message}")
     raise
   end
@@ -221,12 +228,17 @@ class SyllabusGeneratorService
   end
 
   # Broadcasts overall status update via Turbo Streams
-  def broadcast_status(message)
+  def broadcast_status(message, current_section: nil, total_sections: nil)
     Turbo::StreamsChannel.broadcast_replace_to(
       @syllabus,
       target: "syllabus_status",
       partial: "app/syllabus/status",
-      locals: { syllabus: @syllabus, message: message }
+      locals: {
+        syllabus: @syllabus,
+        message: message,
+        current_section: current_section,
+        total_sections: total_sections
+      }
     )
   end
 
