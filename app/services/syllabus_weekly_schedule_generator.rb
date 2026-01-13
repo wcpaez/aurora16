@@ -26,14 +26,46 @@ class SyllabusWeeklyScheduleGenerator
     return if @indicators.empty?
 
     total_indicators = @indicators.size
-    indicators_per_week = [ (total_indicators / 16.0).ceil, 1 ].max
 
-    @indicators.each_with_index do |indicator, index|
-      week_number = (index / indicators_per_week) + 1
-      week_number = [ week_number, 16 ].min
+    # Distribuir indicadores uniformemente entre las 16 semanas
+    # Cada semana debe tener al menos un indicador asignado
+    # Si hay menos indicadores que semanas, se repiten los indicadores
+    # Si hay más indicadores que semanas, se agrupan múltiples por semana
 
-      @indicator_distribution[week_number] ||= []
-      @indicator_distribution[week_number] << indicator
+    if total_indicators >= 16
+      # Más indicadores que semanas: agrupar múltiples indicadores por semana
+      indicators_per_week = (total_indicators / 16.0).ceil
+      @indicators.each_with_index do |indicator, index|
+        week_number = (index / indicators_per_week) + 1
+        week_number = [ week_number, 16 ].min
+        @indicator_distribution[week_number] ||= []
+        @indicator_distribution[week_number] << indicator
+      end
+    else
+      # Menos indicadores que semanas: distribuir uniformemente
+      # Calcular cuántas semanas corresponden a cada indicador
+      weeks_per_indicator = 16.0 / total_indicators
+
+      @indicators.each_with_index do |indicator, index|
+        # Calcular el rango de semanas para este indicador
+        start_week = (index * weeks_per_indicator).floor + 1
+        end_week = ((index + 1) * weeks_per_indicator).floor
+        end_week = [ end_week, 16 ].min
+
+        # Asignar el indicador a todas las semanas de su rango
+        (start_week..end_week).each do |week_num|
+          @indicator_distribution[week_num] ||= []
+          @indicator_distribution[week_num] << indicator
+        end
+      end
+
+      # Asegurar que todas las semanas tengan al menos un indicador
+      (1..16).each do |week_num|
+        if @indicator_distribution[week_num].nil? || @indicator_distribution[week_num].empty?
+          # Asignar el último indicador a semanas sin asignar
+          @indicator_distribution[week_num] = [ @indicators.last ]
+        end
+      end
     end
   end
 
@@ -112,37 +144,62 @@ class SyllabusWeeklyScheduleGenerator
   end
 
   def build_week_prompt(week_num, week_indicators)
+    # Formatear indicadores de logro de la capacidad
     indicators_text = week_indicators.map do |ind|
       description = ind["description"] || ind[:description]
       contents = ind["contents"] || ind[:contents]
-      "- #{description}#{contents.present? ? " (Contenidos: #{contents})" : ""}"
+      contents.present? ? "#{description}\n   Contenidos sugeridos: #{contents}" : description
     end.join("\n")
 
-    <<~PROMPT
-      Genera el contenido para la Semana #{week_num} del curso:
+    # Obtener información del contexto académico
+    curriculum_plan = @didactic_unit.curriculum_plan
+    academic_program = curriculum_plan&.academic_program
+    modular_certification = @didactic_unit.modular_certification
 
-      Curso: #{@didactic_unit.name}
-      Indicadores de capacidad para esta semana:
+    <<~PROMPT
+      Eres un experto en diseño curricular de educación técnica superior en Perú. Genera el contenido para la Semana #{week_num} de un sílabo académico.
+
+      === CONTEXTO DEL CURSO ===
+      Programa de Estudios: #{academic_program&.name || "No especificado"}
+      Módulo Formativo: #{modular_certification&.name || "No especificado"}
+      Unidad Didáctica: #{@didactic_unit.name}
+      Capacidad Terminal: #{@didactic_unit.capacity_description || "No especificada"}
+      Horas Teóricas: #{@didactic_unit.theoretical_hours || 0} | Horas Prácticas: #{@didactic_unit.practical_hours || 0}
+
+      === INDICADOR DE LOGRO DE LA CAPACIDAD (para esta semana) ===
       #{indicators_text}
 
-      Horas teóricas: #{@didactic_unit.theoretical_hours || 0}
-      Horas prácticas: #{@didactic_unit.practical_hours || 0}
-      Tipo de capacidad: #{@didactic_unit.capacity_type_technical? ? "Técnica" : "Empleabilidad"}
+      === QUÉ DEBES GENERAR ===
 
-      Genera en formato JSON exactamente así:
+      1. SESIÓN DE APRENDIZAJE (learning_session):
+         - Formato obligatorio: "Actividad #{format("%02d", week_num)}: [Título descriptivo del tema]"
+         - El título debe ser específico y técnico, NO genérico
+         - Ejemplos buenos: "Actividad 01: Introducción a HTML5 y CSS3", "Actividad 05: Posicionamiento y display en CSS"
+         - Ejemplos malos: "Actividad 01: Sesión introductoria", "Actividad 05: Continuación del tema"
+
+      2. CONTENIDO (content_description):
+         - Temas específicos separados por guiones (–)
+         - Debe ser concreto y técnico, alineado al indicador de logro
+         - Ejemplo: "Estructura básica de HTML5 – Visual Studio Code – primeras etiquetas"
+
+      3. INDICADORES DE LOGRO DE LA SESIÓN (session_indicators):
+         - Verbo en tercera persona + acción observable + condición
+         - Debe ser específico para esta sesión, derivado del indicador de la capacidad
+         - Ejemplo: "Reconoce la estructura de un documento HTML y utiliza etiquetas básicas"
+
+      4. INSTRUMENTO DE EVALUACIÓN (evaluation_instrument):
+         - "Lista de cotejo" → para verificar criterios específicos en actividades prácticas
+         - "Rúbrica" → para proyectos, trabajos integradores o presentaciones
+         - "Prueba práctica" → para demostración de habilidades técnicas
+         - Las últimas semanas (14-16) suelen usar "Rúbrica" por ser proyectos integradores
+
+      === RESPUESTA (solo JSON, sin explicaciones) ===
       {
-        "learning_session": "Título breve de la sesión de aprendizaje (máximo 10 palabras)",
-        "content_description": "Descripción del contenido a desarrollar (2-3 oraciones)",
-        "session_indicators": "Indicadores de logro específicos de la sesión (1-2 oraciones)",
-        "evaluation_instrument": "Instrumento de evaluación sugerido (ej: Rúbrica, Lista de cotejo, Prueba práctica)"
+        "learning_session": "Actividad #{format("%02d", week_num)}: [título específico]",
+        "content_description": "[temas separados por guiones]",
+        "session_indicators": "[indicador medible y observable]",
+        "evaluation_instrument": "[instrumento apropiado]"
       }
-
-      Requisitos:
-      - Contenido alineado con los indicadores de la semana
-      - Sesión práctica si hay horas prácticas
-      - Instrumento de evaluación apropiado al tipo de capacidad
-      - Idioma: Español
-      - Responder SOLO con el JSON, sin texto adicional
     PROMPT
   end
 

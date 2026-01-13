@@ -17,7 +17,13 @@ class SectionRegeneratorService
     return { success: false, error: "Esta sección no puede ser regenerada" } unless regenerable?
 
     @section.update!(status: :generating)
-    broadcast_section_update("Regenerando sección...")
+
+    # Weekly schedule has special broadcast handling
+    if @section.section_type == "weekly_schedule"
+      broadcast_weekly_schedule_generating
+    else
+      broadcast_section_update("Regenerando sección...")
+    end
 
     content = generate_content
     @section.update!(
@@ -26,12 +32,22 @@ class SectionRegeneratorService
       generated_at: Time.current,
       edited_at: nil
     )
-    broadcast_section_update
+
+    # Weekly schedule broadcasts its own updates via the regenerator
+    if @section.section_type == "weekly_schedule"
+      broadcast_weekly_schedule_completed
+    else
+      broadcast_section_update
+    end
 
     { success: true }
   rescue StandardError => e
     @section.update!(status: :error, error_message: e.message)
-    broadcast_section_error(e.message)
+    if @section.section_type == "weekly_schedule"
+      broadcast_weekly_schedule_error(e.message)
+    else
+      broadcast_section_error(e.message)
+    end
     { success: false, error: e.message }
   end
 
@@ -49,11 +65,17 @@ class SectionRegeneratorService
 
   def regenerable?
     # Only LLM-generated sections can be regenerated
-    llm_sections = %w[summary methodology resources evaluation evaluation_instruments bibliography]
+    llm_sections = %w[summary weekly_schedule methodology resources evaluation evaluation_instruments bibliography]
     llm_sections.include?(@section.section_type)
   end
 
   def generate_content
+    # Weekly schedule has special handling - regenerates weeks, not text content
+    if @section.section_type == "weekly_schedule"
+      regenerate_weekly_schedule
+      return build_weekly_schedule_metadata
+    end
+
     prompt = build_prompt_for_section
     call_llm(prompt)
   end
@@ -95,6 +117,43 @@ class SectionRegeneratorService
     end
 
     context_parts.join("\n")
+  end
+
+  # Weekly schedule regeneration methods
+  def regenerate_weekly_schedule
+    # Delete existing weeks
+    @syllabus.syllabus_weeks.destroy_all
+
+    # Broadcast that we're regenerating
+    broadcast_weekly_schedule_generating
+
+    # Use the existing generator with user context support
+    generator = SyllabusWeeklyScheduleRegenerator.new(@syllabus, user_context: @user_context)
+    generator.generate
+  end
+
+  def build_weekly_schedule_metadata
+    {
+      total_weeks: 18,
+      regular_weeks: 16,
+      recovery_weeks: 2,
+      start_date: @syllabus.start_date.to_s,
+      end_date: @syllabus.end_date&.to_s,
+      regenerated_at: Time.current.to_s
+    }.to_json
+  end
+
+  def broadcast_weekly_schedule_generating
+    Turbo::StreamsChannel.broadcast_replace_to(
+      @syllabus,
+      target: "syllabus_section_#{@section.id}",
+      partial: "app/syllabus/weekly_schedule",
+      locals: {
+        section: @section,
+        syllabus: @syllabus,
+        weeks: []
+      }
+    )
   end
 
   # Prompts (simplified versions from SyllabusGeneratorService)
@@ -239,6 +298,33 @@ class SectionRegeneratorService
       target: "syllabus_section_#{@section.id}",
       partial: "app/syllabus/section",
       locals: { section: @section, course: @teaching_assignment, error_message: error_message }
+    )
+  end
+
+  def broadcast_weekly_schedule_completed
+    Turbo::StreamsChannel.broadcast_replace_to(
+      @syllabus,
+      target: "syllabus_section_#{@section.id}",
+      partial: "app/syllabus/weekly_schedule",
+      locals: {
+        section: @section.reload,
+        syllabus: @syllabus,
+        weeks: @syllabus.syllabus_weeks.order(:week_number)
+      }
+    )
+  end
+
+  def broadcast_weekly_schedule_error(error_message)
+    @section.update!(status: :error, error_message: error_message)
+    Turbo::StreamsChannel.broadcast_replace_to(
+      @syllabus,
+      target: "syllabus_section_#{@section.id}",
+      partial: "app/syllabus/weekly_schedule",
+      locals: {
+        section: @section,
+        syllabus: @syllabus,
+        weeks: []
+      }
     )
   end
 end

@@ -417,6 +417,7 @@ es:
           evaluation: "Ej: Reduce el peso de los exámenes, incluye más evaluación continua, agrega autoevaluación..."
           evaluation_instruments: "Ej: Incluye rúbricas detalladas, agrega portafolios digitales, usa listas de cotejo para prácticas..."
           bibliography: "Ej: Incluye más recursos en español, agrega tutoriales de YouTube, incluye documentación oficial..."
+          weekly_schedule: "Ej: Incluye más actividades prácticas, distribuye mejor los temas, agrega evaluaciones formativas cada 2 semanas..."
       section_regeneration_started: "Regeneración de sección iniciada."
       weeks:
         week: "Semana"
