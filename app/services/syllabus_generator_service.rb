@@ -64,7 +64,6 @@ class SyllabusGeneratorService
 
   private
 
-  # Creates placeholder sections for all section types
   def create_section_placeholders
     SECTIONS.each do |config|
       @syllabus.syllabus_sections.find_or_create_by!(section_type: config[:type]) do |section|
@@ -74,7 +73,6 @@ class SyllabusGeneratorService
     end
   end
 
-  # Generates content for a single section
   def generate_section(config)
     section = @syllabus.syllabus_sections.find_by!(section_type: config[:type])
     section.update!(status: :generating)
@@ -97,25 +95,19 @@ class SyllabusGeneratorService
     broadcast_section_error(section, e.message)
   end
 
-  # Generates static content (no LLM needed)
   def generate_static_content(section_type)
     case section_type
     when :general_info
-      # General info is displayed directly from database relationships
-      # No content needs to be stored - the view pulls data from course/teaching_assignment
       nil
     when :competency_unit
-      # Competency unit comes directly from modular_certification.competencies
       generate_competency_unit_static
     when :capabilities
-      # Capabilities and indicators come directly from didactic_unit
       generate_capabilities_static
     else
       ""
     end
   end
 
-  # Generates content using LLM
   def generate_with_llm(section_type)
     case section_type
     when :summary
@@ -137,7 +129,6 @@ class SyllabusGeneratorService
     end
   end
 
-  # Formats teacher name from user record
   def format_teacher_name
     user = teaching_assignment.user
     if user.first_name.present? || user.last_name.present?
@@ -147,87 +138,60 @@ class SyllabusGeneratorService
     end
   end
 
-  # Section II: Sumilla (LLM generated)
-  # Requirements: 6.1, 6.2, 6.3
   def generate_summary
     prompt = build_summary_prompt
     call_llm(prompt)
   end
 
-  # Section III: Unidad de Competencia (Static - from modular_certification)
-  # Requirements: 7.1, 7.2
-  # Pulls competencies directly from the modular_certification record
   def generate_competency_unit_static
     return "" if modular_certification.blank?
-
     modular_certification.competencies.presence || ""
   end
 
-  # Section IV: Capacidades e Indicadores (Static - from didactic_unit)
-  # Requirements: 8.1, 8.2, 8.3
-  # Stores capacity_description and indicators directly from didactic_unit
   def generate_capabilities_static
     capacity = didactic_unit.capacity_description.presence || ""
     indicators = format_indicators_descriptions
-
-    # Store as JSON for structured display in view
-    {
-      capacity_description: capacity,
-      indicators: indicators
-    }.to_json
+    { capacity_description: capacity, indicators: indicators }.to_json
   end
 
-  # Formats indicators descriptions as array of strings (only description field)
   def format_indicators_descriptions
     return [] if didactic_unit.indicators.blank?
-
     didactic_unit.indicators.filter_map do |indicator|
       description = indicator["description"] || indicator[:description]
       description.presence
     end
   end
 
-  # Section V: Programación Semanal (delegated to WeeklyScheduleGenerator)
-  # Requirements: 9.1, 9.2, 9.3, 9.4, 9.5
   def generate_weekly_schedule
-    generator = Syllabus::WeeklyScheduleGenerator.new(@syllabus)
+    generator = SyllabusWeeklyScheduleGenerator.new(@syllabus)
     generator.generate
   end
 
-  # Section VI: Metodología (LLM generated)
-  # Requirements: 10.1, 10.2
   def generate_methodology
     prompt = build_methodology_prompt
     call_llm(prompt)
   end
 
-  # Section VII: Ambientes y Recursos (LLM generated)
-  # Requirements: 11.1, 11.2
   def generate_resources
     prompt = build_resources_prompt
     call_llm(prompt)
   end
 
-  # Section VIII: Evaluación (LLM generated)
-  # Requirements: 12.1, 12.2
   def generate_evaluation
     prompt = build_evaluation_prompt
     call_llm(prompt)
   end
 
-  # Section IX: Técnicas e Instrumentos de Evaluación (LLM generated)
   def generate_evaluation_instruments
     prompt = build_evaluation_instruments_prompt
     call_llm(prompt)
   end
 
-  # Section X: Fuentes de Información / Bibliografías (LLM generated)
   def generate_bibliography
     prompt = build_bibliography_prompt
     call_llm(prompt)
   end
 
-  # Broadcasts overall status update via Turbo Streams
   def broadcast_status(message, current_section: nil, total_sections: nil)
     Turbo::StreamsChannel.broadcast_replace_to(
       @syllabus,
@@ -242,59 +206,58 @@ class SyllabusGeneratorService
     )
   end
 
-  # Broadcasts section update via Turbo Streams
   def broadcast_section_update(section, status_message = nil)
-    partial = if section.general_info?
-                "app/syllabus/general_info"
-    elsif section.capabilities?
-                "app/syllabus/capabilities"
-    else
-                "app/syllabus/section"
-    end
+    partial, locals = broadcast_partial_for(section, status_message)
 
     Turbo::StreamsChannel.broadcast_replace_to(
       @syllabus,
       target: "syllabus_section_#{section.id}",
       partial: partial,
-      locals: { section: section, course: @teaching_assignment, status_message: status_message }
+      locals: locals
     )
   end
 
-  # Broadcasts section error via Turbo Streams
   def broadcast_section_error(section, error_message)
-    partial = if section.general_info?
-                "app/syllabus/general_info"
-    elsif section.capabilities?
-                "app/syllabus/capabilities"
-    else
-                "app/syllabus/section"
-    end
+    partial, locals = broadcast_partial_for(section, nil, error_message)
 
     Turbo::StreamsChannel.broadcast_replace_to(
       @syllabus,
       target: "syllabus_section_#{section.id}",
       partial: partial,
-      locals: { section: section, course: @teaching_assignment, error_message: error_message }
+      locals: locals
     )
   end
 
-  # Broadcasts week row addition via Turbo Streams
+  def broadcast_partial_for(section, status_message = nil, error_message = nil)
+    base_locals = { section: section, course: @teaching_assignment }
+    base_locals[:status_message] = status_message if status_message
+    base_locals[:error_message] = error_message if error_message
+
+    if section.general_info?
+      [ "app/syllabus/general_info", base_locals ]
+    elsif section.capabilities?
+      [ "app/syllabus/capabilities", base_locals ]
+    elsif section.weekly_schedule?
+      weeks = @syllabus.syllabus_weeks.order(:week_number)
+      [ "app/syllabus/weekly_schedule", base_locals.merge(weeks: weeks) ]
+    else
+      [ "app/syllabus/section", base_locals ]
+    end
+  end
+
   def broadcast_week_update(week)
     Turbo::StreamsChannel.broadcast_append_to(
       @syllabus,
       target: "syllabus_weeks",
-      partial: "app/syllabus/week_row",
+      partial: "app/syllabus/week_card",
       locals: { week: week }
     )
   end
 
-  # Helper to get section title by type
   def section_title(section_type)
     SECTIONS.find { |s| s[:type] == section_type }&.dig(:title) || section_type.to_s.humanize
   end
 
-  # Calls the LLM API with the given prompt
-  # Returns the text content from the LLM response
   def call_llm(prompt)
     chat = RubyLLM.chat(model: RubyLLM.config.default_model)
     response = chat.ask(prompt)
@@ -305,9 +268,6 @@ class SyllabusGeneratorService
   # PROMPT BUILDERS
   # ============================================
 
-  # Builds prompt for Section II: Sumilla
-  # Requirements: 6.1, 6.2, 6.3
-  # Based on MINEDU guidelines for Peruvian Technical Higher Education Institutes
   def build_summary_prompt
     indicators_with_contents = format_indicators_with_contents_for_summary
 
@@ -335,8 +295,6 @@ class SyllabusGeneratorService
     PROMPT
   end
 
-  # Builds prompt for Section VI: Metodología
-  # Requirements: 10.1, 10.2
   def build_methodology_prompt
     capacity_type = didactic_unit.capacity_type_technical? ? "técnica" : "empleabilidad"
 
@@ -362,8 +320,6 @@ class SyllabusGeneratorService
     PROMPT
   end
 
-  # Builds prompt for Section VII: Ambientes y Recursos
-  # Requirements: 11.1, 11.2
   def build_resources_prompt
     capacity_type = didactic_unit.capacity_type_technical? ? "técnica" : "empleabilidad"
 
@@ -387,8 +343,6 @@ class SyllabusGeneratorService
     PROMPT
   end
 
-  # Builds prompt for Section VIII: Evaluación
-  # Requirements: 12.1, 12.2
   def build_evaluation_prompt
     indicators_text = format_indicators_for_prompt
 
@@ -412,7 +366,6 @@ class SyllabusGeneratorService
     PROMPT
   end
 
-  # Builds prompt for Section IX: Técnicas e Instrumentos de Evaluación
   def build_evaluation_instruments_prompt
     indicators_text = format_indicators_for_prompt
     capacity_type = didactic_unit.capacity_type_technical? ? "técnica" : "empleabilidad"
@@ -436,7 +389,6 @@ class SyllabusGeneratorService
     PROMPT
   end
 
-  # Builds prompt for Section X: Fuentes de Información / Bibliografías
   def build_bibliography_prompt
     <<~PROMPT
       Genera las fuentes de información y bibliografía para el siguiente curso:
@@ -461,7 +413,6 @@ class SyllabusGeneratorService
   # HELPER METHODS FOR PROMPTS
   # ============================================
 
-  # Formats indicators array for inclusion in prompts
   def format_indicators_for_prompt
     return "No hay indicadores definidos" if didactic_unit.indicators.blank?
 
@@ -472,8 +423,6 @@ class SyllabusGeneratorService
     end.join("\n")
   end
 
-  # Formats indicators with contents specifically for summary generation
-  # Emphasizes the contents as the primary source for the sumilla
   def format_indicators_with_contents_for_summary
     return "No hay indicadores de logro definidos para esta unidad didáctica." if didactic_unit.indicators.blank?
 
@@ -487,10 +436,8 @@ class SyllabusGeneratorService
     end.join("\n\n")
   end
 
-  # Returns academic approach context if provided
   def academic_approach_context
     return "" if syllabus.academic_approach.blank?
-
     "Enfoque del docente: #{syllabus.academic_approach}"
   end
 end
