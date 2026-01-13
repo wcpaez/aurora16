@@ -331,6 +331,7 @@ es:
       generation_messages:
         analyzing: "Analizando currícula y preparando contenido..."
         generating_section: "Generando: %{section_name}"
+        regenerating: "Regenerando sección..."
         pending: "La generación comenzará en breve..."
         failed: "Ocurrió un error durante la generación. Puedes intentar regenerar el sílabo."
         general_info: "Completando información general..."
@@ -395,6 +396,8 @@ es:
           hybrid: "Mixto"
       section:
         edit: "Editar"
+        regenerate: "Regenerar"
+        regenerate_with_ai: "Regenerar con IA"
         save: "Guardar"
         cancel: "Cancelar"
         waiting: "Esperando generación..."
@@ -402,6 +405,19 @@ es:
         edited_at: "Editado %{time}"
         edit_hint: "Ctrl+Enter para guardar, Esc para cancelar"
         retry: "Reintentar"
+      regenerate_modal:
+        title: "Regenerar con IA"
+        description: "La sección \"%{section}\" será regenerada. Puedes dar instrucciones adicionales para personalizar el resultado."
+        context_label: "Instrucciones adicionales (opcional)"
+        submit: "Regenerar"
+        placeholders:
+          summary: "Ej: Hazlo más conciso, enfatiza el enfoque práctico, menciona la vinculación con la industria..."
+          methodology: "Ej: Incluye más trabajo colaborativo, enfócate en aprendizaje basado en proyectos, agrega técnicas de gamificación..."
+          resources: "Ej: Incluye software específico como AutoCAD, agrega recursos de laboratorio, menciona plataformas online..."
+          evaluation: "Ej: Reduce el peso de los exámenes, incluye más evaluación continua, agrega autoevaluación..."
+          evaluation_instruments: "Ej: Incluye rúbricas detalladas, agrega portafolios digitales, usa listas de cotejo para prácticas..."
+          bibliography: "Ej: Incluye más recursos en español, agrega tutoriales de YouTube, incluye documentación oficial..."
+      section_regeneration_started: "Regeneración de sección iniciada."
       weeks:
         week: "Semana"
         date: "Fecha"

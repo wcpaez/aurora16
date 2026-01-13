@@ -1,0 +1,5 @@
+<%# Turbo Stream response for section regeneration %>
+<%# The actual update will come via broadcast when the job completes %>
+<%= turbo_stream.replace "syllabus_section_#{@section.id}" do %>
+  <%= render partial: "app/syllabus/section", locals: { section: @section, course: @course, status_message: t('app.syllabus.generation_messages.regenerating') } %>
+<% end %>

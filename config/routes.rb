@@ -68,6 +68,7 @@ Rails.application.routes.draw do
       resource :syllabus, only: [ :show, :new, :create ], controller: "syllabus" do
         post :regenerate
         patch "sections/:id", to: "syllabus#update_section", as: :update_section
+        post "sections/:id/regenerate", to: "syllabus#regenerate_section", as: :regenerate_section
         patch :update_instructor_info
       end
     end

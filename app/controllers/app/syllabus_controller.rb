@@ -4,8 +4,8 @@ module App
   class SyllabusController < BaseController
     before_action :set_course
     before_action :load_active_courses
-    before_action :set_syllabus, only: [ :show, :regenerate, :update_section, :update_instructor_info ]
-    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section, :update_instructor_info ]
+    before_action :set_syllabus, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info ]
+    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info ]
 
     # GET /app/courses/:course_id/syllabus
     # Displays the syllabus for a course
@@ -61,6 +61,21 @@ module App
       # Enqueue background job for regeneration
       SyllabusGenerationJob.perform_later(@syllabus.id)
       redirect_to app_course_syllabus_path(@course)
+    end
+
+    # POST /app/courses/:course_id/syllabus/sections/:id/regenerate
+    # Regenerates a single section with optional user context
+    def regenerate_section
+      @section = @syllabus.syllabus_sections.find(params[:id])
+
+      # Enqueue background job for section regeneration
+      SectionRegenerationJob.perform_later(@section.id, params[:user_context])
+
+      respond_to do |format|
+        format.html { redirect_to app_course_syllabus_path(@course) }
+        format.turbo_stream
+        format.json { render json: { success: true, message: t("app.syllabus.section_regeneration_started") } }
+      end
     end
 
     # PATCH /app/courses/:course_id/syllabus/sections/:id
