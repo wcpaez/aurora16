@@ -86,7 +86,6 @@ export default class extends Controller {
         this.updateDisplayContent(newContent)
         this.originalContent = newContent
         this.exitEditMode()
-        this.showSuccess("Sección actualizada")
       } else {
         const data = await response.json().catch(() => ({}))
         this.showError(data.error || "Error al guardar los cambios")
@@ -114,10 +113,10 @@ export default class extends Controller {
     // Convert newlines to paragraphs (similar to simple_format)
     const formattedContent = content
       .split(/\n\n+/)
-      .map(paragraph => `<p>${this.escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`)
+      .map(paragraph => `<div>${this.escapeHtml(paragraph).replace(/\n/g, "<br>")}</div>`)
       .join("")
 
-    this.displayTarget.innerHTML = `<div class="whitespace-pre-wrap">${formattedContent}</div>`
+    this.displayTarget.innerHTML = formattedContent
   }
 
   // Escape HTML to prevent XSS
