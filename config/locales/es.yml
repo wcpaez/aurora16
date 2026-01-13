@@ -345,8 +345,7 @@ es:
       new:
         title: "Generar Sílabo"
         start_date: "Fecha de inicio"
-        start_date_hint: "Fecha de inicio del curso (pre-llenada con el inicio del periodo)"
-        academic_approach: "Enfoque del período académico (opcional)"
+        academic_approach: "¿Cómo quieres enfocar este curso?"
         academic_approach_placeholder: "Describe cómo enfocarás este curso: metodología preferida, énfasis en ciertos temas, proyectos especiales, vinculación con la industria, etc."
         academic_approach_hint: "Opcional - ayuda a personalizar el sílabo generado"
         submit: "Comenzar a generar"
