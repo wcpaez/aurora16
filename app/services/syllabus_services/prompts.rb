@@ -155,12 +155,14 @@ module SyllabusServices
     # WEEKLY SCHEDULE PROMPT
     # ============================================
 
-    def weekly_schedule(week_number, indicators_for_week)
+    def weekly_schedule(week_number, indicators_for_week, previous_weeks_context = [])
       indicators_text = indicators_for_week.map do |ind|
         description = ind["description"] || ind[:description]
         contents = ind["contents"] || ind[:contents]
         contents.present? ? "Indicador: #{description}\nContenidos: #{contents}" : "Indicador: #{description}"
       end.join("\n\n")
+
+      previous_context = build_previous_weeks_context(previous_weeks_context)
 
       <<~PROMPT
         Genera contenido para Semana #{week_number} de un sílabo de educación técnica en Perú.
@@ -172,12 +174,20 @@ module SyllabusServices
 
         INDICADOR DE LOGRO:
         #{indicators_text}
-
+        #{previous_context}
         GENERA:
         1. learning_session: "Actividad #{format("%02d", week_number)}: [Título técnico específico]"
         2. content_description: Temas separados por guiones, basados en Contenidos
         3. session_indicators: Verbo tercera persona + acción observable
         4. evaluation_instrument: Lista de cotejo, Rúbrica, o Prueba práctica
+
+        IMPORTANTE:
+        - El contenido debe ser PROGRESIVO y SECUENCIAL
+        - NO repitas temas ya cubiertos en semanas anteriores
+        - Avanza hacia temas más complejos o aplicados
+        - Si es la primera semana del indicador: conceptos básicos e introducción
+        - Si es semana intermedia: profundización y práctica
+        - Si es semana final del indicador: integración y evaluación
 
         RESPONDE SOLO JSON:
         {"learning_session":"Actividad #{format("%02d", week_number)}: ...","content_description":"...","session_indicators":"...","evaluation_instrument":"..."}
@@ -213,6 +223,21 @@ module SyllabusServices
     end
 
     private
+
+    def build_previous_weeks_context(previous_weeks_context)
+      return "" if previous_weeks_context.blank?
+
+      context_lines = previous_weeks_context.map do |week_data|
+        "Semana #{week_data[:week_number]}: #{week_data[:content][:content_description]}"
+      end
+
+      <<~CONTEXT
+
+        CONTENIDO YA CUBIERTO EN SEMANAS ANTERIORES (NO REPETIR):
+        #{context_lines.join("\n")}
+
+      CONTEXT
+    end
 
     def capacity_type_label
       @didactic_unit.capacity_type_technical? ? "técnica" : "empleabilidad"

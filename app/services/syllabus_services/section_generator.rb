@@ -135,8 +135,8 @@ module SyllabusServices
     end
 
     def generate_weekly_schedule
-      # Clear existing weeks for regeneration
-      @syllabus.syllabus_weeks.destroy_all if @user_context.present?
+      # Always clear existing weeks before regeneration
+      @syllabus.syllabus_weeks.destroy_all
 
       generator = WeeklyScheduleGenerator.new(@syllabus, user_context: @user_context)
       generator.generate

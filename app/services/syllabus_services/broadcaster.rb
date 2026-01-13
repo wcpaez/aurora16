@@ -68,7 +68,24 @@ module SyllabusServices
         locals: {
           section: section,
           syllabus: @syllabus,
-          weeks: []
+          weeks: [],
+          current_week: nil,
+          total_weeks: 18
+        }
+      )
+    end
+
+    def weekly_schedule_progress(current_week, total_weeks)
+      section = @syllabus.syllabus_sections.find_by(section_type: :weekly_schedule)
+      return unless section
+
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @syllabus,
+        target: "weekly_schedule_progress",
+        partial: "app/syllabus/weekly_schedule_progress",
+        locals: {
+          current_week: current_week,
+          total_weeks: total_weeks
         }
       )
     end
@@ -83,15 +100,6 @@ module SyllabusServices
           syllabus: @syllabus,
           weeks: @syllabus.syllabus_weeks.order(:week_number)
         }
-      )
-    end
-
-    def week_append(week)
-      Turbo::StreamsChannel.broadcast_append_to(
-        @syllabus,
-        target: "syllabus_weeks",
-        partial: "app/syllabus/week_card",
-        locals: { week: week }
       )
     end
 

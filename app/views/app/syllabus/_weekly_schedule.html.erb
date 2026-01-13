@@ -70,24 +70,17 @@
 
   <%# Section Content %>
   <div class="section-content">
-    <% if local_assigns[:section]&.pending? || local_assigns[:section]&.generating? %>
-      <%# Placeholder while generating %>
+    <% if local_assigns[:section]&.pending? %>
+      <%# Placeholder while pending %>
       <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200 border-dashed">
-        <% if local_assigns[:section]&.generating? %>
-          <div class="flex items-center justify-center gap-3 text-neutral-500">
-            <span class="relative w-5 h-5 flex items-center justify-center">
-              <svg class="w-4 h-4 text-purple-500 animate-sparkle-main" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
-              </svg>
-              <svg class="absolute -top-0.5 -right-0.5 w-2 h-2 text-purple-300 animate-sparkle-sm" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
-              </svg>
-            </span>
-            <span class="text-sm"><%= t('app.syllabus.generation_messages.weekly_schedule') %></span>
-          </div>
-        <% else %>
-          <p class="text-neutral-400 text-sm text-center"><%= t('app.syllabus.section.waiting') %></p>
-        <% end %>
+        <p class="text-neutral-400 text-sm text-center"><%= t('app.syllabus.section.waiting') %></p>
+      </div>
+    <% elsif local_assigns[:section]&.generating? %>
+      <%# Generating state - show progress %>
+      <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200 border-dashed">
+        <%= render "app/syllabus/weekly_schedule_progress",
+                   current_week: local_assigns[:current_week] || 1,
+                   total_weeks: local_assigns[:total_weeks] || 18 %>
       </div>
     <% elsif local_assigns[:section]&.error? %>
       <%# Error state %>

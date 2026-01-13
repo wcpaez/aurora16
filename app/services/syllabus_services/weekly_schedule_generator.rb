@@ -56,14 +56,22 @@ module SyllabusServices
     end
 
     def generate_regular_weeks
+      @generated_weeks = [] # Track generated weeks for context
+
       (1..16).each do |week_number|
+        # Broadcast progress
+        @broadcaster.weekly_schedule_progress(week_number, 18)
+
         week_start = @syllabus.start_date + ((week_number - 1) * 7).days
         week_end = week_start + 6.days
         indicators_for_week = @indicator_distribution[week_number] || []
 
-        content = generate_week_content(week_number, indicators_for_week)
+        # Find previous weeks with same indicators for context
+        previous_weeks_context = find_previous_weeks_with_same_indicators(week_number, indicators_for_week)
 
-        week = @syllabus.syllabus_weeks.create!(
+        content = generate_week_content(week_number, indicators_for_week, previous_weeks_context)
+
+        @syllabus.syllabus_weeks.create!(
           week_number: week_number,
           week_type: :regular,
           start_date: week_start,
@@ -75,7 +83,23 @@ module SyllabusServices
           evaluation_instrument: content[:evaluation_instrument]
         )
 
-        @broadcaster.week_append(week)
+        # Store for future context
+        @generated_weeks << {
+          week_number: week_number,
+          indicators: indicators_for_week,
+          content: content
+        }
+      end
+    end
+
+    def find_previous_weeks_with_same_indicators(current_week, current_indicators)
+      return [] if @generated_weeks.blank? || current_indicators.blank?
+
+      current_indicator_ids = current_indicators.map { |i| i["description"] || i[:description] }
+
+      @generated_weeks.select do |week_data|
+        week_indicator_ids = week_data[:indicators].map { |i| i["description"] || i[:description] }
+        (current_indicator_ids & week_indicator_ids).any?
       end
     end
 
@@ -111,8 +135,8 @@ module SyllabusServices
       @syllabus.update!(end_date: week_18_start + 6.days)
     end
 
-    def generate_week_content(week_number, indicators_for_week)
-      prompt = @prompts.weekly_schedule(week_number, indicators_for_week)
+    def generate_week_content(week_number, indicators_for_week, previous_weeks_context = [])
+      prompt = @prompts.weekly_schedule(week_number, indicators_for_week, previous_weeks_context)
       prompt = @prompts.with_context(prompt, user_context: @user_context) if @user_context.present?
 
       response = LlmClient.ask(prompt)
