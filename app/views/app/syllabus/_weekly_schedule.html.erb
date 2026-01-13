@@ -119,16 +119,9 @@
           <%= render "app/syllabus/week_card", week: week %>
         <% end %>
 
-        <%# Recovery weeks (17-18) %>
-        <% if recovery_weeks.any? %>
-          <div class="mt-6 pt-4 border-t border-neutral-200 print:mt-3 print:pt-2">
-            <h4 class="text-sm font-medium text-neutral-500 mb-3 print:mb-2">Semanas de Recuperación</h4>
-            <div class="space-y-3 print:space-y-2">
-              <% recovery_weeks.each do |week| %>
-                <%= render "app/syllabus/week_card", week: week %>
-              <% end %>
-            </div>
-          </div>
+        <%# Recovery weeks (17-18) - same styling, no divider %>
+        <% recovery_weeks.each do |week| %>
+          <%= render "app/syllabus/week_card", week: week %>
         <% end %>
       </div>
     <% else %>

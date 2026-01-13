@@ -11,50 +11,42 @@
 %>
 
 <%
-  # Card styling based on week type
-  card_class = case week.week_type
-  when 'recovery_process'
-    'bg-amber-50 border-amber-200'
-  when 'recovery_evaluation'
-    'bg-blue-50 border-blue-200'
-  else
-    'bg-white border-neutral-200'
-  end
-
-  # Week type badge
-  week_badge = case week.week_type
-  when 'recovery_process'
-    { text: t('app.syllabus.weeks.recovery_process'), class: 'bg-amber-100 text-amber-700' }
-  when 'recovery_evaluation'
-    { text: t('app.syllabus.weeks.recovery_evaluation'), class: 'bg-blue-100 text-blue-700' }
-  else
-    nil
-  end
+  # Card styling - regular weeks are white, recovery weeks are subtle/secondary
+  card_class = week.regular? ? 'bg-white border-neutral-200' : 'bg-neutral-50 border-neutral-200'
 %>
 
 <div id="syllabus_week_<%= week.id %>" class="<%= card_class %> rounded-lg border p-4 print:p-2 print:rounded print:border-neutral-300">
-  <%# Card Header: Week number + Date %>
-  <div class="flex items-center justify-between mb-3 print:mb-1">
-    <div class="flex items-center gap-2">
-      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-neutral-900 text-white text-sm font-semibold print:w-6 print:h-6 print:text-xs">
-        <%= format('%02d', week.week_number) %>
-      </span>
-      <div>
-        <span class="text-sm font-medium text-neutral-900 print:text-xs">Semana <%= week.week_number %></span>
-        <% if week.start_date && week.end_date %>
-          <span class="text-xs text-neutral-500 ml-2 print:block print:ml-0">
-            <%= l(week.start_date, format: :short) %> - <%= l(week.end_date, format: :short) %>
-          </span>
-        <% end %>
+  <% if week.regular? %>
+    <%# Regular week header %>
+    <div class="flex items-center justify-between mb-3 print:mb-1">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-neutral-900 text-white text-sm font-semibold print:w-6 print:h-6 print:text-xs">
+          <%= format('%02d', week.week_number) %>
+        </span>
+        <div>
+          <span class="text-sm font-medium text-neutral-900 print:text-xs">Semana <%= week.week_number %></span>
+          <% if week.start_date && week.end_date %>
+            <span class="text-xs text-neutral-500 ml-2 print:block print:ml-0">
+              <%= l(week.start_date, format: :short) %> - <%= l(week.end_date, format: :short) %>
+            </span>
+          <% end %>
+        </div>
       </div>
     </div>
-
-    <% if week_badge %>
-      <span class="<%= week_badge[:class] %> text-xs font-medium px-2 py-0.5 rounded-full print:text-[10px]">
-        <%= week_badge[:text] %>
+  <% else %>
+    <%# Recovery week header - compact and centered %>
+    <div class="flex items-center justify-center gap-2 mb-2 print:mb-1">
+      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-neutral-300 text-neutral-700 text-xs font-semibold print:w-5 print:h-5">
+        <%= week.week_number %>
       </span>
-    <% end %>
-  </div>
+      <span class="text-sm text-neutral-600 print:text-xs">
+        Semana <%= week.week_number %>
+        <% if week.start_date && week.end_date %>
+          · <%= l(week.start_date, format: :short) %> - <%= l(week.end_date, format: :short) %>
+        <% end %>
+      </span>
+    </div>
+  <% end %>
 
   <% if week.regular? %>
     <%# Regular week content %>
@@ -122,13 +114,10 @@
       <% end %>
     </div>
   <% else %>
-    <%# Recovery week - simplified content %>
-    <div class="space-y-2 print:space-y-1">
-      <% if week.learning_session.present? %>
-        <p class="text-sm font-medium text-neutral-900 print:text-xs"><%= week.learning_session %></p>
-      <% end %>
+    <%# Recovery week - centered, simplified content %>
+    <div class="text-center">
       <% if week.content_description.present? %>
-        <p class="text-sm text-neutral-600 print:text-xs"><%= week.content_description %></p>
+        <p class="text-sm text-neutral-500 print:text-xs"><%= week.content_description %></p>
       <% end %>
     </div>
   <% end %>
