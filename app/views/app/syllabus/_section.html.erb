@@ -155,9 +155,9 @@
       </div>
     <% else %>
       <%# Completed content - Display %>
-      <div class="prose prose-sm prose-neutral max-w-none"
+      <div class="prose max-w-none"
            <% if is_editable %>data-section-editor-target="display"<% end %>>
-        <div class="section-content-display text-justify space-y-3">
+        <div class="section-content-display text-justify">
           <%= markdown(section.content) %>
         </div>
       </div>

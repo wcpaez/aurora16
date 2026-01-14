@@ -15,7 +15,7 @@
   card_class = week.regular? ? 'bg-white border-neutral-200' : 'bg-neutral-50 border-neutral-200'
 %>
 
-<div id="syllabus_week_<%= week.id %>" class="<%= card_class %> rounded-lg border p-4 print:p-2 print:rounded print:border-neutral-300">
+<div id="syllabus_week_<%= week.id %>" class="<%= card_class %> rounded-lg border p-4 print:p-2 print:rounded print:border-neutral-300 text-sm">
   <% if week.regular? %>
     <%# Regular week header %>
     <div class="flex items-center justify-between mb-3 print:mb-1">
@@ -50,14 +50,12 @@
 
   <% if week.regular? %>
     <%# Regular week content %>
-    <div class="space-y-2 print:space-y-1">
+    <div class="space-y-3 print:space-y-1">
       <%# Learning Session (Activity title) %>
       <% if week.learning_session.present? %>
         <div class="flex items-start gap-2">
-          <span class="text-neutral-400 mt-0.5 print:hidden">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-            </svg>
+          <span class="text-neutral-400 shrink-0 mt-0.5 print:hidden">
+            <%= render "shared/icons/book_open", width: 16, height: 16 %>
           </span>
           <div class="flex-1">
             <span class="text-xs text-neutral-500 uppercase tracking-wide print:text-[10px]">Sesión de Aprendizaje</span>
@@ -69,10 +67,8 @@
       <%# Content Description %>
       <% if week.content_description.present? %>
         <div class="flex items-start gap-2">
-          <span class="text-neutral-400 mt-0.5 print:hidden">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-            </svg>
+          <span class="text-neutral-400 shrink-0 mt-0.5 print:hidden">
+            <%= render "shared/icons/file_text", width: 16, height: 16 %>
           </span>
           <div class="flex-1">
             <span class="text-xs text-neutral-500 uppercase tracking-wide print:text-[10px]">Contenido</span>
@@ -84,10 +80,8 @@
       <%# Session Indicators %>
       <% if week.session_indicators.present? %>
         <div class="flex items-start gap-2">
-          <span class="text-neutral-400 mt-0.5 print:hidden">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-            </svg>
+          <span class="text-neutral-400 shrink-0 mt-0.5 print:hidden">
+            <%= render "shared/icons/clipboard_check", width: 16, height: 16 %>
           </span>
           <div class="flex-1">
             <span class="text-xs text-neutral-500 uppercase tracking-wide print:text-[10px]">Indicador de Logro de la Sesión</span>
@@ -99,14 +93,12 @@
       <%# Evaluation Instrument %>
       <% if week.evaluation_instrument.present? %>
         <div class="flex items-start gap-2 pt-2 border-t border-neutral-100 print:pt-1">
-          <span class="text-neutral-400 mt-0.5 print:hidden">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
+          <span class="text-neutral-400 shrink-0 mt-0.5 print:hidden">
+            <%= render "shared/icons/chart_bar", width: 16, height: 16 %>
           </span>
           <div class="flex-1">
             <span class="text-xs text-neutral-500 uppercase tracking-wide print:text-[10px]">Instrumento de Evaluación</span>
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-100 text-neutral-700 print:bg-transparent print:px-0">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-sm font-medium bg-neutral-100 text-neutral-700 print:bg-transparent print:px-0 print:text-xs">
               <%= week.evaluation_instrument %>
             </span>
           </div>

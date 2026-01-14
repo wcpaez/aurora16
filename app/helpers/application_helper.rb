@@ -57,8 +57,8 @@ module ApplicationHelper
   private
 
   def build_list(items)
-    list_items = items.map { |item| content_tag(:li, item, class: "mb-1 last:mb-0") }.join.html_safe
-    content_tag(:ul, list_items, class: "list-disc list-inside space-y-0.5")
+    list_items = items.map { |item| content_tag(:li, item) }.join.html_safe
+    content_tag(:ul, list_items, class: "hanging-list")
   end
 
   # Logo component helper methods
