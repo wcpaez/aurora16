@@ -2,6 +2,80 @@
 
 /* Aurora16 Design System - Clean & Modern */
 
+/* ============================================
+   Prose Styles (for markdown content)
+   ============================================ */
+
+.prose {
+  color: #3f3f46;
+  line-height: 1.6;
+}
+
+.prose p {
+  margin-bottom: 1em;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: #18181b;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+.prose li:last-child {
+  margin-bottom: 0;
+}
+
+.prose li > p {
+  margin-bottom: 0.5em;
+}
+
+.prose h2 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  color: #18181b;
+}
+
+.prose h3 {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  color: #18181b;
+}
+
+.prose-sm {
+  font-size: 0.875rem;
+}
+
+.prose-neutral {
+  color: #52525b;
+}
+
 @theme {
   /* Primary - Indigo */
   --color-primary-50: #eef2ff;

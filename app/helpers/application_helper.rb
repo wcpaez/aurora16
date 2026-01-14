@@ -4,6 +4,9 @@ module ApplicationHelper
   def markdown(text)
     return "" if text.blank?
 
+    # Normalize escaped newlines to actual newlines
+    normalized_text = text.gsub('\n', "\n")
+
     renderer = Redcarpet::Render::HTML.new(
       hard_wrap: true,
       link_attributes: { target: "_blank", rel: "noopener noreferrer" }
@@ -18,10 +21,11 @@ module ApplicationHelper
       superscript: true,
       underline: true,
       highlight: true,
-      no_intra_emphasis: true
+      no_intra_emphasis: true,
+      space_after_headers: true
     )
 
-    markdown.render(text).html_safe
+    markdown.render(normalized_text).html_safe
   end
 
   # Format text that contains list-like items as an HTML list
