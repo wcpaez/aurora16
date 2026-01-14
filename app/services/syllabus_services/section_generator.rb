@@ -5,17 +5,30 @@ module SyllabusServices
   # Used by both initial generation and regeneration
   class SectionGenerator
     SECTION_CONFIG = {
-      general_info: { requires_llm: false, title: "Información General" },
-      summary: { requires_llm: true, title: "Sumilla" },
-      competency_unit: { requires_llm: false, title: "Unidad de Competencia del Módulo" },
-      capabilities: { requires_llm: false, title: "Capacidades e Indicadores de Logro" },
-      weekly_schedule: { requires_llm: true, title: "Organización de Actividades de Aprendizaje" },
-      methodology: { requires_llm: true, title: "Metodología" },
-      resources: { requires_llm: true, title: "Ambientes y Recursos" },
-      evaluation: { requires_llm: false, title: "Evaluación" },
-      evaluation_instruments: { requires_llm: false, title: "Técnicas e Instrumentos de Evaluación" },
-      bibliography: { requires_llm: true, title: "Fuentes de Información / Bibliografías" }
+      general_info: { requires_llm: false },
+      summary: { requires_llm: true },
+      competency_unit: { requires_llm: false },
+      capabilities: { requires_llm: false },
+      weekly_schedule: { requires_llm: true },
+      methodology: { requires_llm: true },
+      resources: { requires_llm: true },
+      evaluation: { requires_llm: false },
+      evaluation_instruments: { requires_llm: false },
+      bibliography: { requires_llm: true }
     }.freeze
+
+    # Get the localized title for a section type (without Roman numeral, for status messages)
+    def self.title_for(section_type)
+      I18n.t("app.syllabus.section_titles.#{section_type}")
+    end
+
+    def self.requires_llm?(section_type)
+      SECTION_CONFIG[section_type.to_sym]&.dig(:requires_llm) || false
+    end
+
+    def self.regenerable?(section_type)
+      requires_llm?(section_type)
+    end
 
     attr_reader :section, :syllabus, :user_context, :previous_content
 
@@ -47,18 +60,6 @@ module SyllabusServices
       @section.update!(status: :error, error_message: e.message)
       broadcast_error(e.message)
       { success: false, error: e.message }
-    end
-
-    def self.title_for(section_type)
-      SECTION_CONFIG[section_type.to_sym]&.dig(:title) || section_type.to_s.humanize
-    end
-
-    def self.requires_llm?(section_type)
-      SECTION_CONFIG[section_type.to_sym]&.dig(:requires_llm) || false
-    end
-
-    def self.regenerable?(section_type)
-      requires_llm?(section_type)
     end
 
     private
@@ -192,7 +193,7 @@ module SyllabusServices
     # ============================================
 
     def broadcast_generating
-      title = SECTION_CONFIG[@section.section_type.to_sym]&.dig(:title) || @section.section_type
+      title = self.class.title_for(@section.section_type)
       message = @user_context.present? ? "Regenerando #{title}..." : "Generando #{title}..."
 
       if @section.section_type == "weekly_schedule"
