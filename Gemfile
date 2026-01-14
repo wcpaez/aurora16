@@ -82,3 +82,6 @@ gem "sentry-rails"
 
 # LLM integration for AI-powered features [https://github.com/crmne/ruby_llm]
 gem "ruby_llm"
+
+# Markdown rendering [https://github.com/vmg/redcarpet]
+gem "redcarpet"

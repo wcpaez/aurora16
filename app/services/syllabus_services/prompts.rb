@@ -48,24 +48,40 @@ module SyllabusServices
 
     def methodology
       <<~PROMPT
-        Genera la metodología de enseñanza para el siguiente curso:
+        Actúa como especialista en planificación curricular para Institutos de Educación Superior Tecnológicos del Perú.
 
-        Curso: #{@didactic_unit.name}
-        Tipo de capacidad: #{capacity_type_label}
-        Horas teóricas: #{@didactic_unit.theoretical_hours || 0}
-        Horas prácticas: #{@didactic_unit.practical_hours || 0}
-        Modalidad: #{@course_offering.modality}
+        Redacta la sección METODOLOGÍA de la Unidad Didáctica "#{@didactic_unit.name}", perteneciente al módulo formativo "#{@modular_certification.name}", del programa de estudios "#{@academic_program.name}".
+
+        CONTEXTO DE LA UNIDAD:
+        - Tipo de capacidad: #{capacity_type_label}
+        - Horas teóricas: #{@didactic_unit.theoretical_hours || 0}
+        - Horas prácticas: #{@didactic_unit.practical_hours || 0}
+        - Modalidad: #{@course_offering.modality}
+        - Capacidad: #{@didactic_unit.capacity_description}
         #{academic_approach_instruction}
 
-        Requisitos:
-        - Incluir metodología para sesiones teóricas
-        - Incluir metodología para sesiones prácticas
-        - Considerar el tipo de capacidad (#{capacity_type_label})
-        - Proponer estrategias didácticas específicas
-        - Incluir técnicas de enseñanza-aprendizaje
-        - Mencionar recursos didácticos a utilizar
-        - Idioma: Español formal académico
-        - Formato: Párrafos descriptivos, puede incluir listas cuando sea apropiado
+        INDICADORES DE LOGRO:
+        #{indicators_list}
+
+        LINEAMIENTOS:
+        - Fundamentar en el enfoque por competencias
+        - Priorizar aprendizaje activo, práctico y significativo
+        - Articular con los contenidos de la unidad didáctica
+        - Considerar rol activo del estudiante y rol orientador del docente
+
+        ESTRUCTURA DEL TEXTO:
+        1. Un párrafo introductorio que describa el enfoque metodológico general, mencionando el desarrollo progresivo de capacidades técnicas y procedimentales
+        2. Un listado con viñetas de las estrategias metodológicas específicas (Aprendizaje Basado en Proyectos, Aula Invertida, Aprendizaje Colaborativo, Aprendizaje Basado en Problemas, Demostración y práctica guiada, Design Thinking, u otras pertinentes)
+        3. Un párrafo de cierre que explique cómo estas metodologías contribuyen al logro de las competencias
+
+        RESTRICCIONES:
+        - NO describir sesiones, semanas ni actividades específicas
+        - NO incluir criterios, técnicas ni instrumentos de evaluación
+        - NO usar lenguaje excesivamente teórico o discursivo
+        - Redacción formal, clara e institucional
+        - Extensión: 2 párrafos breves + listado de viñetas
+
+        Genera ÚNICAMENTE el texto de la metodología, sin títulos ni encabezados de sección.
       PROMPT
     end
 

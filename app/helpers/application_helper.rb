@@ -1,4 +1,29 @@
 module ApplicationHelper
+  # Render markdown content as HTML
+  # Uses Redcarpet with safe defaults for user-generated content
+  def markdown(text)
+    return "" if text.blank?
+
+    renderer = Redcarpet::Render::HTML.new(
+      hard_wrap: true,
+      link_attributes: { target: "_blank", rel: "noopener noreferrer" }
+    )
+
+    markdown = Redcarpet::Markdown.new(
+      renderer,
+      autolink: true,
+      tables: true,
+      fenced_code_blocks: true,
+      strikethrough: true,
+      superscript: true,
+      underline: true,
+      highlight: true,
+      no_intra_emphasis: true
+    )
+
+    markdown.render(text).html_safe
+  end
+
   # Format text that contains list-like items as an HTML list
   # Detects patterns:
   # 1. Dash-separated: "Item 1 - Item 2 - Item 3"

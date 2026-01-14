@@ -158,7 +158,7 @@
       <div class="prose prose-sm prose-neutral max-w-none"
            <% if is_editable %>data-section-editor-target="display"<% end %>>
         <div class="section-content-display text-justify space-y-3">
-          <%= simple_format(section.content, {}, wrapper_tag: 'div') %>
+          <%= markdown(section.content) %>
         </div>
       </div>
 
