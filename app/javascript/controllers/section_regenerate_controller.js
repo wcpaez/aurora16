@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { Turbo } from "@hotwired/turbo-rails"
 
 // Connects to data-controller="section-regenerate"
 // Handles the modal for regenerating a syllabus section with user context
@@ -88,18 +89,25 @@ export default class extends Controller {
       const response = await fetch(this.urlValue, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Accept": "text/vnd.turbo-stream.html",
           "X-CSRF-Token": this.csrfToken
         },
-        body: JSON.stringify({ user_context: userContext })
+        body: new URLSearchParams({ user_context: userContext })
       })
 
       if (response.ok) {
+        // Close modal first
         this.close()
+
+        // Process Turbo Stream response to update the UI immediately
+        const html = await response.text()
+        if (html.trim()) {
+          Turbo.renderStreamMessage(html)
+        }
       } else {
-        const data = await response.json().catch(() => ({}))
-        this.showError(data.error || "Error al iniciar la regeneración")
+        await response.text() // consume response
+        this.showError("Error al iniciar la regeneración")
       }
     } catch (error) {
       console.error("Error regenerating section:", error)

@@ -64,106 +64,106 @@
   </div>
 
   <%# General Information Table - Collapsible %>
-  <div class="section-content transition-all duration-200 pl-6 print:pl-0" data-collapsible-section-target="content">
-    <div class="border border-neutral-200 rounded-lg overflow-hidden">
-      <table class="w-full text-sm">
+  <div class="section-content transition-all duration-200 pl-0 md:pl-6 print:pl-0" data-collapsible-section-target="content">
+    <div class="border border-neutral-200 rounded-lg overflow-x-auto -mx-4 md:mx-0">
+      <table class="w-full text-sm min-w-[400px]">
         <tbody class="divide-y divide-neutral-200">
           <%# 1.1 Programa de Estudios %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 w-2/5 print:w-1/3">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 w-2/5 print:w-1/3 text-xs md:text-sm">
               1.1. <%= t('app.syllabus.general_info.academic_program') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= academic_program.name %>
             </td>
           </tr>
 
           <%# 1.2 Módulo formativo %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.2. <%= t('app.syllabus.general_info.modular_certification') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= modular_certification.name %>
             </td>
           </tr>
 
           <%# 1.3 Unidad Didáctica %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.3. <%= t('app.syllabus.general_info.didactic_unit') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= didactic_unit.name %>
             </td>
           </tr>
 
           <%# 1.4 Créditos Académicos %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.4. <%= t('app.syllabus.general_info.credits') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= didactic_unit.credits || "-" %>
             </td>
           </tr>
 
           <%# 1.5 Horas semestral %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.5. <%= t('app.syllabus.general_info.semester_hours') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= didactic_unit.total_hours || "-" %>
             </td>
           </tr>
 
           <%# 1.6 Horas Semanales %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.6. <%= t('app.syllabus.general_info.weekly_hours') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= weekly_hours_display %>
             </td>
           </tr>
 
           <%# 1.7 Periodo Lectivo %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.7. <%= t('app.syllabus.general_info.academic_term') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= academic_period.code %>
             </td>
           </tr>
 
           <%# 1.8 Periodo Académico (Semestre) %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.8. <%= t('app.syllabus.general_info.semester') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= semester_roman %>
             </td>
           </tr>
 
           <%# 1.9 Fecha de Inicio y Término %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.9. <%= t('app.syllabus.general_info.date_range') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
               <%= date_range %>
             </td>
           </tr>
 
           <%# 1.10 Turno (Editable) %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.10. <%= t('app.syllabus.general_info.shift') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900 print:block">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm print:block">
               <span class="hidden print:inline"><%= course.display_shift %></span>
               <div class="print:hidden" data-inline-edit-target="field" data-field="shift">
                 <span data-inline-edit-target="display" class="cursor-pointer hover:bg-neutral-100 px-1 -mx-1 rounded inline-flex items-center gap-1.5">
@@ -195,10 +195,10 @@
 
           <%# 1.11 Docente (Editable) %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.11. <%= t('app.syllabus.general_info.teacher') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900 print:block">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm print:block">
               <span class="hidden print:inline"><%= course.display_formal_name %></span>
               <div class="print:hidden" data-inline-edit-target="field" data-field="formal_name">
                 <span data-inline-edit-target="display" class="cursor-pointer hover:bg-neutral-100 px-1 -mx-1 rounded inline-flex items-center gap-1.5">
@@ -230,10 +230,10 @@
 
           <%# 1.12 Correo electrónico (Editable) %>
           <tr>
-            <td class="px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700">
+            <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
               1.12. <%= t('app.syllabus.general_info.email') %>
             </td>
-            <td class="px-4 py-2.5 text-neutral-900 print:block">
+            <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm print:block">
               <span class="hidden print:inline"><%= course.display_work_email %></span>
               <div class="print:hidden" data-inline-edit-target="field" data-field="work_email">
                 <span data-inline-edit-target="display" class="cursor-pointer hover:bg-neutral-100 px-1 -mx-1 rounded inline-flex items-center gap-1.5">

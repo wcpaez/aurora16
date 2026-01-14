@@ -20,7 +20,7 @@
   <div class="mx-auto max-w-5xl px-4 md:px-6 py-8 print:px-0 print:py-0 print:max-w-none">
 
     <%# Header with back link and actions (hidden on print) %>
-    <div class="flex items-center justify-between mb-6 print:hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 print:hidden">
       <%= link_to app_course_path(@course), class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900" do %>
         <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -28,15 +28,15 @@
         <%= t('app.syllabus.show.back_to_course') %>
       <% end %>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
         <%# Print button %>
         <button type="button"
                 onclick="window.print()"
                 class="<%= button_classes(variant: :outline, size: :sm) %>">
-          <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
           </svg>
-          <%= t('app.syllabus.show.print') %>
+          <span class="hidden sm:inline"><%= t('app.syllabus.show.print') %></span>
         </button>
 
         <%# Regenerate button (only if completed or failed) %>
@@ -45,10 +45,10 @@
               method: :post,
               class: button_classes(variant: :secondary, size: :sm),
               data: { turbo_confirm: t('app.syllabus.show.regenerate_confirm') } do %>
-            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
             </svg>
-            <%= t('app.syllabus.show.regenerate') %>
+            <span class="hidden sm:inline"><%= t('app.syllabus.show.regenerate') %></span>
           <% end %>
         <% end %>
       </div>
@@ -60,7 +60,7 @@
     </div>
 
     <%# Main Syllabus Card %>
-    <div class="<%= card_classes(padding: :lg, shadow: :sm) %> print:shadow-none print:border-0">
+    <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8 print:shadow-none print:border-0">
 
       <%# Header with Logo and Organization %>
       <div class="mb-8">

@@ -1,7 +1,7 @@
 <%#
   Floating Navigation for Syllabus Sections
   Shows a dropdown selector for quick navigation
-  Always visible when scrolling
+  Always visible when scrolling - responsive for mobile
 %>
 
 <%
@@ -14,17 +14,17 @@
   end
 %>
 
-<div class="fixed bottom-6 right-6 z-40 print:hidden"
+<div class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 print:hidden"
      data-controller="section-nav"
      data-section-nav-sections-value="<%= nav_sections.to_json %>">
 
   <%# Dropdown Menu (hidden by default) %>
-  <div class="absolute bottom-full right-0 mb-2 w-80 bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden opacity-0 invisible transform translate-y-2 transition-all duration-200"
+  <div class="absolute bottom-full right-0 mb-2 w-[calc(100vw-2rem)] max-w-80 bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden opacity-0 invisible transform translate-y-2 transition-all duration-200"
        data-section-nav-target="menu">
-    <div class="py-1 max-h-80 overflow-y-auto">
+    <div class="py-1 max-h-[60vh] md:max-h-80 overflow-y-auto">
       <% nav_sections.each do |section| %>
         <button type="button"
-                class="w-full px-4 py-2.5 text-left text-sm text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition-colors flex items-center gap-3 group"
+                class="w-full px-4 py-3 md:py-2.5 text-left text-sm text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 active:bg-neutral-100 transition-colors flex items-center gap-3 group"
                 data-action="click->section-nav#goToSection"
                 data-section-id="<%= section[:id] %>">
           <span class="truncate"><%= section[:title] %></span>
@@ -36,18 +36,18 @@
     </div>
   </div>
 
-  <%# Selector Button (looks like an input) %>
+  <%# Selector Button - Compact on mobile, full on desktop %>
   <button type="button"
-          class="flex items-center gap-2 px-4 py-2.5 bg-white border border-neutral-200 rounded-lg shadow-md hover:shadow-lg hover:border-neutral-300 transition-all duration-200 min-w-[200px]"
+          class="flex items-center gap-2 px-3 py-2.5 md:px-4 bg-white border border-neutral-200 rounded-lg shadow-md hover:shadow-lg hover:border-neutral-300 active:bg-neutral-50 transition-all duration-200 min-w-0 md:min-w-[200px]"
           data-action="click->section-nav#toggle"
           data-section-nav-target="button">
-    <svg class="w-4 h-4 text-neutral-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg class="w-5 h-5 md:w-4 md:h-4 text-neutral-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
     </svg>
-    <span class="text-sm text-neutral-600 truncate flex-1 text-left" data-section-nav-target="label">
+    <span class="hidden md:block text-sm text-neutral-600 truncate flex-1 text-left" data-section-nav-target="label">
       <%= t('app.syllabus.nav.go_to_section') %>
     </span>
-    <svg class="w-4 h-4 text-neutral-400 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-section-nav-target="chevron">
+    <svg class="hidden md:block w-4 h-4 text-neutral-400 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-section-nav-target="chevron">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
     </svg>
   </button>

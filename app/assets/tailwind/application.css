@@ -74,6 +74,66 @@
   color: #18181b;
 }
 
+/* Responsive tables inside prose/section content */
+.section-content-display table,
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  margin-bottom: 1em;
+}
+
+@media (min-width: 768px) {
+  .section-content-display table,
+  .prose table {
+    display: table;
+    overflow-x: visible;
+    font-size: 0.875rem;
+  }
+}
+
+.section-content-display table th,
+.section-content-display table td,
+.prose table th,
+.prose table td {
+  border: 1px solid #e4e4e7;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  min-width: 100px;
+}
+
+.section-content-display table th,
+.prose table th {
+  background-color: #f4f4f5;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.section-content-display table tbody tr:hover,
+.prose table tbody tr:hover {
+  background-color: #fafafa;
+}
+
+/* Ensure table wrapper for scroll on mobile */
+.prose-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -1rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .prose-table-wrapper {
+    margin: 0;
+    padding: 0;
+    overflow-x: visible;
+  }
+}
+
 /* Hanging indent list (sangría francesa) */
 .hanging-list {
   list-style-type: disc;

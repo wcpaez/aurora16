@@ -68,7 +68,7 @@
   </div>
 
   <%# Section Content - Collapsible %>
-  <div class="section-content mb-6 transition-all duration-200 pl-6 print:pl-0" data-collapsible-section-target="content">
+  <div class="section-content mb-6 transition-all duration-200 pl-0 md:pl-6 print:pl-0" data-collapsible-section-target="content">
     <% if section.pending? || section.generating? %>
       <%# Placeholder for pending/generating sections %>
       <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">
@@ -94,9 +94,10 @@
         <p class="text-error-700 text-sm"><%= section.error_message || t('app.syllabus.section.generation_error') %></p>
       </div>
     <% else %>
-      <%# Completed content - Two column table %>
-      <div class="border border-neutral-200 rounded-lg overflow-hidden">
-        <table class="w-full text-sm">
+      <%# Completed content - Two column table (stacked on mobile) %>
+      <div class="border border-neutral-200 rounded-lg overflow-hidden -mx-4 md:mx-0">
+        <%# Desktop: Table layout %>
+        <table class="hidden md:table w-full text-sm">
           <thead>
             <tr>
               <th class="px-4 py-2.5 bg-neutral-50 text-left font-medium text-neutral-700 w-1/2 border-r border-neutral-200">
@@ -126,6 +127,30 @@
             </tr>
           </tbody>
         </table>
+
+        <%# Mobile: Stacked layout %>
+        <div class="md:hidden divide-y divide-neutral-200">
+          <div class="p-3">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide mb-1.5">
+              Capacidad de la Unidad Didáctica
+            </div>
+            <p class="text-sm text-neutral-900"><%= capacity_description %></p>
+          </div>
+          <div class="p-3">
+            <div class="text-xs font-medium text-neutral-500 uppercase tracking-wide mb-1.5">
+              Indicador de Logro de la Capacidad
+            </div>
+            <% if indicators.any? %>
+              <ul class="hanging-list text-sm text-neutral-900">
+                <% indicators.each do |indicator| %>
+                  <li><%= indicator %></li>
+                <% end %>
+              </ul>
+            <% else %>
+              <p class="text-neutral-400 italic text-sm">Sin indicadores definidos</p>
+            <% end %>
+          </div>
+        </div>
       </div>
     <% end %>
   </div>

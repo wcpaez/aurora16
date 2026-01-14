@@ -57,9 +57,9 @@
      <% end %>>
 
   <%# Section Header - Clickable to collapse %>
-  <div class="flex items-center justify-between mb-3 print:mb-2">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3 print:mb-2">
     <button type="button"
-            class="flex items-center gap-2 text-lg font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none"
+            class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none"
             data-action="click->collapsible-section#toggle">
       <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 print:hidden"
            data-collapsible-section-target="icon"
@@ -69,7 +69,7 @@
       <%= section_title %>
     </button>
 
-    <div class="flex items-center gap-2 print:hidden">
+    <div class="flex items-center gap-2 print:hidden ml-6 md:ml-0">
       <%# Status Badge - only show for non-completed states %>
       <% case section.status %>
       <% when 'pending' %>
@@ -98,14 +98,15 @@
 
       <%# Action buttons for completed sections %>
       <% if is_regenerable || is_editable %>
-        <div class="flex items-center gap-3 text-sm">
+        <div class="flex items-center gap-2 md:gap-3 text-xs md:text-sm">
           <%# Regenerate with AI (for LLM sections) %>
           <% if is_regenerable %>
             <button type="button"
-                    class="inline-flex items-center gap-1 text-purple-600 hover:text-purple-800 transition-colors"
+                    class="inline-flex items-center gap-1 text-purple-600 hover:text-purple-800 active:text-purple-900 transition-colors"
                     data-action="click->section-regenerate#open">
               <%= render "shared/icons/sparkle", width: 15, height: 15, stroke_width: 2 %>
-              <span><%= t('app.syllabus.section.regenerate_with_ai') %></span>
+              <span class="hidden sm:inline"><%= t('app.syllabus.section.regenerate_with_ai') %></span>
+              <span class="sm:hidden">IA</span>
             </button>
           <% end %>
 
@@ -116,13 +117,13 @@
           <%# Edit manually %>
           <% if is_editable %>
             <button type="button"
-                    class="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 transition-colors"
+                    class="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-700 active:text-neutral-900 transition-colors"
                     data-action="click->section-editor#startEdit"
                     data-section-editor-target="editButton">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
               </svg>
-              <span><%= t('app.syllabus.section.edit') %></span>
+              <span class="hidden sm:inline"><%= t('app.syllabus.section.edit') %></span>
             </button>
           <% end %>
         </div>
@@ -131,7 +132,7 @@
   </div>
 
   <%# Section Content - Collapsible %>
-  <div class="section-content transition-all duration-200 pl-6 print:pl-0" data-collapsible-section-target="content">
+  <div class="section-content transition-all duration-200 pl-0 md:pl-6 print:pl-0" data-collapsible-section-target="content">
     <% if section.pending? || section.generating? %>
       <%# Placeholder for pending/generating sections %>
       <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">
@@ -160,7 +161,7 @@
       <%# Completed content - Display %>
       <div class="prose max-w-none"
            <% if is_editable %>data-section-editor-target="display"<% end %>>
-        <div class="section-content-display text-justify">
+        <div class="section-content-display text-justify overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 md:overflow-visible">
           <%= markdown(section.content) %>
         </div>
       </div>

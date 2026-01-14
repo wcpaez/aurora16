@@ -71,12 +71,9 @@ module App
       # Update section status immediately so UI reflects the change
       @section.update!(status: :generating)
 
-      # For weekly_schedule, clear weeks immediately and broadcast the generating state
+      # For weekly_schedule, clear weeks immediately
       if @section.section_type == "weekly_schedule"
         @syllabus.syllabus_weeks.destroy_all
-        SyllabusServices::Broadcaster.new(@syllabus).weekly_schedule_generating(@section)
-      else
-        SyllabusServices::Broadcaster.new(@syllabus).section_generating(@section, "Regenerando...")
       end
 
       # Enqueue background job for section regeneration
