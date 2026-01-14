@@ -191,6 +191,9 @@ es:
         syllabus_finalized_description: "Tu sílabo está listo para el curso"
         view_syllabus: "Ver sílabo"
         view_draft: "Ver borrador"
+        syllabus_section: "Sílabo del Curso"
+        syllabus_approved: "Sílabo aprobado"
+        syllabus_approved_date: "Aprobado el %{date}"
       new:
         title: "Crear Nuevo Curso"
         step_1: "Organización"
