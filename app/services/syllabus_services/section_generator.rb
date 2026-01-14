@@ -12,7 +12,7 @@ module SyllabusServices
       weekly_schedule: { requires_llm: true, title: "Organización de Actividades de Aprendizaje" },
       methodology: { requires_llm: true, title: "Metodología" },
       resources: { requires_llm: true, title: "Ambientes y Recursos" },
-      evaluation: { requires_llm: true, title: "Evaluación" },
+      evaluation: { requires_llm: false, title: "Evaluación" },
       evaluation_instruments: { requires_llm: true, title: "Técnicas e Instrumentos de Evaluación" },
       bibliography: { requires_llm: true, title: "Fuentes de Información / Bibliografías" }
     }.freeze
@@ -92,6 +92,8 @@ module SyllabusServices
         generate_competency_unit
       when :capabilities
         generate_capabilities
+      when :evaluation
+        generate_evaluation
       else
         ""
       end
@@ -106,6 +108,28 @@ module SyllabusServices
       capacity = @didactic_unit.capacity_description.presence || ""
       indicators = extract_indicator_descriptions
       { capacity_description: capacity, indicators: indicators }.to_json
+    end
+
+    def generate_evaluation
+      indicator_count = @didactic_unit.indicators&.count || 16
+
+      <<~MARKDOWN
+        La escala de calificación es **vigesimal**, y el calificativo mínimo aprobatorio es **trece (13)**. En todos los casos la fracción 0.5 o más se considera como una unidad a favor del estudiante.
+
+        El estudiante que en la evaluación de la Capacidad Terminal programada de la Unidad Didáctica obtenga nota desaprobatoria entre **diez (10) y doce (12)**, tiene derecho a participar en el proceso de recuperación programado por el docente.
+
+        El estudiante que después de realizado el proceso de recuperación obtuviera nota menor a trece (13) en la capacidad terminal de la Unidad Didáctica **desaprueba la misma**, por tanto, repite la UD.
+
+        El estudiante que acumulará inasistencias injustificadas en un porcentaje mayor al **30%** del total de horas programadas en la Unidad Didáctica, será **desaprobado automáticamente**, sin derecho a recuperación.
+
+        La evaluación será permanente, será considerada de la siguiente manera:
+
+        **Promedio Final = (IL1 + IL2 + IL3 + ... + ILN) / N**
+
+        **Leyenda:**
+        - **IL** = Indicador de Logro
+        - **N** = Número total de indicadores (#{indicator_count} indicadores)
+      MARKDOWN
     end
 
     def extract_indicator_descriptions
