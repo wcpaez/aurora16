@@ -1,0 +1,60 @@
+<%#
+  Header Actions Partial
+  Shows different buttons based on syllabus state:
+  - Finalized: Print button
+  - Draft + Completed: Regenerate + Finalize buttons (disabled if section regenerating)
+  - Draft + Failed: Regenerate button only
+  - Generating/Pending: No buttons
+%>
+
+<%
+  # Check if any section is currently regenerating
+  section_regenerating = syllabus.syllabus_sections.exists?(status: :generating)
+%>
+
+<div id="syllabus_header_actions" class="flex items-center gap-2 sm:gap-3">
+  <% if syllabus.review_finalized? %>
+    <%# Print button - only when finalized %>
+    <button type="button"
+            onclick="window.print()"
+            class="<%= button_classes(variant: :outline, size: :sm) %>">
+      <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+      </svg>
+      <span class="hidden sm:inline"><%= t('app.syllabus.show.print') %></span>
+    </button>
+  <% elsif syllabus.completed? && syllabus.review_draft? %>
+    <%# Regenerate button first (left), then Finalize button (right) %>
+    <%= button_to regenerate_app_course_syllabus_path(course),
+        method: :post,
+        disabled: section_regenerating,
+        class: "#{button_classes(variant: :secondary, size: :sm)} #{'opacity-50 cursor-not-allowed' if section_regenerating}",
+        data: { turbo_confirm: section_regenerating ? nil : t('app.syllabus.show.regenerate_confirm') } do %>
+      <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+      </svg>
+      <span class="hidden sm:inline"><%= t('app.syllabus.show.regenerate') %></span>
+    <% end %>
+
+    <button type="button"
+            onclick="document.getElementById('finalize-syllabus-modal').showModal()"
+            <%= 'disabled' if section_regenerating %>
+            class="<%= button_classes(variant: :primary, size: :sm) %> <%= 'opacity-50 cursor-not-allowed' if section_regenerating %>">
+      <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span class="hidden sm:inline"><%= t('app.syllabus.show.finalize_button') %></span>
+    </button>
+  <% elsif syllabus.editable? && syllabus.failed? %>
+    <%# Only regenerate button when failed %>
+    <%= button_to regenerate_app_course_syllabus_path(course),
+        method: :post,
+        class: button_classes(variant: :secondary, size: :sm),
+        data: { turbo_confirm: t('app.syllabus.show.regenerate_confirm') } do %>
+      <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+      </svg>
+      <span class="hidden sm:inline"><%= t('app.syllabus.show.regenerate') %></span>
+    <% end %>
+  <% end %>
+</div>

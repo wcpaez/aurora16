@@ -7,12 +7,15 @@
   - 18 weeks as cards (16 regular + 2 recovery)
   - Grouped by capacity indicator
   - Real-time updates via Turbo Streams
-  - Regenerate with AI option
+  - Regenerate with AI option (only when editable)
 %>
 
 <%
   section_title = t('app.syllabus.sections.weekly_schedule')
-  is_regenerable = local_assigns[:section]&.completed?
+
+  # Check if syllabus is editable (passed from parent view)
+  syllabus_editable = local_assigns[:editable] != false
+  is_regenerable = syllabus_editable && local_assigns[:section]&.completed?
 
   # Build controller string
   controllers = ["collapsible-section"]

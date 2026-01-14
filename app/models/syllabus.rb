@@ -8,6 +8,7 @@ class Syllabus < ApplicationRecord
 
   # Enums
   enum :status, { pending: 0, generating: 1, completed: 2, failed: 3 }
+  enum :review_status, { draft: 0, finalized: 1 }, prefix: :review
 
   # Validations
   validates :teaching_assignment_id, uniqueness: true
@@ -17,4 +18,14 @@ class Syllabus < ApplicationRecord
   # Delegations
   delegate :didactic_unit, :course_offering, :academic_period, :user, to: :teaching_assignment
   delegate :organization, to: :course_offering
+
+  # Check if syllabus can be edited (only in draft status)
+  def editable?
+    review_draft?
+  end
+
+  # Finalize the syllabus (mark as accepted)
+  def finalize!
+    update!(review_status: :finalized)
+  end
 end

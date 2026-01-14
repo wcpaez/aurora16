@@ -4,6 +4,7 @@
 
   Displays:
   - Status banner during generation
+  - Draft header with finalize button (when draft)
   - All sections with status indicators
   - Real-time updates via Turbo Streams
 %>
@@ -28,30 +29,7 @@
         <%= t('app.syllabus.show.back_to_course') %>
       <% end %>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <%# Print button %>
-        <button type="button"
-                onclick="window.print()"
-                class="<%= button_classes(variant: :outline, size: :sm) %>">
-          <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-          </svg>
-          <span class="hidden sm:inline"><%= t('app.syllabus.show.print') %></span>
-        </button>
-
-        <%# Regenerate button (only if completed or failed) %>
-        <% if @syllabus.completed? || @syllabus.failed? %>
-          <%= button_to regenerate_app_course_syllabus_path(@course),
-              method: :post,
-              class: button_classes(variant: :secondary, size: :sm),
-              data: { turbo_confirm: t('app.syllabus.show.regenerate_confirm') } do %>
-            <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-            </svg>
-            <span class="hidden sm:inline"><%= t('app.syllabus.show.regenerate') %></span>
-          <% end %>
-        <% end %>
-      </div>
+      <%= render "app/syllabus/header_actions", syllabus: @syllabus, course: @course %>
     </div>
 
     <%# Status Banner (shown during generation) %>
@@ -87,18 +65,24 @@
         <% @sections.each do |section| %>
           <% if section.general_info? %>
             <%# General Info - Fixed data from database (not LLM generated) %>
-            <%= render "app/syllabus/general_info", section: section, course: @course %>
+            <%= render "app/syllabus/general_info", section: section, course: @course, editable: @syllabus.editable? %>
           <% elsif section.weekly_schedule? %>
             <%# Weekly Schedule Table rendered in its correct position (V) %>
-            <%= render "app/syllabus/weekly_schedule", weeks: @weeks, syllabus: @syllabus, section: section %>
+            <%= render "app/syllabus/weekly_schedule", weeks: @weeks, syllabus: @syllabus, section: section, editable: @syllabus.editable? %>
           <% elsif section.capabilities? %>
             <%# Capabilities - Two column table from database %>
             <%= render "app/syllabus/capabilities", section: section, course: @course %>
           <% else %>
-            <%= render "app/syllabus/section", section: section, course: @course %>
+            <%= render "app/syllabus/section", section: section, course: @course, editable: @syllabus.editable? %>
           <% end %>
         <% end %>
       </div>
     </div>
   </div>
 </div>
+
+<%# Finalize Modal %>
+<%= render "app/syllabus/finalize_modal", syllabus: @syllabus, course: @course %>
+
+<%# Toast container for notifications %>
+<div id="syllabus_toast"></div>

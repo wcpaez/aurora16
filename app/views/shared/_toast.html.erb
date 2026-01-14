@@ -1,0 +1,46 @@
+<%#
+  Toast Notification Partial
+
+  Usage:
+  - render "shared/toast", message: "Success!", variant: :success
+
+  Variants: :success, :error, :info, :purple (default)
+%>
+
+<%
+  variant = local_assigns[:variant] || :purple
+  message = local_assigns[:message] || ""
+
+  variant_classes = {
+    purple: "bg-purple-600 text-white",
+    success: "bg-green-600 text-white",
+    error: "bg-red-600 text-white",
+    info: "bg-blue-600 text-white"
+  }
+
+  icon_paths = {
+    purple: "M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z",
+    success: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+    error: "M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+    info: "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+  }
+%>
+
+<div id="syllabus_toast"
+     class="fixed bottom-6 right-6 z-50 animate-slide-up print:hidden"
+     data-controller="toast"
+     data-toast-duration-value="5000">
+  <div class="<%= variant_classes[variant] %> rounded-lg shadow-lg px-4 py-3 flex items-center gap-3 min-w-[280px] max-w-md">
+    <svg class="w-5 h-5 flex-shrink-0" fill="<%= variant == :purple ? 'currentColor' : 'none' %>" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= icon_paths[variant] %>"></path>
+    </svg>
+    <p class="text-sm font-medium flex-1"><%= message %></p>
+    <button type="button"
+            class="text-white/80 hover:text-white transition-colors"
+            data-action="click->toast#dismiss">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+</div>

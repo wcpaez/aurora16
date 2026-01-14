@@ -27,6 +27,28 @@ module SyllabusServices
           total_sections: total_sections
         }
       )
+
+      # Also update header actions when status changes (to show/hide buttons)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @syllabus,
+        target: "syllabus_header_actions",
+        partial: "app/syllabus/header_actions",
+        locals: {
+          syllabus: @syllabus,
+          course: @teaching_assignment
+        }
+      )
+
+      # Update finalize modal (appears when completed)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @syllabus,
+        target: "syllabus_finalize_modal",
+        partial: "app/syllabus/finalize_modal",
+        locals: {
+          syllabus: @syllabus,
+          course: @teaching_assignment
+        }
+      )
     end
 
     # ============================================
@@ -42,6 +64,9 @@ module SyllabusServices
         partial: partial,
         locals: locals
       )
+
+      # Update header actions (to enable/disable buttons based on section status)
+      update_header_actions
     end
 
     def section_generating(section, message = "Generando...")
@@ -54,6 +79,38 @@ module SyllabusServices
 
     def section_error(section, error_message)
       section_update(section, error_message: error_message)
+    end
+
+    # ============================================
+    # HEADER ACTIONS BROADCAST
+    # ============================================
+
+    def update_header_actions
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @syllabus,
+        target: "syllabus_header_actions",
+        partial: "app/syllabus/header_actions",
+        locals: {
+          syllabus: @syllabus.reload,
+          course: @teaching_assignment
+        }
+      )
+    end
+
+    # ============================================
+    # TOAST NOTIFICATIONS
+    # ============================================
+
+    def toast(message, variant: :purple)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @syllabus,
+        target: "syllabus_toast",
+        partial: "shared/toast",
+        locals: {
+          message: message,
+          variant: variant
+        }
+      )
     end
 
     # ============================================

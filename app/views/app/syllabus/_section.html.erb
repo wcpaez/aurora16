@@ -5,7 +5,7 @@
   Displays:
   - Section title with Roman numeral
   - Status indicator (pending, generating, completed, error)
-  - Content (editable when completed)
+  - Content (editable when completed and syllabus is in draft)
   - Inline editing capability
   - Regenerate with AI option
 %>
@@ -27,13 +27,16 @@
 
   section_title = section_titles[section.section_type] || section.section_type.humanize
 
+  # Check if syllabus is editable (passed from parent view)
+  syllabus_editable = local_assigns[:editable] != false
+
   # Evaluation section is fixed/normative content - not editable or regenerable
   is_fixed_section = section.evaluation? || section.evaluation_instruments?
-  is_editable = section.completed? && !section.competency_unit? && !is_fixed_section
+  is_editable = syllabus_editable && section.completed? && !section.competency_unit? && !is_fixed_section
 
   # Sections that can be regenerated with AI (LLM-generated sections)
   regenerable_sections = %w[summary methodology resources bibliography]
-  is_regenerable = section.completed? && regenerable_sections.include?(section.section_type)
+  is_regenerable = syllabus_editable && section.completed? && regenerable_sections.include?(section.section_type)
 %>
 
 <%

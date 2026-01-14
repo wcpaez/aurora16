@@ -59,7 +59,9 @@ class SyllabusGeneratorService
       generation_duration_seconds: duration
     )
     @syllabus.reload
-    @broadcaster.status("¡Sílabo generado exitosamente!")
+    message = I18n.t("app.syllabus.generation_messages.completed")
+    @broadcaster.status(message)
+    @broadcaster.toast(message, variant: :purple)
   end
 
   def handle_failure(error)

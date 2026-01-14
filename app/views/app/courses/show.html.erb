@@ -24,8 +24,13 @@
         </div>
         <div class="flex-1">
           <% if @course.syllabus.present? %>
-            <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.syllabus_ready') %></h3>
-            <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.syllabus_ready_description') %></p>
+            <% if @course.syllabus.review_finalized? %>
+              <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.syllabus_finalized') %></h3>
+              <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.syllabus_finalized_description') %></p>
+            <% else %>
+              <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.syllabus_draft') %></h3>
+              <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.syllabus_draft_description') %></p>
+            <% end %>
           <% else %>
             <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.create_syllabus') %></h3>
             <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.create_syllabus_description') %></p>
@@ -34,7 +39,7 @@
         <% if @course.syllabus.present? %>
           <%= link_to app_course_syllabus_path(@course),
               class: "px-4 py-2 bg-white text-purple-700 font-medium text-sm rounded-lg hover:bg-purple-50 transition-colors shadow-sm" do %>
-            <%= t('app.courses.show.view_syllabus') %>
+            <%= @course.syllabus.review_finalized? ? t('app.courses.show.view_syllabus') : t('app.courses.show.view_draft') %>
           <% end %>
         <% else %>
           <button type="button"

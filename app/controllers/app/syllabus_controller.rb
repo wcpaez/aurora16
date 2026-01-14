@@ -4,8 +4,9 @@ module App
   class SyllabusController < BaseController
     before_action :set_course
     before_action :load_active_courses
-    before_action :set_syllabus, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info ]
-    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info ]
+    before_action :set_syllabus, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info, :finalize ]
+    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info, :finalize ]
+    before_action :ensure_syllabus_editable, only: [ :update_section, :regenerate_section, :update_instructor_info, :regenerate ]
 
     # GET /app/courses/:course_id/syllabus
     # Displays the syllabus for a course
@@ -122,6 +123,20 @@ module App
       end
     end
 
+    # POST /app/courses/:course_id/syllabus/finalize
+    # Finalizes the syllabus (marks as accepted, no longer editable)
+    def finalize
+      if @syllabus.completed? && @syllabus.review_draft?
+        @syllabus.finalize!
+        respond_to do |format|
+          format.html { redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.finalized") }
+          format.turbo_stream
+        end
+      else
+        redirect_to app_course_syllabus_path(@course), alert: t("app.syllabus.cannot_finalize")
+      end
+    end
+
     private
 
     # Sets the course (teaching assignment) from the URL parameter
@@ -142,6 +157,17 @@ module App
       return if @syllabus.present?
 
       redirect_to app_course_path(@course)
+    end
+
+    # Ensures the syllabus is editable (in draft status)
+    def ensure_syllabus_editable
+      return if @syllabus&.editable?
+
+      respond_to do |format|
+        format.html { redirect_to app_course_syllabus_path(@course), alert: t("app.syllabus.not_editable") }
+        format.json { render json: { error: t("app.syllabus.not_editable") }, status: :forbidden }
+        format.turbo_stream { head :forbidden }
+      end
     end
 
     # Returns the current user's courses (teaching assignments)

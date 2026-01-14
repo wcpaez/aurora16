@@ -1,0 +1,53 @@
+<%#
+  Finalize Modal Partial
+  Shows confirmation dialog for finalizing the syllabus
+  Only rendered when syllabus is draft and completed
+%>
+
+<div id="syllabus_finalize_modal">
+  <% if syllabus.review_draft? && syllabus.completed? %>
+    <dialog id="finalize-syllabus-modal" class="bg-transparent p-0 m-0 max-w-lg w-full backdrop:bg-black/50">
+      <div class="bg-white rounded-xl shadow-xl p-6">
+        <%# Modal Header %>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-neutral-900"><%= t('app.syllabus.finalize_modal.title') %></h3>
+        </div>
+
+        <%# Modal Body %>
+        <div class="mb-6">
+          <p class="text-neutral-600 text-sm mb-3"><%= t('app.syllabus.finalize_modal.description') %></p>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <div class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+              </svg>
+              <p class="text-amber-800 text-sm"><%= t('app.syllabus.finalize_modal.warning') %></p>
+            </div>
+          </div>
+        </div>
+
+        <%# Modal Footer %>
+        <div class="flex justify-end gap-3">
+          <button type="button"
+                  onclick="document.getElementById('finalize-syllabus-modal').close()"
+                  class="<%= button_classes(variant: :ghost, size: :md) %>">
+            <%= t('app.syllabus.finalize_modal.cancel') %>
+          </button>
+          <%= button_to finalize_app_course_syllabus_path(course),
+              method: :post,
+              class: button_classes(variant: :primary, size: :md) do %>
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <%= t('app.syllabus.finalize_modal.confirm') %>
+          <% end %>
+        </div>
+      </div>
+    </dialog>
+  <% end %>
+</div>
