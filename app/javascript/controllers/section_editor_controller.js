@@ -55,10 +55,7 @@ export default class extends Controller {
   // Cancel editing and restore original content
   cancelEdit(event) {
     event.preventDefault()
-
-    // Restore original content
     this.textareaTarget.value = this.originalContent
-
     this.exitEditMode()
   }
 
@@ -68,13 +65,11 @@ export default class extends Controller {
 
     const newContent = this.textareaTarget.value.trim()
 
-    // Don't save if content is empty
     if (!newContent) {
       this.showError("El contenido no puede estar vacío")
       return
     }
 
-    // Don't save if content hasn't changed
     if (newContent === this.originalContent.trim()) {
       this.exitEditMode()
       return
@@ -94,7 +89,6 @@ export default class extends Controller {
       })
 
       if (response.ok) {
-        // Update display content
         this.updateDisplayContent(newContent)
         this.originalContent = newContent
         this.exitEditMode()
@@ -113,8 +107,6 @@ export default class extends Controller {
   // Exit edit mode and show display
   exitEditMode() {
     this.isEditing = false
-
-    // Show display and edit button, hide edit form
     this.displayTarget.classList.remove("hidden")
     this.editButtonTarget.classList.remove("hidden")
     this.editFormTarget.classList.add("hidden")
@@ -122,43 +114,53 @@ export default class extends Controller {
 
   // Update the display content after successful save
   updateDisplayContent(content) {
-    // Request a Turbo Stream update to re-render with proper markdown
-    // For now, do a simple text update - the full render happens on page reload
-    // or we can request a turbo stream response
     const formattedContent = this.formatAsHtml(content)
     const displayContent = this.displayTarget.querySelector('.section-content-display')
     if (displayContent) {
       displayContent.innerHTML = formattedContent
     } else {
-      this.displayTarget.innerHTML = `<div class="section-content-display text-justify space-y-3">${formattedContent}</div>`
+      this.displayTarget.innerHTML = `<div class="section-content-display text-justify">${formattedContent}</div>`
     }
   }
 
   // Basic markdown to HTML conversion for immediate display
-  // Full markdown rendering happens server-side on next load
   formatAsHtml(content) {
-    return content
-      // Bold
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      // Italic
-      .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      // Bullet lists
-      .replace(/^[-*]\s+(.+)$/gm, '<li>$1</li>')
-      // Wrap consecutive li in ul
-      .replace(/(<li>.*<\/li>\n?)+/g, '<ul class="list-disc list-inside space-y-1 mb-3">$&</ul>')
-      // Paragraphs (double newlines)
-      .split(/\n\n+/)
-      .map(p => p.trim())
-      .filter(p => p && !p.startsWith('<ul'))
-      .map(p => p.startsWith('<ul') ? p : `<p class="mb-3">${p.replace(/\n/g, '<br>')}</p>`)
-      .join('')
-  }
+    // Normalize escaped newlines
+    let text = content.replace(/\\n/g, '\n')
 
-  // Escape HTML to prevent XSS
-  escapeHtml(text) {
-    const div = document.createElement("div")
-    div.textContent = text
-    return div.innerHTML
+    // Split into blocks by double newlines
+    const blocks = text.split(/\n\n+/)
+
+    const htmlBlocks = blocks.map(block => {
+      block = block.trim()
+      if (!block) return ''
+
+      // Check if block is a list (lines start with - or *)
+      const lines = block.split('\n')
+      const listLines = lines.filter(line => /^[-*]\s+/.test(line.trim()))
+
+      if (listLines.length > 0 && listLines.length === lines.filter(l => l.trim()).length) {
+        // It's a list block
+        const listItems = listLines
+          .map(line => {
+            let itemContent = line.replace(/^[-*]\s+/, '').trim()
+            itemContent = itemContent.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            itemContent = itemContent.replace(/\*(.+?)\*/g, '<em>$1</em>')
+            return `<li>${itemContent}</li>`
+          })
+          .join('')
+        return `<ul class="hanging-list">${listItems}</ul>`
+      } else {
+        // Regular paragraph
+        let paragraph = block
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>')
+          .replace(/\n/g, '<br>')
+        return `<p>${paragraph}</p>`
+      }
+    })
+
+    return htmlBlocks.filter(b => b).join('')
   }
 
   // Set loading state on save button
@@ -170,19 +172,11 @@ export default class extends Controller {
     }
   }
 
-  // Show success message (brief flash)
-  showSuccess(message) {
-    this.showFlash(message, "success")
-  }
-
-  // Show error message
   showError(message) {
     this.showFlash(message, "error")
   }
 
-  // Show a brief flash message
   showFlash(message, type) {
-    // Create flash element
     const flash = document.createElement("div")
     flash.className = type === "success"
       ? "fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-fade-in"
@@ -191,27 +185,22 @@ export default class extends Controller {
 
     document.body.appendChild(flash)
 
-    // Remove after 3 seconds
     setTimeout(() => {
       flash.classList.add("opacity-0", "transition-opacity", "duration-300")
       setTimeout(() => flash.remove(), 300)
     }, 3000)
   }
 
-  // Get CSRF token from meta tag
   get csrfToken() {
     return document.querySelector('meta[name="csrf-token"]')?.content || ""
   }
 
-  // Handle keyboard shortcuts
   keydown(event) {
-    // Save on Ctrl/Cmd + Enter
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault()
       this.saveEdit(event)
     }
 
-    // Cancel on Escape
     if (event.key === "Escape") {
       event.preventDefault()
       this.cancelEdit(event)
