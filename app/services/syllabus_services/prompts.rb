@@ -87,22 +87,52 @@ module SyllabusServices
 
     def resources
       <<~PROMPT
-        Genera los ambientes de aprendizaje y recursos para el siguiente curso:
+        Actúa como un especialista en planificación curricular para Institutos de Educación Superior Tecnológicos del Perú.
 
-        Curso: #{@didactic_unit.name}
-        Tipo de capacidad: #{capacity_type_label}
-        Descripción de capacidad: #{@didactic_unit.capacity_description}
-        Modalidad: #{@course_offering.modality}
-        Horas teóricas: #{@didactic_unit.theoretical_hours || 0}
-        Horas prácticas: #{@didactic_unit.practical_hours || 0}
+        Elabora el contenido de la sección "AMBIENTES Y RECURSOS" de la Unidad Didáctica "#{@didactic_unit.name}", perteneciente al módulo formativo "#{@modular_certification.name}", del programa de estudios "#{@academic_program.name}".
 
-        Requisitos:
-        - Categorizar en: Espacios físicos, Equipamiento, Software, Materiales bibliográficos
-        - Ser específico según el tipo de curso
-        - Considerar la modalidad (#{@course_offering.modality})
-        - Incluir recursos digitales si aplica
-        - Idioma: Español formal académico
-        - Formato: Listas organizadas por categoría
+        CONTEXTO DE LA UNIDAD:
+        - Tipo de capacidad: #{capacity_type_label}
+        - Horas teóricas: #{@didactic_unit.theoretical_hours || 0}
+        - Horas prácticas: #{@didactic_unit.practical_hours || 0}
+        - Modalidad: #{@course_offering.modality}
+        - Capacidad: #{@didactic_unit.capacity_description}
+
+        INDICADORES DE LOGRO Y CONTENIDOS:
+        #{indicators_with_contents}
+
+        ESTRUCTURA REQUERIDA:
+
+        1. AMBIENTES
+        Listar los espacios físicos o virtuales donde se desarrollan las actividades:
+        - Aulas (especificar equipamiento si aplica)
+        - Laboratorios o talleres (según naturaleza de la unidad)
+        - Entornos virtuales o plataformas institucionales
+
+        2. RECURSOS DIDÁCTICOS Y TECNOLÓGICOS
+        Listar los recursos organizados por tipo:
+        - Herramientas de software y desarrollo (específicas para los contenidos)
+        - Equipos y hardware necesarios
+        - Recursos digitales (tutoriales, manuales, guías, videos)
+        - Material de apoyo (archivos base, ejemplos, plantillas)
+
+        LINEAMIENTOS OBLIGATORIOS:
+        - Redacción clara, concisa y declarativa
+        - Usar viñetas para cada elemento
+        - Los recursos DEBEN estar alineados con los contenidos de la unidad
+        - Considerar la modalidad #{@course_offering.modality}
+        - Incluir recursos para clases presenciales y autoaprendizaje si aplica
+
+        RESTRICCIONES:
+        - NO describir actividades ni metodologías
+        - NO incluir evaluación, técnicas ni instrumentos
+        - NO usar párrafos extensos ni lenguaje discursivo
+        - NO incorporar recursos genéricos que no estén alineados a los contenidos
+
+        FORMATO DE SALIDA:
+        Presenta la información con los subtítulos "Ambientes:" y "Recursos didácticos y tecnológicos:" seguidos de listas con viñetas. Usa redacción formal, clara e institucional.
+
+        Genera ÚNICAMENTE el contenido de la sección, sin títulos principales ni encabezados de sección adicionales.
       PROMPT
     end
 
