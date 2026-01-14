@@ -124,7 +124,7 @@ module SyllabusServices
 
         La evaluación será permanente, será considerada de la siguiente manera:
 
-        **Promedio Final = (IL1 + IL2 + IL3 + ... + ILN) / N**
+        <p style="text-align: center;"><strong>Promedio Final = (IL1 + IL2 + IL3 + ... + ILN) / N</strong></p>
 
         **Leyenda:**
         - **IL** = Indicador de Logro
