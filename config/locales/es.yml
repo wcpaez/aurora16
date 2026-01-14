@@ -419,6 +419,8 @@ es:
           bibliography: "Ej: Incluye más recursos en español, agrega tutoriales de YouTube, incluye documentación oficial..."
           weekly_schedule: "Ej: Incluye más actividades prácticas, distribuye mejor los temas, agrega evaluaciones formativas cada 2 semanas..."
       section_regeneration_started: "Regeneración de sección iniciada."
+      nav:
+        go_to_section: "Ir a sección"
       weeks:
         week: "Semana"
         date: "Fecha"

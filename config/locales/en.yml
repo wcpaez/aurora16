@@ -375,6 +375,8 @@ en:
         edited_at: "Edited %{time}"
         edit_hint: "Ctrl+Enter to save, Esc to cancel"
         retry: "Retry"
+      nav:
+        go_to_section: "Go to section"
       weeks:
         week: "Week"
         date: "Date"
