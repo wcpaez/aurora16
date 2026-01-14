@@ -22,12 +22,19 @@
   indicators = capabilities_data["indicators"] || []
 %>
 
-<div id="syllabus_section_<%= section.id %>" class="syllabus-section" data-section-id="<%= section.id %>">
-  <%# Section Header %>
+<div id="syllabus_section_<%= section.id %>" class="syllabus-section" data-section-id="<%= section.id %>" data-controller="collapsible-section">
+  <%# Section Header - Clickable to collapse %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
-    <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
+    <button type="button"
+            class="flex items-center gap-2 text-lg font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none"
+            data-action="click->collapsible-section#toggle">
+      <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 print:hidden"
+           data-collapsible-section-target="icon"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
       <%= section_title %>
-    </h3>
+    </button>
 
     <%# Status Badge - only show for non-completed states (hidden on print) %>
     <% unless section.completed? %>
@@ -60,8 +67,8 @@
     <% end %>
   </div>
 
-  <%# Section Content %>
-  <div class="section-content mb-6">
+  <%# Section Content - Collapsible %>
+  <div class="section-content mb-6 transition-all duration-200" data-collapsible-section-target="content">
     <% if section.pending? || section.generating? %>
       <%# Placeholder for pending/generating sections %>
       <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">

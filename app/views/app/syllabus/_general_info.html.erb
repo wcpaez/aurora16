@@ -46,18 +46,25 @@
   date_range = "#{l(start_date, format: :long)} – #{l(end_date, format: :long)}"
 %>
 
-<div id="syllabus_section_<%= section.id %>" class="syllabus-section" data-section-id="<%= section.id %>" data-controller="inline-edit" data-inline-edit-url-value="<%= update_instructor_info_app_course_syllabus_path(course) %>">
-  <%# Section Header %>
+<div id="syllabus_section_<%= section.id %>" class="syllabus-section" data-section-id="<%= section.id %>" data-controller="collapsible-section inline-edit" data-inline-edit-url-value="<%= update_instructor_info_app_course_syllabus_path(course) %>">
+  <%# Section Header - Clickable to collapse %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
-    <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
+    <button type="button"
+            class="flex items-center gap-2 text-lg font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none"
+            data-action="click->collapsible-section#toggle">
+      <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 print:hidden"
+           data-collapsible-section-target="icon"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
       <%= t('app.syllabus.sections.general_info') %>
-    </h3>
+    </button>
 
     <%# No status badge needed - content is always visible %>
   </div>
 
-  <%# General Information Table %>
-  <div class="section-content">
+  <%# General Information Table - Collapsible %>
+  <div class="section-content transition-all duration-200" data-collapsible-section-target="content">
     <div class="border border-neutral-200 rounded-lg overflow-hidden">
       <table class="w-full text-sm">
         <tbody class="divide-y divide-neutral-200">

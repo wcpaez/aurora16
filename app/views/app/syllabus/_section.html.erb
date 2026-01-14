@@ -33,28 +33,38 @@
   is_regenerable = section.completed? && regenerable_sections.include?(section.section_type)
 %>
 
+<%
+  # Build controller string for data-controller attribute
+  controllers = ["collapsible-section"]
+  controllers << "section-editor" if is_editable
+  controllers << "section-regenerate" if is_regenerable
+%>
+
 <div id="syllabus_section_<%= section.id %>"
      class="syllabus-section"
      data-section-id="<%= section.id %>"
+     data-controller="<%= controllers.join(' ') %>"
      <% if is_editable %>
-     data-controller="section-editor<%= ' section-regenerate' if is_regenerable %>"
      data-section-editor-url-value="<%= update_section_app_course_syllabus_path(course, section) %>"
      data-section-editor-section-id-value="<%= section.id %>"
-     <% if is_regenerable %>
-     data-section-regenerate-url-value="<%= regenerate_section_app_course_syllabus_path(course, section) %>"
-     data-section-regenerate-section-name-value="<%= section_title %>"
      <% end %>
-     <% elsif is_regenerable %>
-     data-controller="section-regenerate"
+     <% if is_regenerable %>
      data-section-regenerate-url-value="<%= regenerate_section_app_course_syllabus_path(course, section) %>"
      data-section-regenerate-section-name-value="<%= section_title %>"
      <% end %>>
 
-  <%# Section Header %>
+  <%# Section Header - Clickable to collapse %>
   <div class="flex items-center justify-between mb-3 print:mb-2">
-    <h3 class="text-lg font-semibold text-neutral-900 print:text-base">
+    <button type="button"
+            class="flex items-center gap-2 text-lg font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none"
+            data-action="click->collapsible-section#toggle">
+      <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 print:hidden"
+           data-collapsible-section-target="icon"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
       <%= section_title %>
-    </h3>
+    </button>
 
     <div class="flex items-center gap-2 print:hidden">
       <%# Status Badge - only show for non-completed states %>
@@ -117,8 +127,8 @@
     </div>
   </div>
 
-  <%# Section Content %>
-  <div class="section-content">
+  <%# Section Content - Collapsible %>
+  <div class="section-content transition-all duration-200" data-collapsible-section-target="content">
     <% if section.pending? || section.generating? %>
       <%# Placeholder for pending/generating sections %>
       <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">
