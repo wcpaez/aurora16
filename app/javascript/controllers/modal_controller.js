@@ -178,13 +178,13 @@ export default class extends Controller {
       this.element.setAttribute('role', 'dialog')
     }
 
-    // Ensure aria-modal is set
-    this.element.setAttribute('aria-modal', 'true')
-
-    // Set aria-hidden when closed
-    if (!this.element.open) {
-      this.element.setAttribute('aria-hidden', 'true')
+    // Ensure aria-modal is set when open
+    if (this.element.open) {
+      this.element.setAttribute('aria-modal', 'true')
     }
+
+    // Note: Don't use aria-hidden on <dialog> elements - the browser handles
+    // visibility automatically via the open attribute
 
     // Ensure proper labeling
     const titleElement = this.element.querySelector('[id$="-title"]')
@@ -201,8 +201,8 @@ export default class extends Controller {
 
   // Update accessibility attributes when opening
   updateAccessibilityOnOpen() {
-    this.element.removeAttribute('aria-hidden')
     this.element.setAttribute('aria-modal', 'true')
+    // Note: Don't manipulate aria-hidden on <dialog> - browser handles it
 
     // Announce to screen readers
     this.announceToScreenReader('Modal opened')
@@ -210,8 +210,9 @@ export default class extends Controller {
 
   // Update accessibility attributes when closing
   updateAccessibilityOnClose() {
-    this.element.setAttribute('aria-hidden', 'true')
     this.element.removeAttribute('aria-modal')
+    // Note: Don't use aria-hidden on <dialog> elements - the browser
+    // automatically handles visibility via the open attribute
 
     // Announce to screen readers
     this.announceToScreenReader('Modal closed')

@@ -1,0 +1,45 @@
+<%# Close the modal %>
+<%= turbo_stream.append "syllabus_finalize_modal" do %>
+  <script>
+    document.getElementById('finalize-syllabus-modal')?.close();
+  </script>
+<% end %>
+
+<%# Update header actions (removes finalize button, shows print button) %>
+<%= turbo_stream.replace "syllabus_header_actions" do %>
+  <%= render "app/syllabus/header_actions", syllabus: @syllabus, course: @course %>
+<% end %>
+
+<%# Update the finalize modal (removes it since no longer needed) %>
+<%= turbo_stream.replace "syllabus_finalize_modal" do %>
+  <%= render "app/syllabus/finalize_modal", syllabus: @syllabus, course: @course %>
+<% end %>
+
+<%# Update all sections to remove edit/regenerate buttons (editable: false) %>
+<% @sections.each do |section| %>
+  <% next if section.general_info? || section.weekly_schedule? || section.capabilities? %>
+  <%= turbo_stream.replace "syllabus_section_#{section.id}" do %>
+    <%= render "app/syllabus/section", section: section, course: @course, editable: false %>
+  <% end %>
+<% end %>
+
+<%# Update general info section %>
+<% general_info_section = @sections.find(&:general_info?) %>
+<% if general_info_section %>
+  <%= turbo_stream.replace "syllabus_section_#{general_info_section.id}" do %>
+    <%= render "app/syllabus/general_info", section: general_info_section, course: @course, editable: false %>
+  <% end %>
+<% end %>
+
+<%# Update weekly schedule section %>
+<% weekly_section = @sections.find(&:weekly_schedule?) %>
+<% if weekly_section %>
+  <%= turbo_stream.replace "syllabus_section_#{weekly_section.id}" do %>
+    <%= render "app/syllabus/weekly_schedule", weeks: @weeks, syllabus: @syllabus, section: weekly_section, editable: false %>
+  <% end %>
+<% end %>
+
+<%# Show success toast %>
+<%= turbo_stream.replace "syllabus_toast" do %>
+  <%= render "shared/toast", message: t("app.syllabus.finalized"), variant: :neutral %>
+<% end %>

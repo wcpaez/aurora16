@@ -128,6 +128,8 @@ module App
     def finalize
       if @syllabus.completed? && @syllabus.review_draft?
         @syllabus.finalize!
+        @sections = @syllabus.syllabus_sections.order(:position)
+        @weeks = @syllabus.syllabus_weeks.order(:week_number)
         respond_to do |format|
           format.html { redirect_to app_course_syllabus_path(@course), notice: t("app.syllabus.finalized") }
           format.turbo_stream

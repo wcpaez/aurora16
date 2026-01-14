@@ -263,7 +263,7 @@ es:
       instructor_info_updated: "Información del docente actualizada."
       not_found: "Sílabo no encontrado."
       not_editable: "Este sílabo ya fue finalizado y no puede ser editado."
-      finalized: "Sílabo finalizado exitosamente. Ya puedes comenzar tu curso."
+      finalized: "Sílabo aprobado. Ya puedes comenzar tu curso."
       cannot_finalize: "No se puede finalizar el sílabo en este momento."
       # Service-level broadcast messages
       service:
@@ -366,17 +366,18 @@ es:
         regenerate: "Regenerar Sílabo"
         regenerate_confirm: "¿Estás seguro? Esto reemplazará el sílabo actual."
         print: "Imprimir"
+        download_word: "Descargar Word"
         back_to_course: "Volver al curso"
         weekly_schedule: "V. Programación Semanal"
         print_header: "SÍLABO"
-        finalize_button: "Finalizar revisión"
+        finalize_button: "Aprobar sílabo"
         draft_header: "Tu sílabo está listo"
         draft_description: "Revisa y edita tu sílabo generado con IA. Cuando estés conforme, finaliza la revisión para comenzar tu curso."
       finalize_modal:
-        title: "Finalizar revisión del sílabo"
-        description: "Al finalizar la revisión, el sílabo quedará como documento oficial de tu curso. Este será la base para tu planificación académica."
-        warning: "Una vez finalizado, no podrás editar el contenido del sílabo."
-        confirm: "Finalizar revisión"
+        title: "Aprobar sílabo"
+        description: "Al aprobar, el sílabo quedará como documento oficial de tu curso y será la base para tu planificación académica."
+        warning: "Una vez aprobado, no podrás editar el contenido del sílabo."
+        confirm: "Aprobar sílabo"
         cancel: "Cancelar"
       status:
         pending: "Pendiente"
