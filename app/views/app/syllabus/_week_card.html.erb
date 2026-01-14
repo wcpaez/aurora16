@@ -76,7 +76,7 @@
           </span>
           <div class="flex-1">
             <span class="text-xs text-neutral-500 uppercase tracking-wide print:text-[10px]">Contenido</span>
-            <p class="text-sm text-neutral-700 print:text-xs"><%= week.content_description %></p>
+            <div class="text-sm text-neutral-700 print:text-xs"><%= format_list_content(week.content_description) %></div>
           </div>
         </div>
       <% end %>
@@ -91,7 +91,7 @@
           </span>
           <div class="flex-1">
             <span class="text-xs text-neutral-500 uppercase tracking-wide print:text-[10px]">Indicador de Logro de la Sesión</span>
-            <p class="text-sm text-neutral-700 print:text-xs"><%= week.session_indicators %></p>
+            <div class="text-sm text-neutral-700 print:text-xs"><%= format_list_content(week.session_indicators) %></div>
           </div>
         </div>
       <% end %>

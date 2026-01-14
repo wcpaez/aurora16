@@ -1,4 +1,37 @@
 module ApplicationHelper
+  # Format text that contains list-like items as an HTML list
+  # Detects patterns:
+  # 1. Dash-separated: "Item 1 - Item 2 - Item 3"
+  # 2. Starting with dash: "- Item 1 - Item 2"
+  # 3. Multiple sentences that look like list items (start with verb, end with period)
+  def format_list_content(text)
+    return "" if text.blank?
+
+    # Pattern 1: Dash-separated items
+    if text.match?(/\s+-\s+/) || text.start_with?("- ")
+      items = text.split(/\s*-\s+/).map(&:strip).reject(&:blank?)
+      return build_list(items) if items.length >= 2
+    end
+
+    # Pattern 2: Multiple sentences (3+ sentences that could be list items)
+    # Split by ". " followed by uppercase letter (new sentence)
+    sentences = text.split(/\.\s+(?=[A-ZÁÉÍÓÚÑ])/).map(&:strip).reject(&:blank?)
+    if sentences.length >= 3
+      # Clean up: remove trailing period if present, then add it back consistently
+      items = sentences.map { |s| s.sub(/\.\z/, "") }
+      return build_list(items)
+    end
+
+    text
+  end
+
+  private
+
+  def build_list(items)
+    list_items = items.map { |item| content_tag(:li, item, class: "mb-1 last:mb-0") }.join.html_safe
+    content_tag(:ul, list_items, class: "list-disc list-inside space-y-0.5")
+  end
+
   # Logo component helper methods
   def logo_classes(variant: :default, size: :md, device: :desktop)
     # Sin transiciones ni animaciones - solo altura con ancho automático
