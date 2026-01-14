@@ -54,50 +54,53 @@
     <%# Main card %>
     <div class="<%= card_classes(padding: :lg, shadow: :sm) %>">
       <%# Compact header: Organization small on top-left %>
-      <div class="flex items-center gap-2 mb-4">
+      <div class="flex items-center gap-2 mb-3">
         <% if @course.organization.logo.attached? %>
-          <%= image_tag @course.organization.logo, class: "h-6 w-auto object-contain", alt: @course.organization_name %>
+          <%= image_tag @course.organization.logo, class: "h-5 w-auto object-contain", alt: @course.organization_name %>
         <% else %>
-          <div class="h-6 w-6 bg-neutral-100 rounded flex items-center justify-center">
-            <%= render "shared/icons/building", width: 14, height: 14, css_class: "text-neutral-400" %>
+          <div class="h-5 w-5 bg-neutral-100 rounded flex items-center justify-center">
+            <%= render "shared/icons/building", width: 12, height: 12, css_class: "text-neutral-400" %>
           </div>
         <% end %>
         <span class="text-xs text-neutral-500"><%= @course.organization_name %></span>
       </div>
 
       <%# Course name - prominent %>
-      <h1 class="text-2xl font-bold text-neutral-900 mb-1"><%= @course.display_name %></h1>
-      <p class="text-sm text-neutral-500 mb-6"><%= @course.didactic_unit.code %></p>
+      <h1 class="text-2xl font-bold text-neutral-900 mb-2"><%= @course.display_name %></h1>
+
+      <%# Context info: Code, Program and Period inline %>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-500 mb-6">
+        <span class="font-medium text-neutral-600"><%= @course.didactic_unit.code %></span>
+        <span class="text-neutral-300">·</span>
+        <% if @course.didactic_unit.curriculum_plan&.academic_program.present? %>
+          <% academic_program = @course.didactic_unit.curriculum_plan.academic_program %>
+          <span class="inline-flex items-center gap-1">
+            <%= render "shared/icons/academic_cap", width: 12, height: 12, css_class: "text-neutral-400" %>
+            <%= academic_program.name %>
+          </span>
+          <span class="text-neutral-300">·</span>
+        <% end %>
+        <span class="inline-flex items-center gap-1">
+          <%= render "shared/icons/calendar", width: 12, height: 12, css_class: "text-neutral-400" %>
+          <%= @course.academic_period_name %>
+        </span>
+      </div>
 
       <div class="border-t border-neutral-200 pt-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <%# Period %>
-          <div class="space-y-1">
-            <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide"><%= t('app.courses.show.period') %></p>
-            <p class="text-sm font-semibold text-neutral-900"><%= @course.academic_period_name %></p>
-            <p class="text-xs text-neutral-500"><%= l(@course.academic_period.start_date, format: :long) %> — <%= l(@course.academic_period.end_date, format: :long) %></p>
-          </div>
-
           <%# Curriculum plan %>
           <% if @course.didactic_unit.curriculum_plan.present? %>
             <div class="space-y-1">
               <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide"><%= t('app.courses.show.curriculum_plan') %></p>
               <p class="text-sm font-semibold text-neutral-900"><%= @course.didactic_unit.curriculum_plan.name %></p>
-            </div>
-          <% end %>
-
-          <%# Academic Program %>
-          <% if @course.didactic_unit.curriculum_plan&.academic_program.present? %>
-            <% academic_program = @course.didactic_unit.curriculum_plan.academic_program %>
-            <div class="space-y-1">
-              <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide"><%= t('app.courses.show.academic_program') %></p>
-              <p class="text-sm font-semibold text-neutral-900"><%= academic_program.name %></p>
-              <p class="text-xs text-neutral-500">
-                Código: <%= academic_program.code %> ·
-                <%= link_to academic_program_path(academic_program), target: "_blank", class: "text-neutral-600 hover:text-neutral-900" do %>
-                  <%= t('app.courses.show.view_program') %> <%= render "shared/icons/external_link", width: 12, height: 12, css_class: "inline" %>
-                <% end %>
-              </p>
+              <% if @course.didactic_unit.curriculum_plan&.academic_program.present? %>
+                <% academic_program = @course.didactic_unit.curriculum_plan.academic_program %>
+                <p class="text-xs text-neutral-500">
+                  <%= link_to academic_program_path(academic_program), target: "_blank", class: "text-neutral-600 hover:text-neutral-900" do %>
+                    <%= t('app.courses.show.view_program') %> <%= render "shared/icons/external_link", width: 12, height: 12, css_class: "inline" %>
+                  <% end %>
+                </p>
+              <% end %>
             </div>
           <% end %>
 
