@@ -179,21 +179,41 @@ module SyllabusServices
 
     def bibliography
       <<~PROMPT
-        Genera las fuentes de información y bibliografía para el siguiente curso:
+        Actúa como un especialista en redacción académica y normalización bibliográfica para Institutos de Educación Superior Tecnológicos del Perú.
 
-        Curso: #{@didactic_unit.name}
-        Programa: #{@academic_program.name}
-        Descripción de capacidad: #{@didactic_unit.capacity_description}
+        Elabora el contenido de la sección "X. FUENTES DE INFORMACIÓN / BIBLIOGRAFÍAS" de la Unidad Didáctica "#{@didactic_unit.name}", perteneciente al módulo formativo "#{@modular_certification.name}", del programa de estudios "#{@academic_program.name}".
 
-        Requisitos:
-        - Incluir bibliografía básica (libros fundamentales)
-        - Incluir bibliografía complementaria
-        - Incluir recursos digitales y enlaces web relevantes
-        - Usar formato APA para las referencias
-        - Priorizar fuentes actualizadas (últimos 5-10 años cuando sea posible)
-        - Incluir recursos en español e inglés si aplica
-        - Idioma: Español formal académico
-        - Formato: Listas organizadas por categoría (Básica, Complementaria, Recursos digitales)
+        CONTEXTO DE LA UNIDAD:
+        - Capacidad: #{@didactic_unit.capacity_description}
+
+        INDICADORES DE LOGRO Y CONTENIDOS:
+        #{indicators_with_contents}
+
+        LINEAMIENTOS OBLIGATORIOS:
+        - Todas las referencias deben estar redactadas en formato APA, última edición vigente.
+        - Las fuentes deben tener una antigüedad no mayor a cinco (5) años.
+        - Deben estar relacionadas directamente con los contenidos de la unidad didáctica.
+        - Incluye un mínimo de cinco (5) referencias bibliográficas.
+        - Prioriza libros, manuales técnicos, artículos académicos, documentación especializada y fuentes digitales confiables.
+
+        CRITERIOS DE SELECCIÓN:
+        - Autores reconocidos o instituciones académicas y técnicas.
+        - Contenido pertinente al área de estudio.
+        - Publicaciones recientes y actualizadas.
+        - Uso de enlaces web solo cuando corresponda a fuentes oficiales o especializadas.
+
+        FORMATO DE SALIDA:
+        - Presenta cada referencia como un ítem de lista usando viñetas (-)
+        - Ordena las referencias alfabéticamente por apellido del autor
+        - Cada referencia debe seguir el formato APA completo
+        - Redacción clara, formal e institucional
+
+        RESTRICCIONES:
+        - No incluyas referencias fuera del rango de antigüedad establecido (máximo 5 años, desde 2021 en adelante).
+        - No utilices blogs personales, foros ni fuentes no académicas.
+        - No agregues comentarios, explicaciones ni encabezados adicionales.
+
+        Genera ÚNICAMENTE la lista de referencias bibliográficas en formato de viñetas.
       PROMPT
     end
 

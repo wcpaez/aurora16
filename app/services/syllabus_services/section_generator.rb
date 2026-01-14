@@ -13,7 +13,7 @@ module SyllabusServices
       methodology: { requires_llm: true, title: "Metodología" },
       resources: { requires_llm: true, title: "Ambientes y Recursos" },
       evaluation: { requires_llm: false, title: "Evaluación" },
-      evaluation_instruments: { requires_llm: true, title: "Técnicas e Instrumentos de Evaluación" },
+      evaluation_instruments: { requires_llm: false, title: "Técnicas e Instrumentos de Evaluación" },
       bibliography: { requires_llm: true, title: "Fuentes de Información / Bibliografías" }
     }.freeze
 
@@ -94,6 +94,8 @@ module SyllabusServices
         generate_capabilities
       when :evaluation
         generate_evaluation
+      when :evaluation_instruments
+        generate_evaluation_instruments
       else
         ""
       end
@@ -129,6 +131,25 @@ module SyllabusServices
         **Leyenda:**
         - **IL** = Indicador de Logro
         - **N** = Número total de indicadores (#{indicator_count} indicadores)
+      MARKDOWN
+    end
+
+    def generate_evaluation_instruments
+      <<~MARKDOWN
+        <table class="w-full border-collapse border border-neutral-300">
+          <tr>
+            <td class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">TÉCNICAS</td>
+            <td class="border border-neutral-300 px-3 py-2 font-bold">OBSERVACIÓN</td>
+            <td class="border border-neutral-300 px-3 py-2 font-bold">ANÁLISIS DE DESEMPEÑO</td>
+            <td class="border border-neutral-300 px-3 py-2 font-bold">INTERROGATORIO</td>
+          </tr>
+          <tr>
+            <td class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">INSTRUMENTOS</td>
+            <td class="border border-neutral-300 px-3 py-2">Ficha de observación</td>
+            <td class="border border-neutral-300 px-3 py-2"><ul class="list-disc list-inside m-0 p-0"><li>Rúbrica</li><li>Lista de cotejo</li></ul></td>
+            <td class="border border-neutral-300 px-3 py-2"><ul class="list-disc list-inside m-0 p-0"><li>Prueba escrita</li><li>Prueba oral</li></ul></td>
+          </tr>
+        </table>
       MARKDOWN
     end
 
