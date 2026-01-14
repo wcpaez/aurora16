@@ -1,0 +1,32 @@
+<%#
+  Indicator Group Partial
+  Groups weeks under a capacity indicator with visual connection
+
+  Params:
+  - indicator: The capacity indicator text
+  - weeks: Array of weeks belonging to this indicator
+%>
+
+<div class="indicator-group">
+  <%# Indicator Header %>
+  <% if indicator.present? %>
+    <div class="mb-2 print:mb-1">
+      <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-neutral-900 text-white print:bg-neutral-700">
+        Indicador de Logro
+      </span>
+    </div>
+    <div class="flex items-start gap-2 px-3 py-2 mb-3 bg-neutral-50 rounded-lg border border-neutral-200 print:bg-white print:py-1 print:mb-2">
+      <svg class="w-4 h-4 text-neutral-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <span class="text-sm text-neutral-700"><%= indicator %></span>
+    </div>
+  <% end %>
+
+  <%# Weeks %>
+  <div class="space-y-2 print:space-y-1">
+    <% weeks.each do |week| %>
+      <%= render "app/syllabus/week_card", week: week %>
+    <% end %>
+  </div>
+</div>

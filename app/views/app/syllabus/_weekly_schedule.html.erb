@@ -92,24 +92,32 @@
       <% regular_weeks = weeks.select(&:regular?) %>
       <% recovery_weeks = weeks.reject(&:regular?) %>
 
-      <%# Regular weeks (1-16) as cards %>
-      <div id="syllabus_weeks" class="space-y-3 print:space-y-2">
+      <%# Regular weeks (1-16) as cards, grouped by capacity indicator %>
+      <div id="syllabus_weeks" class="space-y-4 print:space-y-2">
         <% current_indicator = nil %>
-        <% regular_weeks.each do |week| %>
-          <%# Show indicator header when it changes %>
-          <% if week.capacity_indicator.present? && week.capacity_indicator != current_indicator %>
-            <% current_indicator = week.capacity_indicator %>
-            <div class="mt-4 first:mt-0 print:mt-2">
-              <div class="flex items-start gap-2 px-3 py-2 bg-neutral-100 rounded-lg border-l-4 border-neutral-900 print:bg-neutral-50 print:py-1">
-                <svg class="w-4 h-4 text-neutral-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span class="text-sm font-medium text-neutral-700"><%= current_indicator %></span>
-              </div>
-            </div>
+        <% indicator_weeks = [] %>
+
+        <% regular_weeks.each_with_index do |week, index| %>
+          <% is_new_indicator = week.capacity_indicator.present? && week.capacity_indicator != current_indicator %>
+          <% is_last = index == regular_weeks.length - 1 %>
+
+          <%# Render previous group if indicator changes %>
+          <% if is_new_indicator && indicator_weeks.any? %>
+            <%= render "app/syllabus/indicator_group", indicator: current_indicator, weeks: indicator_weeks %>
+            <% indicator_weeks = [] %>
           <% end %>
 
-          <%= render "app/syllabus/week_card", week: week %>
+          <%# Update current indicator %>
+          <% if is_new_indicator %>
+            <% current_indicator = week.capacity_indicator %>
+          <% end %>
+
+          <% indicator_weeks << week %>
+
+          <%# Render last group %>
+          <% if is_last && indicator_weeks.any? %>
+            <%= render "app/syllabus/indicator_group", indicator: current_indicator, weeks: indicator_weeks %>
+          <% end %>
         <% end %>
 
         <%# Recovery weeks (17-18) - same styling, no divider %>
