@@ -28,11 +28,11 @@
      data-section-regenerate-section-name-value="<%= section_title %>"
      <% end %>>
   <%# Section Header - Clickable to collapse %>
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 print:mb-2">
+  <div class="flex items-start justify-between gap-2 mb-4 print:mb-2">
     <button type="button"
-            class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none"
+            class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none text-left"
             data-action="click->collapsible-section#toggle">
-      <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 print:hidden"
+      <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 print:hidden flex-shrink-0"
            data-collapsible-section-target="icon"
            fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -42,7 +42,7 @@
 
     <%# Status Badge and Actions (hidden on print) %>
     <% if local_assigns[:section] %>
-      <div class="flex items-center gap-2 print:hidden ml-6 md:ml-0">
+      <div class="flex items-center gap-2 print:hidden flex-shrink-0">
         <% case section.status
            when 'pending' %>
           <span class="<%= badge_classes(variant: :default, size: :sm) %>">
@@ -60,13 +60,13 @@
             <%= t('app.syllabus.status.generating') %>
           </span>
         <% when 'completed' %>
-          <%# Regenerate with AI button for completed sections %>
+          <%# Regenerate with AI button for completed sections - icon only on mobile %>
           <button type="button"
-                  class="inline-flex items-center gap-1 text-purple-600 hover:text-purple-800 active:text-purple-900 transition-colors text-xs md:text-sm"
-                  data-action="click->section-regenerate#open">
-            <%= render "shared/icons/sparkle", width: 15, height: 15, stroke_width: 2 %>
-            <span class="hidden sm:inline"><%= t('app.syllabus.section.regenerate_with_ai') %></span>
-            <span class="sm:hidden">IA</span>
+                  class="inline-flex items-center gap-1 p-1.5 md:p-0 text-purple-600 hover:text-purple-800 hover:bg-purple-50 md:hover:bg-transparent active:text-purple-900 transition-colors rounded-md md:rounded-none text-xs md:text-sm"
+                  data-action="click->section-regenerate#open"
+                  title="<%= t('app.syllabus.section.regenerate_with_ai') %>">
+            <%= render "shared/icons/sparkle", width: 16, height: 16, stroke_width: 2 %>
+            <span class="hidden md:inline"><%= t('app.syllabus.section.regenerate_with_ai') %></span>
           </button>
         <% when 'error' %>
           <span class="<%= badge_classes(variant: :error, size: :sm) %>">
