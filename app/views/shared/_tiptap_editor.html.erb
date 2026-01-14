@@ -1,0 +1,50 @@
+<%#
+  TipTap WYSIWYG Editor Partial
+
+  Usage:
+    <%= render "shared/tiptap_editor", content: @section.content, target: "textarea" %>
+
+  Parameters:
+    - content: Initial markdown content
+    - target: Stimulus target name for the hidden textarea (default: "input")
+%>
+<% content ||= "" %>
+<% target ||= "input" %>
+
+<div class="rounded-lg border border-neutral-300 bg-white overflow-hidden focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500"
+     data-controller="tiptap-editor">
+  <%# Toolbar %>
+  <div class="flex items-center gap-1 px-2 py-1.5 border-b border-neutral-200 bg-neutral-50">
+    <button type="button"
+            class="p-1.5 rounded hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 transition-colors"
+            data-action="click->tiptap-editor#toggleBold"
+            title="Negrita">
+      <%= render "shared/icons/bold", width: 16, height: 16 %>
+    </button>
+    <button type="button"
+            class="p-1.5 rounded hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 transition-colors"
+            data-action="click->tiptap-editor#toggleItalic"
+            title="Cursiva">
+      <%= render "shared/icons/italic", width: 16, height: 16 %>
+    </button>
+    <span class="w-px h-5 bg-neutral-300 mx-1"></span>
+    <button type="button"
+            class="p-1.5 rounded hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 transition-colors"
+            data-action="click->tiptap-editor#toggleBulletList"
+            title="Lista con viñetas">
+      <%= render "shared/icons/list", width: 16, height: 16 %>
+    </button>
+    <button type="button"
+            class="p-1.5 rounded hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 transition-colors"
+            data-action="click->tiptap-editor#toggleOrderedList"
+            title="Lista numerada">
+      <%= render "shared/icons/list_ordered", width: 16, height: 16 %>
+    </button>
+  </div>
+  <%# Editor area %>
+  <div data-tiptap-editor-target="editor" class="min-h-[200px]"></div>
+  <%# Hidden input for form submission %>
+  <textarea class="hidden"
+            data-tiptap-editor-target="input"
+            data-section-editor-target="<%= target %>"><%= content %></textarea>
+</div>

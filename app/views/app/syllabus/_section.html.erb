@@ -165,10 +165,7 @@
       <%# Edit form (hidden by default, only for editable sections) %>
       <% if is_editable %>
         <div class="hidden mt-3 print:hidden" data-section-editor-target="editForm">
-          <textarea class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base text-neutral-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 min-h-[250px] resize-none"
-                    data-section-editor-target="textarea"
-                    data-controller="auto-resize"
-                    data-action="input->auto-resize#resize keydown->section-editor#keydown"><%= section.content %></textarea>
+          <%= render "shared/tiptap_editor", content: section.content, target: "textarea" %>
           <div class="flex justify-end gap-2 mt-3">
             <button type="button"
                     class="<%= button_classes(variant: :ghost, size: :sm) %>"

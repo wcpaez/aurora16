@@ -319,3 +319,84 @@
     animation: none;
   }
 }
+
+/* ============================================
+   TipTap Editor Styles
+   ============================================ */
+
+/* Editor content area */
+.tiptap-content {
+  outline: none;
+}
+
+.tiptap-content:focus {
+  outline: none;
+}
+
+/* Placeholder */
+.tiptap-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #a1a1aa;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Typography inside editor */
+.tiptap-content p {
+  margin-bottom: 0.75em;
+}
+
+.tiptap-content p:last-child {
+  margin-bottom: 0;
+}
+
+.tiptap-content ul,
+.tiptap-content ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+
+.tiptap-content ul {
+  list-style-type: disc;
+}
+
+.tiptap-content ol {
+  list-style-type: decimal;
+}
+
+.tiptap-content li {
+  margin-bottom: 0.25em;
+}
+
+.tiptap-content li:last-child {
+  margin-bottom: 0;
+}
+
+.tiptap-content strong {
+  font-weight: 600;
+}
+
+.tiptap-content em {
+  font-style: italic;
+}
+
+.tiptap-content h2 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+  margin-top: 1em;
+}
+
+.tiptap-content h3 {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 0.5em;
+  margin-top: 0.75em;
+}
+
+/* Active toolbar button state */
+.tiptap-toolbar-btn.is-active {
+  background-color: #e4e4e7;
+  color: #18181b;
+}

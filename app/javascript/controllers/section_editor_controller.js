@@ -29,15 +29,21 @@ export default class extends Controller {
     this.editButtonTarget.classList.add("hidden")
     this.editFormTarget.classList.remove("hidden")
 
-    // Focus textarea and move cursor to end
-    this.textareaTarget.focus()
-    this.textareaTarget.setSelectionRange(
-      this.textareaTarget.value.length,
-      this.textareaTarget.value.length
-    )
+    // Focus the editor (TipTap or textarea)
+    // TipTap will auto-focus when it connects
+    if (!this.hasTiptapEditor()) {
+      this.textareaTarget.focus()
+      this.textareaTarget.setSelectionRange(
+        this.textareaTarget.value.length,
+        this.textareaTarget.value.length
+      )
+      this.resizeTextarea()
+    }
+  }
 
-    // Trigger auto-resize now that textarea is visible
-    this.resizeTextarea()
+  // Check if TipTap editor is present
+  hasTiptapEditor() {
+    return this.editFormTarget.querySelector('[data-controller="tiptap-editor"]') !== null
   }
 
   // Resize textarea to fit content
@@ -116,13 +122,36 @@ export default class extends Controller {
 
   // Update the display content after successful save
   updateDisplayContent(content) {
-    // Convert newlines to paragraphs (similar to simple_format)
-    const formattedContent = content
-      .split(/\n\n+/)
-      .map(paragraph => `<div>${this.escapeHtml(paragraph).replace(/\n/g, "<br>")}</div>`)
-      .join("")
+    // Request a Turbo Stream update to re-render with proper markdown
+    // For now, do a simple text update - the full render happens on page reload
+    // or we can request a turbo stream response
+    const formattedContent = this.formatAsHtml(content)
+    const displayContent = this.displayTarget.querySelector('.section-content-display')
+    if (displayContent) {
+      displayContent.innerHTML = formattedContent
+    } else {
+      this.displayTarget.innerHTML = `<div class="section-content-display text-justify space-y-3">${formattedContent}</div>`
+    }
+  }
 
-    this.displayTarget.innerHTML = formattedContent
+  // Basic markdown to HTML conversion for immediate display
+  // Full markdown rendering happens server-side on next load
+  formatAsHtml(content) {
+    return content
+      // Bold
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      // Italic
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      // Bullet lists
+      .replace(/^[-*]\s+(.+)$/gm, '<li>$1</li>')
+      // Wrap consecutive li in ul
+      .replace(/(<li>.*<\/li>\n?)+/g, '<ul class="list-disc list-inside space-y-1 mb-3">$&</ul>')
+      // Paragraphs (double newlines)
+      .split(/\n\n+/)
+      .map(p => p.trim())
+      .filter(p => p && !p.startsWith('<ul'))
+      .map(p => p.startsWith('<ul') ? p : `<p class="mb-3">${p.replace(/\n/g, '<br>')}</p>`)
+      .join('')
   }
 
   // Escape HTML to prevent XSS
