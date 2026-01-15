@@ -6,15 +6,20 @@
 
 <div class="mt-8">
   <%# Header with navigation %>
-  <div class="flex items-center justify-between mb-4">
-    <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide">
-      <%= t('app.courses.show.syllabus_section') %>
-    </p>
+  <div class="flex items-center justify-end gap-4 mb-4">
+    <% if syllabus.start_date.present? && syllabus.end_date.present? %>
+      <div class="inline-flex items-center gap-1.5 text-xs text-neutral-500">
+        <%= render "shared/icons/calendar", width: 14, height: 14 %>
+        <span>
+          <%= l(syllabus.start_date, format: :short) %> - <%= l(syllabus.end_date, format: :short) %>
+        </span>
+      </div>
+    <% end %>
     <%= link_to app_course_syllabus_path(syllabus.teaching_assignment),
                 data: { turbo_frame: "_top" },
-                class: "text-sm text-purple-600 hover:text-purple-800 font-medium inline-flex items-center gap-1" do %>
+                class: "text-xs text-purple-600 hover:text-purple-800 font-medium inline-flex items-center gap-1" do %>
       <%= t('app.courses.show.view_full_syllabus') %>
-      <%= render "shared/icons/chevron_right", width: 14, height: 14 %>
+      <%= render "shared/icons/chevron_right", width: 12, height: 12 %>
     <% end %>
   </div>
 
@@ -23,39 +28,35 @@
     <div class="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
       <%# Week navigation header %>
       <div class="bg-neutral-50 border-b border-neutral-200 px-4 sm:px-6 py-4">
-        <div class="flex items-center justify-between gap-2">
-          <%# Previous week button %>
+        <div class="relative flex items-center justify-center">
+          <%# Previous week button - absolute left %>
           <% if current_week_number > 1 %>
             <%= link_to app_course_path(syllabus.teaching_assignment, week: current_week_number - 1),
                         data: { turbo_frame: "syllabus_week" },
-                        class: "inline-flex items-center gap-2 p-2 sm:px-3 sm:py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-lg transition-colors" do %>
+                        class: "absolute left-0 inline-flex items-center gap-2 p-2 sm:px-3 sm:py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-lg transition-colors" do %>
               <%= render "shared/icons/chevron_left", width: 16, height: 16 %>
               <span class="hidden sm:inline"><%= t('app.courses.show.previous_week') %></span>
             <% end %>
-          <% else %>
-            <div class="w-8 sm:w-24"></div>
           <% end %>
 
-          <%# Week indicator %>
-          <div class="text-center flex-1">
+          <%# Week indicator - centered %>
+          <div class="text-center">
             <p class="text-xs text-neutral-500 mb-0.5">
               <%= t('app.courses.show.week_of_total', week: current_week_number, total: total_weeks) %>
             </p>
-            <p class="text-sm font-semibold text-neutral-900">
+            <p class="text-sm font-semibold text-neutral-900 whitespace-nowrap">
               <%= week.start_date.day %> <%= l(week.start_date, format: :month_abbr) %> - <%= week.end_date.day %> <%= l(week.end_date, format: :month_abbr) %>
             </p>
           </div>
 
-          <%# Next week button %>
+          <%# Next week button - absolute right %>
           <% if current_week_number < total_weeks %>
             <%= link_to app_course_path(syllabus.teaching_assignment, week: current_week_number + 1),
                         data: { turbo_frame: "syllabus_week" },
-                        class: "inline-flex items-center gap-2 p-2 sm:px-3 sm:py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-lg transition-colors" do %>
+                        class: "absolute right-0 inline-flex items-center gap-2 p-2 sm:px-3 sm:py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-lg transition-colors" do %>
               <span class="hidden sm:inline"><%= t('app.courses.show.next_week') %></span>
               <%= render "shared/icons/chevron_right", width: 16, height: 16 %>
             <% end %>
-          <% else %>
-            <div class="w-8 sm:w-24"></div>
           <% end %>
         </div>
       </div>
