@@ -44,7 +44,7 @@ app/
 config/
 ├── environments/    # Environment-specific settings
 ├── initializers/    # App initialization code
-├── locales/         # i18n files (es.yml, en.yml)
+├── locales/         # i18n files (solo es.yml - NO generar en.yml)
 ├── application.rb   # Main app config (locale: es, timezone: Lima)
 ├── database.yml     # Multi-database configuration
 ├── deploy.yml       # Kamal deployment config

@@ -61,6 +61,6 @@ Organization
 - PWA ready
 
 ## Idioma
-- Interfaz en español (es)
-- Fallback a inglés (en)
-- Timezone: Lima
+- Interfaz únicamente en español (es)
+- NO generar traducciones en inglés - solo modificar `config/locales/es.yml`
+- Timezone: Lima (America/Lima)

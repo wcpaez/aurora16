@@ -60,11 +60,11 @@
 - **High Voltage**: Static page management
 
 ## Internationalization (i18n)
-- **Primary Language**: Spanish (es)
-- **Fallback Language**: English (en)
-- **Locale Files**: `config/locales/es.yml` (primary), `config/locales/en.yml` (fallback)
-- **Default Locale**: `:es` configured in `config/application.rb`
+- **Idioma único**: Español (es) - NO generar traducciones en inglés
+- **Archivo de locales**: `config/locales/es.yml` (único archivo a modificar)
+- **Default Locale**: `:es` configurado en `config/application.rb`
 - **Timezone**: Lima (America/Lima)
+- **IMPORTANTE**: Al agregar nuevas traducciones, solo agregar al archivo `es.yml`. No crear ni modificar archivos `en.yml`.
 
 ## Development & Deployment
 - **Containerization**: Docker with multi-stage builds
