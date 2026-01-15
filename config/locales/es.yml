@@ -186,7 +186,7 @@ es:
         syllabus_ready: "Tu sílabo está listo"
         syllabus_ready_description: "Revisa y edita tu sílabo generado con IA"
         syllabus_draft: "Tu sílabo está listo para revisar"
-        syllabus_draft_description: "Revisa el contenido, haz los ajustes que necesites y finaliza cuando estés conforme"
+        syllabus_draft_description: "Revisa el contenido, ajusta lo necesario y aprueba el sílabo cuando esté listo."
         syllabus_finalized: "Sílabo finalizado"
         syllabus_finalized_description: "Tu sílabo está listo para el curso"
         view_syllabus: "Ver sílabo"
@@ -249,8 +249,8 @@ es:
         description: "Crea tu primer curso para comenzar a planificar tus sesiones de aprendizaje con asistencia inteligente."
         action: "Crear mi primer curso"
       syllabus_empty_state:
-        title: "Tu sílabo está pendiente"
-        description: "Genera tu sílabo con IA para organizar las sesiones de aprendizaje."
+        title: "Sílabo pendiente"
+        description: "Arma tu sílabo con IA y apruébalo para generar tus sesiones de aprendizaje."
       card:
         active: "Activo"
         finished: "Finalizado"
