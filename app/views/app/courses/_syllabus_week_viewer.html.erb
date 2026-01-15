@@ -4,9 +4,9 @@
 <% week = syllabus.syllabus_weeks.find_by(week_number: current_week_number) %>
 <% total_weeks = syllabus.syllabus_weeks.count %>
 
-<div class="border-t border-neutral-200 pt-6">
+<div class="mt-8">
   <%# Header with navigation %>
-  <div class="flex items-center justify-between mb-6">
+  <div class="flex items-center justify-between mb-4">
     <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide">
       <%= t('app.courses.show.syllabus_section') %>
     </p>
@@ -20,15 +20,15 @@
 
   <% if week.present? %>
     <%# Week navigation and content %>
-    <div class="bg-neutral-50 rounded-xl border border-neutral-200 overflow-hidden">
+    <div class="bg-white rounded-xl border border-neutral-200 shadow-sm overflow-hidden">
       <%# Week navigation header %>
-      <div class="bg-white border-b border-neutral-200 px-6 py-4">
+      <div class="bg-neutral-50 border-b border-neutral-200 px-6 py-4">
         <div class="flex items-center justify-between">
           <%# Previous week button %>
           <% if current_week_number > 1 %>
             <%= link_to app_course_path(syllabus.teaching_assignment, week: current_week_number - 1),
                         data: { turbo_frame: "syllabus_week" },
-                        class: "inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg transition-colors" do %>
+                        class: "inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-lg transition-colors" do %>
               <%= render "shared/icons/chevron_left", width: 16, height: 16 %>
               <%= t('app.courses.show.previous_week') %>
             <% end %>
@@ -50,7 +50,7 @@
           <% if current_week_number < total_weeks %>
             <%= link_to app_course_path(syllabus.teaching_assignment, week: current_week_number + 1),
                         data: { turbo_frame: "syllabus_week" },
-                        class: "inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg transition-colors" do %>
+                        class: "inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-lg transition-colors" do %>
               <%= t('app.courses.show.next_week') %>
               <%= render "shared/icons/chevron_right", width: 16, height: 16 %>
             <% end %>
@@ -62,16 +62,6 @@
 
       <%# Week content %>
       <div class="p-6">
-        <%# Week type badge %>
-        <% if week.recovery_process? || week.recovery_evaluation? %>
-          <div class="inline-flex mb-6">
-            <%= render "components/badge",
-                       variant: :warning,
-                       size: :sm,
-                       content: t("activerecord.attributes.syllabus_week.week_types.#{week.week_type}") %>
-          </div>
-        <% end %>
-
         <%# Learning session - Main title %>
         <% if week.learning_session.present? %>
           <div class="mb-6">
@@ -80,37 +70,6 @@
             </h3>
           </div>
         <% end %>
-
-        <%# All content in a single prose block %>
-        <div class="prose prose-sm max-w-none text-neutral-600 space-y-4">
-          <%# Capacity indicator (Learning outcomes) %>
-          <% if week.capacity_indicator.present? %>
-            <div>
-              <%= simple_format(week.capacity_indicator) %>
-            </div>
-          <% end %>
-
-          <%# Content description %>
-          <% if week.content_description.present? %>
-            <div>
-              <%= simple_format(week.content_description) %>
-            </div>
-          <% end %>
-
-          <%# Session indicators %>
-          <% if week.session_indicators.present? %>
-            <div>
-              <%= simple_format(week.session_indicators) %>
-            </div>
-          <% end %>
-
-          <%# Evaluation instrument %>
-          <% if week.evaluation_instrument.present? %>
-            <div>
-              <p><strong>Evaluación:</strong> <%= week.evaluation_instrument %></p>
-            </div>
-          <% end %>
-        </div>
       </div>
     </div>
   <% else %>
