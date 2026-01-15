@@ -59,6 +59,8 @@ Rails.application.routes.draw do
   namespace :app do
     root to: "dashboard#index"
 
+    resources :academic_programs, only: [ :show ]
+
     resources :courses, only: [ :index, :show, :new, :create ] do
       collection do
         post :set_wizard_step

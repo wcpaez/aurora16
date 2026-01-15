@@ -1,0 +1,129 @@
+<% content_for :title, @academic_program.name %>
+
+<div class="min-h-screen bg-app-bg">
+  <div class="mx-auto max-w-5xl px-4 md:px-6 py-8">
+
+    <%# Back link - consistent height with other views %>
+    <div class="flex items-center justify-between h-9 mb-6">
+      <%= link_to :back, class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900" do %>
+        <%= render "shared/icons/chevron_left", width: 16, height: 16 %>
+        <%= t('ui.back') %>
+      <% end %>
+    </div>
+
+    <%# Main Card - Program Profile %>
+    <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8">
+
+      <%# Header with Logo and Organization - Centered %>
+      <%= render "app/shared/organization_header",
+                 organization: @organization,
+                 title: @academic_program.name,
+                 subtitle: @academic_program.code,
+                 subtitle_icon: "book_open" %>
+
+      <%# Description %>
+      <% if @academic_program.description.present? %>
+        <div class="mb-8">
+          <h2 class="text-base md:text-lg font-semibold text-neutral-900 mb-3">Descripción</h2>
+          <p class="text-sm text-neutral-700 leading-relaxed"><%= @academic_program.description %></p>
+        </div>
+      <% end %>
+
+      <%# Graduation Profile %>
+      <% if @academic_program.graduation_profile.present? %>
+        <div class="mb-8">
+          <h2 class="text-base md:text-lg font-semibold text-neutral-900 mb-3">Perfil de Egreso</h2>
+          <p class="text-sm text-neutral-700 leading-relaxed"><%= @academic_program.graduation_profile %></p>
+        </div>
+      <% end %>
+
+      <%# Specific Competencies %>
+      <% if @academic_program.specific_competencies.any? %>
+        <div class="mb-8">
+          <h2 class="text-base md:text-lg font-semibold text-neutral-900 mb-3">Competencias Específicas</h2>
+          <ul class="space-y-3">
+            <% @academic_program.specific_competencies.each do |competency| %>
+              <li class="flex gap-2 text-sm">
+                <span class="text-neutral-900">•</span>
+                <div>
+                  <% if competency.is_a?(Hash) %>
+                    <span class="font-medium text-neutral-900"><%= competency["title"] %></span>
+                    <% if competency["description"].present? %>
+                      <span class="text-neutral-600"> — <%= competency["description"] %></span>
+                    <% end %>
+                  <% else %>
+                    <span class="text-neutral-700"><%= competency %></span>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%# Employability Competencies %>
+      <% if @academic_program.employability_competencies.any? %>
+        <div class="mb-8">
+          <h2 class="text-base md:text-lg font-semibold text-neutral-900 mb-3">Competencias de Empleabilidad</h2>
+          <ul class="space-y-3">
+            <% @academic_program.employability_competencies.each do |competency| %>
+              <li class="flex gap-2 text-sm">
+                <span class="text-neutral-900">•</span>
+                <div>
+                  <% if competency.is_a?(Hash) %>
+                    <span class="font-medium text-neutral-900"><%= competency["title"] %></span>
+                    <% if competency["description"].present? %>
+                      <span class="text-neutral-600"> — <%= competency["description"] %></span>
+                    <% end %>
+                  <% else %>
+                    <span class="text-neutral-700"><%= competency %></span>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%# Performance Scopes %>
+      <% if @academic_program.performance_scopes.any? %>
+        <div class="mb-8">
+          <h2 class="text-base md:text-lg font-semibold text-neutral-900 mb-3">Ámbitos de Desempeño</h2>
+          <ul class="space-y-3">
+            <% @academic_program.performance_scopes.each do |scope| %>
+              <li class="flex gap-2 text-sm">
+                <span class="text-neutral-900">•</span>
+                <div>
+                  <% if scope.is_a?(Hash) %>
+                    <span class="font-medium text-neutral-900"><%= scope["title"] %></span>
+                    <% if scope["description"].present? %>
+                      <span class="text-neutral-600"> — <%= scope["description"] %></span>
+                    <% end %>
+                  <% else %>
+                    <span class="text-neutral-700"><%= scope %></span>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%# Curriculum Plans %>
+      <% if @curriculum_plans.any? %>
+        <div class="border-t border-neutral-200 pt-6">
+          <h2 class="text-base md:text-lg font-semibold text-neutral-900 mb-3">Planes Curriculares</h2>
+          <div class="space-y-2">
+            <% @curriculum_plans.each do |plan| %>
+              <div class="flex items-center justify-between py-2 px-3 bg-neutral-50 rounded-lg">
+                <span class="text-sm font-medium text-neutral-900"><%= plan.name %></span>
+                <span class="text-xs text-neutral-500"><%= l(plan.active_from, format: :short) %> - <%= l(plan.active_until, format: :short) %></span>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<%#
+  Organization Header Partial
+  Displays organization logo and name centered, with a main title below.
+
+  Locals:
+  - organization: Organization object (must respond to .logo and .name)
+  - title: Main title to display (largest, most prominent)
+  - subtitle: Optional subtitle below the title
+  - subtitle_icon: Optional icon name for the subtitle (e.g., "book_open", "academic_cap")
+%>
+
+<div class="mb-8">
+  <%# Organization - small, secondary %>
+  <div class="flex items-center justify-center gap-2 mb-4">
+    <% if organization.logo.attached? %>
+      <%= image_tag organization.logo, class: "h-8 w-auto object-contain", alt: organization.name %>
+    <% else %>
+      <div class="h-8 w-8 bg-neutral-100 rounded flex items-center justify-center">
+        <%= render "shared/icons/building", width: 16, height: 16, css_class: "text-neutral-400" %>
+      </div>
+    <% end %>
+    <span class="text-sm text-neutral-500"><%= organization.name %></span>
+  </div>
+
+  <%# Main title - prominent, largest %>
+  <h1 class="text-2xl font-bold text-neutral-900 text-center mb-2"><%= title %></h1>
+
+  <%# Optional subtitle with icon %>
+  <% if local_assigns[:subtitle].present? %>
+    <p class="text-sm text-neutral-500 text-center inline-flex items-center justify-center gap-1 w-full">
+      <% if local_assigns[:subtitle_icon].present? %>
+        <%= render "shared/icons/#{subtitle_icon}", width: 14, height: 14, css_class: "text-neutral-400" %>
+      <% end %>
+      <%= subtitle %>
+    </p>
+  <% end %>
+</div>
