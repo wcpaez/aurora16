@@ -8,10 +8,10 @@ image: ghcr.io/wcpaez/aurora16
 servers:
   web:
     - 37.27.80.31
-  #job:
-  #  hosts:
-  #    - 91.99.207.190
-  #  cmd: bin/jobs
+  job:
+    hosts:
+      - 37.27.80.31
+    cmd: bin/jobs
 
 proxy:
   ssl: true

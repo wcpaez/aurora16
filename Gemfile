@@ -86,3 +86,6 @@ gem "ruby_llm"
 
 # Markdown rendering [https://github.com/vmg/redcarpet]
 gem "redcarpet"
+
+# Mission Control for Solid Queue [https://github.com/rails/mission_control-jobs]
+gem "mission_control-jobs"

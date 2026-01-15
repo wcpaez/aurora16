@@ -41,6 +41,9 @@ module Aurora16
     # Timezone configuration
     config.time_zone = "Lima"
 
+    config.mission_control.jobs.http_basic_auth_enabled = false
+    config.mission_control.jobs.base_controller_class = "Admin::BaseController"
+
     # config.eager_load_paths << Rails.root.join("extras")
 
     # Don't generate system test files.

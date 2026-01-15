@@ -6,6 +6,8 @@ Rails.application.routes.draw do
 
   # Letter Opener Web for development email preview
   mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?
+  mount MissionControl::Jobs::Engine, at: "/jobs"
+
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
