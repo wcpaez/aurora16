@@ -1,0 +1,124 @@
+<%# Week viewer component for course show page %>
+<% syllabus = local_assigns[:syllabus] %>
+<% current_week_number = local_assigns[:current_week_number] || syllabus.current_week_number %>
+<% week = syllabus.syllabus_weeks.find_by(week_number: current_week_number) %>
+<% total_weeks = syllabus.syllabus_weeks.count %>
+
+<div class="border-t border-neutral-200 pt-6">
+  <%# Header with navigation %>
+  <div class="flex items-center justify-between mb-6">
+    <p class="text-xs font-medium text-neutral-400 uppercase tracking-wide">
+      <%= t('app.courses.show.syllabus_section') %>
+    </p>
+    <%= link_to app_course_syllabus_path(syllabus.teaching_assignment),
+                data: { turbo_frame: "_top" },
+                class: "text-sm text-purple-600 hover:text-purple-800 font-medium inline-flex items-center gap-1" do %>
+      <%= t('app.courses.show.view_full_syllabus') %>
+      <%= render "shared/icons/chevron_right", width: 14, height: 14 %>
+    <% end %>
+  </div>
+
+  <% if week.present? %>
+    <%# Week navigation and content %>
+    <div class="bg-neutral-50 rounded-xl border border-neutral-200 overflow-hidden">
+      <%# Week navigation header %>
+      <div class="bg-white border-b border-neutral-200 px-6 py-4">
+        <div class="flex items-center justify-between">
+          <%# Previous week button %>
+          <% if current_week_number > 1 %>
+            <%= link_to app_course_path(syllabus.teaching_assignment, week: current_week_number - 1),
+                        data: { turbo_frame: "syllabus_week" },
+                        class: "inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg transition-colors" do %>
+              <%= render "shared/icons/chevron_left", width: 16, height: 16 %>
+              <%= t('app.courses.show.previous_week') %>
+            <% end %>
+          <% else %>
+            <div class="w-24"></div>
+          <% end %>
+
+          <%# Week indicator %>
+          <div class="text-center">
+            <p class="text-xs text-neutral-500 mb-0.5">
+              <%= t('app.courses.show.week_of_total', week: current_week_number, total: total_weeks) %>
+            </p>
+            <p class="text-sm font-semibold text-neutral-900">
+              <%= week.start_date.day %> <%= l(week.start_date, format: :month_abbr) %> - <%= week.end_date.day %> <%= l(week.end_date, format: :month_abbr) %>
+            </p>
+          </div>
+
+          <%# Next week button %>
+          <% if current_week_number < total_weeks %>
+            <%= link_to app_course_path(syllabus.teaching_assignment, week: current_week_number + 1),
+                        data: { turbo_frame: "syllabus_week" },
+                        class: "inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg transition-colors" do %>
+              <%= t('app.courses.show.next_week') %>
+              <%= render "shared/icons/chevron_right", width: 16, height: 16 %>
+            <% end %>
+          <% else %>
+            <div class="w-24"></div>
+          <% end %>
+        </div>
+      </div>
+
+      <%# Week content %>
+      <div class="p-6">
+        <%# Week type badge %>
+        <% if week.recovery_process? || week.recovery_evaluation? %>
+          <div class="inline-flex mb-6">
+            <%= render "components/badge",
+                       variant: :warning,
+                       size: :sm,
+                       content: t("activerecord.attributes.syllabus_week.week_types.#{week.week_type}") %>
+          </div>
+        <% end %>
+
+        <%# Learning session - Main title %>
+        <% if week.learning_session.present? %>
+          <div class="mb-6">
+            <h3 class="text-base font-semibold text-neutral-900">
+              <%= week.learning_session %>
+            </h3>
+          </div>
+        <% end %>
+
+        <%# All content in a single prose block %>
+        <div class="prose prose-sm max-w-none text-neutral-600 space-y-4">
+          <%# Capacity indicator (Learning outcomes) %>
+          <% if week.capacity_indicator.present? %>
+            <div>
+              <%= simple_format(week.capacity_indicator) %>
+            </div>
+          <% end %>
+
+          <%# Content description %>
+          <% if week.content_description.present? %>
+            <div>
+              <%= simple_format(week.content_description) %>
+            </div>
+          <% end %>
+
+          <%# Session indicators %>
+          <% if week.session_indicators.present? %>
+            <div>
+              <%= simple_format(week.session_indicators) %>
+            </div>
+          <% end %>
+
+          <%# Evaluation instrument %>
+          <% if week.evaluation_instrument.present? %>
+            <div>
+              <p><strong>Evaluación:</strong> <%= week.evaluation_instrument %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <%# No weeks available %>
+    <div class="bg-neutral-50 rounded-xl border border-neutral-200 text-center py-8 px-6">
+      <p class="text-sm text-neutral-500">
+        <%= t('app.courses.show.no_weeks_available') %>
+      </p>
+    </div>
+  <% end %>
+</div>

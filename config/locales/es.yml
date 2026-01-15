@@ -194,6 +194,15 @@ es:
         syllabus_section: "Sílabo del Curso"
         syllabus_approved: "Sílabo aprobado"
         syllabus_approved_date: "Aprobado el %{date}"
+        view_full_syllabus: "Ver sílabo completo"
+        previous_week: "Anterior"
+        next_week: "Siguiente"
+        week_of_total: "Semana %{week} de %{total}"
+        learning_outcomes: "Logros de Aprendizaje"
+        content: "Contenidos"
+        activities: "Actividades"
+        evaluation: "Evaluación"
+        no_weeks_available: "No hay semanas disponibles"
       new:
         title: "Crear Nuevo Curso"
         step_1: "Organización"
@@ -480,6 +489,11 @@ es:
       default: "%d/%m/%Y"
       short: "%d %b"
       long: "%d de %B de %Y"
+      month_full: "%d de %B"
+      week_range: "%A %d de %B"
+      week_short: "%d"
+      week_month: "%B"
+      month_abbr: "%b"
     month_names: [~, "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
     abbr_month_names: [~, "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
     day_names: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]
@@ -669,6 +683,7 @@ es:
               confirmation: "no coincide con la contraseña"
     models:
       user: "usuario"
+      syllabus_week: "Semana del Sílabo"
     attributes:
       user:
         email: "Correo electrónico"
@@ -676,3 +691,8 @@ es:
         password_confirmation: "Confirmación de contraseña"
         current_password: "Contraseña actual"
         remember_me: "Recordarme"
+      syllabus_week:
+        week_types:
+          regular: "Semana Regular"
+          recovery_process: "Proceso de Recuperación"
+          recovery_evaluation: "Evaluación de Recuperación"

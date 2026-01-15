@@ -28,4 +28,15 @@ class Syllabus < ApplicationRecord
   def finalize!
     update!(review_status: :finalized)
   end
+
+  # Get the current week number based on today's date
+  # Returns 1 if before start date, or the week number if within the period
+  def current_week_number
+    return 1 if Date.current < start_date
+
+    weeks = syllabus_weeks.ordered
+    current_week = weeks.find { |week| Date.current.between?(week.start_date, week.end_date) }
+
+    current_week&.week_number || weeks.last&.week_number || 1
+  end
 end
