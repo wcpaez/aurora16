@@ -20,12 +20,10 @@
 
   <div class="mx-auto max-w-5xl px-4 md:px-6 py-8 print:px-0 print:py-0 print:max-w-none">
 
-    <%# Header with back link and actions (hidden on print) %>
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 print:hidden">
+    <%# Header with back link and actions - h-9 for consistent height %>
+    <div class="flex items-center justify-between h-9 mb-6 print:hidden">
       <%= link_to app_course_path(@course), class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900" do %>
-        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
+        <%= render "shared/icons/chevron_left", width: 16, height: 16 %>
         <%= t('app.syllabus.show.back_to_course') %>
       <% end %>
 
