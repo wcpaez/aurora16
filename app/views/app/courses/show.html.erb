@@ -101,6 +101,15 @@
             </p>
           </div>
         </div>
+      <% else %>
+        <%# Empty state when syllabus is not finalized %>
+        <div class="mt-6">
+          <div class="bg-neutral-50 rounded-xl border border-neutral-200 text-center py-10 px-6">
+            <%= image_tag "illustrations/syllabus_empty.svg", alt: "", class: "mx-auto w-48 h-48 mb-4" %>
+            <h3 class="text-base font-semibold text-neutral-900 mb-1"><%= t('app.courses.syllabus_empty_state.title') %></h3>
+            <p class="text-sm text-neutral-500 max-w-xs mx-auto"><%= t('app.courses.syllabus_empty_state.description') %></p>
+          </div>
+        </div>
       <% end %>
     </div>
   </div>

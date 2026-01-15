@@ -248,6 +248,9 @@ es:
         title: "Aún no tienes cursos"
         description: "Crea tu primer curso para comenzar a planificar tus sesiones de aprendizaje con asistencia inteligente."
         action: "Crear mi primer curso"
+      syllabus_empty_state:
+        title: "Tu sílabo está pendiente"
+        description: "Genera tu sílabo con IA para organizar las sesiones de aprendizaje."
       card:
         active: "Activo"
         finished: "Finalizado"

@@ -220,6 +220,9 @@ en:
         title: "You don't have any courses yet"
         description: "Create your first course to start planning your learning sessions with intelligent assistance."
         action: "Create my first course"
+      syllabus_empty_state:
+        title: "Your syllabus is pending"
+        description: "Generate your syllabus with AI to organize learning sessions, competencies, and evaluations for your course."
       card:
         active: "Active"
         finished: "Finished"
