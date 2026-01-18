@@ -27,10 +27,13 @@
   syllabus = course.syllabus
 
   # Calculate weekly hours (theoretical + practical)
-  theoretical_hours = didactic_unit.theoretical_hours || 0
-  practical_hours = didactic_unit.practical_hours || 0
-  weekly_hours = theoretical_hours + practical_hours
-  weekly_hours_display = "#{weekly_hours} (#{theoretical_hours}T – #{practical_hours}P)"
+  # Note: theoretical_hours and practical_hours are semester totals, divide by 16 weeks
+  theoretical_hours_semester = didactic_unit.theoretical_hours || 0
+  practical_hours_semester = didactic_unit.practical_hours || 0
+  theoretical_hours_weekly = theoretical_hours_semester / 16
+  practical_hours_weekly = practical_hours_semester / 16
+  weekly_hours = theoretical_hours_weekly + practical_hours_weekly
+  weekly_hours_display = "#{weekly_hours} (#{theoretical_hours_weekly}T – #{practical_hours_weekly}P)"
 
   # Format semester/period (I, II, III, etc.)
   semester_roman = case didactic_unit.recommended_semester
