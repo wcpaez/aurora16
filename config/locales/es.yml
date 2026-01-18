@@ -206,8 +206,8 @@ es:
       new:
         title: "Crear Nuevo Curso"
         step_1: "Organización"
-        step_2: "Periodo Académico"
-        step_3: "Programa Académico"
+        step_2: "Programa Académico"
+        step_3: "Periodo Académico"
         step_4: "Unidad Didáctica"
         select_organization: "Selecciona una organización"
         select_period: "Selecciona un periodo académico"

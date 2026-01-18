@@ -1,8 +1,10 @@
-<%# Step 2: Academic Period Selection %>
+<%# Step 3: Academic Period Selection %>
 <div>
   <%# Context - breadcrumb simple %>
   <p class="text-xs text-neutral-500 mb-6">
     <span class="text-neutral-700 font-medium"><%= organization&.name %></span>
+    <span class="mx-2">›</span>
+    <span class="text-neutral-700 font-medium"><%= academic_program&.name %></span>
   </p>
 
   <h2 class="<%= heading_classes(level: 3) %> mb-2"><%= t('app.courses.new.select_period') %></h2>
@@ -12,7 +14,7 @@
     <div class="flex flex-col gap-3">
       <% periods.each do |period| %>
         <%= form_with url: set_wizard_step_app_courses_path, method: :post, local: true, class: "block" do |f| %>
-          <%= f.hidden_field :step, value: 2 %>
+          <%= f.hidden_field :step, value: 3 %>
           <%= f.hidden_field :academic_period_id, value: period.id %>
 
           <button type="submit"
@@ -39,7 +41,7 @@
     </div>
 
     <div class="mt-6 pt-4 border-t border-neutral-100">
-      <%= link_to new_app_course_path(step: 1), class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900" do %>
+      <%= link_to new_app_course_path(step: 2), class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900" do %>
         <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
         </svg>
@@ -55,11 +57,11 @@
       </div>
       <h3 class="font-semibold text-neutral-900 mb-1"><%= t('app.courses.new.no_periods_title') %></h3>
       <p class="text-neutral-500 text-sm mb-5"><%= t('app.courses.new.no_periods') %></p>
-      <%= link_to new_app_course_path(step: 1), class: "inline-flex items-center text-sm text-neutral-600 hover:text-neutral-900" do %>
+      <%= link_to new_app_course_path(step: 2), class: "inline-flex items-center text-sm text-neutral-600 hover:text-neutral-900" do %>
         <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
         </svg>
-        <%= t('app.courses.new.select_other_organization') %>
+        <%= t('app.courses.new.select_other_academic_program') %>
       <% end %>
     </div>
   <% end %>

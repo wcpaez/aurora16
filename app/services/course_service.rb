@@ -91,7 +91,7 @@ class CourseService
     # @param organization [Organization] the organization
     # @return [ActiveRecord::Relation<AcademicPeriod>]
     def active_periods_for(organization)
-      organization.academic_periods.active_periods.recent_first
+      organization.academic_periods.active_periods.recent_first.distinct
     end
 
     # Returns available didactic units for a period
@@ -127,6 +127,16 @@ class CourseService
         .order(:name)
     end
 
+    # Returns available academic programs for an organization
+    # @param organization [Organization] the organization
+    # @return [ActiveRecord::Relation<AcademicProgram>]
+    def available_academic_programs_for_organization(organization)
+      AcademicProgram
+        .where(organization_id: organization.id)
+        .active
+        .order(:name)
+    end
+
     # Returns available didactic units for a specific curriculum plan
     # @param curriculum_plan [CurriculumPlan] the curriculum plan
     # @return [ActiveRecord::Relation<DidacticUnit>]
@@ -144,6 +154,22 @@ class CourseService
         .joins(:curriculum_plan)
         .where(curriculum_plans: { academic_program_id: academic_program.id })
         .includes(:curriculum_plan)
+        .order("curriculum_plans.name, didactic_units.name")
+        .group_by(&:curriculum_plan)
+    end
+
+    # Returns available didactic units for an academic program in a specific period, grouped by curriculum plan
+    # Only returns units that have course offerings in the specified period
+    # @param academic_program [AcademicProgram] the academic program
+    # @param period [AcademicPeriod] the academic period
+    # @return [Hash<CurriculumPlan, Array<DidacticUnit>>]
+    def available_units_for_program_and_period(academic_program:, period:)
+      DidacticUnit
+        .joins(:curriculum_plan, :course_offerings)
+        .where(curriculum_plans: { academic_program_id: academic_program.id })
+        .where(course_offerings: { academic_period_id: period.id })
+        .includes(:curriculum_plan)
+        .distinct
         .order("curriculum_plans.name, didactic_units.name")
         .group_by(&:curriculum_plan)
     end

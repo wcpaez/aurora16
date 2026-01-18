@@ -57,13 +57,13 @@ module App
         session.delete(:wizard_academic_program_id)
         redirect_to new_app_course_path(step: 2)
       when 2
-        # Save period selection and move to step 3
-        session[:wizard_period_id] = params[:academic_period_id]
-        session.delete(:wizard_academic_program_id)
+        # Save academic program selection and move to step 3
+        session[:wizard_academic_program_id] = params[:academic_program_id]
+        session.delete(:wizard_period_id)
         redirect_to new_app_course_path(step: 3)
       when 3
-        # Save academic program selection and move to step 4
-        session[:wizard_academic_program_id] = params[:academic_program_id]
+        # Save period selection and move to step 4
+        session[:wizard_period_id] = params[:academic_period_id]
         redirect_to new_app_course_path(step: 4)
       else
         redirect_to new_app_course_path
@@ -96,11 +96,11 @@ module App
       when 2
         session[:wizard_organization_id].present? ? 2 : 1
       when 3
-        session[:wizard_period_id].present? ? 3 : (session[:wizard_organization_id].present? ? 2 : 1)
+        session[:wizard_academic_program_id].present? ? 3 : (session[:wizard_organization_id].present? ? 2 : 1)
       when 4
-        if session[:wizard_academic_program_id].present?
+        if session[:wizard_period_id].present?
           4
-        elsif session[:wizard_period_id].present?
+        elsif session[:wizard_academic_program_id].present?
           3
         elsif session[:wizard_organization_id].present?
           2
@@ -119,33 +119,33 @@ module App
       when 2
         @organization = Organization.find_by(id: session[:wizard_organization_id])
         if @organization
-          @periods = CourseService.active_periods_for(@organization)
+          @academic_programs = CourseService.available_academic_programs_for_organization(@organization)
         else
           @wizard_step = 1
           @organizations = CourseService.available_organizations
         end
       when 3
-        @period = AcademicPeriod.find_by(id: session[:wizard_period_id])
-        if @period
-          @organization = @period.organization
-          @academic_programs = CourseService.available_academic_programs_for(@period)
+        @academic_program = AcademicProgram.find_by(id: session[:wizard_academic_program_id])
+        if @academic_program
+          @organization = @academic_program.organization
+          @periods = CourseService.active_periods_for(@organization)
         else
           @wizard_step = 2
           @organization = Organization.find_by(id: session[:wizard_organization_id])
-          @periods = @organization ? CourseService.active_periods_for(@organization) : []
+          @academic_programs = @organization ? CourseService.available_academic_programs_for_organization(@organization) : []
         end
       when 4
         @academic_program = AcademicProgram.find_by(id: session[:wizard_academic_program_id])
         @period = AcademicPeriod.find_by(id: session[:wizard_period_id])
         if @academic_program && @period
           @organization = @period.organization
-          @units_by_plan = CourseService.available_units_for_program(@academic_program)
+          @units_by_plan = CourseService.available_units_for_program_and_period(academic_program: @academic_program, period: @period)
           @taken_unit_ids = CourseService.taken_unit_ids_for(user: current_user, period: @period)
         else
           @wizard_step = 3
-          @period = AcademicPeriod.find_by(id: session[:wizard_period_id])
-          @organization = @period&.organization
-          @academic_programs = @period ? CourseService.available_academic_programs_for(@period) : []
+          @academic_program = AcademicProgram.find_by(id: session[:wizard_academic_program_id])
+          @organization = @academic_program&.organization
+          @periods = @organization ? CourseService.active_periods_for(@organization) : []
         end
       end
     end

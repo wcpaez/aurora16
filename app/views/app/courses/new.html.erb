@@ -25,9 +25,9 @@
           <% when 1 %>
             <%= render 'app/courses/wizard/step_1_organization', organizations: @organizations %>
           <% when 2 %>
-            <%= render 'app/courses/wizard/step_2_period', organization: @organization, periods: @periods %>
+            <%= render 'app/courses/wizard/step_2_academic_program', organization: @organization, academic_programs: @academic_programs %>
           <% when 3 %>
-            <%= render 'app/courses/wizard/step_3_academic_program', organization: @organization, period: @period, academic_programs: @academic_programs %>
+            <%= render 'app/courses/wizard/step_3_period', organization: @organization, academic_program: @academic_program, periods: @periods %>
           <% when 4 %>
             <%= render 'app/courses/wizard/step_4_unit', organization: @organization, period: @period, academic_program: @academic_program, units_by_plan: @units_by_plan, taken_unit_ids: @taken_unit_ids %>
           <% end %>
