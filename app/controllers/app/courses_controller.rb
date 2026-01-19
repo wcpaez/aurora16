@@ -2,7 +2,7 @@
 
 module App
   class CoursesController < BaseController
-    before_action :set_course, only: [ :show ]
+    before_action :set_course, only: [ :show, :mark_as_finished, :destroy ]
     before_action :load_active_courses, only: [ :show ]
 
     # GET /app/courses
@@ -67,6 +67,31 @@ module App
         redirect_to new_app_course_path(step: 4)
       else
         redirect_to new_app_course_path
+      end
+    end
+
+    # PATCH /app/courses/:id/mark_as_finished
+    # Marks a course as finished by updating the academic period status
+    def mark_as_finished
+      period = @course.academic_period
+
+      if period.active?
+        # Note: This marks the entire period as finished, which affects all courses in that period
+        # Consider if you want to add a per-course finished status instead
+        period.update(status: :finished)
+        redirect_to app_courses_path, notice: t("app.courses.mark_as_finished.success")
+      else
+        redirect_to app_courses_path, alert: t("app.courses.mark_as_finished.already_finished")
+      end
+    end
+
+    # DELETE /app/courses/:id
+    # Deletes a teaching assignment (course)
+    def destroy
+      if @course.destroy
+        redirect_to app_courses_path, notice: t("app.courses.destroy.success")
+      else
+        redirect_to app_courses_path, alert: t("app.courses.destroy.error")
       end
     end
 

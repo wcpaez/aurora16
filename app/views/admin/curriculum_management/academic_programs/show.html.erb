@@ -102,9 +102,9 @@
               <div>
                 <div class="flex items-center gap-2">
                   <h3 class="font-medium text-slate-900"><%= plan.name %></h3>
-                  <% if plan.active %>
-                    <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-medium">Activo</span>
-                  <% end %>
+                  <span class="<%= plan.active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600' %> px-2 py-0.5 rounded text-xs font-medium">
+                    <%= plan.active ? 'Activo' : 'No Activo' %>
+                  </span>
                 </div>
                 <p class="text-sm text-slate-500 mt-1">
                   <%= plan.duration_years %> años · <%= plan.total_credits %> créditos ·

@@ -263,6 +263,23 @@ es:
       card:
         active: "Activo"
         finished: "Finalizado"
+      mark_as_finished:
+        success: "Curso marcado como finalizado exitosamente."
+        already_finished: "Este curso ya está finalizado."
+        confirm_title: "Marcar curso como finalizado"
+        confirm_description: "¿Estás seguro de que deseas marcar este curso como finalizado? Esta acción no se puede deshacer."
+        confirm_button: "Marcar como finalizado"
+        cancel_button: "Cancelar"
+      destroy:
+        success: "Curso eliminado exitosamente."
+        error: "No se pudo eliminar el curso."
+        confirm_title: "Eliminar curso"
+        confirm_description: "¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer y se perderá toda la información asociada."
+        confirm_button: "Eliminar curso"
+        cancel_button: "Cancelar"
+      actions:
+        mark_as_finished: "Marcar como finalizado"
+        delete: "Eliminar curso"
       switcher:
         title: "Mis Cursos Activos"
         view_all: "Ver todos los cursos"

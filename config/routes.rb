@@ -68,9 +68,12 @@ Rails.application.routes.draw do
 
     resources :academic_programs, only: [ :show ]
 
-    resources :courses, only: [ :index, :show, :new, :create ] do
+    resources :courses, only: [ :index, :show, :new, :create, :destroy ] do
       collection do
         post :set_wizard_step
+      end
+      member do
+        patch :mark_as_finished
       end
 
       # Syllabus generation (singular resource - one syllabus per course)

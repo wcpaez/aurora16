@@ -1,6 +1,6 @@
 <%# Course Card - Clean & Modern %>
 <% show_status = local_assigns.fetch(:show_status, true) %>
-<%= link_to app_course_path(course), class: "#{card_classes(padding: :none, shadow: :sm, interactive: true)} block group" do %>
+<div class="<%= card_classes(padding: :none, shadow: :sm, interactive: false) %> group">
   <div class="p-5">
     <div class="flex items-center gap-5">
       <%# Logo container - matches card height with object-contain for any aspect ratio %>
@@ -14,10 +14,10 @@
         <% end %>
       </div>
 
-      <%# Content %>
-      <div class="flex-1 min-w-0">
+      <%# Content - clickable area %>
+      <%= link_to app_course_path(course), class: "flex-1 min-w-0" do %>
         <%# Didactic Unit Name - Most prominent %>
-        <h3 class="font-semibold text-neutral-900 group-hover:text-neutral-700 transition-colors truncate">
+        <h3 class="font-semibold text-neutral-900 hover:text-neutral-700 transition-colors truncate">
           <%= course.didactic_unit_name %>
         </h3>
 
@@ -43,12 +43,59 @@
             <% end %>
           <% end %>
         </div>
-      </div>
+      <% end %>
 
-      <%# Arrow %>
-      <svg class="w-5 h-5 text-neutral-400 group-hover:text-neutral-600 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-      </svg>
+      <%# Actions dropdown - only for active courses %>
+      <% if course.active? %>
+        <div class="relative flex-shrink-0" data-controller="dropdown confirm-action">
+          <button type="button"
+                  data-action="click->dropdown#toggle"
+                  class="p-2 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50 rounded-lg transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+            </svg>
+          </button>
+
+          <%# Dropdown menu %>
+          <div data-dropdown-target="menu"
+               class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-neutral-200 py-1 z-10">
+            <%# Mark as finished %>
+            <button type="button"
+                    data-action="click->confirm-action#open"
+                    data-confirm-title="<%= t('app.courses.mark_as_finished.confirm_title') %>"
+                    data-confirm-description="<%= t('app.courses.mark_as_finished.confirm_description') %>"
+                    data-confirm-text="<%= t('app.courses.mark_as_finished.confirm_button') %>"
+                    data-confirm-action="<%= mark_as_finished_app_course_path(course) %>"
+                    data-confirm-method="patch"
+                    data-confirm-variant="primary"
+                    class="w-full text-left px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50 flex items-center gap-2">
+              <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <%= t('app.courses.actions.mark_as_finished') %>
+            </button>
+
+            <%# Divider %>
+            <div class="border-t border-neutral-200 my-1"></div>
+
+            <%# Delete %>
+            <button type="button"
+                    data-action="click->confirm-action#open"
+                    data-confirm-title="<%= t('app.courses.destroy.confirm_title') %>"
+                    data-confirm-description="<%= t('app.courses.destroy.confirm_description') %>"
+                    data-confirm-text="<%= t('app.courses.destroy.confirm_button') %>"
+                    data-confirm-action="<%= app_course_path(course) %>"
+                    data-confirm-method="delete"
+                    data-confirm-variant="danger"
+                    class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              <%= t('app.courses.actions.delete') %>
+            </button>
+          </div>
+        </div>
+      <% end %>
     </div>
   </div>
-<% end %>
+</div>
