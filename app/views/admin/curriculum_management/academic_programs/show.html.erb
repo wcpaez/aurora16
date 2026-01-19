@@ -3,6 +3,23 @@
 <% content_for :page_title, @academic_program.name %>
 
 <div class="space-y-6">
+  <%# Breadcrumb %>
+  <nav class="flex items-center gap-2 text-sm text-slate-600">
+    <%= link_to admin_curriculum_management_organizations_path, class: "hover:text-slate-900" do %>
+      Organizaciones
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <%= link_to admin_curriculum_management_organization_path(@academic_program.organization), class: "hover:text-slate-900" do %>
+      <%= @academic_program.organization.name %>
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <span class="text-slate-900 font-medium"><%= @academic_program.name %></span>
+  </nav>
+
   <%# Header %>
   <div class="flex items-start justify-between">
     <div>
@@ -38,26 +55,14 @@
     <%# Info Card %>
     <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
       <h2 class="font-serif text-lg font-semibold text-slate-900 mb-4">Información</h2>
-      <dl class="space-y-4">
-        <div>
-          <dt class="text-sm text-slate-500">Organización</dt>
-          <dd class="text-slate-900 mt-1">
-            <%= link_to @academic_program.organization.name,
-                admin_curriculum_management_organization_path(@academic_program.organization),
-                class: "text-slate-900 hover:text-slate-700" %>
-          </dd>
-        </div>
-        <% if @academic_program.description.present? %>
-          <div>
-            <dt class="text-sm text-slate-500">Descripción</dt>
-            <dd class="text-slate-900 mt-1"><%= @academic_program.description %></dd>
-          </div>
-        <% end %>
-        <div>
-          <dt class="text-sm text-slate-500">Creado</dt>
-          <dd class="text-slate-900 mt-1"><%= l(@academic_program.created_at, format: :long) %></dd>
-        </div>
-      </dl>
+      <% if @academic_program.description.present? %>
+        <dl>
+          <dt class="text-sm text-slate-500">Descripción</dt>
+          <dd class="text-slate-900 mt-1"><%= @academic_program.description %></dd>
+        </dl>
+      <% else %>
+        <p class="text-slate-500 text-sm">No hay descripción disponible.</p>
+      <% end %>
     </div>
 
     <%# Stats Card %>

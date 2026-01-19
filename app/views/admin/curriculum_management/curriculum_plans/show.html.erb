@@ -3,6 +3,29 @@
 <% content_for :page_title, @curriculum_plan.name %>
 
 <div class="space-y-6">
+  <%# Breadcrumb %>
+  <nav class="flex items-center gap-2 text-sm text-slate-600">
+    <%= link_to admin_curriculum_management_organizations_path, class: "hover:text-slate-900" do %>
+      Organizaciones
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <%= link_to admin_curriculum_management_organization_path(@curriculum_plan.academic_program.organization), class: "hover:text-slate-900" do %>
+      <%= @curriculum_plan.academic_program.organization.name %>
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <%= link_to admin_curriculum_management_academic_program_path(@curriculum_plan.academic_program), class: "hover:text-slate-900" do %>
+      <%= @curriculum_plan.academic_program.name %>
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <span class="text-slate-900 font-medium"><%= @curriculum_plan.name %></span>
+  </nav>
+
   <%# Header %>
   <div class="flex items-start justify-between">
     <div>
@@ -12,12 +35,6 @@
           <%= @curriculum_plan.active ? 'Activo' : 'Histórico' %>
         </span>
       </div>
-      <p class="text-sm text-slate-500">
-        <%= link_to @curriculum_plan.academic_program.organization.name, admin_curriculum_management_organization_path(@curriculum_plan.academic_program.organization), class: "hover:text-slate-700" %>
-      </p>
-      <p class="text-slate-600">
-        <%= link_to @curriculum_plan.academic_program.name, admin_curriculum_management_academic_program_path(@curriculum_plan.academic_program), class: "hover:text-slate-800" %>
-      </p>
     </div>
     <div class="flex gap-3">
       <%= link_to edit_admin_curriculum_management_curriculum_plan_path(@curriculum_plan),

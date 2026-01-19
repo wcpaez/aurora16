@@ -3,6 +3,29 @@
 <% content_for :page_title, @course_offering.full_code %>
 
 <div class="space-y-6">
+  <%# Breadcrumb %>
+  <nav class="flex items-center gap-2 text-sm text-slate-600">
+    <%= link_to admin_curriculum_management_organizations_path, class: "hover:text-slate-900" do %>
+      Organizaciones
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <%= link_to admin_curriculum_management_organization_path(@academic_period.organization), class: "hover:text-slate-900" do %>
+      <%= @academic_period.organization.name %>
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <%= link_to admin_term_delivery_organization_academic_period_path(@academic_period.organization, @academic_period), class: "hover:text-slate-900" do %>
+      <%= @academic_period.name %>
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <span class="text-slate-900 font-medium"><%= @course_offering.full_code %></span>
+  </nav>
+
   <%# Header %>
   <div class="flex items-start justify-between">
     <div>
@@ -10,7 +33,7 @@
         <h1 class="font-serif text-2xl font-bold text-slate-900"><%= @course_offering.didactic_unit.name %></h1>
         <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs font-medium"><%= @course_offering.section_code %></span>
       </div>
-      <p class="text-slate-600"><%= @course_offering.full_code %> · <%= @academic_period.name %></p>
+      <p class="text-slate-600"><%= @course_offering.full_code %></p>
     </div>
     <div class="flex gap-3">
       <%= link_to edit_admin_term_delivery_academic_period_course_offering_path(@academic_period, @course_offering),
