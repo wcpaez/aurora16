@@ -9,7 +9,7 @@ module Admin
       def index
         @course_offerings = @academic_period.course_offerings
           .includes(didactic_unit: [ :modular_certification, :curriculum_plan ])
-          .includes(:teaching_assignment)
+          .includes(:teaching_assignments)
         @offerings_by_certification = group_offerings_by_certification
       end
 
@@ -50,7 +50,7 @@ module Admin
       end
 
       def destroy
-        if @course_offering.teaching_assignment.present?
+        if @course_offering.teaching_assignments.any?
           flash[:error] = t("term_delivery.course_offerings.messages.delete_error_assignment")
           redirect_to admin_term_delivery_academic_period_course_offering_path(@academic_period, @course_offering)
         else

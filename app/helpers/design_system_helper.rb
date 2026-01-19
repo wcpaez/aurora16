@@ -123,7 +123,10 @@ module DesignSystemHelper
       success: "bg-success-100 text-success-700",
       warning: "bg-warning-100 text-warning-700",
       error: "bg-error-100 text-error-700",
-      info: "bg-info-100 text-info-700"
+      info: "bg-info-100 text-info-700",
+      in_person: "bg-blue-100 text-blue-700",
+      virtual: "bg-purple-100 text-purple-700",
+      hybrid: "bg-green-100 text-green-700"
     }
 
     sizes = {

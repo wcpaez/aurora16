@@ -19,9 +19,9 @@ class Syllabus < ApplicationRecord
   delegate :didactic_unit, :course_offering, :academic_period, :user, to: :teaching_assignment
   delegate :organization, to: :course_offering
 
-  # Check if syllabus can be edited (only in draft status)
+  # Check if syllabus can be edited (only in draft status and course is active)
   def editable?
-    review_draft?
+    review_draft? && teaching_assignment.active?
   end
 
   # Finalize the syllabus (mark as accepted)

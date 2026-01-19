@@ -13,12 +13,9 @@ class TeachingAssignment < ApplicationRecord
   delegate :name, to: :academic_period, prefix: true
 
   # Validations
-  validates :user_id, uniqueness: {
-    scope: :course_offering_id,
-    message: "ya está asignado a esta oferta de curso"
-  }
   validates :work_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validate :course_offering_must_be_in_active_period, on: :create
+  validate :user_cannot_have_active_assignment_for_same_offering
 
   # Instructor info methods (fallback to user data if not set)
   def display_shift
@@ -39,25 +36,30 @@ class TeachingAssignment < ApplicationRecord
 
   scope :active, -> {
     joins(course_offering: :academic_period)
+      .where(finished: false)
       .where(academic_periods: { status: :active })
   }
 
   scope :finished, -> {
-    joins(course_offering: :academic_period)
-      .where(academic_periods: { status: :finished })
+    left_joins(course_offering: :academic_period)
+      .where("teaching_assignments.finished = ? OR academic_periods.status = ?", true, AcademicPeriod.statuses[:finished])
   }
 
   # Helper methods
   def active?
-    academic_period&.active?
+    !finished? && academic_period&.active?
   end
 
   def finished?
-    academic_period&.finished?
+    finished || academic_period&.finished?
   end
 
   def display_name
     didactic_unit_name
+  end
+
+  def mark_as_finished!
+    update!(finished: true)
   end
 
   private
@@ -67,6 +69,21 @@ class TeachingAssignment < ApplicationRecord
 
     unless course_offering.academic_period&.active?
       errors.add(:course_offering, "debe estar en un periodo activo")
+    end
+  end
+
+  def user_cannot_have_active_assignment_for_same_offering
+    return unless user_id.present? && course_offering_id.present?
+    return if finished? # Si este assignment ya está terminado, no validar
+
+    # Buscar si existe otro assignment activo del mismo usuario para la misma oferta
+    existing = TeachingAssignment
+      .where(user_id: user_id, course_offering_id: course_offering_id, finished: false)
+      .where.not(id: id) # Excluir el registro actual si es update
+      .exists?
+
+    if existing
+      errors.add(:user_id, "ya tiene un curso activo para esta oferta")
     end
   end
 end

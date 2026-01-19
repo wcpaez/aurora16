@@ -11,7 +11,6 @@ module TermDelivery
         scope = CourseOffering
           .joins(:academic_period)
           .where(academic_periods: { organization_id: organization_id, status: :active })
-          .without_teacher
           .includes(:didactic_unit, :academic_period)
 
         scope = scope.for_period(period_id) if period_id.present?
@@ -26,8 +25,14 @@ module TermDelivery
       def assign_teacher(course_offering_id:, user_id:)
         course_offering = CourseOffering.find_by(id: course_offering_id)
         return nil unless course_offering
-        return nil if course_offering.has_teacher?
         return nil unless course_offering.academic_period&.active?
+
+        # Check if user is already assigned to this offering
+        existing = TeachingAssignment.find_by(
+          course_offering_id: course_offering_id,
+          user_id: user_id
+        )
+        return existing if existing
 
         TeachingAssignment.create(
           course_offering: course_offering,
@@ -43,7 +48,6 @@ module TermDelivery
         offering = CourseOffering
           .joins(:academic_period)
           .where(academic_periods: { status: :active })
-          .without_teacher
           .find_by(id: course_offering_id)
 
         offering.present?

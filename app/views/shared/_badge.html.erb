@@ -1,0 +1,9 @@
+<%
+  variant ||= :default
+  size ||= :sm
+  text ||= ""
+%>
+
+<span class="<%= badge_classes(variant: variant, size: size) %>">
+  <%= text %>
+</span>

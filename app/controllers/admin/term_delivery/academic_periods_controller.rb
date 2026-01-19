@@ -12,7 +12,7 @@ module Admin
 
       def show
         @course_offerings = @academic_period.course_offerings
-          .includes(:didactic_unit, :teaching_assignment)
+          .includes(:didactic_unit, :teaching_assignments)
         @statistics = calculate_statistics
       end
 
@@ -70,10 +70,12 @@ module Admin
 
       def calculate_statistics
         offerings = @academic_period.course_offerings
+        offerings_with_teachers = offerings.joins(:teaching_assignments).distinct.count
+
         {
           total_offerings: offerings.count,
-          with_teacher: offerings.with_teacher.count,
-          without_teacher: offerings.without_teacher.count,
+          with_teacher: offerings_with_teachers,
+          without_teacher: offerings.count - offerings_with_teachers,
           total_capacity: offerings.sum(:capacity) || 0,
           by_modality: offerings.group(:modality).count
         }

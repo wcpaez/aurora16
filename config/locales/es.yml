@@ -249,6 +249,7 @@ es:
           one: "%{count} unidad didáctica"
           other: "%{count} unidades didácticas"
         already_enrolled: "Ya inscrito"
+        register: "Registrarme"
       create:
         success: "Curso creado exitosamente."
         error: "No se pudo crear el curso."
@@ -701,6 +702,7 @@ es:
     models:
       user: "usuario"
       syllabus_week: "Semana del Sílabo"
+      course_offering: "Oferta de Curso"
     attributes:
       user:
         email: "Correo electrónico"
@@ -708,6 +710,11 @@ es:
         password_confirmation: "Confirmación de contraseña"
         current_password: "Contraseña actual"
         remember_me: "Recordarme"
+      course_offering:
+        modalities:
+          in_person: "Presencial"
+          virtual: "Virtual"
+          hybrid: "Híbrido"
       syllabus_week:
         week_types:
           regular: "Semana Regular"

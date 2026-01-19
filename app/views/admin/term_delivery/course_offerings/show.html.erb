@@ -90,7 +90,7 @@
     <%# Teacher Status Card %>
     <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
       <h3 class="font-serif text-lg font-semibold text-slate-900 mb-4"><%= t('term_delivery.course_offerings.fields.teacher_status') %></h3>
-      <% if @course_offering.has_teacher? %>
+      <% if @course_offering.teaching_assignments.any? %>
         <div class="flex items-center gap-3 p-4 bg-green-50 rounded-lg">
           <div class="w-10 h-10 rounded-full bg-green-200 flex items-center justify-center">
             <svg class="w-5 h-5 text-green-700" fill="currentColor" viewBox="0 0 20 20">
@@ -99,7 +99,10 @@
           </div>
           <div>
             <p class="font-medium text-green-900"><%= t('term_delivery.course_offerings.teacher_status.assigned') %></p>
-            <p class="text-sm text-green-700"><%= @course_offering.teaching_assignment.user.email %></p>
+            <p class="text-sm text-green-700">
+              <%= pluralize(@course_offering.teaching_assignments.count, 'docente') %>:
+              <%= @course_offering.teachers.map(&:email).join(', ') %>
+            </p>
           </div>
         </div>
       <% else %>

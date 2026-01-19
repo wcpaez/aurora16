@@ -45,8 +45,10 @@
                   <div class="flex items-center gap-2 mb-1">
                     <h3 class="font-medium text-slate-900"><%= offering.didactic_unit.name %></h3>
                     <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs font-medium"><%= offering.section_code %></span>
-                    <% if offering.has_teacher? %>
-                      <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-medium">Con docente</span>
+                    <% if offering.teaching_assignments.any? %>
+                      <span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-medium">
+                        <%= pluralize(offering.teachers_count, 'docente') %>
+                      </span>
                     <% else %>
                       <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded text-xs font-medium">Sin docente</span>
                     <% end %>

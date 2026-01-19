@@ -32,7 +32,7 @@ class CourseService
         .order("academic_periods.start_date DESC")
     end
 
-    # Creates a new course for a user
+    # Creates a new course for a user by assigning them to a course offering
     # @param user [User] the user creating the course
     # @param organization_id [Integer] the organization ID
     # @param academic_period_id [Integer] the academic period ID
@@ -47,24 +47,15 @@ class CourseService
       unit = DidacticUnit.find_by(id: didactic_unit_id)
       return Result.new(success: false, error: "Unidad didáctica no encontrada") unless unit
 
-      # Check if user already has this course
-      existing = TeachingAssignment
-        .for_user(user.id)
-        .joins(:course_offering)
-        .where(course_offerings: { academic_period_id: academic_period_id, didactic_unit_id: didactic_unit_id })
-        .exists?
+      # Find the course offering for this unit and period
+      course_offering = CourseOffering.find_by(
+        academic_period_id: academic_period_id,
+        didactic_unit_id: didactic_unit_id
+      )
 
-      if existing
-        return Result.new(success: false, error: "Ya tienes un curso para esta unidad didáctica en este periodo")
-      end
+      return Result.new(success: false, error: "No existe una oferta de curso para esta unidad didáctica en este periodo") unless course_offering
 
       ActiveRecord::Base.transaction do
-        # Find or create CourseOffering
-        course_offering = find_or_create_course_offering(
-          academic_period_id: academic_period_id,
-          didactic_unit_id: didactic_unit_id
-        )
-
         # Create TeachingAssignment
         teaching_assignment = TeachingAssignment.create!(
           user: user,
@@ -75,9 +66,7 @@ class CourseService
         Result.new(success: true, course: teaching_assignment)
       end
     rescue ActiveRecord::RecordInvalid => e
-      Result.new(success: false, error: e.message)
-    rescue ActiveRecord::RecordNotUnique
-      Result.new(success: false, error: "Ya tienes un curso para esta unidad didáctica en este periodo")
+      Result.new(success: false, error: e.record.errors.full_messages.join(", "))
     end
 
 
@@ -174,13 +163,14 @@ class CourseService
         .group_by(&:curriculum_plan)
     end
 
-    # Returns IDs of didactic units already taken by user in a specific period
+    # Returns IDs of didactic units already taken by user in a specific period (only active courses)
     # @param user [User] the user
     # @param period [AcademicPeriod] the academic period
     # @return [Array<Integer>] array of didactic_unit_ids
     def taken_unit_ids_for(user:, period:)
       TeachingAssignment
         .for_user(user.id)
+        .where(finished: false)
         .joins(:course_offering)
         .where(course_offerings: { academic_period_id: period.id })
         .pluck("course_offerings.didactic_unit_id")
@@ -188,17 +178,6 @@ class CourseService
 
     private
 
-    def find_or_create_course_offering(academic_period_id:, didactic_unit_id:)
-      # Always create a new section for each teacher
-      CourseOffering.create!(
-        academic_period_id: academic_period_id,
-        didactic_unit_id: didactic_unit_id,
-        section_code: generate_section_code
-      )
-    end
-
-    def generate_section_code
-      "SEC-#{SecureRandom.alphanumeric(4).upcase}"
-    end
+    # No longer needed - users register directly to course offerings
   end
 end

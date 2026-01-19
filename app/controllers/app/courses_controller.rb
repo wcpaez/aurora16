@@ -71,14 +71,10 @@ module App
     end
 
     # PATCH /app/courses/:id/mark_as_finished
-    # Marks a course as finished by updating the academic period status
+    # Marks a course as finished
     def mark_as_finished
-      period = @course.academic_period
-
-      if period.active?
-        # Note: This marks the entire period as finished, which affects all courses in that period
-        # Consider if you want to add a per-course finished status instead
-        period.update(status: :finished)
+      if @course.active?
+        @course.mark_as_finished!
         redirect_to app_courses_path, notice: t("app.courses.mark_as_finished.success")
       else
         redirect_to app_courses_path, alert: t("app.courses.mark_as_finished.already_finished")

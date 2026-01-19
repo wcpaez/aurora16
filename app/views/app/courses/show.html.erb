@@ -10,8 +10,9 @@
       <% end %>
     </div>
 
-    <%# AI Syllabus Card - Only show for non-finalized or missing syllabus %>
-    <% unless @course.syllabus&.review_finalized? %>
+    <%# AI Syllabus Card - Show for courses with draft syllabus or active courses without syllabus %>
+    <% if @course.syllabus.present? && !@course.syllabus.review_finalized? %>
+      <%# Draft syllabus exists - show link to continue editing %>
       <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800 p-6 mb-6 shadow-lg">
         <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50"></div>
         <div class="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/30 rounded-full blur-3xl"></div>
@@ -22,39 +23,60 @@
             <%= render "shared/icons/sparkle", width: 24, height: 24, stroke_width: 1.5, css_class: "text-white" %>
           </div>
           <div class="flex-1">
-            <% if @course.syllabus.present? %>
-              <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.syllabus_draft') %></h3>
-              <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.syllabus_draft_description') %></p>
-            <% else %>
-              <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.create_syllabus') %></h3>
-              <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.create_syllabus_description') %></p>
-            <% end %>
+            <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.syllabus_draft') %></h3>
+            <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.syllabus_draft_description') %></p>
           </div>
-          <% if @course.syllabus.present? %>
-            <%= link_to app_course_syllabus_path(@course),
-                class: "px-4 py-2 bg-white text-purple-700 font-medium text-sm rounded-lg hover:bg-purple-50 transition-colors shadow-sm" do %>
-              <%= t('app.courses.show.view_draft') %>
-            <% end %>
-          <% else %>
-            <button type="button"
-                    data-action="click->modal#open"
-                    data-modal-target="syllabus-generation-modal"
-                    onclick="document.getElementById('syllabus-generation-modal').showModal()"
-                    class="px-4 py-2 bg-white text-purple-700 font-medium text-sm rounded-lg hover:bg-purple-50 transition-colors shadow-sm">
-              <%= t('app.courses.show.generate_syllabus') %>
-            </button>
+          <%= link_to app_course_syllabus_path(@course),
+              class: "px-4 py-2 bg-white text-purple-700 font-medium text-sm rounded-lg hover:bg-purple-50 transition-colors shadow-sm" do %>
+            <%= t('app.courses.show.view_draft') %>
           <% end %>
+        </div>
+      </div>
+    <% elsif !@course.finished? && @course.syllabus.blank? %>
+      <%# Active course without syllabus - show creation CTA %>
+      <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800 p-6 mb-6 shadow-lg">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50"></div>
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-16 -left-16 w-32 h-32 bg-indigo-500/30 rounded-full blur-2xl"></div>
+
+        <div class="relative flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur flex items-center justify-center">
+            <%= render "shared/icons/sparkle", width: 24, height: 24, stroke_width: 1.5, css_class: "text-white" %>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-white"><%= t('app.courses.show.create_syllabus') %></h3>
+            <p class="text-purple-200 text-sm mt-0.5"><%= t('app.courses.show.create_syllabus_description') %></p>
+          </div>
+          <button type="button"
+                  data-action="click->modal#open"
+                  data-modal-target="syllabus-generation-modal"
+                  onclick="document.getElementById('syllabus-generation-modal').showModal()"
+                  class="px-4 py-2 bg-white text-purple-700 font-medium text-sm rounded-lg hover:bg-purple-50 transition-colors shadow-sm">
+            <%= t('app.courses.show.generate_syllabus') %>
+          </button>
         </div>
       </div>
     <% end %>
 
-    <%# Syllabus Generation Modal %>
-    <% unless @course.syllabus.present? %>
+    <%# Syllabus Generation Modal - Only for active courses without syllabus %>
+    <% if !@course.finished? && @course.syllabus.blank? %>
       <%= render "app/syllabus/generation_modal", course: @course %>
     <% end %>
 
     <%# Main card %>
-    <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8">
+    <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8 relative overflow-hidden">
+      <%# Ribbon for finished courses %>
+      <% if @course.finished? %>
+        <div class="absolute top-0 right-0 z-10">
+          <div class="bg-neutral-800 text-white text-xs font-medium px-6 py-2 shadow-md flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Finalizado
+          </div>
+        </div>
+      <% end %>
+
       <%# Header - Centered %>
       <%= render "app/shared/organization_header",
                  organization: @course.organization,

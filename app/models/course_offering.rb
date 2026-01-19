@@ -4,7 +4,7 @@ class CourseOffering < ApplicationRecord
   # Associations
   belongs_to :academic_period
   belongs_to :didactic_unit
-  has_one :teaching_assignment, dependent: :destroy
+  has_many :teaching_assignments, dependent: :destroy
 
   # Delegations
   delegate :organization, to: :academic_period
@@ -23,15 +23,17 @@ class CourseOffering < ApplicationRecord
 
   # Scopes
   scope :for_period, ->(period_id) { where(academic_period_id: period_id) }
-  scope :without_teacher, -> { left_joins(:teaching_assignment).where(teaching_assignments: { id: nil }) }
-  scope :with_teacher, -> { joins(:teaching_assignment) }
 
   # Helper methods
   def full_code
     "#{didactic_unit.code}-#{section_code}"
   end
 
-  def has_teacher?
-    teaching_assignment.present?
+  def teachers_count
+    teaching_assignments.count
+  end
+
+  def teachers
+    teaching_assignments.includes(:user).map(&:user)
   end
 end

@@ -2,8 +2,9 @@
   Header Actions Partial
   Shows different buttons based on syllabus state:
   - Finalized: Download Word button (placeholder)
-  - Draft + Completed: Regenerate + Finalize buttons (disabled if section regenerating)
-  - Draft + Failed: Regenerate button only
+  - Draft + Completed + Active Course: Regenerate + Finalize buttons (disabled if section regenerating)
+  - Draft + Failed + Active Course: Regenerate button only
+  - Finished Course: No action buttons
   - Generating/Pending: No buttons
 %>
 
@@ -23,7 +24,7 @@
       </span>
       <span class="hidden sm:inline"><%= t('app.syllabus.show.download_word') %></span>
     </button>
-  <% elsif syllabus.completed? && syllabus.review_draft? %>
+  <% elsif !course.finished? && syllabus.completed? && syllabus.review_draft? %>
     <%# Regenerate button first (left), then Finalize button (right) %>
     <%= button_to regenerate_app_course_syllabus_path(course),
         method: :post,
@@ -45,8 +46,8 @@
       </svg>
       <span class="hidden sm:inline"><%= t('app.syllabus.show.finalize_button') %></span>
     </button>
-  <% elsif syllabus.editable? && syllabus.failed? %>
-    <%# Only regenerate button when failed %>
+  <% elsif !course.finished? && syllabus.editable? && syllabus.failed? %>
+    <%# Only regenerate button when failed and course is active %>
     <%= button_to regenerate_app_course_syllabus_path(course),
         method: :post,
         class: button_classes(variant: :secondary, size: :sm),
