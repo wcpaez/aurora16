@@ -3,14 +3,24 @@
 <% content_for :page_title, "Nuevo Programa" %>
 
 <div class="max-w-3xl">
-  <div class="mb-6">
-    <%= link_to admin_curriculum_management_academic_programs_path, class: "text-sm text-slate-600 hover:text-slate-900 flex items-center" do %>
-      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-      </svg>
-      Volver a Programas
+  <%# Breadcrumb %>
+  <nav class="flex items-center gap-2 text-sm text-slate-600 mb-6">
+    <%= link_to admin_curriculum_management_organizations_path, class: "hover:text-slate-900" do %>
+      Organizaciones
     <% end %>
-  </div>
+    <% if @academic_program.organization_id.present? %>
+      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+      <%= link_to admin_curriculum_management_organization_path(@academic_program.organization_id), class: "hover:text-slate-900" do %>
+        <%= Organization.find(@academic_program.organization_id).name %>
+      <% end %>
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <span class="text-slate-900 font-medium">Nuevo Programa</span>
+  </nav>
 
   <div class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
     <h1 class="font-serif text-2xl font-bold text-slate-900 mb-2">Nuevo Programa Académico</h1>

@@ -173,7 +173,7 @@
 
   <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
     <%= link_to "Cancelar",
-        academic_program.persisted? ? admin_curriculum_management_academic_program_path(academic_program) : admin_curriculum_management_academic_programs_path,
+        academic_program.persisted? ? admin_curriculum_management_academic_program_path(academic_program) : (academic_program.organization_id.present? ? admin_curriculum_management_organization_path(academic_program.organization_id) : admin_curriculum_management_organizations_path),
         class: button_classes(variant: :ghost, size: :md) %>
     <%= f.submit academic_program.persisted? ? "Actualizar" : "Crear Programa",
         class: button_classes(variant: :primary, size: :md) %>

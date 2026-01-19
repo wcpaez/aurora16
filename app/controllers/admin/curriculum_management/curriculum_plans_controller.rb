@@ -59,9 +59,10 @@ module Admin
       end
 
       def destroy
+        academic_program = @curriculum_plan.academic_program
         @curriculum_plan.destroy
         flash[:success] = "Plan de estudios eliminado exitosamente."
-        redirect_to admin_curriculum_management_curriculum_plans_path
+        redirect_to admin_curriculum_management_academic_program_path(academic_program)
       rescue ActiveRecord::DeleteRestrictionError
         flash[:error] = "No se puede eliminar el plan de estudios porque tiene módulos o unidades didácticas asociadas."
         redirect_to admin_curriculum_management_curriculum_plan_path(@curriculum_plan)

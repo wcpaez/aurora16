@@ -48,7 +48,7 @@ module Admin
       def destroy
         @academic_period.destroy
         flash[:success] = t("term_delivery.academic_periods.messages.deleted")
-        redirect_to admin_term_delivery_organization_academic_periods_path(@organization)
+        redirect_to admin_curriculum_management_organization_path(@organization)
       rescue ActiveRecord::DeleteRestrictionError
         flash[:error] = t("term_delivery.academic_periods.messages.delete_error")
         redirect_to admin_term_delivery_organization_academic_period_path(@organization, @academic_period)
