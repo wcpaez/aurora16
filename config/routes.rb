@@ -39,7 +39,12 @@ Rails.application.routes.draw do
       resources :organizations
       resources :academic_programs
       resources :curriculum_plans do
-        resources :modular_certifications, except: [ :index, :show ]
+        resources :modular_certifications, except: [ :index, :show ] do
+          member do
+            get :import_units
+            post :process_import
+          end
+        end
       end
       resources :modular_certifications, only: [] do
         resources :didactic_units, except: [ :index, :show ]

@@ -89,3 +89,7 @@ gem "redcarpet"
 
 # Mission Control for Solid Queue [https://github.com/rails/mission_control-jobs]
 gem "mission_control-jobs"
+
+# Excel file processing [https://github.com/roo-rb/roo]
+gem "roo", "~> 2.10"
+gem "csv" # Required by roo in Ruby 3.4+
