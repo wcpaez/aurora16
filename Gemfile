@@ -91,5 +91,5 @@ gem "redcarpet"
 gem "mission_control-jobs"
 
 # Excel file processing [https://github.com/roo-rb/roo]
-gem "roo", "~> 2.10"
+gem "roo", "~> 3.0"
 gem "csv" # Required by roo in Ruby 3.4+
