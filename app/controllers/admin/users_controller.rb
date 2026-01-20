@@ -31,7 +31,7 @@ module Admin
     end
 
     def user_params
-      params.require(:user).permit(:first_name, :last_name, :admin)
+      params.require(:user).permit(:first_name, :last_name, :admin, :active_courses_limit, :access_expires_at)
     end
   end
 end

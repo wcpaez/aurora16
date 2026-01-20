@@ -44,6 +44,24 @@
         <% end %>
       </div>
 
+      <div class="border-t border-slate-200 pt-6">
+        <h3 class="text-base font-semibold text-slate-900 mb-4">Configuración de Acceso</h3>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <%= form.label :active_courses_limit, "Límite de cursos activos", class: "block mb-2 text-sm font-medium text-slate-900" %>
+            <%= form.number_field :active_courses_limit, min: 1, class: input_classes(size: :md), placeholder: "1" %>
+            <p class="mt-1 text-xs text-slate-500">Cantidad máxima de cursos que puede crear</p>
+          </div>
+
+          <div>
+            <%= form.label :access_expires_at, "Próximo pago estimado", class: "block mb-2 text-sm font-medium text-slate-900" %>
+            <%= form.datetime_local_field :access_expires_at, class: input_classes(size: :md) %>
+            <p class="mt-1 text-xs text-slate-500">Fecha estimada del próximo pago (solo informativo)</p>
+          </div>
+        </div>
+      </div>
+
       <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
         <%= link_to "Cancelar", admin_user_path(@user), class: button_classes(variant: :ghost, size: :md) %>
         <%= form.submit "Guardar", class: button_classes(variant: :primary, size: :md) %>

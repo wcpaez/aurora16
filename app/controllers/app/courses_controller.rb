@@ -23,6 +23,14 @@ module App
     # GET /app/courses/new
     # Displays the wizard for creating a new course
     def new
+      # Check if user can create more courses
+      unless current_user.can_create_more_courses?
+        flash[:alert] = t("app.courses.create.limit_reached",
+                          limit: current_user.active_courses_limit,
+                          current: current_user.active_courses_count)
+        redirect_to app_courses_path and return
+      end
+
       @wizard_step = determine_wizard_step
       load_wizard_data
     end
@@ -30,6 +38,14 @@ module App
     # POST /app/courses
     # Creates a new course using CourseService
     def create
+      # Check if user can create more courses
+      unless current_user.can_create_more_courses?
+        flash[:alert] = t("app.courses.create.limit_reached",
+                          limit: current_user.active_courses_limit,
+                          current: current_user.active_courses_count)
+        redirect_to app_courses_path and return
+      end
+
       result = CourseService.create_course(
         user: current_user,
         organization_id: session[:wizard_organization_id],

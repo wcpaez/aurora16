@@ -958,3 +958,34 @@ puts "  - #{AcademicPeriod.count} academic periods"
 puts "  - #{CourseOffering.count} course offerings"
 puts "  - #{TeachingAssignment.count} teaching assignments"
 puts "\n🎉 Done!"
+
+# Create sample payments for regular user
+puts "\n💰 Creating sample payments..."
+if regular_user.persisted?
+  # Update user with subscription fields
+  regular_user.update!(
+    active_courses_limit: 3,
+    access_expires_at: 3.months.from_now
+  )
+
+  # Create some payment records
+  [
+    { amount: 150.00, payment_method: "yape", payment_date: 2.months.ago, notes: "Pago inicial - 3 meses" },
+    { amount: 150.00, payment_method: "efectivo", payment_date: 1.month.ago, notes: "Renovación mensual" },
+    { amount: 150.00, payment_method: "transferencia", payment_date: Date.current, notes: "Pago del mes actual" }
+  ].each do |payment_data|
+    payment = regular_user.payments.find_or_initialize_by(
+      payment_date: payment_data[:payment_date]
+    )
+    if payment.new_record?
+      payment.assign_attributes(payment_data)
+      payment.save!
+      puts "  ✅ Payment created: #{payment.formatted_amount} on #{payment.payment_date}"
+    end
+  end
+
+  puts "✅ Sample payments created for #{regular_user.email}"
+  puts "  - Active courses limit: #{regular_user.active_courses_limit}"
+  puts "  - Access expires: #{regular_user.access_expires_at}"
+  puts "  - Total payments: #{regular_user.payments.count}"
+end

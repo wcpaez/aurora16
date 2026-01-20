@@ -7,11 +7,15 @@ class User < ApplicationRecord
 
   # Associations
   has_many :teaching_assignments, dependent: :destroy
+  has_many :payments, dependent: :destroy
   belongs_to :last_active_course, class_name: "TeachingAssignment", optional: true
 
   # Scopes
   scope :admins, -> { where(admin: true) }
   scope :non_admins, -> { where(admin: false) }
+
+  # Validations
+  validates :active_courses_limit, numericality: { greater_than: 0, only_integer: true }
 
   # OAuth user creation method
   # Handles user creation or retrieval based on provider and uid
@@ -60,5 +64,27 @@ class User < ApplicationRecord
   def update_last_active_course!(teaching_assignment)
     return if last_active_course_id == teaching_assignment.id
     update_column(:last_active_course_id, teaching_assignment.id)
+  end
+
+  # Access control methods
+  def active_courses_count
+    teaching_assignments.active.count
+  end
+
+  def can_create_more_courses?
+    active_courses_count < active_courses_limit
+  end
+
+  def remaining_course_slots
+    [ active_courses_limit - active_courses_count, 0 ].max
+  end
+
+  # Payment tracking helpers (informational only)
+  def access_expires_soon?
+    access_expires_at.present? && access_expires_at < 7.days.from_now && access_expires_at > Time.current
+  end
+
+  def access_expired?
+    access_expires_at.present? && access_expires_at <= Time.current
   end
 end

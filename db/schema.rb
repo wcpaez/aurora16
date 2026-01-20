@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_19_213820) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_19_234821) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -148,6 +148,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_19_213820) do
     t.index ["name"], name: "index_organizations_on_name", unique: true
   end
 
+  create_table "payments", force: :cascade do |t|
+    t.decimal "amount", precision: 10, scale: 2, null: false
+    t.datetime "created_at", null: false
+    t.text "notes"
+    t.date "payment_date", null: false
+    t.string "payment_method", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["payment_date"], name: "index_payments_on_payment_date"
+    t.index ["user_id"], name: "index_payments_on_user_id"
+  end
+
   create_table "syllabus_sections", force: :cascade do |t|
     t.text "content"
     t.datetime "created_at", null: false
@@ -212,6 +224,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_19_213820) do
   end
 
   create_table "users", force: :cascade do |t|
+    t.datetime "access_expires_at"
+    t.integer "active_courses_limit", default: 1, null: false
     t.boolean "admin", default: false, null: false
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
@@ -246,6 +260,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_19_213820) do
   add_foreign_key "didactic_units", "curriculum_plans"
   add_foreign_key "didactic_units", "modular_certifications"
   add_foreign_key "modular_certifications", "curriculum_plans"
+  add_foreign_key "payments", "users"
   add_foreign_key "syllabus_sections", "syllabuses"
   add_foreign_key "syllabus_weeks", "syllabuses"
   add_foreign_key "syllabuses", "teaching_assignments"

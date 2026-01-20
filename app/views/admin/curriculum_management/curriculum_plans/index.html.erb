@@ -3,18 +3,9 @@
 <% content_for :page_title, "Planes de Estudio" %>
 
 <div class="space-y-6">
-  <div class="flex items-center justify-between">
-    <div>
-      <h1 class="font-serif text-2xl font-bold text-slate-900">Planes de Estudio</h1>
-      <p class="text-slate-600 mt-1">Gestiona los planes de estudio de los programas académicos</p>
-    </div>
-    <%= link_to new_admin_curriculum_management_curriculum_plan_path,
-        class: button_classes(variant: :primary, size: :md) do %>
-      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-      </svg>
-      Nuevo Plan
-    <% end %>
+  <div>
+    <h1 class="font-serif text-2xl font-bold text-slate-900">Planes de Estudio</h1>
+    <p class="text-slate-600 mt-1">Gestiona los planes de estudio de los programas académicos</p>
   </div>
 
   <%# Active Plans %>

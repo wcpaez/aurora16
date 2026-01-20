@@ -253,6 +253,8 @@ es:
       create:
         success: "Curso creado exitosamente."
         error: "No se pudo crear el curso."
+        limit_reached: "Has alcanzado el límite de cursos activos (%{current}/%{limit}). Finaliza un curso existente o contacta al administrador para aumentar tu límite."
+        access_expired: "Tu acceso ha expirado el %{expired_at}. Contacta al administrador para renovar tu acceso."
       not_found: "Curso no encontrado."
       empty_state:
         title: "Aún no tienes cursos"
@@ -701,6 +703,7 @@ es:
               confirmation: "no coincide con la contraseña"
     models:
       user: "usuario"
+      payment: "pago"
       syllabus_week: "Semana del Sílabo"
       course_offering: "Oferta de Curso"
     attributes:
@@ -710,6 +713,13 @@ es:
         password_confirmation: "Confirmación de contraseña"
         current_password: "Contraseña actual"
         remember_me: "Recordarme"
+        active_courses_limit: "Límite de cursos activos"
+        access_expires_at: "Acceso válido hasta"
+      payment:
+        amount: "Monto"
+        payment_method: "Método de pago"
+        payment_date: "Fecha de pago"
+        notes: "Notas"
       course_offering:
         modalities:
           in_person: "Presencial"

@@ -1,0 +1,117 @@
+<%# Payments Index - Admin %>
+<% content_for :title, "Pagos de #{@user.display_name}" %>
+<% content_for :page_title, "Pagos" %>
+
+<div class="space-y-6">
+  <%# Header %>
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Pagos de <%= @user.display_name %></h1>
+      <p class="text-slate-500 mt-1"><%= @user.email %></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <%= link_to admin_user_path(@user), class: button_classes(variant: :ghost, size: :md) do %>
+        ← Volver al usuario
+      <% end %>
+      <%= link_to new_admin_user_payment_path(@user), class: button_classes(variant: :primary, size: :md) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Registrar Pago
+      <% end %>
+    </div>
+  </div>
+
+  <%# Summary Card %>
+  <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <div class="grid grid-cols-3 gap-6">
+      <div>
+        <p class="text-sm text-slate-500">Total de pagos</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1"><%= @payments.count %></p>
+      </div>
+      <div>
+        <p class="text-sm text-slate-500">Monto total</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">S/ <%= number_with_precision(@payments.sum(:amount), precision: 2) %></p>
+      </div>
+      <div>
+        <p class="text-sm text-slate-500">Último pago</p>
+        <p class="text-lg font-semibold text-slate-900 mt-1">
+          <% if @payments.any? %>
+            <%= l(@payments.first.payment_date, format: :short) %>
+          <% else %>
+            —
+          <% end %>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <%# Payments List %>
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <% if @payments.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200">
+          <thead class="bg-slate-50">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Fecha</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Monto</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Método</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Notas</th>
+              <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-slate-500 uppercase tracking-wider">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-slate-200">
+            <% @payments.each do |payment| %>
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
+                  <%= l(payment.payment_date, format: :long) %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-slate-900">
+                  <%= payment.formatted_amount %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-800">
+                    <%= payment.payment_method %>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-sm text-slate-600">
+                  <%= payment.notes.presence || "—" %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                  <div class="flex items-center justify-end gap-2">
+                    <%= link_to edit_admin_user_payment_path(@user, payment), class: "text-neutral-900 hover:text-neutral-700" do %>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                      </svg>
+                    <% end %>
+                    <%= button_to admin_user_payment_path(@user, payment), method: :delete, data: { turbo_confirm: "¿Estás seguro de eliminar este pago?" }, class: "text-red-600 hover:text-red-800" do %>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                      </svg>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-slate-900">No hay pagos registrados</h3>
+        <p class="mt-1 text-sm text-slate-500">Comienza registrando el primer pago de este usuario.</p>
+        <div class="mt-6">
+          <%= link_to new_admin_user_payment_path(@user), class: button_classes(variant: :primary, size: :md) do %>
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Registrar Pago
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

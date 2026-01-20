@@ -59,4 +59,76 @@
       </div>
     </dl>
   </div>
+
+  <%# Access Configuration %>
+  <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <h2 class="text-lg font-semibold text-slate-900 mb-4">Configuración de Acceso</h2>
+    <dl class="grid grid-cols-2 gap-4 text-sm">
+      <div>
+        <dt class="text-slate-500">Límite de cursos activos</dt>
+        <dd class="text-slate-900 mt-1 font-semibold"><%= @user.active_courses_limit %></dd>
+      </div>
+      <div>
+        <dt class="text-slate-500">Cursos activos</dt>
+        <dd class="text-slate-900 mt-1">
+          <%= @user.active_courses_count %> / <%= @user.active_courses_limit %>
+          <% if @user.can_create_more_courses? %>
+            <span class="text-green-600 text-xs ml-1">(disponibles: <%= @user.remaining_course_slots %>)</span>
+          <% else %>
+            <span class="text-red-600 text-xs ml-1">(límite alcanzado)</span>
+          <% end %>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-slate-500">Próximo pago estimado</dt>
+        <dd class="text-slate-900 mt-1">
+          <% if @user.access_expires_at.present? %>
+            <%= l(@user.access_expires_at, format: :long) %>
+            <% if @user.access_expired? %>
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800 ml-2">Vencido</span>
+            <% elsif @user.access_expires_soon? %>
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800 ml-2">Próximo</span>
+            <% end %>
+          <% else %>
+            <span class="text-slate-500">No definido</span>
+          <% end %>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <%# Payments Section %>
+  <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-slate-900">Pagos</h2>
+      <%= link_to new_admin_user_payment_path(@user), class: button_classes(variant: :primary, size: :sm) do %>
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Registrar Pago
+      <% end %>
+    </div>
+
+    <% if @user.payments.any? %>
+      <div class="space-y-2">
+        <% @user.payments.recent.limit(5).each do |payment| %>
+          <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-slate-900"><%= payment.formatted_amount %></span>
+                <span class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-700"><%= payment.payment_method %></span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1"><%= l(payment.payment_date, format: :long) %></p>
+              <% if payment.notes.present? %>
+                <p class="text-xs text-slate-600 mt-1"><%= payment.notes %></p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <%= link_to "Ver todos los pagos →", admin_user_payments_path(@user), class: "inline-block mt-4 text-sm text-neutral-900 hover:text-neutral-700 font-medium" %>
+    <% else %>
+      <p class="text-slate-500 text-sm">No hay pagos registrados</p>
+    <% end %>
+  </div>
 </div>
