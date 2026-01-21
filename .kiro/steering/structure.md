@@ -7,19 +7,41 @@ This project follows Rails 8 conventions with some modern additions.
 ```
 app/
 ├── assets/           # Static assets (images, stylesheets)
+│   └── tailwind/     # Tailwind CSS configuration
 ├── controllers/
 │   ├── admin/        # Admin namespace controllers
 │   │   ├── curriculum_management/  # Curriculum CRUD
-│   │   └── term_delivery/          # Academic periods & offerings
-│   ├── app/          # User-facing controllers
+│   │   │   ├── organizations_controller.rb
+│   │   │   ├── academic_programs_controller.rb
+│   │   │   ├── curriculum_plans_controller.rb
+│   │   │   ├── modular_certifications_controller.rb
+│   │   │   └── didactic_units_controller.rb
+│   │   ├── term_delivery/          # Academic periods & offerings
+│   │   │   ├── academic_periods_controller.rb
+│   │   │   └── course_offerings_controller.rb
+│   │   ├── base_controller.rb
 │   │   ├── dashboard_controller.rb
-│   │   └── courses_controller.rb
-│   └── users/        # Devise/OmniAuth callbacks
+│   │   ├── users_controller.rb
+│   │   └── payments_controller.rb
+│   ├── app/          # User-facing controllers (docentes)
+│   │   ├── base_controller.rb
+│   │   ├── dashboard_controller.rb
+│   │   ├── courses_controller.rb (Teaching Assignments)
+│   │   ├── syllabus_controller.rb
+│   │   └── academic_programs_controller.rb
+│   ├── users/        # Devise/OmniAuth callbacks
+│   │   └── omniauth_callbacks_controller.rb
+│   ├── application_controller.rb
+│   ├── design_system_controller.rb
+│   ├── pages_controller.rb (High Voltage)
+│   └── academic_programs_controller.rb (public profiles)
 ├── helpers/          # View helper methods
+│   └── design_system_helper.rb
 ├── javascript/       # Stimulus controllers and JS modules
+│   └── controllers/
 ├── jobs/            # Background job classes
 ├── mailers/         # Email handling
-├── models/          # Data models
+├── models/          # Data models (11 modelos principales)
 │   ├── organization.rb
 │   ├── academic_program.rb
 │   ├── curriculum_plan.rb
@@ -28,15 +50,26 @@ app/
 │   ├── academic_period.rb
 │   ├── course_offering.rb
 │   ├── teaching_assignment.rb
-│   └── user.rb
+│   ├── user.rb
+│   ├── payment.rb
+│   ├── syllabus.rb
+│   ├── syllabus_section.rb
+│   └── syllabus_week.rb
 ├── services/        # Business logic services
-│   ├── course_service.rb
-│   └── term_delivery/
+│   └── (servicios según necesidad)
 └── views/           # Templates and layouts
     ├── admin/       # Admin views
+    │   ├── curriculum_management/
+    │   ├── term_delivery/
+    │   ├── users/
+    │   └── payments/
     ├── app/         # User views
+    │   ├── dashboard/
+    │   ├── courses/
+    │   └── syllabus/
     ├── components/  # Reusable UI components
-    └── design_system/  # Design system docs
+    ├── design_system/  # Design system docs
+    └── pages/       # High Voltage static pages
 ```
 
 ### Configuration & Environment
@@ -70,26 +103,85 @@ db/
 - **Cache**: Solid Cache storage (production only)
 
 ### Namespaced Controllers
-- `Admin::` - Requires admin role, curriculum/term management
-- `App::` - Authenticated users, course management
+- `Admin::` - Requires admin role, curriculum/term management, users & payments
+  - `Admin::CurriculumManagement::` - Organizations, Programs, Plans, Certifications, Units
+  - `Admin::TermDelivery::` - Academic Periods, Course Offerings
+- `App::` - Authenticated users (docentes), course management & syllabus
 - `Users::` - Devise OmniAuth callbacks
 
 ### Routes Structure
 ```ruby
+# Public routes
+resources :academic_programs, only: [:show], path: "programas"  # Public profiles
+get "/terms", to: "high_voltage/pages#show", id: "terms"
+get "/privacy", to: "high_voltage/pages#show", id: "privacy"
+
+# Design system
+get "design-system", to: "design_system#index"
+get "design-system/:page", to: "design_system#:page"
+
 # Admin namespace
 namespace :admin do
-  namespace :curriculum_management do
-    resources :organizations, :academic_programs, :curriculum_plans
-    # nested: modular_certifications, didactic_units
+  root to: "dashboard#index"
+
+  resources :users, only: [:index, :show, :edit, :update] do
+    resources :payments
   end
+
+  namespace :curriculum_management do
+    resources :organizations
+    resources :academic_programs
+    resources :curriculum_plans do
+      resources :modular_certifications, except: [:index, :show] do
+        member do
+          get :import_units
+          post :process_import
+        end
+      end
+    end
+    resources :modular_certifications, only: [] do
+      resources :didactic_units, except: [:index, :show]
+    end
+  end
+
   namespace :term_delivery do
-    # nested: academic_periods, course_offerings
+    resources :organizations, only: [] do
+      resources :academic_periods
+    end
+    resources :academic_periods, only: [] do
+      resources :course_offerings
+    end
   end
 end
 
-# App namespace (users)
+# App namespace (docentes)
 namespace :app do
-  resources :courses
+  root to: "dashboard#index"
+
+  resources :academic_programs, only: [:show]
+
+  resources :courses, only: [:index, :show, :new, :create, :destroy] do
+    collection do
+      post :set_wizard_step
+    end
+    member do
+      patch :mark_as_finished
+    end
+
+    # Syllabus (singular resource)
+    resource :syllabus, only: [:show, :new, :create] do
+      post :regenerate
+      post :finalize
+      patch "sections/:id", to: "syllabus#update_section"
+      post "sections/:id/regenerate", to: "syllabus#regenerate_section"
+      patch :update_instructor_info
+    end
+  end
+end
+
+# Authenticated root
+authenticated :user do
+  root to: "app/dashboard#index", as: :authenticated_root
 end
 ```
 
@@ -112,6 +204,61 @@ end
 - Use `.env` for local development (gitignored)
 - Production secrets managed via Kamal secrets
 - Database credentials via ENV vars
+
+## Características Especiales de los Modelos
+
+### JSONB Fields
+- **Academic Program**: `specific_competencies`, `employability_competencies`, `performance_scopes` (arrays)
+- **Didactic Unit**: `indicators` (array de objetos con description y contents)
+
+### Active Storage
+- **Organization**: `logo` attachment (PNG, JPG, JPEG, SVG, max 5MB)
+
+### Enums
+- **Didactic Unit**: `capacity_type` (technical, employability)
+- **Academic Period**: `status` (planned, active, finished)
+- **Course Offering**: `modality` (in_person, virtual, hybrid)
+- **Syllabus**: `status` (pending, generating, completed, failed), `review_status` (draft, finalized)
+- **Syllabus Section**: `section_type` (10 tipos), `status` (pending, generating, completed, error)
+- **Syllabus Week**: `week_type` (regular, recovery_process, recovery_evaluation)
+
+### Scopes Importantes
+- **Organization**: `active`
+- **Academic Program**: `active`, `by_organization`
+- **Curriculum Plan**: `active`, `historical`, `for_program`
+- **Academic Period**: `by_organization`, `active_periods`, `recent_first`
+- **Course Offering**: `for_period`
+- **Teaching Assignment**: `for_user`, `for_period`, `active`, `finished`
+- **Syllabus Week**: `ordered`, `regular_weeks`, `recovery_weeks`
+
+### Validaciones Clave
+- **Curriculum Plan**: `active_until` debe ser posterior a `active_from`
+- **Academic Period**: `end_date` debe ser posterior a `start_date`
+- **Course Offering**: `section_code` único por período y unidad didáctica
+- **Teaching Assignment**:
+  - No duplicar asignaciones activas para la misma oferta
+  - Solo períodos activos
+  - Usuario no puede exceder `active_courses_limit`
+- **Syllabus**: `teaching_assignment_id` único (1:1 relationship)
+- **Syllabus Week**: `week_number` único por sílabo (1-18)
+
+### Delegations
+- **Course Offering**: `organization`, `curriculum_plan`, `modular_certification` (via didactic_unit)
+- **Teaching Assignment**: `organization`, `didactic_unit`, `academic_period` (via course_offering)
+- **Syllabus**: `didactic_unit`, `course_offering`, `academic_period`, `user`, `organization`
+
+### Callbacks
+- **Didactic Unit**: `before_save :calculate_totals` (suma créditos y horas)
+
+### Default Scopes
+- **Modular Certification**: `order(position: :asc)`
+
+### Métodos Helper Importantes
+- **User**: `full_name`, `display_name`, `can_create_more_courses?`, `remaining_course_slots`, `access_expires_soon?`, `access_expired?`
+- **Teaching Assignment**: `active?`, `finished?`, `display_name`, `mark_as_finished!`
+- **Course Offering**: `full_code`, `teachers_count`, `teachers`
+- **Syllabus**: `editable?`, `finalize!`, `current_week_number`
+- **Payment**: `formatted_amount`
 
 ### Code Style
 - Follow RuboCop Rails Omakase rules
