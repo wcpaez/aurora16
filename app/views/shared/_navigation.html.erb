@@ -1,33 +1,17 @@
 <%# Neo-Academia Institucional navigation component %>
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm"
-        data-controller="navigation">
+<% is_home = request.path == root_path %>
+<header class="<%= is_home ? 'fixed' : 'sticky' %> top-0 z-40 w-full transition-all duration-300 <%= is_home ? '' : 'bg-white border-b border-slate-200 shadow-sm' %>"
+        data-controller="navigation"
+        data-navigation-target="header"
+        data-navigation-is-home-value="<%= is_home %>">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
     <%# Logo section %>
-    <div class="flex-shrink-0">
+    <div class="flex-shrink-0" data-navigation-target="logoContainer">
       <%= render 'shared/logo' %>
     </div>
 
-    <%# Desktop navigation links - hidden on mobile, shown on desktop %>
-    <nav class="hidden md:flex items-center space-x-1" aria-label="<%= t('navigation.main_navigation', default: 'Navegación principal') %>">
-      <%= link_to '#features',
-          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
-          data: { navigation_target: 'navLink', action: 'click->navigation#smoothScroll' } do %>
-        <span><%= t('navigation.features') %></span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-slate-900 transition-all duration-200 group-hover:w-full"></span>
-      <% end %>
-      <%= link_to '#workflow',
-          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
-          data: { navigation_target: 'navLink', action: 'click->navigation#smoothScroll' } do %>
-        <span><%= t('navigation.workflow') %></span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-slate-900 transition-all duration-200 group-hover:w-full"></span>
-      <% end %>
-      <%= link_to '#trust',
-          class: "px-4 py-2 text-slate-700 hover:text-slate-900 transition-colors duration-200 relative group rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
-          data: { navigation_target: 'navLink', action: 'click->navigation#smoothScroll' } do %>
-        <span><%= t('navigation.trust') %></span>
-        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-slate-900 transition-all duration-200 group-hover:w-full"></span>
-      <% end %>
-    </nav>
+    <%# Desktop navigation - empty for now, just logo and CTA %>
+    <div class="hidden md:block"></div>
 
     <%# Primary CTA button - Empieza ahora %>
     <div class="flex items-center gap-3">
@@ -35,22 +19,22 @@
           class: button_classes(variant: :primary, size: :md) + ' hidden sm:inline-flex items-center gap-2' do %>
         <%= t('navigation.sign_up') %>
         <%# ArrowRight icon %>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
         </svg>
       <% end %>
 
       <%# Mobile menu button %>
-      <button class="md:hidden p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2"
+      <button class="rounded-lg p-2 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 md:hidden <%= is_home ? 'text-white hover:bg-white/10 focus:ring-white' : 'text-slate-700 hover:bg-slate-100 focus:ring-slate-900' %>"
               data-action="click->navigation#toggleMobile"
               data-navigation-target="mobileMenuButton"
               aria-label="<%= t('navigation.toggle_menu', default: 'Toggle menu') %>">
         <%# Hamburger icon %>
-        <svg class="w-6 h-6" data-navigation-target="hamburgerIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="size-6" data-navigation-target="hamburgerIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
         <%# Close icon (hidden by default) %>
-        <svg class="w-6 h-6 hidden" data-navigation-target="closeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="hidden size-6" data-navigation-target="closeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
       </button>
@@ -58,27 +42,17 @@
   </div>
 
   <%# Mobile menu (hidden by default) %>
-  <nav class="md:hidden hidden border-t border-slate-200 bg-white"
+  <nav class="hidden border-t backdrop-blur-xl md:hidden <%= is_home ? 'border-white/20 bg-purple-900/95' : 'border-slate-200 bg-white' %>"
        data-navigation-target="mobileMenu"
        aria-label="<%= t('navigation.mobile_navigation', default: 'Navegación móvil') %>">
-    <div class="py-4 space-y-1 px-4">
-      <%= link_to t('navigation.features'), '#features',
-          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
-          data: { navigation_target: 'mobileNavLink', action: 'click->navigation#handleMobileNavClick' } %>
-      <%= link_to t('navigation.workflow'), '#workflow',
-          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
-          data: { navigation_target: 'mobileNavLink', action: 'click->navigation#handleMobileNavClick' } %>
-      <%= link_to t('navigation.trust'), '#trust',
-          class: "block px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors duration-200 font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2",
-          data: { navigation_target: 'mobileNavLink', action: 'click->navigation#handleMobileNavClick' } %>
-
+    <div class="space-y-1 px-4 py-4">
       <%# Mobile CTA button %>
-      <div class="pt-4">
+      <div class="pt-2">
         <%= link_to new_user_registration_path,
             class: button_classes(variant: :primary, size: :md) + ' w-full justify-center inline-flex items-center gap-2' do %>
           <%= t('navigation.sign_up') %>
           <%# ArrowRight icon %>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
           </svg>
         <% end %>
