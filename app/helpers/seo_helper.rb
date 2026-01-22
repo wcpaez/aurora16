@@ -7,7 +7,7 @@ module SeoHelper
       title: t("seo.default.title"),
       description: t("seo.default.description"),
       keywords: t("seo.default.keywords"),
-      image: asset_url("og-image.jpg"),
+      image: asset_url("og-image.png"),
       url: request.original_url,
       type: "website",
       locale: I18n.locale.to_s,

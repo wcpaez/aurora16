@@ -1,18 +1,50 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["slide", "dot"]
+  static targets = ["slide", "dot", "loader", "image"]
   static values = {
     interval: { type: Number, default: 4000 },
     currentIndex: { type: Number, default: 0 }
   }
 
   connect() {
+    this.loadedImages = 0
+    this.totalImages = this.imageTargets.length
+
+    // Check if images are already loaded (cached)
+    this.imageTargets.forEach(img => {
+      if (img.complete && img.naturalHeight !== 0) {
+        this.imageLoaded({ target: img })
+      }
+    })
+
     this.startAutoplay()
   }
 
   disconnect() {
     this.stopAutoplay()
+  }
+
+  imageLoaded(event) {
+    const img = event.target
+
+    // Fade in the loaded image
+    img.classList.remove("opacity-0")
+    img.classList.add("opacity-100")
+
+    this.loadedImages++
+
+    // Hide loader when first image is loaded
+    if (this.loadedImages === 1 && this.hasLoaderTarget) {
+      setTimeout(() => {
+        this.loaderTarget.style.opacity = "0"
+        setTimeout(() => {
+          if (this.hasLoaderTarget) {
+            this.loaderTarget.remove()
+          }
+        }, 300)
+      }, 100)
+    }
   }
 
   startAutoplay() {

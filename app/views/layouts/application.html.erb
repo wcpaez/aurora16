@@ -7,13 +7,31 @@
     <%= csp_meta_tag %>
 
     <%# Page title %>
-    <title><%= content_for?(:title) ? "#{content_for(:title)} | Aurora16" : "Aurora16 - Excelencia académica con asistencia inteligente" %></title>
+    <title><%= content_for?(:title) ? "#{content_for(:title)} | Aurora16" : "Aurora16 - Genera sílabos y planes semanales con IA en minutos" %></title>
+
+    <%# SEO meta tags %>
+    <meta name="description" content="<%= content_for?(:description) ? content_for(:description) : 'Genera sílabos completos y cronogramas semanales automáticamente con IA. De 8 horas a 5 minutos. 16 semanas de contenido alineado al plan curricular. Para docentes de institutos técnicos.' %>">
+    <meta name="keywords" content="sílabo, plan de estudios, generación automática, IA educativa, institutos técnicos, planificación académica, cronograma semanal, competencias curriculares">
+
+    <%# Open Graph / Facebook %>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:title" content="<%= content_for?(:og_title) ? content_for(:og_title) : 'Aurora16 - Genera sílabos y planes semanales con IA en minutos' %>">
+    <meta property="og:description" content="<%= content_for?(:og_description) ? content_for(:og_description) : 'Deja de perder fines de semana preparando documentos. Aurora16 genera tus sílabos y sesiones de aprendizaje automáticamente en 5 minutos.' %>">
+    <meta property="og:image" content="<%= content_for?(:og_image) ? content_for(:og_image) : asset_url('og-image.png') %>">
+
+    <%# Twitter %>
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="<%= request.original_url %>">
+    <meta property="twitter:title" content="<%= content_for?(:twitter_title) ? content_for(:twitter_title) : 'Aurora16 - Genera sílabos y planes semanales con IA en minutos' %>">
+    <meta property="twitter:description" content="<%= content_for?(:twitter_description) ? content_for(:twitter_description) : 'Deja de perder fines de semana preparando documentos. Aurora16 genera tus sílabos y sesiones de aprendizaje automáticamente.' %>">
+    <meta property="twitter:image" content="<%= content_for?(:twitter_image) ? content_for(:twitter_image) : asset_url('og-image.png') %>">
 
     <%# Favicon - Multiple formats for better browser support %>
     <%= favicon_link_tag "icon.png", rel: "icon", type: "image/png" %>
     <%= favicon_link_tag "icon.png", rel: "apple-touch-icon" %>
 
-    <%# SEO meta tags - will be populated by pages using seo_meta_tags helper %>
+    <%# Additional SEO meta tags from pages %>
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>

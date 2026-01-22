@@ -116,4 +116,21 @@ module ApplicationHelper
 
     render partial: "shared/breadcrumbs", locals: { items: items }
   end
+
+  # SEO helper methods
+  def set_meta_tags(title: nil, description: nil, keywords: nil, og_image: nil)
+    content_for(:title, title) if title.present?
+    content_for(:description, description) if description.present?
+    content_for(:keywords, keywords) if keywords.present?
+
+    # Open Graph tags
+    content_for(:og_title, title) if title.present?
+    content_for(:og_description, description) if description.present?
+    content_for(:og_image, og_image) if og_image.present?
+
+    # Twitter tags
+    content_for(:twitter_title, title) if title.present?
+    content_for(:twitter_description, description) if description.present?
+    content_for(:twitter_image, og_image) if og_image.present?
+  end
 end

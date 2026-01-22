@@ -1,3 +1,47 @@
+<%# SEO: Structured Data %>
+<% content_for :structured_data do %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Aurora16",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "PEN"
+    },
+    "description": "Plataforma de generación automática de sílabos y planes semanales con IA para docentes de institutos técnicos. Genera 16 semanas de contenido alineado al plan curricular en 5 minutos.",
+    "featureList": [
+      "Generación automática de sílabos con IA",
+      "10 secciones completas del sílabo",
+      "16 semanas de cronograma + 2 de consolidación",
+      "Alineación al plan curricular oficial",
+      "Regeneración inteligente de secciones",
+      "Gestión de múltiples cursos"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "ratingCount": "1"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Aurora16",
+    "url": "<%= root_url %>",
+    "logo": "<%= image_url('icon.png') %>",
+    "description": "Plataforma de gestión curricular y generación automática de sílabos con IA para institutos técnicos",
+    "sameAs": []
+  }
+  </script>
+<% end %>
+
 <%# Hero Section - Bold & Impactful %>
 <section class="relative min-h-screen overflow-hidden bg-gradient-to-br from-purple-600 via-purple-700 to-neutral-900">
   <%# Animated background elements %>
@@ -71,24 +115,35 @@
             <div class="overflow-hidden rounded-[1.5rem] bg-white">
               <%# Screenshot carousel %>
               <div class="relative aspect-[4/3]">
+                <%# Loading skeleton %>
+                <div class="absolute inset-0 animate-shimmer bg-gradient-to-r from-neutral-200 via-neutral-100 to-neutral-200 bg-[length:200%_100%] transition-opacity duration-300" data-screenshot-carousel-target="loader">
+                  <div class="flex size-full flex-col items-center justify-center gap-3 p-8">
+                    <div class="size-12 rounded-full border-4 border-neutral-300 border-t-purple-500 animate-spin"></div>
+                    <div class="text-sm font-medium text-neutral-400">Cargando vista previa...</div>
+                  </div>
+                </div>
+
                 <%# Screenshots %>
                 <div class="absolute inset-0 transition-opacity duration-500" data-screenshot-carousel-target="slide" data-index="0">
                   <%= image_tag "screenshots/1-onboarding.png",
                       alt: "Wizard de selección de curso",
-                      class: "size-full object-cover",
-                      loading: "lazy" %>
+                      class: "size-full object-cover opacity-0 transition-opacity duration-300",
+                      loading: "lazy",
+                      data: { screenshot_carousel_target: "image", action: "load->screenshot-carousel#imageLoaded" } %>
                 </div>
                 <div class="absolute inset-0 hidden transition-opacity duration-500" data-screenshot-carousel-target="slide" data-index="1">
                   <%= image_tag "screenshots/2-syllabus-list.png",
                       alt: "Dashboard con lista de cursos",
-                      class: "size-full object-cover",
-                      loading: "lazy" %>
+                      class: "size-full object-cover opacity-0 transition-opacity duration-300",
+                      loading: "lazy",
+                      data: { screenshot_carousel_target: "image", action: "load->screenshot-carousel#imageLoaded" } %>
                 </div>
                 <div class="absolute inset-0 hidden transition-opacity duration-500" data-screenshot-carousel-target="slide" data-index="2">
                   <%= image_tag "screenshots/3-syllabus-detail.png",
                       alt: "Sílabo generado completo",
-                      class: "size-full object-cover",
-                      loading: "lazy" %>
+                      class: "size-full object-cover opacity-0 transition-opacity duration-300",
+                      loading: "lazy",
+                      data: { screenshot_carousel_target: "image", action: "load->screenshot-carousel#imageLoaded" } %>
                 </div>
 
                 <%# Navigation dots %>
