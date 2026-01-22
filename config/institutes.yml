@@ -1,0 +1,14 @@
+# Instituciones que confían en Aurora16
+# Logo debe estar en app/assets/images/institutes/
+# Tamaño recomendado: 200x200px (PNG con fondo transparente)
+
+institutes:
+  - name: 'I.E.S.T.P. "Jaime Cerrón Palomino"'
+    short_name: "Jaime Cerrón Palomino"
+    location: "Chongos Bajo, Junín"
+    logo: "jaime-cerron-palomino.png"
+
+  - name: 'I.E.S.T.P. "La Oroya"'
+    short_name: "La Oroya"
+    location: "La Oroya, Junín"
+    logo: "la-oroya.png"

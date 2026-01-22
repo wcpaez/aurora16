@@ -255,6 +255,15 @@
     from { opacity: 1; transform: translateY(0); }
     to { opacity: 0; transform: translateY(16px); }
   }
+
+  .animate-scroll-left {
+    animation: scroll-left 20s linear infinite;
+  }
+
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
