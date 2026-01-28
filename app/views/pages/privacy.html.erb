@@ -1,38 +1,43 @@
 <% content_for :title, t('static_pages.privacy.title') %>
 
-<div class="min-h-screen bg-neutral-50">
-  <!-- Main content -->
-  <div class="pt-20 pb-16">
-    <div class="max-w-4xl mx-auto px-6">
-      <!-- Page header -->
-      <div class="text-center mb-12">
-        <h1 class="<%= heading_classes(level: 1) %> mb-4">
-          <%= t('static_pages.privacy.title') %>
-        </h1>
-        <p class="<%= text_classes(color: :muted) %>">
-          <%= t('static_pages.privacy.last_updated') %>: <%= Date.current.strftime("%d de %B de %Y") %>
-        </p>
-      </div>
+<%# Hero Section with Title %>
+<section class="relative overflow-hidden bg-gradient-to-br from-purple-600 via-purple-700 to-neutral-900 py-24">
+  <div class="absolute inset-0 opacity-20">
+    <div class="absolute left-1/4 top-1/4 size-96 animate-pulse rounded-full bg-purple-400 blur-3xl"></div>
+  </div>
 
-      <!-- Privacy content -->
-      <div class="<%= card_classes(padding: :lg, shadow: :sm) %> prose prose-lg max-w-none">
-        <h2>1. Información que Recopilamos</h2>
-        <p>
+  <div class="relative mx-auto max-w-4xl px-4 text-center md:px-6">
+    <h1 class="mb-4 text-3xl font-black text-white md:text-4xl lg:text-5xl">
+      <%= t('static_pages.privacy.title') %>
+    </h1>
+    <p class="text-lg text-purple-200">
+      <%= t('static_pages.privacy.last_updated') %>: <%= Date.current.strftime("%d de %B de %Y") %>
+    </p>
+  </div>
+</section>
+
+<%# Privacy Content %>
+<section class="bg-neutral-50 py-16 md:py-24">
+  <div class="mx-auto max-w-4xl px-4 md:px-6">
+    <div class="rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm md:p-12">
+      <div class="prose prose-lg max-w-none">
+        <h2 class="text-2xl font-bold text-neutral-900">1. Información que Recopilamos</h2>
+        <p class="text-neutral-600">
           Recopilamos información que usted nos proporciona directamente, como cuando crea una cuenta,
           utiliza nuestros servicios, o se comunica con nosotros. Esto puede incluir:
         </p>
-        <ul>
+        <ul class="text-neutral-600">
           <li>Información de cuenta (nombre, dirección de correo electrónico, contraseña)</li>
           <li>Información de perfil y preferencias</li>
           <li>Contenido que crea, carga o comparte a través de nuestros servicios</li>
           <li>Comunicaciones con nosotros</li>
         </ul>
 
-        <h2>2. Cómo Utilizamos su Información</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">2. Cómo Utilizamos su Información</h2>
+        <p class="text-neutral-600">
           Utilizamos la información que recopilamos para:
         </p>
-        <ul>
+        <ul class="text-neutral-600">
           <li>Proporcionar, mantener y mejorar nuestros servicios</li>
           <li>Procesar transacciones y enviar confirmaciones</li>
           <li>Enviar información técnica, actualizaciones y avisos de seguridad</li>
@@ -40,37 +45,37 @@
           <li>Personalizar y mejorar su experiencia</li>
         </ul>
 
-        <h2>3. Compartir Información</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">3. Compartir Información</h2>
+        <p class="text-neutral-600">
           No vendemos, comercializamos ni transferimos su información personal a terceros, excepto
           en las siguientes circunstancias:
         </p>
-        <ul>
+        <ul class="text-neutral-600">
           <li>Con su consentimiento explícito</li>
           <li>Para cumplir con obligaciones legales</li>
           <li>Para proteger nuestros derechos, propiedad o seguridad</li>
           <li>Con proveedores de servicios que nos ayudan a operar nuestro negocio</li>
         </ul>
 
-        <h2>4. Seguridad de Datos</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">4. Seguridad de Datos</h2>
+        <p class="text-neutral-600">
           Implementamos medidas de seguridad técnicas y organizativas apropiadas para proteger
           su información personal contra acceso no autorizado, alteración, divulgación o destrucción.
         </p>
 
-        <h2>5. Retención de Datos</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">5. Retención de Datos</h2>
+        <p class="text-neutral-600">
           Conservamos su información personal durante el tiempo necesario para cumplir con los
           propósitos descritos en esta política, a menos que la ley requiera o permita un
           período de retención más largo.
         </p>
 
-        <h2>6. Sus Derechos</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">6. Sus Derechos</h2>
+        <p class="text-neutral-600">
           Dependiendo de su ubicación, puede tener ciertos derechos con respecto a su información
           personal, incluyendo:
         </p>
-        <ul>
+        <ul class="text-neutral-600">
           <li>Acceso a su información personal</li>
           <li>Corrección de información inexacta</li>
           <li>Eliminación de su información personal</li>
@@ -78,28 +83,28 @@
           <li>Portabilidad de datos</li>
         </ul>
 
-        <h2>7. Cookies y Tecnologías Similares</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">7. Cookies y Tecnologías Similares</h2>
+        <p class="text-neutral-600">
           Utilizamos cookies y tecnologías similares para mejorar su experiencia, analizar el
           uso del sitio y personalizar el contenido. Puede controlar las cookies a través de
           la configuración de su navegador.
         </p>
 
-        <h2>8. Cambios a esta Política</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">8. Cambios a esta Política</h2>
+        <p class="text-neutral-600">
           Podemos actualizar esta Política de Privacidad ocasionalmente. Le notificaremos sobre
           cambios significativos publicando la nueva política en esta página y actualizando la
           fecha de "última actualización".
         </p>
 
-        <h2>9. Contacto</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">9. Contacto</h2>
+        <p class="text-neutral-600">
           Si tiene preguntas sobre esta Política de Privacidad, puede contactarnos en:
         </p>
-        <ul>
+        <ul class="text-neutral-600">
           <li>
             Email:
-            <a href="mailto:privacy@aurora16.com" class="text-primary-600 hover:text-primary-700 underline">
+            <a href="mailto:privacy@aurora16.com" class="font-medium text-purple-600 hover:text-purple-700 underline">
               privacy@aurora16.com
             </a>
           </li>
@@ -108,7 +113,20 @@
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Footer -->
-  <%= render 'shared/footer' %>
-</div>
+<%# Minimal Footer %>
+<footer class="bg-neutral-900 py-12">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+      <div class="text-2xl font-black text-white">Aurora16</div>
+      <div class="flex gap-8 text-sm text-neutral-400">
+        <%= link_to "Términos", terms_path, class: "hover:text-white transition-colors" %>
+        <%= link_to "Privacidad", privacy_path, class: "hover:text-white transition-colors" %>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-sm text-neutral-600">
+      © <%= Time.current.year %> Aurora16
+    </div>
+  </div>
+</footer>

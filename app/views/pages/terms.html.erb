@@ -1,87 +1,105 @@
 <% content_for :title, t('static_pages.terms.title') %>
 
-<div class="min-h-screen bg-neutral-50">
-  <!-- Main content -->
-  <div class="pt-20 pb-16">
-    <div class="max-w-4xl mx-auto px-6">
-      <!-- Page header -->
-      <div class="text-center mb-12">
-        <h1 class="<%= text_classes(variant: :heading, size: '4xl', weight: :bold) %> mb-4">
-          <%= t('static_pages.terms.title') %>
-        </h1>
-        <p class="<%= text_classes(color: :muted) %>">
-          <%= t('static_pages.terms.last_updated') %>: <%= Date.current.strftime("%d de %B de %Y") %>
-        </p>
-      </div>
+<%# Hero Section with Title %>
+<section class="relative overflow-hidden bg-gradient-to-br from-purple-600 via-purple-700 to-neutral-900 py-24">
+  <div class="absolute inset-0 opacity-20">
+    <div class="absolute left-1/4 top-1/4 size-96 animate-pulse rounded-full bg-purple-400 blur-3xl"></div>
+  </div>
 
-      <!-- Terms content -->
-      <div class="<%= card_classes(padding: :xl, shadow: :sm) %> prose prose-lg max-w-none">
-        <h2>1. Aceptación de los Términos</h2>
-        <p>
+  <div class="relative mx-auto max-w-4xl px-4 text-center md:px-6">
+    <h1 class="mb-4 text-3xl font-black text-white md:text-4xl lg:text-5xl">
+      <%= t('static_pages.terms.title') %>
+    </h1>
+    <p class="text-lg text-purple-200">
+      <%= t('static_pages.terms.last_updated') %>: <%= Date.current.strftime("%d de %B de %Y") %>
+    </p>
+  </div>
+</section>
+
+<%# Terms Content %>
+<section class="bg-neutral-50 py-16 md:py-24">
+  <div class="mx-auto max-w-4xl px-4 md:px-6">
+    <div class="rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm md:p-12">
+      <div class="prose prose-lg max-w-none">
+        <h2 class="text-2xl font-bold text-neutral-900">1. Aceptación de los Términos</h2>
+        <p class="text-neutral-600">
           Al acceder y utilizar Aurora16, usted acepta estar sujeto a estos Términos de Servicio
           y todas las leyes y regulaciones aplicables, y acepta que es responsable del cumplimiento
           de las leyes locales aplicables.
         </p>
 
-        <h2>2. Descripción del Servicio</h2>
-        <p>
-          Aurora16 es una plataforma de desarrollo web con inteligencia artificial que proporciona
-          herramientas y servicios para acelerar el desarrollo de aplicaciones web desde prototipo
-          hasta producción.
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">2. Descripción del Servicio</h2>
+        <p class="text-neutral-600">
+          Aurora16 es una plataforma de gestión curricular y generación automática de sílabos con
+          inteligencia artificial para institutos técnicos. Proporciona herramientas para acelerar
+          la planificación académica y la creación de documentos curriculares.
         </p>
 
-        <h2>3. Registro de Cuenta</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">3. Registro de Cuenta</h2>
+        <p class="text-neutral-600">
           Para utilizar ciertos aspectos del servicio, debe registrar una cuenta. Usted es responsable
           de mantener la confidencialidad de su cuenta y contraseña, y acepta la responsabilidad de
           todas las actividades que ocurran bajo su cuenta.
         </p>
 
-        <h2>4. Uso Aceptable</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">4. Uso Aceptable</h2>
+        <p class="text-neutral-600">
           Usted acepta utilizar Aurora16 únicamente para fines legales y de acuerdo con estos términos.
           No debe utilizar el servicio de manera que pueda dañar, deshabilitar, sobrecargar o
           comprometer nuestros servidores o redes.
         </p>
 
-        <h2>5. Propiedad Intelectual</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">5. Propiedad Intelectual</h2>
+        <p class="text-neutral-600">
           El contenido, características y funcionalidad de Aurora16 son propiedad de Aurora16 y están
           protegidos por derechos de autor, marcas comerciales y otras leyes de propiedad intelectual.
         </p>
 
-        <h2>6. Privacidad</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">6. Privacidad</h2>
+        <p class="text-neutral-600">
           Su privacidad es importante para nosotros. Consulte nuestra
-          <%= link_to "Política de Privacidad", page_path("privacy"),
-              class: "text-primary-600 hover:text-primary-700 underline" %>
+          <%= link_to "Política de Privacidad", privacy_path,
+              class: "font-medium text-purple-600 hover:text-purple-700 underline" %>
           para obtener información sobre cómo recopilamos, utilizamos y protegemos su información.
         </p>
 
-        <h2>7. Limitación de Responsabilidad</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">7. Limitación de Responsabilidad</h2>
+        <p class="text-neutral-600">
           En ningún caso Aurora16 será responsable de daños indirectos, incidentales, especiales,
           consecuentes o punitivos, incluida la pérdida de beneficios, datos, uso, buena voluntad
           u otras pérdidas intangibles.
         </p>
 
-        <h2>8. Modificaciones</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">8. Modificaciones</h2>
+        <p class="text-neutral-600">
           Nos reservamos el derecho de modificar estos términos en cualquier momento. Las modificaciones
           entrarán en vigor inmediatamente después de su publicación en esta página.
         </p>
 
-        <h2>9. Contacto</h2>
-        <p>
+        <h2 class="mt-8 text-2xl font-bold text-neutral-900">9. Contacto</h2>
+        <p class="text-neutral-600">
           Si tiene preguntas sobre estos Términos de Servicio, puede contactarnos en:
-          <a href="mailto:legal@aurora16.com" class="text-primary-600 hover:text-primary-700 underline">
+          <a href="mailto:legal@aurora16.com" class="font-medium text-purple-600 hover:text-purple-700 underline">
             legal@aurora16.com
           </a>
         </p>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Footer -->
-  <%= render 'shared/footer' %>
-</div>
+<%# Minimal Footer %>
+<footer class="bg-neutral-900 py-12">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+      <div class="text-2xl font-black text-white">Aurora16</div>
+      <div class="flex gap-8 text-sm text-neutral-400">
+        <%= link_to "Términos", terms_path, class: "hover:text-white transition-colors" %>
+        <%= link_to "Privacidad", privacy_path, class: "hover:text-white transition-colors" %>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-sm text-neutral-600">
+      © <%= Time.current.year %> Aurora16
+    </div>
+  </div>
+</footer>
