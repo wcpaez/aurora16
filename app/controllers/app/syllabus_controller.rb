@@ -4,8 +4,8 @@ module App
   class SyllabusController < BaseController
     before_action :set_course
     before_action :load_active_courses
-    before_action :set_syllabus, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info, :finalize ]
-    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info, :finalize ]
+    before_action :set_syllabus, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info, :finalize, :download_document ]
+    before_action :ensure_syllabus_exists, only: [ :show, :regenerate, :update_section, :regenerate_section, :update_instructor_info, :finalize, :download_document ]
     before_action :ensure_syllabus_editable, only: [ :update_section, :regenerate_section, :update_instructor_info, :regenerate ]
 
     # GET /app/courses/:course_id/syllabus
@@ -128,6 +128,10 @@ module App
     def finalize
       if @syllabus.completed? && @syllabus.review_draft?
         @syllabus.finalize!
+
+        # Enqueue job to generate Word document
+        GenerateSyllabusDocumentJob.perform_later(@syllabus.id)
+
         @sections = @syllabus.syllabus_sections.order(:position)
         @weeks = @syllabus.syllabus_weeks.order(:week_number)
         respond_to do |format|
@@ -137,6 +141,17 @@ module App
       else
         redirect_to app_course_syllabus_path(@course), alert: t("app.syllabus.cannot_finalize")
       end
+    end
+
+    # GET /app/courses/:course_id/syllabus/download_document
+    # Downloads the generated Word document
+    def download_document
+      unless @syllabus.generated_document.attached?
+        redirect_to app_course_syllabus_path(@course), alert: t("app.syllabus.document_not_ready")
+        return
+      end
+
+      redirect_to rails_blob_path(@syllabus.generated_document, disposition: "attachment")
     end
 
     private

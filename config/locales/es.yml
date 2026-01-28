@@ -299,6 +299,7 @@ es:
       not_found: "Sílabo no encontrado."
       not_editable: "Este sílabo ya fue finalizado y no puede ser editado."
       finalized: "Sílabo aprobado. Ya puedes comenzar tu curso."
+      document_not_ready: "El documento Word aún no está disponible. Intenta nuevamente en unos momentos."
       cannot_finalize: "No se puede finalizar el sílabo en este momento."
       # Service-level broadcast messages
       service:
@@ -402,6 +403,7 @@ es:
         regenerate_confirm: "¿Estás seguro? Esto reemplazará el sílabo actual."
         print: "Imprimir"
         download_word: "Descargar Word"
+        generating_document: "Generando documento..."
         back_to_course: "Volver al curso"
         weekly_schedule: "V. Programación Semanal"
         print_header: "SÍLABO"

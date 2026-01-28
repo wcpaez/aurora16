@@ -15,15 +15,25 @@
 
 <div id="syllabus_header_actions" class="flex items-center gap-2 sm:gap-3">
   <% if syllabus.review_finalized? %>
-    <%# Download Word button - only when finalized (placeholder) %>
-    <button type="button"
-            onclick="alert('Próximamente: Descarga en formato Word')"
-            class="<%= button_classes(variant: :outline, size: :sm) %>">
-      <span class="text-blue-600 sm:mr-1.5">
-        <%= render "shared/icons/file_word", width: 16, height: 16 %>
-      </span>
-      <span class="hidden sm:inline"><%= t('app.syllabus.show.download_word') %></span>
-    </button>
+    <%# Download Word button - only when finalized %>
+    <% if syllabus.generated_document.attached? %>
+      <%= link_to download_document_app_course_syllabus_path(course),
+          class: "#{button_classes(variant: :outline, size: :sm)}" do %>
+        <span class="text-blue-600 sm:mr-1.5">
+          <%= render "shared/icons/file_word", width: 16, height: 16 %>
+        </span>
+        <span class="hidden sm:inline"><%= t('app.syllabus.show.download_word') %></span>
+      <% end %>
+    <% else %>
+      <button type="button"
+              disabled
+              class="<%= button_classes(variant: :outline, size: :sm) %> opacity-50 cursor-not-allowed">
+        <span class="text-blue-600 sm:mr-1.5">
+          <%= render "shared/icons/file_word", width: 16, height: 16 %>
+        </span>
+        <span class="hidden sm:inline"><%= t('app.syllabus.show.generating_document') %></span>
+      </button>
+    <% end %>
   <% elsif !course.finished? && syllabus.completed? && syllabus.review_draft? %>
     <%# Regenerate button first (left), then Finalize button (right) %>
     <%= button_to regenerate_app_course_syllabus_path(course),
