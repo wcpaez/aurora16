@@ -62,3 +62,10 @@ accessories:
       - aurora16-postgres-data:/var/lib/postgresql
     files:
       - config/initdb-multi.sql:/docker-entrypoint-initdb.d/10-init.sql
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole --include-password"
+

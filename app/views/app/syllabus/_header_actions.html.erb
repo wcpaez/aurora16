@@ -18,7 +18,8 @@
     <%# Download Word button - only when finalized %>
     <% if syllabus.generated_document.attached? %>
       <%= link_to download_document_app_course_syllabus_path(course),
-          class: "#{button_classes(variant: :outline, size: :sm)}" do %>
+          class: "#{button_classes(variant: :outline, size: :sm)}",
+          data: { turbo: false } do %>
         <span class="text-blue-600 sm:mr-1.5">
           <%= render "shared/icons/file_word", width: 16, height: 16 %>
         </span>
