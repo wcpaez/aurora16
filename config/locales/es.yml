@@ -301,6 +301,7 @@ es:
       finalized: "Sílabo aprobado. Ya puedes comenzar tu curso."
       document_not_ready: "El documento Word aún no está disponible. Intenta nuevamente en unos momentos."
       cannot_finalize: "No se puede finalizar el sílabo en este momento."
+      no_template_error: "No se puede aprobar el sílabo porque tu organización no tiene una plantilla de Word configurada. Contacta al administrador para que configure la plantilla."
       # Service-level broadcast messages
       service:
         starting: "Iniciando generación del sílabo..."
@@ -413,8 +414,10 @@ es:
       finalize_modal:
         title: "Aprobar sílabo"
         description: "Al aprobar, el sílabo quedará como documento oficial de tu curso y será la base para tu planificación académica."
+        word_generation_info: "Se generará automáticamente un documento Word según el estándar de tu organización."
+        no_template: "Tu organización no tiene una plantilla de Word configurada. Contacta al administrador para que configure la plantilla antes de aprobar el sílabo."
         warning: "Una vez aprobado, no podrás editar el contenido del sílabo."
-        confirm: "Aprobar sílabo"
+        confirm: "Aprobar sílabo y generar Word"
         cancel: "Cancelar"
       status:
         pending: "Pendiente"
@@ -475,6 +478,9 @@ es:
           bibliography: "Ej: Incluye más recursos en español, agrega tutoriales de YouTube, incluye documentación oficial..."
           weekly_schedule: "Ej: Incluye más actividades prácticas, distribuye mejor los temas, agrega evaluaciones formativas cada 2 semanas..."
       section_regeneration_started: "Regeneración de sección iniciada."
+      document_generated: "Documento generado exitosamente"
+      document_generation_failed: "Error al generar el documento"
+      document_no_template: "No se pudo generar el documento: la organización no tiene una plantilla configurada"
       nav:
         go_to_section: "Ir a sección"
       weeks:

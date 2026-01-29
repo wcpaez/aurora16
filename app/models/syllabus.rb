@@ -83,7 +83,11 @@ class Syllabus < ApplicationRecord
           week_type_label: I18n.t("activerecord.attributes.syllabus_week.week_types.#{week.week_type}"),
           start_date: I18n.l(week.start_date, format: :long),
           end_date: I18n.l(week.end_date, format: :long),
-          content: week.content
+          capacity_indicator: week.capacity_indicator,
+          learning_session: week.learning_session,
+          content_description: week.content_description,
+          session_indicators: week.session_indicators,
+          evaluation_instrument: week.evaluation_instrument
         }
       end
     }

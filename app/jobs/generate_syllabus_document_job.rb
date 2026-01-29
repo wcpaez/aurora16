@@ -1,13 +1,17 @@
+require "open3"
+
 class GenerateSyllabusDocumentJob < ApplicationJob
   queue_as :default
 
   def perform(syllabus_id)
     syllabus = Syllabus.find(syllabus_id)
     organization = syllabus.organization
+    broadcaster = SyllabusServices::Broadcaster.new(syllabus)
 
     # Check if organization has a template
     unless organization.syllabus_template.attached?
       Rails.logger.error("Organization #{organization.id} does not have a syllabus template")
+      broadcaster.toast(I18n.t("app.syllabus.document_no_template"), variant: :error)
       return
     end
 
@@ -32,9 +36,14 @@ class GenerateSyllabusDocumentJob < ApplicationJob
       python_script = Rails.root.join("lib", "python", "generate_syllabus_document.py")
       command = "python3 #{python_script} #{template_file.path} #{data_file.path} #{output_file.path}"
 
-      result = system(command)
+      # Capture stdout and stderr
+      stdout, stderr, status = Open3.capture3(command)
 
-      if result && File.exist?(output_file.path)
+      Rails.logger.info("Python script output: #{stdout}") if stdout.present?
+      Rails.logger.error("Python script errors: #{stderr}") if stderr.present?
+      Rails.logger.info("Python script exit status: #{status.exitstatus}")
+
+      if status.success? && File.exist?(output_file.path) && File.size(output_file.path) > 0
         # Attach generated document to syllabus
         syllabus.generated_document.attach(
           io: File.open(output_file.path),
@@ -42,8 +51,19 @@ class GenerateSyllabusDocumentJob < ApplicationJob
           content_type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         )
         Rails.logger.info("Successfully generated syllabus document for syllabus #{syllabus.id}")
+
+        # Broadcast update to show download button
+        broadcaster.update_header_actions
+        broadcaster.toast(I18n.t("app.syllabus.document_generated"), variant: :info)
       else
-        Rails.logger.error("Failed to generate syllabus document for syllabus #{syllabus.id}")
+        error_msg = "Failed to generate syllabus document for syllabus #{syllabus.id}. "
+        error_msg += "Exit status: #{status.exitstatus}. "
+        error_msg += "File exists: #{File.exist?(output_file.path)}. "
+        error_msg += "File size: #{File.exist?(output_file.path) ? File.size(output_file.path) : 0} bytes. "
+        error_msg += "Stderr: #{stderr}" if stderr.present?
+
+        Rails.logger.error(error_msg)
+        broadcaster.toast(I18n.t("app.syllabus.document_generation_failed"), variant: :error)
       end
     ensure
       # Clean up temp files

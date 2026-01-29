@@ -6,6 +6,7 @@
 
 <div id="syllabus_finalize_modal">
   <% if syllabus.review_draft? && syllabus.completed? %>
+    <% has_template = course.organization.syllabus_template.attached? %>
     <dialog id="finalize-syllabus-modal" class="bg-transparent p-0 max-w-lg w-full mx-auto my-auto backdrop:bg-black/50 open:flex open:items-center open:justify-center">
       <div class="bg-white rounded-xl shadow-xl p-6 w-full">
         <%# Modal Header %>
@@ -14,16 +15,20 @@
         </div>
 
         <%# Modal Body %>
-        <div class="mb-6">
-          <p class="text-neutral-600 text-sm mb-3"><%= t('app.syllabus.finalize_modal.description') %></p>
-          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
-            <div class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-              </svg>
-              <p class="text-amber-800 text-sm"><%= t('app.syllabus.finalize_modal.warning') %></p>
+        <div class="mb-6 space-y-3">
+          <p class="text-neutral-600 text-sm"><%= t('app.syllabus.finalize_modal.description') %></p>
+
+          <% unless has_template %>
+            <%# Error: No template configured %>
+            <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+              <div class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-red-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                </svg>
+                <p class="text-red-800 text-sm"><%= t('app.syllabus.finalize_modal.no_template') %></p>
+              </div>
             </div>
-          </div>
+          <% end %>
         </div>
 
         <%# Modal Footer %>
@@ -35,7 +40,8 @@
           </button>
           <%= button_to finalize_app_course_syllabus_path(course),
               method: :post,
-              class: button_classes(variant: :primary, size: :md) do %>
+              disabled: !has_template,
+              class: "#{button_classes(variant: :primary, size: :md)} #{!has_template ? 'opacity-50 cursor-not-allowed' : ''}" do %>
             <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
             </svg>

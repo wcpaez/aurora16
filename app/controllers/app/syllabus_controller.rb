@@ -126,6 +126,12 @@ module App
     # POST /app/courses/:course_id/syllabus/finalize
     # Finalizes the syllabus (marks as accepted, no longer editable)
     def finalize
+      # Check if organization has a template before allowing finalization
+      unless @course.organization.syllabus_template.attached?
+        redirect_to app_course_syllabus_path(@course), alert: t("app.syllabus.no_template_error")
+        return
+      end
+
       if @syllabus.completed? && @syllabus.review_draft?
         @syllabus.finalize!
 
