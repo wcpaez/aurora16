@@ -16,21 +16,22 @@ WORKDIR /rails
 
 # Install base packages (including Python for runtime)
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client python3 python3-pip && \
+    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client python3 python3-pip python3-venv && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Set production environment
 ENV RAILS_ENV="production" \
     BUNDLE_DEPLOYMENT="1" \
     BUNDLE_PATH="/usr/local/bundle" \
-    BUNDLE_WITHOUT="development"
+    BUNDLE_WITHOUT="development" \
+    PYTHONPATH="/usr/local/lib/python-packages"
 
 # Throw-away build stage to reduce size of final image
 FROM base AS build
 
 # Install packages needed to build gems and Python dependencies
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config python3 python3-pip && \
+    apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config python3 python3-pip python3-venv && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Install application gems
@@ -42,9 +43,9 @@ RUN bundle install && \
 # Copy application code
 COPY . .
 
-# Install Python dependencies
+# Install Python dependencies to a specific directory
 COPY requirements.txt ./
-RUN pip3 install --no-cache-dir -r requirements.txt --break-system-packages
+RUN pip3 install --no-cache-dir --target=/usr/local/lib/python-packages -r requirements.txt
 
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile app/ lib/
@@ -61,7 +62,7 @@ FROM base
 # Copy built artifacts: gems, application, and Python packages
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
 COPY --from=build /rails /rails
-COPY --from=build /usr/local/lib/python3.11 /usr/local/lib/python3.11
+COPY --from=build /usr/local/lib/python-packages /usr/local/lib/python-packages
 
 # Run and own only the runtime files as a non-root user for security
 RUN groupadd --system --gid 1000 rails && \
