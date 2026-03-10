@@ -20,14 +20,21 @@
 ## Design System (Aurora16)
 - **Design Tokens**: Defined in `config/design_tokens.rb` and `app/assets/tailwind/application.css`
 - **Helper Methods**: `app/helpers/design_system_helper.rb` provides utility methods for components
-- **Style**: Clean, minimal design inspired by Notion/Linear
+- **Style**: Neo-Academia Institucional - Clean, minimal design inspired by Notion/Linear
 - **Color Palette**:
-  - Primary: Neutral/Black (neutral-900 #18181b)
-  - Semantic colors: success (green), warning (yellow), error (red), info (blue)
-  - Neutral: Pure grayscale (50-950)
-- **Typography**: Inter (sans-serif) for everything
+  - Primary: Negro/Graphite institucional (slate scale, primary-900 #0f172a)
+  - AI Accent: Morado exclusivo para IA (ai-500 #8627e5)
+  - Secondary: Slate para elementos secundarios (secondary-600 #475569)
+  - Neutral: Pure slate scale (50-950)
+  - Semantic colors: success (green), warning (yellow), error (red), info (cyan)
+- **Typography**:
+  - Serif: Merriweather (títulos institucionales)
+  - Sans: Inter (UI y cuerpo)
+  - Mono: JetBrains Mono, Fira Code
 - **Components**: Buttons, Cards, Inputs, Modals, Badges, Alerts
 - **Spacing**: 8px grid system
+- **Shadows**: Flat 2.0 style (soft and subtle)
+- **Effects**: AI glow, gradients (aurora, cosmic, learning, magical)
 - **Accessibility**: WCAG compliant, reduced motion support
 
 ## Background Processing & Infrastructure
@@ -36,6 +43,7 @@
 - **WebSockets**: Solid Cable (database-backed)
 - **Web Server**: Puma
 - **HTTP Acceleration**: Thruster
+- **Job Monitoring**: Mission Control Jobs
 
 ## Real-time Updates (Turbo Streams)
 - **Approach**: Use Turbo Streams for all real-time UI updates
@@ -49,6 +57,14 @@
 - **Active Storage**: For file uploads
 - **AWS S3**: Cloud storage backend (aws-sdk-s3)
 - **Image Processing**: image_processing gem
+
+## AI & LLM
+- **Ruby LLM**: LLM integration for AI-powered features (syllabus generation)
+
+## Document Processing
+- **Roo**: Excel file processing (.xlsx, .xls)
+- **CSV**: CSV file processing (required by roo in Ruby 3.4+)
+- **Redcarpet**: Markdown rendering
 
 ## Monitoring & Error Tracking
 - **Sentry**: Error tracking and performance monitoring (sentry-ruby, sentry-rails)
@@ -71,6 +87,7 @@
 - **Deployment**: Kamal for container orchestration
 - **Environment**: dotenv for local development
 - **Code Quality**: RuboCop Rails Omakase, Brakeman security scanner
+- **Debugging**: debug gem, byebug
 
 ## Common Commands
 

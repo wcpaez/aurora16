@@ -86,6 +86,7 @@ Organization (Institución)
 - `has_many :academic_programs`
 - `has_many :academic_periods`
 - `has_one_attached :logo` (Active Storage)
+- `has_one_attached :syllabus_template` (Active Storage)
 
 **Academic Program** (N:1 Organization, 1:N Curriculum Plans)
 - `belongs_to :organization`
@@ -133,12 +134,13 @@ Organization (Institución)
 - `has_many :teaching_assignments`
 - `has_many :payments`
 - `belongs_to :last_active_course` (Teaching Assignment)
-- Campos: `admin`, `active_courses_limit`, `access_expires_at`
+- Campos: `admin`, `active_courses_limit` (default: 1), `access_expires_at`
 
 **Syllabus** (1:1 Teaching Assignment, 1:N Syllabus Sections, 1:N Syllabus Weeks)
 - `belongs_to :teaching_assignment` (unique)
 - `has_many :syllabus_sections` (10 secciones)
 - `has_many :syllabus_weeks` (cronograma)
+- `has_one_attached :generated_document` (Active Storage)
 - Enum: `status` (pending, generating, completed, failed)
 - Enum: `review_status` (draft, finalized)
 
@@ -152,10 +154,11 @@ Organization (Institución)
 - `belongs_to :syllabus`
 - Enum: `week_type` (regular, recovery_process, recovery_evaluation)
 - Campos: `week_number` (1-18), `start_date`, `end_date`
+- Campos de contenido: `capacity_indicator`, `learning_session`, `content_description`, `session_indicators`, `evaluation_instrument`
 
 **Payment** (N:1 User)
 - `belongs_to :user`
-- Campos: `amount`, `payment_method`, `payment_date`
+- Campos: `amount`, `payment_method`, `payment_date`, `notes`
 - Payment methods: yape, efectivo, transferencia, otro
 
 ## Roles de Usuario
@@ -163,10 +166,10 @@ Organization (Institución)
 - **User (Docente)**: Acceso a sus cursos asignados
 
 ## Control de Acceso
-- **Límite de cursos activos**: Cada usuario tiene un `active_courses_limit` (default: 3)
+- **Límite de cursos activos**: Cada usuario tiene un `active_courses_limit` (default: 1)
 - **Expiración de acceso**: Campo `access_expires_at` para controlar vigencia
 - **Último curso activo**: `last_active_course_id` para quick access después del login
-- **Validaciones**: No se pueden crear más cursos si se alcanza el límite
+- **Validaciones**: No se pueden crear más cursos si se alcanza el límite (validado en UI, no en modelo)
 
 ## Autenticación
 - Devise con confirmación por email

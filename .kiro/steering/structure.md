@@ -118,7 +118,12 @@ get "/privacy", to: "high_voltage/pages#show", id: "privacy"
 
 # Design system
 get "design-system", to: "design_system#index"
-get "design-system/:page", to: "design_system#:page"
+get "design-system/buttons", to: "design_system#buttons"
+get "design-system/inputs", to: "design_system#inputs"
+get "design-system/cards", to: "design_system#cards"
+get "design-system/modals", to: "design_system#modals"
+get "design-system/typography", to: "design_system#typography"
+get "design-system/components", to: "design_system#components"
 
 # Admin namespace
 namespace :admin do
@@ -172,6 +177,7 @@ namespace :app do
     resource :syllabus, only: [:show, :new, :create] do
       post :regenerate
       post :finalize
+      get :download_document
       patch "sections/:id", to: "syllabus#update_section"
       post "sections/:id/regenerate", to: "syllabus#regenerate_section"
       patch :update_instructor_info
@@ -183,6 +189,12 @@ end
 authenticated :user do
   root to: "app/dashboard#index", as: :authenticated_root
 end
+
+# Mission Control Jobs
+mount MissionControl::Jobs::Engine, at: "/jobs"
+
+# Letter Opener Web (development only)
+mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?
 ```
 
 ### JavaScript Organization
@@ -208,16 +220,17 @@ end
 ## Características Especiales de los Modelos
 
 ### JSONB Fields
-- **Academic Program**: `specific_competencies`, `employability_competencies`, `performance_scopes` (arrays)
-- **Didactic Unit**: `indicators` (array de objetos con description y contents)
+- **Academic Program**: `specific_competencies`, `employability_competencies`, `performance_scopes` (arrays, default: [])
+- **Didactic Unit**: `indicators` (array de objetos con description y contents, default: [])
 
 ### Active Storage
-- **Organization**: `logo` attachment (PNG, JPG, JPEG, SVG, max 5MB)
+- **Organization**: `logo` attachment (PNG, JPG, JPEG, SVG, max 5MB), `syllabus_template` attachment (.docx, max 10MB)
+- **Syllabus**: `generated_document` attachment
 
 ### Enums
-- **Didactic Unit**: `capacity_type` (technical, employability)
-- **Academic Period**: `status` (planned, active, finished)
-- **Course Offering**: `modality` (in_person, virtual, hybrid)
+- **Didactic Unit**: `capacity_type` (technical, employability, default: technical)
+- **Academic Period**: `status` (planned, active, finished, default: planned)
+- **Course Offering**: `modality` (in_person, virtual, hybrid, default: in_person)
 - **Syllabus**: `status` (pending, generating, completed, failed), `review_status` (draft, finalized)
 - **Syllabus Section**: `section_type` (10 tipos), `status` (pending, generating, completed, error)
 - **Syllabus Week**: `week_type` (regular, recovery_process, recovery_evaluation)
@@ -230,17 +243,21 @@ end
 - **Course Offering**: `for_period`
 - **Teaching Assignment**: `for_user`, `for_period`, `active`, `finished`
 - **Syllabus Week**: `ordered`, `regular_weeks`, `recovery_weeks`
+- **Syllabus Section**: `ordered`
+- **Payment**: `recent`, `by_year`
+- **User**: `admins`, `non_admins`
 
 ### Validaciones Clave
 - **Curriculum Plan**: `active_until` debe ser posterior a `active_from`
 - **Academic Period**: `end_date` debe ser posterior a `start_date`
-- **Course Offering**: `section_code` único por período y unidad didáctica
+- **Course Offering**: `section_code` único por período y unidad didáctica, `capacity` numericality > 0 (allow_nil)
 - **Teaching Assignment**:
-  - No duplicar asignaciones activas para la misma oferta
-  - Solo períodos activos
-  - Usuario no puede exceder `active_courses_limit`
+  - No duplicar asignaciones activas para la misma oferta (unique index where finished = false)
+  - Solo períodos activos (on create)
+  - `work_email` formato válido (allow_blank)
 - **Syllabus**: `teaching_assignment_id` único (1:1 relationship)
 - **Syllabus Week**: `week_number` único por sílabo (1-18)
+- **Payment**: `payment_method` inclusion in PAYMENT_METHODS
 
 ### Delegations
 - **Course Offering**: `organization`, `curriculum_plan`, `modular_certification` (via didactic_unit)
@@ -254,11 +271,12 @@ end
 - **Modular Certification**: `order(position: :asc)`
 
 ### Métodos Helper Importantes
-- **User**: `full_name`, `display_name`, `can_create_more_courses?`, `remaining_course_slots`, `access_expires_soon?`, `access_expired?`
-- **Teaching Assignment**: `active?`, `finished?`, `display_name`, `mark_as_finished!`
+- **User**: `full_name`, `display_name`, `can_create_more_courses?`, `remaining_course_slots`, `access_expires_soon?`, `access_expired?`, `from_omniauth(auth)`
+- **Teaching Assignment**: `active?`, `finished?`, `display_name`, `display_shift`, `display_formal_name`, `display_work_email`, `mark_as_finished!`
 - **Course Offering**: `full_code`, `teachers_count`, `teachers`
-- **Syllabus**: `editable?`, `finalize!`, `current_week_number`
+- **Syllabus**: `editable?`, `finalize!`, `current_week_number`, `to_document_data`
 - **Payment**: `formatted_amount`
+- **Didactic Unit**: `indicators_attributes=(attributes)`
 
 ### Code Style
 - Follow RuboCop Rails Omakase rules
