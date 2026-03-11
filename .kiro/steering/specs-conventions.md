@@ -88,8 +88,9 @@ Los requirements dentro de `requirements.md` siguen el patrón:
 - `INT-001-2`: Requirement principal 2
 - `INT-001-3`: Requirement principal 3
 
-**Acceptance Criteria**: Se referencian como sub-items:
-- `INT-001-1.1`, `INT-001-1.2`, `INT-001-1.3`, etc.
+**Acceptance Criteria**: Los Acceptance Criteria se numeran dentro de cada requirement (1., 2., 3., etc.) pero NO tienen IDs propios. Son parte del requirement padre.
+
+**IMPORTANTE**: Al referenciar requirements en tasks, usar SOLO el ID del requirement principal (ej: `INT-001-1`, `INT-001-2`), NO usar sub-numeración como `INT-001-1.1` o `INT-001-1.2` porque los Acceptance Criteria no tienen IDs independientes.
 
 ### Task IDs (BOLT IDs)
 
@@ -109,17 +110,19 @@ Las tareas en `tasks.md` usan el patrón BOLT para trazabilidad en AI-DLC:
 - [ ] INT-001-BOLT-001: Configurar RSpec y dependencias
   - Agregar gems al Gemfile
   - Ejecutar bundle install
-  - _Requirements: INT-001-1.1, INT-001-1.2_
+  - _Requirements: INT-001-1_
 
 - [ ] INT-001-BOLT-002: Configurar Rails generators
 - [ ] 2.1 Modificar config/application.rb
   - Configurar RSpec como framework
-  - _Requirements: INT-001-1.2_
+  - _Requirements: INT-001-1_
 
 - [ ]* INT-001-BOLT-003: Tarea opcional
   - Esta tarea es opcional (marcada con *)
-  - _Requirements: INT-001-2.1_
+  - _Requirements: INT-001-2_
 ```
+
+**Nota sobre referencias**: Las tareas referencian el requirement completo (ej: `INT-001-1`), no los Acceptance Criteria individuales. Si una tarea cubre múltiples requirements, se listan separados por comas: `_Requirements: INT-001-1, INT-001-2_`
 
 ### ADR IDs
 
@@ -265,8 +268,10 @@ Los ADRs deben seguir la estructura:
 ## Referencias entre Documentos
 
 - **En design.md**: Referenciar ADRs como `[ADR-001](./adr-001-nombre.md)`
-- **En tasks.md**: Referenciar requirements como `_Requirements: INT-001-1.1, INT-001-1.2_`
+- **En tasks.md**: Referenciar requirements usando SOLO el ID principal como `_Requirements: INT-001-1, INT-001-2_` (NO usar sub-numeración como INT-001-1.1)
 - **En ADRs**: Referenciar otros ADRs si hay dependencias
+
+**Regla crítica**: Los Acceptance Criteria NO tienen IDs propios. Solo los requirements principales tienen IDs. Al referenciar en tasks, usar el ID del requirement completo.
 
 ## Tareas Opcionales
 
@@ -293,8 +298,8 @@ Para un spec `int-005-sistema-notificaciones`:
 ```
 
 **Requirements IDs**:
-- INT-005-1, INT-005-2, INT-005-3
-- INT-005-1.1, INT-005-1.2 (acceptance criteria)
+- INT-005-1, INT-005-2, INT-005-3 (solo requirements principales tienen IDs)
+- Los Acceptance Criteria se numeran 1., 2., 3., etc. dentro de cada requirement pero NO tienen IDs propios
 
 **Task IDs**:
 - INT-005-BOLT-001, INT-005-BOLT-002, INT-005-BOLT-003
