@@ -62,6 +62,20 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
   gem "byebug"
+
+  # Testing framework [https://rspec.info]
+  gem "rspec-rails"
+
+  # Test data generation [https://github.com/thoughtbot/factory_bot_rails]
+  gem "factory_bot_rails"
+
+  # FFaker for realistic test data [https://github.com/ffaker/ffaker]
+  gem "ffaker"
+end
+
+group :test do
+  # Rails-specific matchers [https://github.com/thoughtbot/shoulda-matchers]
+  gem "shoulda-matchers"
 end
 
 group :development do

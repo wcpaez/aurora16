@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-001-BOLT-001: Configurar RSpec y dependencias
+- [x] INT-001-BOLT-001: Configurar RSpec y dependencias
   - Agregar gems de testing al Gemfile (rspec-rails, factory_bot_rails, shoulda-matchers)
   - Agregar gems opcionales (faker para datos realistas, simplecov para cobertura)
   - Ejecutar `bundle install`
