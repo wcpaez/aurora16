@@ -7,7 +7,7 @@
   - Ejecutar `rails generate rspec:install` para crear archivos de configuración
   - _Requirements: INT-001-1_
 
-- [ ] INT-001-BOLT-002: Configurar Rails generators para RSpec
+- [x] INT-001-BOLT-002: Configurar Rails generators para RSpec
   - Modificar `config/application.rb` para usar RSpec como framework de testing
   - Configurar generators para crear request specs en lugar de controller specs
   - Deshabilitar generación automática de view specs, helper specs, y routing specs
