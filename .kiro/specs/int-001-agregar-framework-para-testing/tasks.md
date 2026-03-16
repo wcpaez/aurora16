@@ -75,8 +75,8 @@
   - Escribir specs para scope :active
   - _Requirements: INT-001-2_
 
-- [ ] INT-001-BOLT-006: Crear request spec de ejemplo
-- [ ] 6.1 Crear spec para App::Courses requests
+- [x] INT-001-BOLT-006: Crear request spec de ejemplo
+- [x] 6.1 Crear spec para App::Courses requests
   - Escribir spec para GET /app/courses (success response, authentication required)
   - Escribir spec para POST /app/courses con parámetros válidos (crea assignment, redirect)
   - Escribir spec para POST /app/courses cuando usuario está en límite (no crea, muestra error)
