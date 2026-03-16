@@ -17,7 +17,7 @@ Todos los specs se organizan en `.kiro/specs/` con la siguiente estructura:
     ├── requirements.md
     ├── design.md
     ├── tasks.md
-    └── adr-{numero}-{nombre-decision}.md (opcional, según necesidad)
+
 ```
 
 ## Documento de Intent
@@ -68,7 +68,7 @@ INT-{NUMERO}-{nombre-kebab-case}
 1. El usuario proporciona un documento de Intent con el campo `**INTENT ID:** INT-XXX`
 2. El agente extrae el Intent ID (ej: `INT-001`)
 3. El agente crea el directorio del spec usando el Intent ID más el nombre descriptivo en kebab-case
-4. Todos los IDs de requirements, tasks, y ADRs se basan en este Intent ID
+4. Todos los IDs de requirements y tasks se basan en este Intent ID
 
 **Ejemplos**:
 - Intent ID: `INT-001` → Directorio: `int-001-agregar-framework-para-testing`
@@ -123,22 +123,6 @@ Las tareas en `tasks.md` usan el patrón BOLT para trazabilidad en AI-DLC:
 ```
 
 **Nota sobre referencias**: Las tareas referencian el requirement completo (ej: `INT-001-1`), no los Acceptance Criteria individuales. Si una tarea cubre múltiples requirements, se listan separados por comas: `_Requirements: INT-001-1, INT-001-2_`
-
-### ADR IDs
-
-Los Architecture Decision Records siguen el patrón:
-
-```
-adr-{numero}-{nombre-decision-kebab-case}.md
-```
-
-**Numeración**:
-- Secuencial dentro del spec (adr-001, adr-002, etc.)
-- Independiente entre specs diferentes
-
-**Ejemplo**:
-- `adr-001-testing-framework-selection.md`
-- `adr-002-database-choice.md`
 
 ## Formato de Requirements
 
@@ -206,58 +190,15 @@ Las tareas deben:
   - _Requirements: {REQ-ID}_
 ```
 
-## Formato de ADR
-
-Los ADRs deben seguir la estructura:
-
-```markdown
-# ADR-{NUM}: {Título de la Decisión}
-
-## Context
-
-[Descripción del problema o situación que requiere una decisión]
-
-## Decision
-
-[La decisión tomada]
-
-## Rationale
-
-[Razones detalladas de por qué se tomó esta decisión]
-[Ventajas y desventajas consideradas]
-
-## Consequences
-
-### Positivas
-- [Consecuencia positiva 1]
-- [Consecuencia positiva 2]
-
-### Negativas
-- [Consecuencia negativa 1]
-- [Consecuencia negativa 2]
-
-### Mitigaciones
-- [Cómo mitigar las consecuencias negativas]
-
-## Status
-
-**{Aceptado|Rechazado|Superseded}** - {Fecha}
-
-## Notes
-
-[Notas adicionales, referencias, o consideraciones futuras]
-```
-
 ## Workflow de Creación de Specs
 
 1. **Intent**: Usuario proporciona documento de Intent con Intent ID
 2. **Extracción de ID**: Agente extrae el Intent ID del documento (ej: INT-001)
 3. **Requirements**: Crear requirements.md con IDs basados en Intent ID (INT-001-1, INT-001-2, etc.)
-4. **ADRs** (si necesario): Documentar decisiones técnicas importantes
-5. **Design**: Crear design.md referenciando ADRs si existen
-6. **Tasks**: Crear tasks.md con BOLTs basados en Intent ID (INT-001-BOLT-001, etc.)
-7. **Review**: Usuario revisa cada documento antes de pasar al siguiente
-8. **Implementation**: Ejecutar tareas una por una
+4. **Design**: Crear design.md con las decisiones de diseño
+5. **Tasks**: Crear tasks.md con BOLTs basados en Intent ID (INT-001-BOLT-001, etc.)
+6. **Review**: Usuario revisa cada documento antes de pasar al siguiente
+7. **Implementation**: Ejecutar tareas una por una
 
 ## Convenciones de Nomenclatura
 
@@ -267,9 +208,7 @@ Los ADRs deben seguir la estructura:
 
 ## Referencias entre Documentos
 
-- **En design.md**: Referenciar ADRs como `[ADR-001](./adr-001-nombre.md)`
 - **En tasks.md**: Referenciar requirements usando SOLO el ID principal como `_Requirements: INT-001-1, INT-001-2_` (NO usar sub-numeración como INT-001-1.1)
-- **En ADRs**: Referenciar otros ADRs si hay dependencias
 
 **Regla crítica**: Los Acceptance Criteria NO tienen IDs propios. Solo los requirements principales tienen IDs. Al referenciar en tasks, usar el ID del requirement completo.
 
@@ -293,8 +232,7 @@ Para un spec `int-005-sistema-notificaciones`:
 .kiro/specs/int-005-sistema-notificaciones/
 ├── requirements.md
 ├── design.md
-├── tasks.md
-└── adr-001-push-notification-provider.md
+└── tasks.md
 ```
 
 **Requirements IDs**:
@@ -304,9 +242,6 @@ Para un spec `int-005-sistema-notificaciones`:
 **Task IDs**:
 - INT-005-BOLT-001, INT-005-BOLT-002, INT-005-BOLT-003
 - Sub-tareas: 1.1, 1.2, 2.1, 2.2
-
-**ADR**:
-- adr-001-push-notification-provider.md
 
 ## Notas Importantes
 
