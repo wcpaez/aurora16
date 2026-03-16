@@ -56,7 +56,7 @@
   - Crear factory para TeachingAssignment con asociaciones a User y CourseOffering
   - _Requirements: INT-001-1, INT-001-2_
 
-- [ ] INT-001-BOLT-005: Crear model specs de ejemplo
+- [x] INT-001-BOLT-005: Crear model specs de ejemplo
 - [ ] 5.1 Crear spec para User model
   - Escribir specs para validaciones (email presence, uniqueness, active_courses_limit)
   - Escribir specs para asociaciones (teaching_assignments, payments, last_active_course)
