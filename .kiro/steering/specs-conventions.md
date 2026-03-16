@@ -122,6 +122,27 @@ Las tareas en `tasks.md` usan el patrón BOLT para trazabilidad en AI-DLC:
   - _Requirements: INT-001-2_
 ```
 
+**IMPORTANTE - Formato de Sub-tareas**:
+- Las sub-tareas DEBEN tener el prefijo `- [ ]` para que el sistema de tracking pueda identificarlas
+- Las sub-tareas usan numeración `{NUM}.{SUBNUM}` donde NUM corresponde al número del BOLT padre
+- Los detalles de implementación (bullets sin numeración) NO son sub-tareas rastreables, son solo información
+- Ejemplo CORRECTO:
+  ```markdown
+  - [ ] INT-001-BOLT-004: Crear factories para modelos core
+  - [ ] 4.1 Crear factory para User
+    - Definir factory con atributos básicos
+    - _Requirements: INT-001-1_
+  - [ ] 4.2 Crear factory para Organization
+    - Definir factory con atributos básicos
+    - _Requirements: INT-001-1_
+  ```
+- Ejemplo INCORRECTO:
+  ```markdown
+  - [ ] INT-001-BOLT-004: Crear factories para modelos core
+  - [ ] 4.1 Crear factory para User  ← Falta el checkbox
+    - Definir factory con atributos básicos
+  ```
+
 **Nota sobre referencias**: Las tareas referencian el requirement completo (ej: `INT-001-1`), no los Acceptance Criteria individuales. Si una tarea cubre múltiples requirements, se listan separados por comas: `_Requirements: INT-001-1, INT-001-2_`
 
 ## Formato de Requirements

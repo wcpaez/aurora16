@@ -33,13 +33,13 @@
   - _Requirements: INT-001-1_
 
 - [x] INT-001-BOLT-004: Crear factories para modelos core
-- [ ] 4.1 Crear factory para User
+- [x] 4.1 Crear factory para User
   - Definir factory con atributos básicos (email, first_name, last_name, password)
   - Agregar traits para :admin y :at_limit
   - Usar secuencias para email único
   - _Requirements: INT-001-1, INT-001-2_
 
-- [ ] 4.2 Crear factory para Organization
+- [x] 4.2 Crear factory para Organization
   - Definir factory con atributos básicos (name, description, active)
   - Agregar trait para :inactive
   - _Requirements: INT-001-1, INT-001-2_
