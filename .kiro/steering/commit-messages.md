@@ -23,7 +23,7 @@ Cuando el usuario complete una tarea de un spec, SIEMPRE sugerir un nombre de co
 ```
 Agregar RSpec y dependencias de testing (INT-001-BOLT-001)
 Configurar generators de Rails para RSpec (INT-001-BOLT-002)
-Crear estructura de directorios para specs (INT-001-BOLT-003)
+Crear archivos de soporte para RSpec (INT-001-BOLT-003)
 Implementar factory para User (INT-002-BOLT-005)
 ```
 

@@ -13,7 +13,7 @@
   - Deshabilitar generación automática de view specs, helper specs, y routing specs
   - _Requirements: INT-001-1_
 
-- [ ] INT-001-BOLT-003: Crear archivos de soporte para RSpec
+- [x] INT-001-BOLT-003: Crear archivos de soporte para RSpec
 - [ ] 3.1 Crear configuración de FactoryBot
   - Crear `spec/support/factory_bot.rb` con configuración para incluir sintaxis de FactoryBot
   - _Requirements: INT-001-1_
