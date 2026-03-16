@@ -14,25 +14,25 @@
   - _Requirements: INT-001-1_
 
 - [x] INT-001-BOLT-003: Crear archivos de soporte para RSpec
-- [ ] 3.1 Crear configuración de FactoryBot
+- [X] 3.1 Crear configuración de FactoryBot
   - Crear `spec/support/factory_bot.rb` con configuración para incluir sintaxis de FactoryBot
   - _Requirements: INT-001-1_
 
-- [ ] 3.2 Crear configuración de Shoulda Matchers
+- [X] 3.2 Crear configuración de Shoulda Matchers
   - Crear `spec/support/shoulda_matchers.rb` con configuración para Rails
   - _Requirements: INT-001-1_
 
-- [ ] 3.3 Crear configuración de Devise
+- [X] 3.3 Crear configuración de Devise
   - Crear `spec/support/devise.rb` con helpers para request y controller specs
   - _Requirements: INT-001-1_
 
-- [ ] 3.4 Actualizar rails_helper.rb
+- [X] 3.4 Actualizar rails_helper.rb
   - Cargar archivos de soporte automáticamente
   - Configurar transactional fixtures
   - Configurar inferencia automática de tipo de spec
   - _Requirements: INT-001-1_
 
-- [ ] INT-001-BOLT-004: Crear factories para modelos core
+- [x] INT-001-BOLT-004: Crear factories para modelos core
 - [ ] 4.1 Crear factory para User
   - Definir factory con atributos básicos (email, first_name, last_name, password)
   - Agregar traits para :admin y :at_limit
