@@ -8,4 +8,3 @@ if Rails.env.production?
     config.send_default_pii = true
   end
 end
-
