@@ -1,24 +1,47 @@
-# README
+# Aurora16
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Aplicación web para gestión curricular y planificación académica de instituciones educativas técnicas.
 
-Things you may want to cover:
+## Requisitos
 
-* Ruby version
+* Ruby 3.4.7
+* Rails 8.1
+* PostgreSQL
 
-* System dependencies
+## Configuración
 
-* Configuration
+```bash
+# Instalar dependencias
+bundle install
 
-* Database creation
+# Crear y configurar base de datos
+bin/rails db:create
+bin/rails db:migrate
+bin/rails db:seed
 
-* Database initialization
+# Iniciar servidor
+bin/rails server
+```
 
-* How to run the test suite
+## Testing
 
-* Services (job queues, cache servers, search engines, etc.)
+Aurora16 usa RSpec para pruebas automatizadas. Para ejecutar los tests:
 
-* Deployment instructions
+```bash
+# Ejecutar todos los tests
+bundle exec rspec
 
-* ...
+# Ejecutar tests específicos
+bundle exec rspec spec/models
+bundle exec rspec spec/requests
+```
+
+Para más información sobre cómo escribir y ejecutar tests, consulta la [Guía de Testing](docs/TESTING.md).
+
+## Deployment
+
+La aplicación usa Kamal para deployment:
+
+```bash
+bin/kamal deploy
+```
