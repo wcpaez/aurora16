@@ -13,7 +13,7 @@
   - Agregar comentario de código explicando la justificación de seguridad
   - _Requerimientos: INT-003-1, INT-003-3_
 
-- [ ] INT-003-BOLT-003: Corregir vulnerabilidad de Command Injection en Generate Syllabus Document Job
+- [x] INT-003-BOLT-003: Corregir vulnerabilidad de Command Injection en Generate Syllabus Document Job
   - Reemplazar construcción de comando con interpolación de strings por argumentos basados en array
   - Pasar "python3" como el comando
   - Pasar python_script.to_s como primer argumento
