@@ -6,7 +6,7 @@
   - Guardar salida del escaneo para comparación después de las correcciones
   - _Requerimientos: INT-003-5_
 
-- [ ] INT-003-BOLT-002: Corregir vulnerabilidad de Mass Assignment en Admin Users Controller
+- [-] INT-003-BOLT-002: Corregir vulnerabilidad de Mass Assignment en Admin Users Controller
   - Modificar método `user_params` para separar atributos regulares y sensibles
   - Agregar lógica condicional para permitir atributos sensibles solo para usuarios admin
   - Usar verificación `current_user.admin?` para autorización
