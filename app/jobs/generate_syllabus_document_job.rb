@@ -33,11 +33,19 @@ class GenerateSyllabusDocumentJob < ApplicationJob
       data_file.close
 
       # Call Python script
+      # Security: Use array-based arguments to prevent command injection vulnerabilities.
+      # Passing arguments as separate array elements ensures they are properly escaped
+      # and prevents malicious input in file paths from being interpreted as shell commands.
       python_script = Rails.root.join("lib", "python", "generate_syllabus_document.py")
-      command = "python3 #{python_script} #{template_file.path} #{data_file.path} #{output_file.path}"
 
       # Capture stdout and stderr
-      stdout, stderr, status = Open3.capture3(command)
+      stdout, stderr, status = Open3.capture3(
+        "python3",
+        python_script.to_s,
+        template_file.path,
+        data_file.path,
+        output_file.path
+      )
 
       Rails.logger.info("Python script output: #{stdout}") if stdout.present?
       Rails.logger.error("Python script errors: #{stderr}") if stderr.present?

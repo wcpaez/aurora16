@@ -31,7 +31,17 @@ module Admin
     end
 
     def user_params
-      params.require(:user).permit(:first_name, :last_name, :admin, :active_courses_limit, :access_expires_at)
+      # Security: Separate regular attributes from sensitive attributes to prevent
+      # unauthorized privilege escalation. Only admins can modify admin status,
+      # course limits, and access expiration dates.
+      regular_attributes = [ :first_name, :last_name ]
+      sensitive_attributes = [ :admin, :active_courses_limit, :access_expires_at ]
+
+      if current_user.admin?
+        params.require(:user).permit(regular_attributes + sensitive_attributes)
+      else
+        params.require(:user).permit(regular_attributes)
+      end
     end
   end
 end
