@@ -207,7 +207,7 @@ puts "✅ Created: #{prog5.name} (#{prog5.code})"
 
 # Update existing programs with competency data
 puts "\n🔄 Updating academic programs with competency data..."
-[prog1, prog2, prog3, prog4, prog5].each do |prog|
+[ prog1, prog2, prog3, prog4, prog5 ].each do |prog|
   prog.save! if prog.changed?
   puts "  ✅ Updated: #{prog.name}"
 end
@@ -791,7 +791,7 @@ puts "\n  📝 Assigning teachers to course offerings..."
 offerings_org1 = CourseOffering.joins(:academic_period).where(academic_periods: { id: period1_org1.id })
 offerings_org1.each_with_index do |offering, index|
   next if index.even? && index > 2
-  teacher = [teacher1, teacher2, teacher3, teacher4][index % 4]
+  teacher = [ teacher1, teacher2, teacher3, teacher4 ][index % 4]
   assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
   if assignment.new_record?
     assignment.user = teacher
@@ -803,7 +803,7 @@ end
 
 offerings_org2 = CourseOffering.joins(:academic_period).where(academic_periods: { id: period1_org2.id })
 offerings_org2.limit(2).each_with_index do |offering, index|
-  teacher = [teacher3, teacher4][index % 2]
+  teacher = [ teacher3, teacher4 ][index % 2]
   assignment = TeachingAssignment.find_or_initialize_by(course_offering: offering)
   if assignment.new_record?
     assignment.user = teacher
