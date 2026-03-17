@@ -1,0 +1,16 @@
+# .kamal/hooks/post-deploy
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_NAME="${KAMAL_DESTINATION:-production}"
+COMMIT="${KAMAL_VERSION:-unknown}"
+PERFORMER="${KAMAL_PERFORMER:-unknown}"
+RUNTIME="${KAMAL_RUNTIME:-unknown}"
+DATE_UTC="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)"
+MESSAGE="$(git log -1 --pretty=%s 2>/dev/null || echo no-message)"
+
+mkdir -p .kamal/deploys
+
+echo "${DATE_UTC} | env=${APP_NAME} | commit=${COMMIT} | branch=${BRANCH} | by=${PERFORMER} | runtime=${RUNTIME}s | msg=${MESSAGE}" \
+  >> .kamal/deploys/production.log

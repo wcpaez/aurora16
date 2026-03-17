@@ -46,13 +46,14 @@
         "ms-azuretools.vscode-docker",
         "anthropic.claude-code",
         "thadeu.vscode-run-rspec-file"
-      ],
+      ]
     }
   },
   "mounts": [
     "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
     "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
-    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh/aurora16_production,target=/home/vscode/.ssh/aurora16_production,type=bind,readonly,consistency=cached"
   ],
   "containerEnv": {
     "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
