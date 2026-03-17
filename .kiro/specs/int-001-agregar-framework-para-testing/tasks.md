@@ -87,27 +87,27 @@
   - Escribir spec para verificar que no permite borrar de otros usuarios
   - _Requirements: INT-001-2_
 
-- [ ] INT-001-BOLT-007: Verificar configuración de base de datos de test
+- [X] INT-001-BOLT-007: Verificar configuración de base de datos de test
   - Verificar que `config/database.yml` tiene configuración para entorno test
   - Ejecutar `rails db:create RAILS_ENV=test` para crear base de datos de test
   - Ejecutar `rails db:schema:load RAILS_ENV=test` para cargar schema
   - _Requirements: INT-001-1_
 
-- [ ] INT-001-BOLT-008: Ejecutar specs y verificar funcionamiento
+- [X] INT-001-BOLT-008: Ejecutar specs y verificar funcionamiento
   - Ejecutar `bundle exec rspec` para correr todos los specs
   - Verificar que todos los specs pasan exitosamente
   - Verificar que el output muestra resultados claros de pass/fail
   - _Requirements: INT-001-2_
 
 - [ ] INT-001-BOLT-009: Crear documentación de testing
-- [ ] 9.1 Crear guía de testing
+- [x] 9.1 Crear guía de testing
   - Crear archivo `docs/TESTING.md` con guía completa
   - Documentar comandos para ejecutar specs (todos, por tipo, archivo específico, línea específica)
   - Documentar estructura básica para escribir nuevos specs
   - Documentar ejemplos de patrones comunes (Devise, mocking, jobs)
   - _Requirements: INT-001-3_
 
-- [ ] 9.2 Actualizar README principal
+- [x] 9.2 Actualizar README principal
   - Agregar sección de Testing en README.md
   - Incluir comando básico para ejecutar specs
   - Referenciar docs/TESTING.md para detalles completos
