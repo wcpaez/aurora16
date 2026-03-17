@@ -6,23 +6,23 @@
   - Verificar instalación ejecutando `bundle exec bundler-audit check --update` localmente
   - _Requirements: INT-002-4_
 
-- [ ] INT-002-BOLT-002: Configurar comandos de validación local
-- [ ] 2.1 Crear binstub para RuboCop
+- [X] INT-002-BOLT-002: Configurar comandos de validación local
+- [X] 2.1 Crear binstub para RuboCop
   - Verificar que existe `bin/rubocop` o crearlo
   - Probar ejecución local: `bin/rubocop`
   - _Requirements: INT-002-2_
 
-- [ ] 2.2 Crear binstub para RSpec
+- [X] 2.2 Crear binstub para RSpec
   - Verificar que existe `bin/rspec` o crearlo
   - Probar ejecución local: `bin/rspec`
   - _Requirements: INT-002-3_
 
-- [ ] 2.3 Crear binstub para Brakeman
+- [X] 2.3 Crear binstub para Brakeman
   - Verificar que existe `bin/brakeman` o crearlo (ya existe según workflow actual)
   - Probar ejecución local: `bin/brakeman`
   - _Requirements: INT-002-4_
 
-- [ ] INT-002-BOLT-003: Extender job de security para incluir Bundler Audit
+- [x] INT-002-BOLT-003: Extender job de security para incluir Bundler Audit
   - Modificar `.github/workflows/ci.yml` en el job `scan_ruby`
   - Agregar step para ejecutar `bundle exec bundler-audit check --update`
   - Configurar el step para fallar el job si se detectan vulnerabilidades
