@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-002-BOLT-001: Agregar Bundler Audit como dependencia
+- [X] INT-002-BOLT-001: Agregar Bundler Audit como dependencia
   - Agregar gem `bundler-audit` al grupo `:development, :test` en Gemfile
   - Ejecutar `bundle install` para instalar la gema
   - Verificar instalación ejecutando `bundle exec bundler-audit check --update` localmente
