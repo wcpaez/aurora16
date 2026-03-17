@@ -28,7 +28,7 @@
   - Configurar el step para fallar el job si se detectan vulnerabilidades
   - _Requirements: INT-002-4, INT-002-5_
 
-- [ ] INT-002-BOLT-004: Crear job de tests con RSpec
+- [x] INT-002-BOLT-004: Crear job de tests con RSpec
 - [ ] 4.1 Agregar servicio PostgreSQL al workflow
   - Configurar servicio `postgres` con imagen `postgres:18`
   - Definir variables de entorno: POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
