@@ -21,10 +21,6 @@ class User < ApplicationRecord
 
   # Validations
   validates :active_courses_limit, numericality: { greater_than: 0, only_integer: true }
-  validates :role, presence: true, unless: :admin?
-
-  # Callbacks
-  before_validation :clear_role_for_admins
 
   # OAuth user creation method
   # Handles user creation or retrieval based on provider and uid
@@ -109,12 +105,5 @@ class User < ApplicationRecord
 
   def access_expired?
     access_expires_at.present? && access_expires_at <= Time.current
-  end
-
-  private
-
-  # Ensure admins don't have a role assigned (they operate independently)
-  def clear_role_for_admins
-    self.role = nil if admin?
   end
 end

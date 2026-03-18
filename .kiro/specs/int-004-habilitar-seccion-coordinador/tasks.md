@@ -88,14 +88,14 @@
   - Verificar que enum esté correctamente configurado
   - _Requirements: INT-004-1, INT-004-4_
 
-- [ ] INT-004-BOLT-009: Agregar logging de accesos no autorizados
+- [X] INT-004-BOLT-009: Agregar logging de accesos no autorizados
   - Abrir `Coordinator::BaseController`
   - En método `require_coordinator!` agregar logging antes de redirect
   - Incluir información: user_id, email, attempted_path, timestamp
   - Usar Rails.logger.warn para registrar intento no autorizado
   - _Requirements: INT-004-4_
 
-- [ ] INT-004-BOLT-010: Escribir tests del modelo User
+- [x] INT-004-BOLT-010: Escribir tests del modelo User
   - Crear `spec/models/user_spec.rb` o actualizar existente
   - Test: enum role tiene valores correctos (profesor, coordinator)
   - Test: método `coordinator?` retorna true solo para coordinadores no-admin
