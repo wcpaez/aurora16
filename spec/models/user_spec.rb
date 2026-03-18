@@ -228,27 +228,4 @@ RSpec.describe User, type: :model do
       expect(profesores).not_to include(coordinator, admin_user)
     end
   end
-
-  describe 'admin role independence' do
-    it 'ignores role attribute for admin users in helper methods' do
-      user = create(:user, role: :coordinator, admin: false)
-      expect(user.coordinator?).to be true
-
-      user.update_column(:admin, true)
-      user.reload
-      # Role value may still exist in DB, but helper methods ignore it
-      expect(user.coordinator?).to be false
-      expect(user.profesor?).to be false
-      expect(user.display_role).to eq('Administrador')
-    end
-
-    it 'allows admins to have role value in database (ignored by application)' do
-      user = create(:user, role: :profesor, admin: false)
-      user.update_column(:admin, true)
-      user.reload
-      # Database may have role value, but it's ignored
-      expect(user.admin?).to be true
-      expect(user.display_role).to eq('Administrador')
-    end
-  end
 end

@@ -29,7 +29,7 @@
   - Agregar mensaje informativo sobre sección en desarrollo
   - _Requirements: INT-004-5_
 
-- [ ] INT-004-BOLT-004: Crear layout y navegación para Coordinator
+- [x] INT-004-BOLT-004: Crear layout y navegación para Coordinator
   - Crear `app/views/layouts/coordinator.html.erb` basado en layout app
   - Configurar meta tags, favicon y fonts igual que layout app
   - Configurar body con bg-neutral-50 y estructura main con pt-14

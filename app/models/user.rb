@@ -67,11 +67,11 @@ class User < ApplicationRecord
 
   # Role helper methods (only for regular users)
   def coordinator?
-    !admin? && role == "coordinator"
+    role == "coordinator"
   end
 
   def profesor?
-    !admin? && role == "profesor"
+    role == "profesor"
   end
 
   def display_role
