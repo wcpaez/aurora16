@@ -19,7 +19,7 @@
   - Agregar namespace coordinator en `config/routes.rb` con root
   - _Requirements: INT-004-2_
 
-- [ ] INT-004-BOLT-003: Crear Coordinator::DashboardController y vista
+- [x] INT-004-BOLT-003: Crear Coordinator::DashboardController y vista
   - Crear `Coordinator::DashboardController` heredando de `Coordinator::BaseController`
   - Implementar acción `index` con mensaje de bienvenida
   - Crear directorio `app/views/coordinator/dashboard/`
