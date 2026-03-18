@@ -41,7 +41,7 @@
   - Mantener mismo estilo visual y componentes dropdown
   - _Requirements: INT-004-2, INT-004-5_
 
-- [ ] INT-004-BOLT-005: Actualizar navegación de App para mostrar enlace Coordinator
+- [x] INT-004-BOLT-005: Actualizar navegación de App para mostrar enlace Coordinator
   - Abrir `app/views/app/shared/_navigation.html.erb`
   - Agregar enlace "Coordinación" en menú desktop visible solo si `current_user.coordinator?`
   - Agregar enlace "Coordinación" en menú mobile visible solo si `current_user.coordinator?`
