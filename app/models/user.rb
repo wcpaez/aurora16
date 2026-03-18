@@ -5,6 +5,9 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :confirmable, :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
+  # Role enum (only for regular users, not admins)
+  enum :role, { profesor: 0, coordinator: 1 }, default: :profesor
+
   # Associations
   has_many :teaching_assignments, dependent: :destroy
   has_many :payments, dependent: :destroy
@@ -13,6 +16,8 @@ class User < ApplicationRecord
   # Scopes
   scope :admins, -> { where(admin: true) }
   scope :non_admins, -> { where(admin: false) }
+  scope :coordinators, -> { where(admin: false, role: :coordinator) }
+  scope :profesores, -> { where(admin: false, role: :profesor) }
 
   # Validations
   validates :active_courses_limit, numericality: { greater_than: 0, only_integer: true }
@@ -58,6 +63,20 @@ class User < ApplicationRecord
 
   def revoke_admin!
     update!(admin: false)
+  end
+
+  # Role helper methods (only for regular users)
+  def coordinator?
+    !admin? && role == "coordinator"
+  end
+
+  def profesor?
+    !admin? && role == "profesor"
+  end
+
+  def display_role
+    return "Administrador" if admin?
+    role == "coordinator" ? "Coordinador" : "Profesor"
   end
 
   # Updates the last active course for quick access after login
