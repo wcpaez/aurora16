@@ -35,7 +35,7 @@ module Admin
       # unauthorized privilege escalation. Only admins can modify admin status,
       # course limits, and access expiration dates.
       regular_attributes = [ :first_name, :last_name ]
-      sensitive_attributes = [ :admin, :active_courses_limit, :access_expires_at ]
+      sensitive_attributes = [ :admin, :role, :active_courses_limit, :access_expires_at ]
 
       if current_user.admin?
         params.require(:user).permit(regular_attributes + sensitive_attributes)

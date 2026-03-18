@@ -59,7 +59,7 @@
   - Usar lambda para evaluar rol dinámicamente
   - _Requirements: INT-004-2, INT-004-4_
 
-- [ ] INT-004-BOLT-007: Actualizar interfaz admin para gestión de roles
+- [x] INT-004-BOLT-007: Actualizar interfaz admin para gestión de roles
 - [ ] 7.1 Actualizar vista index de usuarios admin
   - Abrir `app/views/admin/users/index.html.erb`
   - Agregar columna "Rol" en tabla de usuarios
