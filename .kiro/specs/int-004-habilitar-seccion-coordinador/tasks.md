@@ -1,6 +1,6 @@
 # Plan de Implementación
 
-- [ ] INT-004-BOLT-001: Crear migración y actualizar modelo User con sistema de roles
+- [X] INT-004-BOLT-001: Crear migración y actualizar modelo User con sistema de roles
   - Crear migración para agregar columna `role` (integer, default: 0, not null)
   - Agregar índice en columna `role` para optimizar consultas
   - Configurar enum en User model con valores profesor (0) y coordinator (1)
@@ -81,7 +81,7 @@
   - Verificar que solo admins puedan cambiar roles (ya cubierto por `require_admin!`)
   - _Requirements: INT-004-6_
 
-- [ ] INT-004-BOLT-008: Agregar validaciones y seguridad
+- [x] INT-004-BOLT-008: Agregar validaciones y seguridad
   - Abrir `app/models/user.rb`
   - Agregar validación para que role sea requerido para usuarios no-admin
   - Agregar callback para asegurar que admins no tengan role asignado
