@@ -64,6 +64,12 @@ Rails.application.routes.draw do
     end
   end
 
+  # Coordinator namespace for coordinator role users
+  namespace :coordinator do
+    root to: "dashboard#index"
+    # Future coordinator routes will be added here
+  end
+
   # App namespace for authenticated users (non-admin features)
   namespace :app do
     root to: "dashboard#index"

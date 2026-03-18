@@ -10,7 +10,7 @@
   - Ejecutar migración y verificar que usuarios existentes tengan role=0 (profesor)
   - _Requirements: INT-004-1_
 
-- [ ] INT-004-BOLT-002: Crear estructura base del namespace Coordinator
+- [x] INT-004-BOLT-002: Crear estructura base del namespace Coordinator
   - Crear directorio `app/controllers/coordinator/`
   - Crear `Coordinator::BaseController` con autenticación y autorización
   - Implementar método `require_coordinator!` con lógica de redirección
