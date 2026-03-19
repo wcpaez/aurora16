@@ -76,7 +76,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Agregar `:coordinator_id` a la lista de parámetros permitidos en `academic_program_params`
   - _Requirements: INT-005-3_
 
-- [ ] INT-005-BOLT-005: Actualizar vista de formulario (_form.html.erb)
+- [x] INT-005-BOLT-005: Actualizar vista de formulario (_form.html.erb)
 - [ ] 5.1 Agregar campo select para coordinador
   - Insertar campo después del campo de organización
   - Usar `f.select :coordinator_id` con options_from_collection_for_select
