@@ -1,6 +1,7 @@
 class AcademicProgram < ApplicationRecord
   # Associations
   belongs_to :organization
+  belongs_to :coordinator, class_name: "User", optional: true
   has_many :curriculum_plans, dependent: :restrict_with_error
 
   # Validations
@@ -8,9 +9,14 @@ class AcademicProgram < ApplicationRecord
   validates :code, presence: true, uniqueness: true
   validates :organization, presence: true
 
+  validate :coordinator_uniqueness_with_context, if: :coordinator_id?
+  validate :coordinator_must_have_coordinator_role, if: :coordinator_id?
+
   # Scopes
   scope :active, -> { where(active: true) }
   scope :by_organization, ->(org_id) { where(organization_id: org_id) }
+  scope :with_coordinator, -> { where.not(coordinator_id: nil) }
+  scope :without_coordinator, -> { where(coordinator_id: nil) }
 
   # JSONB attribute accessors with defaults
   def specific_competencies
@@ -23,5 +29,38 @@ class AcademicProgram < ApplicationRecord
 
   def performance_scopes
     super || []
+  end
+
+  # Coordinator helper methods
+  def has_coordinator?
+    coordinator_id.present?
+  end
+
+  def coordinator_name
+    coordinator&.full_name || coordinator&.display_name
+  end
+
+  def coordinator_email
+    coordinator&.email
+  end
+
+  private
+
+  def coordinator_uniqueness_with_context
+    return unless coordinator_id.present?
+
+    existing_program = AcademicProgram.where(coordinator_id: coordinator_id)
+                                      .where.not(id: id)
+                                      .first
+
+    if existing_program
+      errors.add(:coordinator_id, "ya está asignado al programa '#{existing_program.name}'")
+    end
+  end
+
+  def coordinator_must_have_coordinator_role
+    if coordinator && !coordinator.coordinator?
+      errors.add(:coordinator_id, "debe ser un usuario con rol de coordinador")
+    end
   end
 end

@@ -16,7 +16,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Ejecutar migración con `rails db:migrate`
   - _Requirements: INT-005-1_
 
-- [ ] INT-005-BOLT-002: Actualizar modelo AcademicProgram con asociación y validaciones
+- [x] INT-005-BOLT-002: Actualizar modelo AcademicProgram con asociación y validaciones
 - [ ] 2.1 Agregar asociación belongs_to :coordinator
   - Definir `belongs_to :coordinator, class_name: "User", optional: true`
   - _Requirements: INT-005-1_
