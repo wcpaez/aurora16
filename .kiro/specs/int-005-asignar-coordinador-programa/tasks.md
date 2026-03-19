@@ -59,7 +59,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Implementar `coordinated_program_name` que retorna nombre del programa coordinado
   - _Requirements: INT-005-6_
 
-- [ ] INT-005-BOLT-004: Actualizar controlador AcademicProgramsController
+- [x] INT-005-BOLT-004: Actualizar controlador AcademicProgramsController
 - [ ] 4.1 Agregar eager loading de coordinator
   - Modificar `set_academic_program` para incluir `.includes(:coordinator)`
   - Modificar `index` action para incluir `academic_programs: :coordinator` en includes
