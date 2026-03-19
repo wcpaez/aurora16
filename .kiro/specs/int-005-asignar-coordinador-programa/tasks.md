@@ -95,7 +95,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Texto: "Un coordinador solo puede estar asignado a un programa a la vez"
   - _Requirements: INT-005-3_
 
-- [ ] INT-005-BOLT-006: Actualizar vista de detalle (show.html.erb)
+- [x] INT-005-BOLT-006: Actualizar vista de detalle (show.html.erb)
 - [ ] 6.1 Agregar card de coordinador académico
   - Crear nueva card después de "Info Card" con título "Coordinador Académico"
   - Usar clases del design system: `bg-white rounded-xl border border-slate-200 p-6 shadow-sm`
