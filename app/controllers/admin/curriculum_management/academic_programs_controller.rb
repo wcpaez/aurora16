@@ -4,9 +4,10 @@ module Admin
   module CurriculumManagement
     class AcademicProgramsController < BaseController
       before_action :set_academic_program, only: [ :show, :edit, :update, :destroy ]
+      before_action :load_coordinators, only: [ :new, :edit, :create, :update ]
 
       def index
-        @programs_by_organization = Organization.includes(:academic_programs)
+        @programs_by_organization = Organization.includes(academic_programs: :coordinator)
                                                 .order(:name)
                                                 .map { |org| [ org, org.academic_programs.order(:name) ] }
                                                 .to_h
@@ -62,13 +63,19 @@ module Admin
       private
 
       def set_academic_program
-        @academic_program = AcademicProgram.find(params[:id])
+        @academic_program = AcademicProgram.includes(:coordinator).find(params[:id])
+      end
+
+      def load_coordinators
+        @coordinators = User.coordinators
+                           .order(Arel.sql("COALESCE(NULLIF(first_name, ''), email) ASC"))
+                           .select(:id, :first_name, :last_name, :email)
       end
 
       def academic_program_params
         permitted = params.require(:academic_program).permit(
           :name, :code, :description, :active, :organization_id,
-          :graduation_profile, specific_competencies: [], performance_scopes: [],
+          :graduation_profile, :coordinator_id, specific_competencies: [], performance_scopes: [],
           employability_competencies: [ :title, :description ]
         )
 
