@@ -44,7 +44,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Implementar `coordinator_email` que retorna email del coordinador
   - _Requirements: INT-005-1_
 
-- [ ] INT-005-BOLT-003: Actualizar modelo User con asociación inversa
+- [x] INT-005-BOLT-003: Actualizar modelo User con asociación inversa
 - [ ] 3.1 Agregar asociación has_one :coordinated_program
   - Definir `has_one :coordinated_program, class_name: "AcademicProgram", foreign_key: :coordinator_id, dependent: :nullify`
   - _Requirements: INT-005-6_
