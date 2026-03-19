@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_18_195717) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_19_144213) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -33,6 +33,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_195717) do
   create_table "academic_programs", force: :cascade do |t|
     t.boolean "active", default: true, null: false
     t.string "code", null: false
+    t.bigint "coordinator_id"
     t.datetime "created_at", null: false
     t.text "description"
     t.jsonb "employability_competencies", default: []
@@ -43,6 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_195717) do
     t.jsonb "specific_competencies", default: []
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_academic_programs_on_code", unique: true
+    t.index ["coordinator_id"], name: "index_academic_programs_on_coordinator_id"
     t.index ["organization_id", "active"], name: "index_academic_programs_on_organization_id_and_active"
     t.index ["organization_id"], name: "index_academic_programs_on_organization_id"
   end
@@ -254,6 +256,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_195717) do
 
   add_foreign_key "academic_periods", "organizations"
   add_foreign_key "academic_programs", "organizations"
+  add_foreign_key "academic_programs", "users", column: "coordinator_id", on_delete: :nullify
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "course_offerings", "academic_periods"
