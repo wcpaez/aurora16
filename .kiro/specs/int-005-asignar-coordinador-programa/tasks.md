@@ -156,7 +156,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Test: coordinator_email retorna email del coordinador
   - _Requirements: INT-005-1_
 
-- [ ] INT-005-BOLT-009: Escribir tests de modelo para User
+- [x] INT-005-BOLT-009: Escribir tests de modelo para User
 - [ ] 9.1 Escribir tests de asociación inversa
   - Test: should have_one(:coordinated_program).class_name("AcademicProgram")
   - _Requirements: INT-005-6_
