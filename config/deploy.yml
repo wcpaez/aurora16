@@ -8,6 +8,7 @@ ssh:
   user: root
   keys:
     - ~/.ssh/aurora16_production
+  keys_only: true
 
 # Deploy to these servers.
 servers:
