@@ -53,7 +53,7 @@ module Admin
       private
 
       def set_organization
-        @organization = Organization.find(params[:id])
+        @organization = Organization.includes(academic_programs: :coordinator).find(params[:id])
       end
 
       def organization_params

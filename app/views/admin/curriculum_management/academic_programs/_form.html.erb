@@ -29,6 +29,31 @@
         required: true %>
   </div>
 
+  <%# Coordinator Assignment %>
+  <div>
+    <%= f.label :coordinator_id, "Coordinador Académico", class: "block text-sm font-medium text-slate-900 mb-2" %>
+    <%= f.select :coordinator_id,
+        options_from_collection_for_select(
+          @coordinators,
+          :id,
+          ->(c) { "#{c.full_name || c.display_name} (#{c.email})" },
+          academic_program.coordinator_id
+        ),
+        {
+          prompt: "Sin coordinador asignado",
+          include_blank: true
+        },
+        class: input_classes(state: academic_program.errors[:coordinator_id].any? ? :error : :default, size: :md) %>
+    <% if academic_program.errors[:coordinator_id].any? %>
+      <p class="mt-1 text-sm text-red-600">
+        <%= academic_program.errors[:coordinator_id].first %>
+      </p>
+    <% end %>
+    <p class="mt-1 text-sm text-slate-500">
+      Un coordinador solo puede estar asignado a un programa a la vez
+    </p>
+  </div>
+
   <div>
     <%= f.label :name, "Nombre del Programa", class: "block text-sm font-medium text-slate-900 mb-2" %>
     <%= f.text_field :name,

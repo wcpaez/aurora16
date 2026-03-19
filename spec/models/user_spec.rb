@@ -10,6 +10,7 @@ RSpec.describe User, type: :model do
     it { should have_many(:teaching_assignments).dependent(:destroy) }
     it { should have_many(:payments).dependent(:destroy) }
     it { should belong_to(:last_active_course).class_name('TeachingAssignment').optional }
+    it { should have_one(:coordinated_program).class_name('AcademicProgram').with_foreign_key(:coordinator_id).dependent(:nullify) }
   end
 
   describe '#full_name' do
@@ -226,6 +227,72 @@ RSpec.describe User, type: :model do
       profesores = User.profesores
       expect(profesores).to include(profesor1, profesor2)
       expect(profesores).not_to include(coordinator, admin_user)
+    end
+  end
+
+  describe '.coordinators_with_program scope' do
+    it 'returns only coordinators with assigned programs' do
+      coordinator_with_program = create(:user, role: :coordinator, admin: false)
+      coordinator_without_program = create(:user, role: :coordinator, admin: false)
+      profesor = create(:user, role: :profesor, admin: false)
+
+      program = create(:academic_program, coordinator: coordinator_with_program)
+
+      coordinators = User.coordinators_with_program
+      expect(coordinators).to include(coordinator_with_program)
+      expect(coordinators).not_to include(coordinator_without_program, profesor)
+    end
+  end
+
+  describe '.coordinators_without_program scope' do
+    it 'returns only coordinators without assigned programs' do
+      coordinator_with_program = create(:user, role: :coordinator, admin: false)
+      coordinator_without_program = create(:user, role: :coordinator, admin: false)
+      profesor = create(:user, role: :profesor, admin: false)
+
+      program = create(:academic_program, coordinator: coordinator_with_program)
+
+      coordinators = User.coordinators_without_program
+      expect(coordinators).to include(coordinator_without_program)
+      expect(coordinators).not_to include(coordinator_with_program, profesor)
+    end
+  end
+
+  describe '#has_coordinated_program?' do
+    context 'when user has a coordinated program' do
+      it 'returns true' do
+        coordinator = create(:user, role: :coordinator, admin: false)
+        program = create(:academic_program, coordinator: coordinator)
+
+        expect(coordinator.has_coordinated_program?).to be true
+      end
+    end
+
+    context 'when user does not have a coordinated program' do
+      it 'returns false' do
+        coordinator = create(:user, role: :coordinator, admin: false)
+
+        expect(coordinator.has_coordinated_program?).to be false
+      end
+    end
+  end
+
+  describe '#coordinated_program_name' do
+    context 'when user has a coordinated program' do
+      it 'returns the program name' do
+        coordinator = create(:user, role: :coordinator, admin: false)
+        program = create(:academic_program, name: 'Desarrollo de Software', coordinator: coordinator)
+
+        expect(coordinator.coordinated_program_name).to eq('Desarrollo de Software')
+      end
+    end
+
+    context 'when user does not have a coordinated program' do
+      it 'returns nil' do
+        coordinator = create(:user, role: :coordinator, admin: false)
+
+        expect(coordinator.coordinated_program_name).to be_nil
+      end
     end
   end
 end

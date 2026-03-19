@@ -12,12 +12,15 @@ class User < ApplicationRecord
   has_many :teaching_assignments, dependent: :destroy
   has_many :payments, dependent: :destroy
   belongs_to :last_active_course, class_name: "TeachingAssignment", optional: true
+  has_one :coordinated_program, class_name: "AcademicProgram", foreign_key: :coordinator_id, dependent: :nullify
 
   # Scopes
   scope :admins, -> { where(admin: true) }
   scope :non_admins, -> { where(admin: false) }
   scope :coordinators, -> { where(admin: false, role: :coordinator) }
   scope :profesores, -> { where(admin: false, role: :profesor) }
+  scope :coordinators_with_program, -> { coordinators.joins(:coordinated_program) }
+  scope :coordinators_without_program, -> { coordinators.left_joins(:coordinated_program).where(academic_programs: { id: nil }) }
 
   # Validations
   validates :active_courses_limit, numericality: { greater_than: 0, only_integer: true }
@@ -77,6 +80,15 @@ class User < ApplicationRecord
   def display_role
     return "Administrador" if admin?
     role == "coordinator" ? "Coordinador" : "Profesor"
+  end
+
+  # Coordinated program helper methods
+  def has_coordinated_program?
+    coordinated_program.present?
+  end
+
+  def coordinated_program_name
+    coordinated_program&.name
   end
 
   # Updates the last active course for quick access after login

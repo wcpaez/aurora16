@@ -39,7 +39,7 @@ Rails.application.routes.draw do
     # Curriculum Management
     namespace :curriculum_management do
       resources :organizations
-      resources :academic_programs
+      resources :academic_programs, except: [ :index ]
       resources :curriculum_plans do
         resources :modular_certifications, except: [ :index, :show ] do
           member do

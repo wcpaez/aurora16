@@ -5,5 +5,9 @@ FactoryBot.define do
     sequence(:code) { |n| "PA-#{n}" }
     description { "Descripción del programa académico" }
     active { true }
+
+    trait :with_coordinator do
+      association :coordinator, factory: :user, role: :coordinator
+    end
   end
 end
