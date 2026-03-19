@@ -6,13 +6,6 @@ module Admin
       before_action :set_academic_program, only: [ :show, :edit, :update, :destroy ]
       before_action :load_coordinators, only: [ :new, :edit, :create, :update ]
 
-      def index
-        @programs_by_organization = Organization.includes(academic_programs: :coordinator)
-                                                .order(:name)
-                                                .map { |org| [ org, org.academic_programs.order(:name) ] }
-                                                .to_h
-      end
-
       def show
         @curriculum_plans = @academic_program.curriculum_plans.order(active: :desc, created_at: :desc)
       end
