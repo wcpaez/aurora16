@@ -106,7 +106,7 @@
   - Test: admins ignoran atributo role
   - _Requirements: INT-004-1_
 
-- [ ] INT-004-BOLT-011: Escribir tests de autorización Coordinator
+- [X] INT-004-BOLT-011: Escribir tests de autorización Coordinator
   - Crear `spec/requests/coordinator/dashboard_spec.rb`
   - Test: coordinador puede acceder a coordinator dashboard
   - Test: profesor es redirigido a app_root_path con mensaje de error
@@ -124,7 +124,7 @@
   - Test: click en enlace lleva a coordinator dashboard
   - _Requirements: INT-004-3_
 
-- [ ] INT-004-BOLT-013: Escribir tests de gestión de roles en admin
+- [x] INT-004-BOLT-013: Escribir tests de gestión de roles en admin
   - Crear `spec/requests/admin/users_spec.rb` o actualizar existente
   - Test: admin puede ver rol de usuarios en index
   - Test: admin puede cambiar rol de usuario regular a coordinator
