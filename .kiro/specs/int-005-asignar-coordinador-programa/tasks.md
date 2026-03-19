@@ -113,7 +113,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Agregar link "Asignar coordinador" que lleva a edit
   - _Requirements: INT-005-4_
 
-- [ ] INT-005-BOLT-007: Actualizar vista de índice (index.html.erb)
+- [x] INT-005-BOLT-007: Actualizar vista de índice (index.html.erb)
 - [ ] 7.1 Modificar layout de programas a grid de 3 columnas
   - Cambiar estructura de programa a `grid grid-cols-1 md:grid-cols-3 gap-4`
   - Columna 1: Nombre y código del programa

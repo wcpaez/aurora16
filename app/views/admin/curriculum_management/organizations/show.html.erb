@@ -77,17 +77,42 @@
       <% if @organization.academic_programs.any? %>
         <div class="divide-y divide-slate-200">
           <% @organization.academic_programs.each do |program| %>
-            <div class="px-6 py-4 flex items-center justify-between hover:bg-slate-50">
-              <div>
-                <h3 class="font-medium text-slate-900"><%= program.name %></h3>
-                <p class="text-sm text-slate-500">Código: <%= program.code %></p>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="<%= program.active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600' %> px-2 py-1 rounded text-xs font-medium">
-                  <%= program.active ? 'Activo' : 'Inactivo' %>
-                </span>
-                <%= link_to "Ver", admin_curriculum_management_academic_program_path(program),
-                    class: "text-sm text-slate-600 hover:text-slate-900" %>
+            <div class="px-6 py-4 hover:bg-slate-50">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <%# Columna 1: Nombre y código del programa %>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-medium text-slate-900"><%= program.name %></h3>
+                    <span class="<%= program.active ? 'bg-green-100 text-green-800' : 'bg-slate-100 text-slate-600' %> px-2 py-0.5 rounded text-xs font-medium">
+                      <%= program.active ? 'Activo' : 'Inactivo' %>
+                    </span>
+                  </div>
+                  <p class="text-sm text-slate-500 mt-1">Código: <%= program.code %></p>
+                </div>
+
+                <%# Columna 2: Coordinador %>
+                <div>
+                  <p class="text-sm text-slate-500">Coordinador</p>
+                  <p class="text-sm text-slate-900 mt-0.5">
+                    <%= program.has_coordinator? ? program.coordinator_name : "—" %>
+                  </p>
+                </div>
+
+                <%# Columna 3: Planes de estudio %>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-sm text-slate-500">Planes de estudio</p>
+                    <p class="text-sm text-slate-900 mt-0.5">
+                      <%= pluralize(program.curriculum_plans.count, 'plan') %>
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <%= link_to "Ver", admin_curriculum_management_academic_program_path(program),
+                        class: "text-sm text-slate-600 hover:text-slate-900" %>
+                    <%= link_to "Editar", edit_admin_curriculum_management_academic_program_path(program),
+                        class: "text-sm text-slate-600 hover:text-slate-900" %>
+                  </div>
+                </div>
               </div>
             </div>
           <% end %>
