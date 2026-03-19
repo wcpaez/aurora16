@@ -76,13 +76,22 @@
               <% end %>
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
-              <% if user.admin? %>
-                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-800">
-                  Admin
-                </span>
-              <% else %>
-                <span class="text-sm text-slate-500">Usuario</span>
-              <% end %>
+              <div class="flex items-center gap-2">
+                <% if user.admin? %>
+                  <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-800">
+                    Admin
+                  </span>
+                <% end %>
+                <% if user.coordinator? %>
+                  <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                    Coordinador
+                  </span>
+                <% elsif user.profesor? %>
+                  <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-slate-100 text-slate-800">
+                    Profesor
+                  </span>
+                <% end %>
+              </div>
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
               <div class="flex items-center justify-end gap-2">
@@ -119,9 +128,16 @@
               <p class="text-xs text-slate-500 truncate"><%= user.email %></p>
             </div>
           </div>
-          <% if user.admin? %>
-            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-800">Admin</span>
-          <% end %>
+          <div class="flex items-center gap-1">
+            <% if user.admin? %>
+              <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-800">Admin</span>
+            <% end %>
+            <% if user.coordinator? %>
+              <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800">Coord</span>
+            <% elsif user.profesor? %>
+              <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-slate-100 text-slate-800">Prof</span>
+            <% end %>
+          </div>
         </div>
         <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
           <span class="text-xs text-slate-600">

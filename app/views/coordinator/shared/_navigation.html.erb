@@ -1,0 +1,90 @@
+<%# Navigation - Clean & Modern (Coordinator) %>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200"
+     data-controller="navigation dropdown">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="flex items-center justify-between h-14">
+      <%# Logo %>
+      <div class="flex items-center gap-3">
+        <div class="flex-shrink-0">
+          <%= link_to coordinator_root_path, class: "flex items-center gap-2" do %>
+            <%= render 'shared/logo', context: :navigation, variant: :navigation, size: :sm, mobile_size: :md %>
+          <% end %>
+        </div>
+      </div>
+
+      <%# User menu %>
+      <div class="hidden md:flex items-center gap-2">
+        <div class="relative" data-controller="dropdown">
+          <button class="w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center hover:ring-2 hover:ring-neutral-300 transition-all"
+                  data-action="click->dropdown#toggle">
+            <span class="text-sm font-medium text-white"><%= current_user.email[0..1].upcase %></span>
+          </button>
+
+          <div class="absolute right-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-neutral-200 py-1 hidden animate-fade-in"
+               data-dropdown-target="menu">
+            <div class="px-4 py-3 border-b border-neutral-100">
+              <p class="text-sm font-medium text-neutral-900 truncate"><%= current_user.email %></p>
+            </div>
+            <%= link_to app_root_path,
+                class: "w-full text-left px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 flex items-center gap-2" do %>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+              Mis Cursos
+            <% end %>
+            <%= button_to destroy_user_session_path, method: :delete,
+                class: "w-full text-left px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 flex items-center gap-2",
+                form: { data: { turbo: 'false' } } do %>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+              </svg>
+              Cerrar sesión
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <%# Mobile menu button %>
+      <button class="md:hidden p-2 text-neutral-600 hover:text-neutral-900"
+              data-action="click->navigation#toggleMobile"
+              data-navigation-target="mobileMenuButton">
+        <svg class="w-6 h-6" data-navigation-target="hamburgerIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg class="w-6 h-6 hidden" data-navigation-target="closeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <%# Mobile menu %>
+  <div class="md:hidden hidden border-t border-neutral-100 bg-white animate-slide-down"
+       data-navigation-target="mobileMenu">
+    <div class="px-4 py-4 space-y-3">
+      <div class="flex items-center gap-3 pb-3 border-b border-neutral-100">
+        <div class="w-10 h-10 bg-neutral-900 rounded-full flex items-center justify-center">
+          <span class="text-sm font-medium text-white"><%= current_user.email[0..1].upcase %></span>
+        </div>
+        <p class="text-sm font-medium text-neutral-900 truncate"><%= current_user.email %></p>
+      </div>
+
+      <%= link_to app_root_path,
+          class: "flex items-center gap-2 px-2 py-2 text-sm rounded-lg transition-colors text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50" do %>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+        </svg>
+        Mis Cursos
+      <% end %>
+
+      <%= button_to destroy_user_session_path, method: :delete,
+          class: "w-full flex items-center gap-2 px-2 py-2 text-sm text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 rounded-lg",
+          form: { data: { turbo: 'false' } } do %>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+        </svg>
+        Cerrar sesión
+      <% end %>
+    </div>
+  </div>
+</nav>

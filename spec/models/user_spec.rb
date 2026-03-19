@@ -109,4 +109,123 @@ RSpec.describe User, type: :model do
       end
     end
   end
+
+  describe 'role enum' do
+    it 'defines profesor role with value 0' do
+      user = create(:user, role: :profesor)
+      expect(user.role).to eq('profesor')
+      expect(User.roles['profesor']).to eq(0)
+    end
+
+    it 'defines coordinator role with value 1' do
+      user = create(:user, role: :coordinator)
+      expect(user.role).to eq('coordinator')
+      expect(User.roles['coordinator']).to eq(1)
+    end
+
+    it 'defaults to profesor role for new users' do
+      user = User.new(email: 'test@example.com', password: 'password123')
+      expect(user.role).to eq('profesor')
+    end
+  end
+
+  describe '#coordinator?' do
+    context 'when user is a coordinator and not admin' do
+      it 'returns true' do
+        user = create(:user, role: :coordinator, admin: false)
+        expect(user.coordinator?).to be true
+      end
+    end
+
+    context 'when user is a profesor' do
+      it 'returns false' do
+        user = create(:user, role: :profesor, admin: false)
+        expect(user.coordinator?).to be false
+      end
+    end
+
+    context 'when user is admin' do
+      it 'returns false because admins ignore role attribute' do
+        user = create(:user, role: :profesor, admin: false)
+        user.update_column(:admin, true) # Bypass callback to keep role value
+        expect(user.coordinator?).to be false
+      end
+    end
+  end
+
+  describe '#profesor?' do
+    context 'when user is a profesor and not admin' do
+      it 'returns true' do
+        user = create(:user, role: :profesor, admin: false)
+        expect(user.profesor?).to be true
+      end
+    end
+
+    context 'when user is a coordinator' do
+      it 'returns false' do
+        user = create(:user, role: :coordinator, admin: false)
+        expect(user.profesor?).to be false
+      end
+    end
+
+    context 'when user is admin' do
+      it 'returns false because admins ignore role attribute' do
+        user = create(:user, role: :coordinator, admin: false)
+        user.update_column(:admin, true) # Bypass callback to keep role value
+        expect(user.profesor?).to be false
+      end
+    end
+  end
+
+  describe '#display_role' do
+    context 'when user is admin' do
+      it 'returns "Administrador"' do
+        user = create(:user, role: :profesor, admin: false)
+        user.update_column(:admin, true)
+        expect(user.display_role).to eq('Administrador')
+      end
+    end
+
+    context 'when user is coordinator' do
+      it 'returns "Coordinador"' do
+        user = create(:user, role: :coordinator, admin: false)
+        expect(user.display_role).to eq('Coordinador')
+      end
+    end
+
+    context 'when user is profesor' do
+      it 'returns "Profesor"' do
+        user = create(:user, role: :profesor, admin: false)
+        expect(user.display_role).to eq('Profesor')
+      end
+    end
+  end
+
+  describe '.coordinators scope' do
+    it 'returns only non-admin users with coordinator role' do
+      coordinator1 = create(:user, role: :coordinator, admin: false)
+      coordinator2 = create(:user, role: :coordinator, admin: false)
+      profesor = create(:user, role: :profesor, admin: false)
+      admin_user = create(:user, role: :profesor, admin: false)
+      admin_user.update_column(:admin, true)
+
+      coordinators = User.coordinators
+      expect(coordinators).to include(coordinator1, coordinator2)
+      expect(coordinators).not_to include(profesor, admin_user)
+    end
+  end
+
+  describe '.profesores scope' do
+    it 'returns only non-admin users with profesor role' do
+      profesor1 = create(:user, role: :profesor, admin: false)
+      profesor2 = create(:user, role: :profesor, admin: false)
+      coordinator = create(:user, role: :coordinator, admin: false)
+      admin_user = create(:user, role: :profesor, admin: false)
+      admin_user.update_column(:admin, true)
+
+      profesores = User.profesores
+      expect(profesores).to include(profesor1, profesor2)
+      expect(profesores).not_to include(coordinator, admin_user)
+    end
+  end
 end
