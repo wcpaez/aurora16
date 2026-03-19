@@ -171,7 +171,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Test: coordinated_program_name retorna nombre del programa
   - _Requirements: INT-005-6_
 
-- [ ] INT-005-BOLT-010: Escribir tests de controlador
+- [x] INT-005-BOLT-010: Escribir tests de controlador
 - [ ] 10.1 Escribir test de show con coordinador
   - Test: GET show muestra información del coordinador cuando está asignado
   - Verificar que response incluye nombre y email del coordinador
@@ -198,7 +198,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Verificar que response.body incluye "ya está asignado"
   - _Requirements: INT-005-2, INT-005-7_
 
-- [ ] INT-005-BOLT-011: Actualizar factory de academic_program
+- [x] INT-005-BOLT-011: Actualizar factory de academic_program
 - [ ] 11.1 Agregar trait para programa con coordinador
   - Crear trait `with_coordinator` que asocia un usuario con rol coordinator
   - Usar `association :coordinator, factory: :user, role: :coordinator`
