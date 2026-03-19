@@ -127,7 +127,7 @@ Este plan de implementación desglosa la funcionalidad de asignación de coordin
   - Usar clase `text-slate-900` para el nombre
   - _Requirements: INT-005-5_
 
-- [ ] INT-005-BOLT-008: Escribir tests de modelo para AcademicProgram
+- [x] INT-005-BOLT-008: Escribir tests de modelo para AcademicProgram
 - [ ] 8.1 Escribir tests de asociaciones
   - Test: should belong_to(:coordinator).class_name("User").optional
   - _Requirements: INT-005-1_
