@@ -4,6 +4,11 @@ service: aurora16
 # Name of the container image.
 image: ghcr.io/wcpaez/aurora16
 
+ssh:
+  user: root
+  keys:
+    - ~/.ssh/aurora16_production
+
 # Deploy to these servers.
 servers:
   web:
