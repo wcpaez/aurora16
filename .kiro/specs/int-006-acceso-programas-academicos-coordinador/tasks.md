@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-006-BOLT-001: Agregar card de programa académico en dashboard de coordinador
+- [x] INT-006-BOLT-001: Agregar card de programa académico en dashboard de coordinador
   - Agregar sección de programa académico en la parte superior del dashboard
   - Implementar lógica condicional para mostrar programa o placeholder
   - Aplicar estilos del design system Aurora16

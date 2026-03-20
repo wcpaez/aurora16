@@ -7,6 +7,43 @@
       <p class="text-neutral-500 mt-2">Gestiona y supervisa la planificación académica</p>
     </div>
 
+    <%# Academic Program Card %>
+    <% if current_user.has_coordinated_program? %>
+      <div class="<%= card_classes(padding: :lg, shadow: :sm) %> mb-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-primary-100 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-primary-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-medium text-neutral-500 mb-1">Programa Académico</h3>
+            <p class="text-lg font-semibold text-neutral-900 mb-1"><%= current_user.coordinated_program&.name %></p>
+            <% if current_user.coordinated_program&.code.present? %>
+              <p class="text-sm text-neutral-500">Código: <%= current_user.coordinated_program.code %></p>
+            <% end %>
+            <% if current_user.coordinated_program&.organization.present? %>
+              <p class="text-sm text-neutral-500 mt-1"><%= current_user.coordinated_program.organization.name %></p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="<%= card_classes(padding: :lg, shadow: :sm) %> mb-6 bg-info-50 border-info-200">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-info-100 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-info-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-medium text-info-700 mb-1">Programa Académico</h3>
+            <p class="text-base text-info-900">No tienes un programa académico asignado</p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
     <%# Placeholder cards for future functionality %>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="<%= card_classes(padding: :lg, shadow: :sm) %>">
