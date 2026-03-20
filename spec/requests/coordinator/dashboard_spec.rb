@@ -16,9 +16,9 @@ RSpec.describe 'Coordinator::Dashboard', type: :request do
         expect(response).to have_http_status(:success)
       end
 
-      it 'displays coordinator dashboard' do
+      it 'displays coordinator dashboard content' do
         get coordinator_root_path
-        expect(response.body).to include('Coordinación Académica')
+        expect(response.body).to include('Programa Académico')
       end
 
       it 'uses coordinator layout' do
@@ -145,6 +145,73 @@ RSpec.describe 'Coordinator::Dashboard', type: :request do
       it 'redirects admin to admin dashboard regardless of role attribute' do
         get coordinator_root_path
         expect(response).to redirect_to(admin_root_path)
+      end
+    end
+  end
+
+  describe 'academic program visualization' do
+    context 'when coordinator has an assigned academic program' do
+      let(:organization) { create(:organization) }
+      let(:academic_program) { create(:academic_program, :with_coordinator, organization: organization) }
+      let(:coordinator) { academic_program.coordinator }
+
+      before do
+        sign_in coordinator, scope: :user
+      end
+
+      it 'displays the program name in the view' do
+        get coordinator_root_path
+        expect(response.body).to include(academic_program.name)
+      end
+
+      it 'displays the program code if available' do
+        get coordinator_root_path
+        expect(response.body).to include(academic_program.code)
+      end
+
+      it 'displays the organization name' do
+        get coordinator_root_path
+        expect(response.body).to include(organization.name)
+      end
+
+      it 'returns success without errors' do
+        get coordinator_root_path
+        expect(response).to have_http_status(:success)
+      end
+
+      it 'does not display the placeholder message' do
+        get coordinator_root_path
+        expect(response.body).not_to include('No tienes un programa académico asignado')
+      end
+    end
+
+    context 'when coordinator does not have an assigned academic program' do
+      let(:coordinator) { create(:user, role: :coordinator) }
+
+      before do
+        sign_in coordinator, scope: :user
+      end
+
+      it 'displays the placeholder message' do
+        get coordinator_root_path
+        expect(response.body).to include('No tienes un programa académico asignado')
+      end
+
+      it 'returns success without errors' do
+        get coordinator_root_path
+        expect(response).to have_http_status(:success)
+      end
+
+      it 'displays the placeholder heading' do
+        get coordinator_root_path
+        expect(response.body).to include('Programa Académico')
+      end
+
+      it 'does not attempt to display program details' do
+        get coordinator_root_path
+        expect(response).to have_http_status(:success)
+        # Verify no nil errors occur
+        expect(response.body).not_to include('undefined method')
       end
     end
   end

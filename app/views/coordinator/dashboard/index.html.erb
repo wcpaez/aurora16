@@ -1,11 +1,53 @@
 <% content_for :title, 'Dashboard de Coordinación' %>
 
 <div class="min-h-screen bg-app-bg">
-  <div class="mx-auto max-w-6xl px-4 md:px-6 py-8">
-    <div class="mb-8">
-      <h1 class="<%= heading_classes(level: 1) %>">Coordinación Académica</h1>
-      <p class="text-neutral-500 mt-2">Gestiona y supervisa la planificación académica</p>
-    </div>
+  <div class="mx-auto max-w-5xl px-4 md:px-6 py-8">
+    <%# Academic Program Card %>
+    <% if current_user.has_coordinated_program? %>
+      <% program = current_user.coordinated_program %>
+      <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8 mb-6">
+        <%# Header - Centered (same style as course view) %>
+        <%= render "app/shared/organization_header",
+                   organization: program.organization,
+                   title: program.name %>
+
+        <%# Context info: Code inline (same style as course view) %>
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-neutral-500 -mt-6 mb-8">
+          <% if program.code.present? %>
+            <span class="inline-flex items-center gap-1">
+              <%= render "shared/icons/book_open", width: 14, height: 14, css_class: "text-neutral-400" %>
+              <%= program.code %>
+            </span>
+            <span class="text-neutral-300">·</span>
+          <% end %>
+          <span class="inline-flex items-center gap-1">
+            <%= render "shared/icons/academic_cap", width: 14, height: 14, css_class: "text-neutral-400" %>
+            Coordinador
+          </span>
+        </div>
+
+        <%# Program Description %>
+        <% if program.description.present? %>
+          <div class="border-t border-neutral-200 pt-6">
+            <h4 class="text-sm font-semibold text-neutral-900 mb-2">Descripción del Programa</h4>
+            <p class="text-sm text-neutral-600 leading-relaxed"><%= program.description %></p>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8 mb-6">
+        <%# Empty state - centered like the normal state %>
+        <div class="text-center py-12">
+          <div class="w-16 h-16 rounded-2xl bg-neutral-100 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-neutral-900 mb-2">Programa Académico</h3>
+          <p class="text-sm text-neutral-500">No tienes un programa académico asignado</p>
+        </div>
+      </div>
+    <% end %>
 
     <%# Placeholder cards for future functionality %>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
