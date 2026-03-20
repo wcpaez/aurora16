@@ -25,6 +25,14 @@
             Coordinador
           </span>
         </div>
+
+        <%# Program Description %>
+        <% if program.description.present? %>
+          <div class="border-t border-neutral-200 pt-6">
+            <h4 class="text-sm font-semibold text-neutral-900 mb-2">Descripción del Programa</h4>
+            <p class="text-sm text-neutral-600 leading-relaxed"><%= program.description %></p>
+          </div>
+        <% end %>
       </div>
     <% else %>
       <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8 mb-6">

@@ -32,7 +32,7 @@
   - Verificar que no hay errores en la respuesta
   - _Requirements: INT-006-2_
 
-- [ ] INT-006-BOLT-005: Agregar información adicional del programa
+- [x] INT-006-BOLT-005: Agregar información adicional del programa
   - Mostrar organización del programa académico
   - Mostrar descripción breve del programa si está disponible
   - Agregar link al detalle del programa (si aplica en futuro)
