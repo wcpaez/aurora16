@@ -21,7 +21,7 @@
   - Asegurar que el placeholder sea visualmente distinto del estado normal
   - _Requirements: INT-006-2_
 
-- [ ] INT-006-BOLT-004: Agregar tests de request para visualización de programa
+- [x] INT-006-BOLT-004: Agregar tests de request para visualización de programa
 - [ ] 4.1 Crear test para coordinador con programa asignado
   - Verificar que el nombre del programa se muestra en la vista
   - Verificar que no hay errores en la respuesta
