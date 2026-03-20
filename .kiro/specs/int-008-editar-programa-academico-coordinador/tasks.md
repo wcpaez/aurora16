@@ -5,7 +5,7 @@
   - Verificar que las rutas se generan correctamente con rake routes
   - _Requirements: INT-008-1_
 
-- [ ] INT-008-BOLT-002: Crear controller Coordinator::AcademicProgramsController
+- [x] INT-008-BOLT-002: Crear controller Coordinator::AcademicProgramsController
   - Crear archivo app/controllers/coordinator/academic_programs_controller.rb
   - Heredar de Coordinator::BaseController
   - Implementar before_action :set_academic_program
