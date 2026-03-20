@@ -7,7 +7,7 @@
   - Usar safe navigation para evitar errores con valores nil
   - _Requirements: INT-006-1, INT-006-2, INT-006-3_
 
-- [ ] INT-006-BOLT-002: Implementar visualización de programa académico asignado
+- [x] INT-006-BOLT-002: Implementar visualización de programa académico asignado
   - Mostrar nombre del programa académico usando `coordinated_program_name`
   - Mostrar código del programa académico si está disponible
   - Agregar icono representativo del programa académico
