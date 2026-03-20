@@ -14,7 +14,7 @@
   - Aplicar estilos neutral del design system para estado normal
   - _Requirements: INT-006-1_
 
-- [ ] INT-006-BOLT-003: Implementar placeholder para coordinador sin programa
+- [x] INT-006-BOLT-003: Implementar placeholder para coordinador sin programa
   - Mostrar mensaje "No tienes un programa académico asignado"
   - Aplicar estilos info del design system para estado informativo
   - Agregar icono informativo
