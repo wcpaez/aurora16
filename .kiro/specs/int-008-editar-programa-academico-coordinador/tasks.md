@@ -54,7 +54,7 @@
   - Renderizar partial form
   - _Requirements: INT-008-2_
 
-- [ ] INT-008-BOLT-007: Crear formulario _form.html.erb
+- [x] INT-008-BOLT-007: Crear formulario _form.html.erb
   - Crear archivo app/views/coordinator/academic_programs/_form.html.erb
   - Configurar form_with con model, url coordinator_academic_program_path, method: :patch
   - Agregar clase space-y-6 al formulario
