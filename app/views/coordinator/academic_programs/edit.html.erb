@@ -1,0 +1,22 @@
+<%# Edit Academic Program - Coordinator %>
+<% content_for :title, "Editar #{@academic_program.name}" %>
+<% content_for :page_title, "Editar Programa" %>
+
+<div class="max-w-3xl">
+  <%# Breadcrumb simplificado %>
+  <nav class="flex items-center gap-2 text-sm text-slate-600 mb-6">
+    <%= link_to coordinator_root_path, class: "hover:text-slate-900" do %>
+      Dashboard
+    <% end %>
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+    <span class="text-slate-900 font-medium">Editar Programa</span>
+  </nav>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+    <h1 class="font-serif text-2xl font-bold text-slate-900 mb-2">Editar Programa Académico</h1>
+    <p class="text-slate-600 mb-8">Actualiza la información de <%= @academic_program.name %></p>
+    <%= render "form", academic_program: @academic_program %>
+  </div>
+</div>

@@ -23,7 +23,7 @@
   - Manejar caso de error: flash error y re-render edit
   - _Requirements: INT-008-7_
 
-- [ ] INT-008-BOLT-005: Implementar métodos privados del controller
+- [x] INT-008-BOLT-005: Implementar métodos privados del controller
 - [ ] 5.1 Implementar set_academic_program
   - Obtener current_user.coordinated_program
   - Asignar a @academic_program
@@ -44,7 +44,7 @@
   - Limpiar valores vacíos de arrays (igual que en admin)
   - _Requirements: INT-008-3, INT-008-7, INT-008-8_
 
-- [ ] INT-008-BOLT-006: Crear vista edit.html.erb
+- [x] INT-008-BOLT-006: Crear vista edit.html.erb
   - Crear archivo app/views/coordinator/academic_programs/edit.html.erb
   - Agregar content_for :title y :page_title
   - Crear breadcrumb simplificado (Dashboard → Editar Programa)
