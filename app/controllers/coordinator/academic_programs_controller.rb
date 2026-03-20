@@ -7,6 +7,13 @@ module Coordinator
     before_action :set_academic_program
     before_action :validate_coordinator_ownership
 
+    # GET /coordinator/academic_program/edit
+    # Renders the edit form for the coordinator's academic program
+    def edit
+      # @academic_program is set by before_action :set_academic_program
+      # Simply render the edit view
+    end
+
     private
 
     # Sets the academic program from the current user's coordinated program

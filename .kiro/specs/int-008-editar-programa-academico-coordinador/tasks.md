@@ -12,7 +12,7 @@
   - Implementar before_action :validate_coordinator_ownership
   - _Requirements: INT-008-1, INT-008-8_
 
-- [ ] INT-008-BOLT-003: Implementar action edit en controller
+- [x] INT-008-BOLT-003: Implementar action edit en controller
   - Implementar método edit que renderiza la vista de edición
   - El método debe ser simple ya que @academic_program se setea en before_action
   - _Requirements: INT-008-1_
