@@ -14,6 +14,18 @@ module Coordinator
       # Simply render the edit view
     end
 
+    # PATCH /coordinator/academic_program
+    # Updates the coordinator's academic program with permitted attributes
+    def update
+      if @academic_program.update(academic_program_params)
+        flash[:success] = "Programa académico actualizado exitosamente."
+        redirect_to coordinator_root_path
+      else
+        flash.now[:error] = "No se pudo actualizar el programa académico."
+        render :edit, status: :unprocessable_entity
+      end
+    end
+
     private
 
     # Sets the academic program from the current user's coordinated program
@@ -36,6 +48,25 @@ module Coordinator
         flash[:alert] = "No tienes permisos para editar este programa académico."
         redirect_to coordinator_root_path
       end
+    end
+
+    # Strong parameters for academic program update
+    # Only permits fields that coordinators are allowed to edit
+    # Excludes: organization_id, coordinator_id, active
+    def academic_program_params
+      permitted = params.require(:academic_program).permit(
+        :name, :code, :description, :graduation_profile,
+        specific_competencies: [],
+        performance_scopes: [],
+        employability_competencies: [ :title, :description ]
+      )
+
+      # Clean up empty values from arrays (same logic as admin)
+      permitted[:specific_competencies] = permitted[:specific_competencies]&.reject(&:blank?) || []
+      permitted[:performance_scopes] = permitted[:performance_scopes]&.reject(&:blank?) || []
+      permitted[:employability_competencies] = permitted[:employability_competencies]&.reject { |c| c[:title].blank? && c[:description].blank? } || []
+
+      permitted
     end
   end
 end

@@ -17,7 +17,7 @@
   - El método debe ser simple ya que @academic_program se setea en before_action
   - _Requirements: INT-008-1_
 
-- [ ] INT-008-BOLT-004: Implementar action update en controller
+- [x] INT-008-BOLT-004: Implementar action update en controller
   - Implementar método update que procesa el formulario
   - Manejar caso de éxito: flash success y redirect
   - Manejar caso de error: flash error y re-render edit
