@@ -67,7 +67,9 @@ Rails.application.routes.draw do
   # Coordinator namespace for coordinator role users
   namespace :coordinator do
     root to: "dashboard#index"
-    # Future coordinator routes will be added here
+
+    # Singular resource for academic program (coordinator has only one)
+    resource :academic_program, only: [ :edit, :update ]
   end
 
   # App namespace for authenticated users (non-admin features)
