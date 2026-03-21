@@ -2,11 +2,11 @@
 <% content_for :title, "Editar #{@academic_program.name}" %>
 <% content_for :page_title, "Editar Programa" %>
 
-<div class="max-w-3xl">
+<div class="mx-auto max-w-3xl px-4 md:px-6 py-8">
   <%# Breadcrumb simplificado %>
   <nav class="flex items-center gap-2 text-sm text-slate-600 mb-6">
     <%= link_to coordinator_root_path, class: "hover:text-slate-900" do %>
-      Dashboard
+      Panel del Programa
     <% end %>
     <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
