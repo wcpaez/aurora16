@@ -60,13 +60,13 @@
   - Agregar clase space-y-6 al formulario
   - _Requirements: INT-008-2, INT-008-8_
 
-- [ ] INT-008-BOLT-008: Implementar sección de errores en formulario
+- [x] INT-008-BOLT-008: Implementar sección de errores en formulario
   - Agregar bloque condicional para mostrar errores de validación
   - Usar estilos del design system (border-red-200, bg-red-50)
   - Mostrar lista de errores con full_messages
   - _Requirements: INT-008-7_
 
-- [ ] INT-008-BOLT-009: Implementar campos básicos del formulario
+- [x] INT-008-BOLT-009: Implementar campos básicos del formulario
 - [ ] 9.1 Implementar campo name
   - Agregar label "Nombre del Programa"
   - Agregar text_field con input_classes helper
@@ -95,7 +95,7 @@
   - Agregar placeholder apropiado
   - _Requirements: INT-008-2_
 
-- [ ] INT-008-BOLT-010: Implementar sección de Competencias Específicas
+- [x] INT-008-BOLT-010: Implementar sección de Competencias Específicas
   - Agregar div con data-controller="array-field"
   - Agregar label "Competencias Específicas (Unidades de Competencia)"
   - Crear container con data-array-field-target="container"
@@ -105,7 +105,7 @@
   - Agregar template con estructura de item
   - _Requirements: INT-008-4_
 
-- [ ] INT-008-BOLT-011: Implementar sección de Competencias para la Empleabilidad
+- [x] INT-008-BOLT-011: Implementar sección de Competencias para la Empleabilidad
   - Agregar div con data-controller="employability-field"
   - Agregar label "Competencias para la Empleabilidad"
   - Crear container con data-employability-field-target="container"
@@ -117,7 +117,7 @@
   - Agregar template con estructura de bloque
   - _Requirements: INT-008-5_
 
-- [ ] INT-008-BOLT-012: Implementar sección de Ámbitos de Desempeño
+- [x] INT-008-BOLT-012: Implementar sección de Ámbitos de Desempeño
   - Agregar div con data-controller="array-field"
   - Agregar label "Ámbitos de Desempeño"
   - Crear container con data-array-field-target="container"
@@ -127,13 +127,13 @@
   - Agregar template con estructura de item
   - _Requirements: INT-008-6_
 
-- [ ] INT-008-BOLT-013: Implementar botones de acción del formulario
+- [x] INT-008-BOLT-013: Implementar botones de acción del formulario
   - Crear div con flex, justify-end, gap-3, border-t
   - Agregar link "Cancelar" a coordinator_root_path con button_classes(variant: :ghost)
   - Agregar submit "Actualizar" con button_classes(variant: :primary)
   - _Requirements: INT-008-7_
 
-- [ ] INT-008-BOLT-014: Agregar link de edición en dashboard de coordinador
+- [x] INT-008-BOLT-014: Agregar link de edición en dashboard de coordinador
   - Abrir app/views/coordinator/dashboard/index.html.erb
   - Agregar botón o link "Editar Programa" en el card de programa académico
   - Usar edit_coordinator_academic_program_path como URL
