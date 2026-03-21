@@ -140,7 +140,7 @@
   - Aplicar estilos del design system
   - _Requirements: INT-008-1_
 
-- [ ] INT-008-BOLT-015: Crear request specs para controller
+- [x] INT-008-BOLT-015: Crear request specs para controller
 - [ ] 15.1 Crear archivo spec/requests/coordinator/academic_programs_spec.rb
   - Configurar describe block para Coordinator::AcademicProgramsController
   - Configurar let blocks para user, organization, academic_program
