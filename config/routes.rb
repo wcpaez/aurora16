@@ -70,6 +70,9 @@ Rails.application.routes.draw do
 
     # Singular resource for academic program (coordinator has only one)
     resource :academic_program, only: [ :edit, :update ]
+
+    # Curriculum plans management (no index - shown in dashboard, no destroy - only admin can delete)
+    resources :curriculum_plans, except: [ :index, :destroy ]
   end
 
   # App namespace for authenticated users (non-admin features)

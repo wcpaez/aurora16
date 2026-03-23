@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-009-BOLT-001: Configurar rutas para curriculum_plans en namespace coordinator
+- [x] INT-009-BOLT-001: Configurar rutas para curriculum_plans en namespace coordinator
   - Agregar `resources :curriculum_plans, except: [:index, :destroy]` en namespace coordinator
   - Verificar que las rutas generadas sean correctas con `bin/rails routes | grep coordinator`
   - _Requirements: INT-009-5_
