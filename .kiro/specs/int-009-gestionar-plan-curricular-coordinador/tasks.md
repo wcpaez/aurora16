@@ -5,7 +5,7 @@
   - Verificar que las rutas generadas sean correctas con `bin/rails routes | grep coordinator`
   - _Requirements: INT-009-5_
 
-- [ ] INT-009-BOLT-002: Crear Coordinator::CurriculumPlansController con validaciones de ownership
+- [x] INT-009-BOLT-002: Crear Coordinator::CurriculumPlansController con validaciones de ownership
 - [ ] 2.1 Crear archivo del controller con estructura base
   - Crear `app/controllers/coordinator/curriculum_plans_controller.rb`
   - Heredar de `Coordinator::BaseController`
