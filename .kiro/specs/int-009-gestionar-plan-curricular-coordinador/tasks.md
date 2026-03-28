@@ -60,7 +60,7 @@
   - Implementar sección placeholder para módulos (futura implementación)
   - _Requirements: INT-009-3_
 
-- [ ] INT-009-BOLT-007: Crear vistas new y edit con formulario compartido
+- [x] INT-009-BOLT-007: Crear vistas new y edit con formulario compartido
 - [ ] 7.1 Crear partial del formulario
   - Crear `app/views/coordinator/curriculum_plans/_form.html.erb`
   - Implementar campos: name, duration_years, total_credits, active_from, active_until, active, approved_by, approval_date

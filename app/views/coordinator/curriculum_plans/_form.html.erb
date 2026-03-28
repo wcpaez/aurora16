@@ -1,0 +1,102 @@
+<%# Curriculum Plan Form - Coordinator %>
+<%= form_with(model: curriculum_plan,
+              url: curriculum_plan.persisted? ?
+                   coordinator_curriculum_plan_path(curriculum_plan) :
+                   coordinator_curriculum_plans_path,
+              method: curriculum_plan.persisted? ? :patch : :post,
+              local: true,
+              data: { controller: "form-validation" },
+              class: "space-y-6") do |f| %>
+
+  <% if curriculum_plan.errors.any? %>
+    <div class="rounded-lg border border-red-200 bg-red-50 p-4">
+      <h3 class="text-sm font-medium text-red-800">
+        <%= pluralize(curriculum_plan.errors.count, "error") %> impidió guardar:
+      </h3>
+      <ul class="mt-2 text-sm text-red-700 list-disc list-inside">
+        <% curriculum_plan.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "Nombre del Plan", class: "block text-sm font-medium text-slate-900 mb-2" %>
+    <%= f.text_field :name,
+        class: input_classes(state: curriculum_plan.errors[:name].any? ? :error : :default, size: :md),
+        placeholder: "Ej: Plan de Estudios 2024-2026",
+        required: true %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <%= f.label :duration_years, "Duración (años)", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.number_field :duration_years, min: 1,
+          class: input_classes(state: curriculum_plan.errors[:duration_years].any? ? :error : :default, size: :md),
+          placeholder: "Ej: 3", required: true %>
+    </div>
+    <div>
+      <%= f.label :total_credits, "Créditos Totales", class: "block text-sm font-medium text-slate-900 mb-2" %>
+      <%= f.number_field :total_credits, min: 1,
+          class: input_classes(state: curriculum_plan.errors[:total_credits].any? ? :error : :default, size: :md),
+          placeholder: "Ej: 120", required: true %>
+    </div>
+  </div>
+
+  <div class="bg-slate-50 rounded-lg p-4">
+    <h3 class="text-sm font-semibold text-slate-900 mb-4">Periodo de Vigencia</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <%= f.label :active_from, "Fecha de Inicio", class: "block text-sm font-medium text-slate-900 mb-2" %>
+        <%= f.date_field :active_from,
+            class: input_classes(state: curriculum_plan.errors[:active_from].any? ? :error : :default, size: :md),
+            data: { action: "change->form-validation#validateDates" },
+            required: true %>
+      </div>
+      <div>
+        <%= f.label :active_until, "Fecha de Fin", class: "block text-sm font-medium text-slate-900 mb-2" %>
+        <%= f.date_field :active_until,
+            class: input_classes(state: curriculum_plan.errors[:active_until].any? ? :error : :default, size: :md),
+            data: { action: "change->form-validation#validateDates" },
+            required: true %>
+        <p class="mt-1 text-xs text-slate-500">La fecha de fin debe ser posterior a la fecha de inicio</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-slate-50 rounded-lg p-4">
+    <h3 class="text-sm font-semibold text-slate-900 mb-4">Información de Aprobación (Opcional)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <%= f.label :approved_by, "Aprobado por", class: "block text-sm font-medium text-slate-900 mb-2" %>
+        <%= f.text_field :approved_by,
+            class: input_classes(state: curriculum_plan.errors[:approved_by].any? ? :error : :default, size: :md),
+            placeholder: "Nombre del aprobador" %>
+      </div>
+      <div>
+        <%= f.label :approval_date, "Fecha de Aprobación", class: "block text-sm font-medium text-slate-900 mb-2" %>
+        <%= f.date_field :approval_date,
+            class: input_classes(state: curriculum_plan.errors[:approval_date].any? ? :error : :default, size: :md) %>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-start">
+    <div class="flex items-center h-5">
+      <%= f.check_box :active, class: "h-4 w-4 text-slate-900 focus:ring-slate-500 border-slate-300 rounded" %>
+    </div>
+    <div class="ml-3">
+      <%= f.label :active, "Plan Activo", class: "text-sm font-medium text-slate-900" %>
+      <p class="text-sm text-slate-500">Marca este plan como activo para indicar que está en vigencia actual.</p>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
+    <%= link_to "Cancelar",
+        curriculum_plan.persisted? ? coordinator_curriculum_plan_path(curriculum_plan) : coordinator_root_path,
+        class: button_classes(variant: :ghost, size: :md) %>
+    <%= f.submit curriculum_plan.persisted? ? "Actualizar Plan" : "Crear Plan",
+        class: button_classes(variant: :primary, size: :md) %>
+  </div>
+<% end %>
