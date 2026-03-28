@@ -103,7 +103,7 @@
   - Implementar empty state con placeholder y call-to-action
   - _Requirements: INT-009-1, INT-009-6_
 
-- [ ] INT-009-BOLT-009: Crear request specs para curriculum_plans en coordinator
+- [x] INT-009-BOLT-009: Crear request specs para curriculum_plans en coordinator
 - [ ] 9.1 Crear archivo de specs
   - Crear `spec/requests/coordinator/curriculum_plans_spec.rb`
   - Configurar factories y helpers necesarios
