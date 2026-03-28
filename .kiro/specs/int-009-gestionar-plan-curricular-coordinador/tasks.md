@@ -20,13 +20,13 @@
   - Implementar `curriculum_plan_params` (strong parameters)
   - _Requirements: INT-009-5_
 
-- [ ] INT-009-BOLT-003: Implementar acción show para visualizar detalle de curriculum_plan
+- [x] INT-009-BOLT-003: Implementar acción show para visualizar detalle de curriculum_plan
   - Implementar método `show` en el controller
   - Cargar modular_certifications con includes de didactic_units
   - Calcular estadísticas: total_modules, total_units
   - _Requirements: INT-009-3_
 
-- [ ] INT-009-BOLT-004: Implementar acciones new y create para crear curriculum_plans
+- [x] INT-009-BOLT-004: Implementar acciones new y create para crear curriculum_plans
 - [ ] 4.1 Implementar acción new
   - Crear método `new` que inicializa @curriculum_plan
   - Pre-asignar academic_program_id del coordinador
@@ -39,7 +39,7 @@
   - Configurar mensajes flash apropiados
   - _Requirements: INT-009-2_
 
-- [ ] INT-009-BOLT-005: Implementar acciones edit y update para editar curriculum_plans
+- [x] INT-009-BOLT-005: Implementar acciones edit y update para editar curriculum_plans
 - [ ] 5.1 Implementar acción edit
   - Crear método `edit` (usa @curriculum_plan de before_action)
   - _Requirements: INT-009-4_
@@ -50,7 +50,7 @@
   - Configurar mensajes flash apropiados
   - _Requirements: INT-009-4_
 
-- [ ] INT-009-BOLT-006: Crear vista show para detalle de curriculum_plan
+- [x] INT-009-BOLT-006: Crear vista show para detalle de curriculum_plan
   - Crear `app/views/coordinator/curriculum_plans/show.html.erb`
   - Implementar breadcrumb (Dashboard → Nombre del plan)
   - Implementar header con nombre, badge de estado, y botón editar
