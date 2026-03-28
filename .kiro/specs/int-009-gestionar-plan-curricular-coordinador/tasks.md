@@ -83,7 +83,7 @@
   - Renderizar partial _form
   - _Requirements: INT-009-4_
 
-- [ ] INT-009-BOLT-008: Modificar dashboard para incluir listado de curriculum_plans
+- [x] INT-009-BOLT-008: Modificar dashboard para incluir listado de curriculum_plans
 - [ ] 8.1 Actualizar Coordinator::DashboardController
   - Modificar método `index` para cargar @curriculum_plans
   - Ordenar por active desc, name asc
