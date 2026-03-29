@@ -72,7 +72,10 @@ Rails.application.routes.draw do
     resource :academic_program, only: [ :edit, :update ]
 
     # Curriculum plans management (no index - shown in dashboard, no destroy - only admin can delete)
-    resources :curriculum_plans, except: [ :index, :destroy ]
+    resources :curriculum_plans, except: [ :index, :destroy ] do
+      # Modular certifications nested under curriculum plans
+      resources :modular_certifications, only: [ :new, :create, :edit, :update, :destroy ]
+    end
   end
 
   # App namespace for authenticated users (non-admin features)

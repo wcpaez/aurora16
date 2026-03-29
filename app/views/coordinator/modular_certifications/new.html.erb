@@ -1,0 +1,35 @@
+<% content_for :title, "Nuevo Módulo Formativo" %>
+
+<div class="min-h-screen bg-app-bg">
+  <div class="mx-auto max-w-3xl px-4 md:px-6 py-8">
+    <%# Breadcrumb %>
+    <nav class="flex items-center gap-2 text-sm text-neutral-600 mb-6">
+      <%= link_to coordinator_root_path, class: "hover:text-neutral-900 transition-colors" do %>
+        Dashboard
+      <% end %>
+      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+      <%= link_to coordinator_curriculum_plan_path(@curriculum_plan), class: "hover:text-neutral-900 transition-colors" do %>
+        <%= @curriculum_plan.name %>
+      <% end %>
+      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+      <span class="text-neutral-900 font-medium">Nuevo Módulo Formativo</span>
+    </nav>
+
+    <%# Header %>
+    <div class="mb-8">
+      <h1 class="text-3xl font-semibold text-neutral-900 mb-2">Nuevo Módulo Formativo</h1>
+      <p class="text-neutral-600">
+        Crea un nuevo módulo formativo para <%= @curriculum_plan.name %>
+      </p>
+    </div>
+
+    <%# Form Card %>
+    <div class="<%= card_classes(padding: :lg, shadow: :sm) %>">
+      <%= render "form", modular_certification: @modular_certification %>
+    </div>
+  </div>
+</div>
