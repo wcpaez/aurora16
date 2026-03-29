@@ -1,0 +1,48 @@
+<%= link_to coordinator_curriculum_plan_path(curriculum_plan),
+            class: "block #{card_classes(padding: :md, shadow: :sm, interactive: true)} hover:shadow-md transition-all" do %>
+  <div class="flex items-start justify-between gap-4">
+    <div class="flex-1 min-w-0">
+      <%# Plan name and status %>
+      <div class="flex items-center gap-2 mb-2">
+        <h3 class="font-semibold text-neutral-900 truncate"><%= curriculum_plan.name %></h3>
+        <%= render "shared/badge",
+                   text: curriculum_plan.active? ? "Activo" : "No Activo",
+                   variant: curriculum_plan.active? ? :success : :secondary,
+                   size: :sm %>
+      </div>
+
+      <%# Plan details %>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500">
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <%= curriculum_plan.duration_years %> <%= curriculum_plan.duration_years == 1 ? 'año' : 'años' %>
+        </span>
+        <span class="text-neutral-300">·</span>
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <%= curriculum_plan.total_credits %> créditos
+        </span>
+        <% if curriculum_plan.active_from.present? && curriculum_plan.active_until.present? %>
+          <span class="text-neutral-300">·</span>
+          <span class="inline-flex items-center gap-1">
+            <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <%= l(curriculum_plan.active_from, format: :short) %> - <%= l(curriculum_plan.active_until, format: :short) %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Arrow icon %>
+    <div class="flex-shrink-0">
+      <svg class="w-5 h-5 text-neutral-400 group-hover:text-neutral-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </div>
+  </div>
+<% end %>
