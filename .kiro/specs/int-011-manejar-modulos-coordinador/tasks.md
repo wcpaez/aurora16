@@ -6,7 +6,7 @@
   - Verificar que las rutas se generen correctamente con rake routes
   - _Requirements: INT-011-5_
 
-- [ ] INT-011-BOLT-002: Crear controlador completo de módulos formativos para coordinador
+- [x] INT-011-BOLT-002: Crear controlador completo de módulos formativos para coordinador
 - [ ] 2.1 Crear archivo ModularCertificationsController con estructura completa
   - Crear app/controllers/coordinator/modular_certifications_controller.rb
   - Heredar de Coordinator::BaseController
