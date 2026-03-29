@@ -128,17 +128,24 @@
       </div>
     <% end %>
 
-    <%# Modules Section (Placeholder) %>
+    <%# Modules Section %>
     <div class="<%= card_classes(padding: :md, shadow: :sm) %>">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-semibold text-neutral-900">Módulos Formativos</h2>
+        <%= link_to new_coordinator_curriculum_plan_modular_certification_path(@curriculum_plan),
+                    class: button_classes(variant: :primary, size: :sm) do %>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Nuevo Módulo
+        <% end %>
       </div>
 
       <% if @modular_certifications.any? %>
         <div class="space-y-3">
           <% @modular_certifications.each do |certification| %>
             <div class="border border-neutral-200 rounded-lg p-4 hover:border-neutral-300 transition-colors">
-              <div class="flex items-start justify-between">
+              <div class="flex items-start justify-between gap-4">
                 <div class="flex-1">
                   <h3 class="font-medium text-neutral-900 mb-1"><%= certification.name %></h3>
                   <div class="flex items-center gap-4 text-sm text-neutral-500">
@@ -154,9 +161,28 @@
                     <% end %>
                   </div>
                 </div>
-                <span class="<%= badge_classes(variant: :default, size: :sm) %>">
-                  Posición <%= certification.position %>
-                </span>
+                <div class="flex items-center gap-2">
+                  <span class="<%= badge_classes(variant: :default, size: :sm) %>">
+                    Posición <%= certification.position %>
+                  </span>
+                  <%= link_to edit_coordinator_curriculum_plan_modular_certification_path(@curriculum_plan, certification),
+                              class: "inline-flex items-center justify-center w-8 h-8 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-colors",
+                              title: "Editar módulo" do %>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                  <% end %>
+                  <%= button_to coordinator_curriculum_plan_modular_certification_path(@curriculum_plan, certification),
+                                method: :delete,
+                                data: { turbo_confirm: "¿Estás seguro de que deseas eliminar este módulo formativo? Esta acción no se puede deshacer." },
+                                class: "inline-flex items-center justify-center w-8 h-8 rounded-lg text-error-600 hover:bg-error-50 hover:text-error-700 transition-colors",
+                                title: "Eliminar módulo",
+                                form: { class: "inline-block" } do %>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                  <% end %>
+                </div>
               </div>
             </div>
           <% end %>
@@ -168,8 +194,14 @@
             <%= render "shared/icons/clipboard_check", width: 32, height: 32, css_class: "text-neutral-400" %>
           </div>
           <h3 class="text-base font-medium text-neutral-900 mb-2">No hay módulos formativos</h3>
-          <p class="text-sm text-neutral-500 mb-4">Este plan curricular aún no tiene módulos formativos asociados.</p>
-          <p class="text-xs text-neutral-400">La gestión de módulos estará disponible próximamente.</p>
+          <p class="text-sm text-neutral-500 mb-6">Este plan curricular aún no tiene módulos formativos asociados. Crea el primer módulo para comenzar a estructurar el plan de estudios.</p>
+          <%= link_to new_coordinator_curriculum_plan_modular_certification_path(@curriculum_plan),
+                      class: button_classes(variant: :primary, size: :md) do %>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Crear Primer Módulo
+          <% end %>
         </div>
       <% end %>
     </div>

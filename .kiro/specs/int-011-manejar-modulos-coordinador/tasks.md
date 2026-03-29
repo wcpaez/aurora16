@@ -53,7 +53,7 @@
   - Usar input_classes y button_classes del design system
   - _Requirements: INT-011-2, INT-011-3_
 
-- [ ] INT-011-BOLT-006: Mejorar vista show de curriculum_plan con gestión de módulos
+- [x] INT-011-BOLT-006: Mejorar vista show de curriculum_plan con gestión de módulos
 - [ ] 6.1 Agregar botón "Nuevo Módulo" en header de sección Estructura Curricular
   - Agregar link_to con new_coordinator_curriculum_plan_modular_certification_path
   - Usar button_classes(variant: :primary, size: :sm)
