@@ -41,7 +41,7 @@
   - Usar design system helpers para styling
   - _Requirements: INT-011-3_
 
-- [ ] INT-011-BOLT-005: Crear partial de formulario compartido
+- [x] INT-011-BOLT-005: Crear partial de formulario compartido
   - Crear archivo app/views/coordinator/modular_certifications/_form.html.erb
   - Implementar form_with con model y URL dinámica
   - Agregar campo name (text_field, required)
