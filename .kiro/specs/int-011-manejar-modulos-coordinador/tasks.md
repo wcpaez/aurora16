@@ -73,7 +73,7 @@
   - Vincular a new_coordinator_curriculum_plan_modular_certification_path
   - _Requirements: INT-011-6_
 
-- [ ] INT-011-BOLT-007: Escribir request specs para ModularCertificationsController
+- [x] INT-011-BOLT-007: Escribir request specs para ModularCertificationsController
 - [ ] 7.1 Crear archivo spec/requests/coordinator/modular_certifications_spec.rb
   - Configurar factories necesarias (user, academic_program, curriculum_plan, modular_certification)
   - Configurar let blocks para objetos de prueba
