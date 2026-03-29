@@ -3,3 +3,4 @@
 2026-03-19T20:10:04Z | env=production | commit=9cb5061ffc879b3105ce7e5ae8846e03084b6776 | branch=main | by=wcpaez@gmail.com | runtime=90s | msg=Merge pull request #72 from wcpaez/wp/5-asignar-coordinador-a-un-programa-académico
 2026-03-20T17:08:45Z | env=production | commit=95f1e695f5732c39bbd6616c7c0c168640338daf | branch=main | by=wcpaez@gmail.com | runtime=228s | msg=Merge pull request #74 from wcpaez/wp/6-acceso-a-programas-académicos-para-coordinador
 2026-03-21T00:35:26Z | env=production | commit=21aec7de84ea4de3e43800e7253a5a6dec551064 | branch=main | by=wcpaez@gmail.com | runtime=192s | msg=Merge pull request #76 from wcpaez/wp/8-permitir-editar-datos-de-programa-académico-como-coordinador
+2026-03-29T00:40:42Z | env=production | commit=9a9185f8992b168c7d91205ea437862dbfb595d2 | branch=main | by=wcpaez@gmail.com | runtime=196s | msg=Merge pull request #80 from wcpaez/wp/9-gestionar-plan-curricular-como-coordinador
