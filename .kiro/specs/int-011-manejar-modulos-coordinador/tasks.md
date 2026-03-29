@@ -32,7 +32,7 @@
   - Usar design system helpers para styling
   - _Requirements: INT-011-2_
 
-- [ ] INT-011-BOLT-004: Crear vista edit para formulario de edición
+- [x] INT-011-BOLT-004: Crear vista edit para formulario de edición
   - Crear archivo app/views/coordinator/modular_certifications/edit.html.erb
   - Agregar content_for :title
   - Agregar breadcrumb navigation (Dashboard → Plan → Editar Módulo)
