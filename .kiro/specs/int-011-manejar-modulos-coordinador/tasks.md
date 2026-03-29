@@ -23,7 +23,7 @@
   - Implementar modular_certification_params (strong parameters)
   - _Requirements: INT-011-2, INT-011-3, INT-011-4_
 
-- [ ] INT-011-BOLT-003: Crear vista new para formulario de creación
+- [x] INT-011-BOLT-003: Crear vista new para formulario de creación
   - Crear archivo app/views/coordinator/modular_certifications/new.html.erb
   - Agregar content_for :title
   - Agregar breadcrumb navigation (Dashboard → Plan → Nuevo Módulo)
