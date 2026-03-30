@@ -44,7 +44,7 @@
   - Usar design system helpers para styling
   - _Requirements: INT-012-3_
 
-- [ ] INT-012-BOLT-005: Crear partial de formulario compartido con todos los campos
+- [x] INT-012-BOLT-005: Crear partial de formulario compartido con todos los campos
 - [ ] 5.1 Crear estructura básica del formulario
   - Crear archivo app/views/coordinator/didactic_units/_form.html.erb
   - Implementar form_with con model y URL dinámica
