@@ -121,7 +121,7 @@
   - Vincular a new_coordinator_modular_certification_didactic_unit_path
   - _Requirements: INT-012-7_
 
-- [ ] INT-012-BOLT-007: Escribir request specs para DidacticUnitsController
+- [x] INT-012-BOLT-007: Escribir request specs para DidacticUnitsController
 - [ ] 7.1 Crear archivo spec/requests/coordinator/didactic_units_spec.rb
   - Configurar factories necesarias (user, academic_program, curriculum_plan, modular_certification, didactic_unit)
   - Configurar let blocks para objetos de prueba
