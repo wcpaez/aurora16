@@ -24,7 +24,7 @@
   - Implementar didactic_unit_params (strong parameters con indicators_attributes)
   - _Requirements: INT-012-2, INT-012-3, INT-012-4, INT-012-5_
 
-- [ ] INT-012-BOLT-003: Crear vista new para formulario de creación
+- [x] INT-012-BOLT-003: Crear vista new para formulario de creación
   - Crear archivo app/views/coordinator/didactic_units/new.html.erb
   - Agregar content_for :title
   - Agregar breadcrumb navigation (Dashboard → Plan → Módulo → Nueva Unidad)

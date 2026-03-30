@@ -1,0 +1,59 @@
+<% content_for :title, "Nueva Unidad Didáctica" %>
+
+<div class="min-h-screen bg-app-bg">
+  <div class="mx-auto max-w-3xl px-4 md:px-6 py-8">
+    <%# Breadcrumb %>
+    <nav class="flex items-center gap-2 text-sm text-neutral-600 mb-6">
+      <%= link_to coordinator_root_path, class: "hover:text-neutral-900 transition-colors" do %>
+        Dashboard
+      <% end %>
+      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+      <%= link_to coordinator_curriculum_plan_path(@modular_certification.curriculum_plan), class: "hover:text-neutral-900 transition-colors" do %>
+        <%= @modular_certification.curriculum_plan.name %>
+      <% end %>
+      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+      <span class="hover:text-neutral-900 transition-colors">
+        <%= @modular_certification.name %>
+      </span>
+      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+      <span class="text-neutral-900 font-medium">Nueva Unidad Didáctica</span>
+    </nav>
+
+    <%# Header %>
+    <div class="mb-8">
+      <h1 class="text-3xl font-semibold text-neutral-900 mb-2">Nueva Unidad Didáctica</h1>
+      <p class="text-neutral-600">
+        Crea una nueva unidad didáctica para el módulo formativo <span class="font-medium text-neutral-900"><%= @modular_certification.name %></span>
+      </p>
+    </div>
+
+    <%# Module Context Card %>
+    <div class="<%= card_classes(padding: :md, shadow: :sm) %> mb-6">
+      <div class="flex items-start gap-3">
+        <div class="flex-shrink-0">
+          <svg class="w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm text-neutral-500 mb-1">Módulo Formativo</p>
+          <p class="text-base font-medium text-neutral-900"><%= @modular_certification.name %></p>
+          <% if @modular_certification.competencies.present? %>
+            <p class="text-sm text-neutral-600 mt-2 line-clamp-2"><%= @modular_certification.competencies %></p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <%# Form Card %>
+    <div class="<%= card_classes(padding: :lg, shadow: :sm) %>">
+      <%= render "form", didactic_unit: @didactic_unit %>
+    </div>
+  </div>
+</div>
