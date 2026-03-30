@@ -7,7 +7,7 @@
   - Verificar que las rutas se generen correctamente con rake routes
   - _Requirements: INT-012-6_
 
-- [ ] INT-012-BOLT-002: Crear controlador completo de unidades didácticas para coordinador
+- [x] INT-012-BOLT-002: Crear controlador completo de unidades didácticas para coordinador
 - [ ] 2.1 Crear archivo DidacticUnitsController con estructura completa
   - Crear app/controllers/coordinator/didactic_units_controller.rb
   - Heredar de Coordinator::BaseController
