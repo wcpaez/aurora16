@@ -1,25 +1,25 @@
 <% content_for :title, "Nueva Unidad Didáctica" %>
 
 <div class="min-h-screen bg-app-bg">
-  <div class="mx-auto max-w-3xl px-4 md:px-6 py-8">
+  <div class="mx-auto max-w-5xl px-4 md:px-6 py-8">
     <%# Breadcrumb %>
-    <nav class="flex items-center gap-2 text-sm text-neutral-600 mb-6">
+    <nav class="flex flex-wrap items-center gap-2 text-sm text-neutral-600 mb-6">
       <%= link_to coordinator_root_path, class: "hover:text-neutral-900 transition-colors" do %>
         Dashboard
       <% end %>
-      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-neutral-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
       </svg>
       <%= link_to coordinator_curriculum_plan_path(@modular_certification.curriculum_plan), class: "hover:text-neutral-900 transition-colors" do %>
         <%= @modular_certification.curriculum_plan.name %>
       <% end %>
-      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-neutral-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
       </svg>
       <span class="hover:text-neutral-900 transition-colors">
         <%= @modular_certification.name %>
       </span>
-      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-4 h-4 text-neutral-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
       </svg>
       <span class="text-neutral-900 font-medium">Nueva Unidad Didáctica</span>
@@ -27,9 +27,9 @@
 
     <%# Header %>
     <div class="mb-8">
-      <h1 class="text-3xl font-semibold text-neutral-900 mb-2">Nueva Unidad Didáctica</h1>
-      <p class="text-neutral-600">
-        Crea una nueva unidad didáctica para el módulo formativo <span class="font-medium text-neutral-900"><%= @modular_certification.name %></span>
+      <h1 class="text-3xl font-semibold text-neutral-900 mb-3">Nueva Unidad Didáctica</h1>
+      <p class="text-base text-neutral-600">
+        Crea una nueva unidad didáctica para el módulo <%= @modular_certification.name %>
       </p>
     </div>
 
