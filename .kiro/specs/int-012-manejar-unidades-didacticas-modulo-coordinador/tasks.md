@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-012-BOLT-001: Configurar rutas anidadas para unidades didácticas en namespace coordinador
+- [x] INT-012-BOLT-001: Configurar rutas anidadas para unidades didácticas en namespace coordinador
   - Agregar nested resources en config/routes.rb bajo namespace coordinator
   - Definir resources :modular_certifications con nested resources :didactic_units
   - Especificar only: [:new, :create, :edit, :update, :destroy] para didactic_units
