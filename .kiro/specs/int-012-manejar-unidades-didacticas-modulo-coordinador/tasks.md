@@ -94,7 +94,7 @@
   - Usar button_classes del design system
   - _Requirements: INT-012-2, INT-012-3_
 
-- [ ] INT-012-BOLT-006: Mejorar vista show de curriculum_plan con gestión de unidades didácticas
+- [x] INT-012-BOLT-006: Mejorar vista show de curriculum_plan con gestión de unidades didácticas
 - [ ] 6.1 Agregar botón "Agregar Unidad" para cada módulo
   - Agregar link_to con new_coordinator_modular_certification_didactic_unit_path
   - Usar button_classes(variant: :ghost, size: :sm)
