@@ -6,3 +6,4 @@
 2026-03-29T00:40:42Z | env=production | commit=9a9185f8992b168c7d91205ea437862dbfb595d2 | branch=main | by=wcpaez@gmail.com | runtime=196s | msg=Merge pull request #80 from wcpaez/wp/9-gestionar-plan-curricular-como-coordinador
 2026-03-29T03:28:07Z | env=production | commit=8782922cddcbacf3b654075fde94cb153c77ab6a | branch=main | by=wcpaez@gmail.com | runtime=129s | msg=Merge pull request #81 from wcpaez/wp/11-manejar-módulos-dentro-de-un-plan-de-estudios-como-coordinador
 2026-03-31T00:28:44Z | env=production | commit=792a0e227d68ea3b021b780941d30e31e46b2192 | branch=main | by=wcpaez@gmail.com | runtime=130s | msg=Merge pull request #83 from wcpaez/wp/12-manejar-unidades-didácticas-en-un-módulo-certificable-como-coordinador
+2026-03-31T16:26:46Z | env=production | commit=b91f72b32261f558b80db4fd26abdba8944e28b4 | branch=main | by=wcpaez@gmail.com | runtime=139s | msg=Merge pull request #84 from wcpaez/wp/14-mejorar-dashboard-de-coordinador
