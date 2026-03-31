@@ -41,6 +41,34 @@
             <p class="text-sm text-neutral-600 leading-relaxed"><%= program.description %></p>
           </div>
         <% end %>
+
+        <%# Información del Programa - Competencies Section %>
+        <div class="border-t border-neutral-200 pt-6 mt-6">
+          <h4 class="text-sm font-semibold text-neutral-900 mb-4">Información del Programa</h4>
+
+          <div class="space-y-3">
+            <%# Competencias Específicas %>
+            <%= render "coordinator/dashboard/competency_section",
+                       title: "Competencias Específicas",
+                       items: program.specific_competencies,
+                       icon_name: "academic_cap",
+                       collapsed: true %>
+
+            <%# Competencias para la Empleabilidad %>
+            <%= render "coordinator/dashboard/competency_section",
+                       title: "Competencias para la Empleabilidad",
+                       items: program.employability_competencies,
+                       icon_name: "briefcase",
+                       collapsed: true %>
+
+            <%# Ámbitos de Desempeño %>
+            <%= render "coordinator/dashboard/competency_section",
+                       title: "Ámbitos de Desempeño",
+                       items: program.performance_scopes,
+                       icon_name: "globe",
+                       collapsed: true %>
+          </div>
+        </div>
       </div>
 
       <%# Curriculum Plans Section %>

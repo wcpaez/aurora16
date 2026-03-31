@@ -28,7 +28,7 @@
   - Aplicar estilos del Aurora16 Design System
   - _Requirements: INT-014-2, INT-014-3, INT-014-4, INT-014-5_
 
-- [ ] INT-014-BOLT-004: Integrar secciones de competencias en el dashboard
+- [x] INT-014-BOLT-004: Integrar secciones de competencias en el dashboard
   - Agregar nueva sección "Información del Programa" después de la descripción del programa
   - Renderizar partial de Competencias Específicas con datos de `@academic_program.specific_competencies`
   - Renderizar partial de Competencias para la Empleabilidad con datos de `@academic_program.employability_competencies`

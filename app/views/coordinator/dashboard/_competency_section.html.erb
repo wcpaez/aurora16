@@ -52,11 +52,20 @@
     <% if items.present? %>
       <%# Items List %>
       <div class="px-6 pb-4 border-t border-neutral-200">
-        <ul class="space-y-2 mt-4">
+        <ul class="space-y-3 mt-4">
           <% items.each do |item| %>
-            <li class="flex items-start gap-2 text-sm text-neutral-600">
-              <span class="text-neutral-400 mt-1">•</span>
-              <span class="flex-1"><%= item %></span>
+            <li class="flex items-start gap-2">
+              <span class="text-neutral-400 mt-1 flex-shrink-0">•</span>
+              <div class="flex-1">
+                <% if item.is_a?(Hash) %>
+                  <%# Structured competency with title and description %>
+                  <div class="text-sm font-medium text-neutral-900 mb-1"><%= item["title"] || item[:title] %></div>
+                  <div class="text-sm text-neutral-600"><%= item["description"] || item[:description] %></div>
+                <% else %>
+                  <%# Simple string competency %>
+                  <span class="text-sm text-neutral-600"><%= item %></span>
+                <% end %>
+              </div>
             </li>
           <% end %>
         </ul>
