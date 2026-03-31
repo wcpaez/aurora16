@@ -48,85 +48,34 @@
         <%= render "shared/icons/book_open", width: 14, height: 14, css_class: "text-neutral-400" %>
         <span><%= @academic_program.name %></span>
       </div>
-    </div>
 
-    <%# Information Card %>
-    <div class="<%= card_classes(padding: :md, shadow: :sm) %> mb-6">
-      <h2 class="text-lg font-semibold text-neutral-900 mb-4">Información del Plan</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <dt class="text-sm font-medium text-neutral-500 mb-1">Duración</dt>
-          <dd class="text-base text-neutral-900"><%= @curriculum_plan.duration_years %> años</dd>
+      <%# Plan Information - Compact Grid %>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-neutral-200">
+        <div class="text-center">
+          <dt class="text-xs font-medium text-neutral-500 mb-1">Duración</dt>
+          <dd class="text-sm font-semibold text-neutral-900"><%= @curriculum_plan.duration_years %> años</dd>
         </div>
 
-        <div>
-          <dt class="text-sm font-medium text-neutral-500 mb-1">Total de Créditos</dt>
-          <dd class="text-base text-neutral-900"><%= @curriculum_plan.total_credits %> créditos</dd>
+        <div class="text-center">
+          <dt class="text-xs font-medium text-neutral-500 mb-1">Créditos</dt>
+          <dd class="text-sm font-semibold text-neutral-900"><%= @curriculum_plan.total_credits %></dd>
         </div>
 
-        <div>
-          <dt class="text-sm font-medium text-neutral-500 mb-1">Vigencia desde</dt>
-          <dd class="text-base text-neutral-900">
-            <%= l(@curriculum_plan.active_from, format: :long) if @curriculum_plan.active_from %>
+        <div class="text-center">
+          <dt class="text-xs font-medium text-neutral-500 mb-1">Vigencia desde</dt>
+          <dd class="text-sm font-semibold text-neutral-900">
+            <%= l(@curriculum_plan.active_from, format: :short) if @curriculum_plan.active_from %>
           </dd>
         </div>
 
-        <div>
-          <dt class="text-sm font-medium text-neutral-500 mb-1">Vigencia hasta</dt>
-          <dd class="text-base text-neutral-900">
-            <%= l(@curriculum_plan.active_until, format: :long) if @curriculum_plan.active_until %>
+        <div class="text-center">
+          <dt class="text-xs font-medium text-neutral-500 mb-1">Vigencia hasta</dt>
+          <dd class="text-sm font-semibold text-neutral-900">
+            <%= l(@curriculum_plan.active_until, format: :short) if @curriculum_plan.active_until %>
           </dd>
         </div>
       </div>
     </div>
-
-    <%# Statistics Card %>
-    <div class="<%= card_classes(padding: :md, shadow: :sm) %> mb-6">
-      <h2 class="text-lg font-semibold text-neutral-900 mb-4">Estadísticas</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center">
-            <%= render "shared/icons/clipboard_check", width: 24, height: 24, css_class: "text-primary-600" %>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-neutral-500">Módulos Formativos</dt>
-            <dd class="text-2xl font-semibold text-neutral-900"><%= @total_modules %></dd>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-info-50 flex items-center justify-center">
-            <%= render "shared/icons/book_open", width: 24, height: 24, css_class: "text-info-600" %>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-neutral-500">Unidades Didácticas</dt>
-            <dd class="text-2xl font-semibold text-neutral-900"><%= @total_units %></dd>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <%# Approval Card (if approved) %>
-    <% if @curriculum_plan.approved_by.present? %>
-      <div class="<%= card_classes(padding: :md, shadow: :sm) %> mb-6 bg-success-50 border-success-200">
-        <div class="flex gap-3">
-          <svg class="w-5 h-5 text-success-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-          <div class="flex-1">
-            <h3 class="font-medium text-success-900 mb-2">Plan Aprobado</h3>
-            <div class="space-y-1 text-sm text-success-700">
-              <p><strong>Aprobado por:</strong> <%= @curriculum_plan.approved_by %></p>
-              <% if @curriculum_plan.approval_date %>
-                <p><strong>Fecha de aprobación:</strong> <%= l(@curriculum_plan.approval_date, format: :long) %></p>
-              <% end %>
-            </div>
-          </div>
-        </div>
-      </div>
-    <% end %>
 
     <%# Modules Section %>
     <div class="<%= card_classes(padding: :md, shadow: :sm) %>">
