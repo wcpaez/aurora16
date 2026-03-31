@@ -76,6 +76,11 @@ Rails.application.routes.draw do
       # Modular certifications nested under curriculum plans
       resources :modular_certifications, only: [ :new, :create, :edit, :update, :destroy ]
     end
+
+    # Didactic units nested under modular certifications
+    resources :modular_certifications, only: [] do
+      resources :didactic_units, only: [ :new, :create, :edit, :update, :destroy ]
+    end
   end
 
   # App namespace for authenticated users (non-admin features)
