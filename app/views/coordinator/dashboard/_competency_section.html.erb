@@ -36,11 +36,12 @@
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
         <%= items_count %>
       </span>
-      <%= render "shared/icons/chevron_down",
-                 width: 20,
-                 height: 20,
-                 css_class: "text-neutral-400 transition-transform duration-200",
-                 data: { collapsible_section_target: "icon" } %>
+      <div data-collapsible-section-target="icon">
+        <%= render "shared/icons/chevron_down",
+                   width: 20,
+                   height: 20,
+                   css_class: "text-neutral-400 transition-transform duration-200" %>
+      </div>
     </div>
   </button>
 

@@ -18,7 +18,7 @@
   - Seguir el formato y estilo de los iconos existentes
   - _Requirements: INT-014-5_
 
-- [-] INT-014-BOLT-003: Crear componente reutilizable para secciones de competencias colapsables
+- [x] INT-014-BOLT-003: Crear componente reutilizable para secciones de competencias colapsables
   - Crear partial `app/views/coordinator/dashboard/_competency_section.html.erb`
   - Implementar estructura HTML con data attributes para Stimulus controller
   - Incluir header con título, icono, badge de conteo y botón toggle
