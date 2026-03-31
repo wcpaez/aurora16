@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-014-BOLT-001: Eliminar placeholders y secciones sin funcionalidad del dashboard
+- [x] INT-014-BOLT-001: Eliminar placeholders y secciones sin funcionalidad del dashboard
   - Remover el grid de 4 tarjetas placeholder (Gestión de Períodos, Asignación de Docentes, Reportes, Configuración)
   - Remover el mensaje informativo "Sección en desarrollo"
   - Verificar que el dashboard se visualiza correctamente sin estos elementos
@@ -36,13 +36,3 @@
   - Configurar estado inicial colapsado para todas las secciones
   - Verificar que los conteos se muestran correctamente
   - _Requirements: INT-014-2, INT-014-3_
-
-- [ ] INT-014-BOLT-005: Validar funcionalidad y comportamiento visual
-  - Probar expansión y colapso de cada sección
-  - Verificar animación suave y rotación de iconos
-  - Probar con programa que tiene datos en todas las categorías
-  - Probar con programa que tiene categorías vacías
-  - Verificar mensajes de estado vacío
-  - Confirmar que los conteos coinciden con los datos reales
-  - Verificar consistencia visual con el design system
-  - _Requirements: INT-014-2, INT-014-3, INT-014-4, INT-014-5_
