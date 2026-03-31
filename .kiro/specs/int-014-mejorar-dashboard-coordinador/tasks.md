@@ -6,7 +6,7 @@
   - Verificar que el dashboard se visualiza correctamente sin estos elementos
   - _Requirements: INT-014-1_
 
-- [ ] INT-014-BOLT-002: Verificar y crear iconos necesarios para las secciones de competencias
+- [x] INT-014-BOLT-002: Verificar y crear iconos necesarios para las secciones de competencias
 - [ ] 2.1 Verificar existencia de iconos requeridos
   - Confirmar que existen `academic_cap.html.erb` y `chevron_down.html.erb`
   - Identificar si faltan `briefcase.html.erb` y `globe.html.erb`
