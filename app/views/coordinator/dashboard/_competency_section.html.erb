@@ -1,0 +1,75 @@
+<%
+  # Competency Section Component
+  # Reusable collapsible section for displaying competencies and performance scopes
+  #
+  # Parameters:
+  # - title: Section title (string, required)
+  # - items: Array of competency/scope items (array, required)
+  # - icon_name: Icon identifier for the section (string, required)
+  # - collapsed: Initial collapsed state (boolean, default: true)
+
+  title ||= ""
+  items ||= []
+  icon_name ||= "academic_cap"
+  collapsed = true unless local_assigns.key?(:collapsed)
+
+  items_count = items.size
+%>
+
+<div class="border border-neutral-200 rounded-lg bg-white"
+     data-controller="collapsible-section"
+     data-collapsible-section-collapsed-value="<%= collapsed %>">
+
+  <%# Header with toggle button %>
+  <button type="button"
+          class="w-full px-6 py-4 flex items-center justify-between hover:bg-neutral-50 transition-colors rounded-t-lg"
+          data-action="click->collapsible-section#toggle">
+
+    <%# Left side: Icon and Title %>
+    <div class="flex items-center gap-3">
+      <%= render "shared/icons/#{icon_name}", width: 20, height: 20, css_class: "text-neutral-500" %>
+      <h3 class="text-sm font-semibold text-neutral-900"><%= title %></h3>
+    </div>
+
+    <%# Right side: Count badge and chevron %>
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
+        <%= items_count %>
+      </span>
+      <%= render "shared/icons/chevron_down",
+                 width: 20,
+                 height: 20,
+                 css_class: "text-neutral-400 transition-transform duration-200",
+                 data: { collapsible_section_target: "icon" } %>
+    </div>
+  </button>
+
+  <%# Collapsible Content %>
+  <div class="transition-all duration-200"
+       data-collapsible-section-target="content">
+
+    <% if items.present? %>
+      <%# Items List %>
+      <div class="px-6 pb-4 border-t border-neutral-200">
+        <ul class="space-y-2 mt-4">
+          <% items.each do |item| %>
+            <li class="flex items-start gap-2 text-sm text-neutral-600">
+              <span class="text-neutral-400 mt-1">•</span>
+              <span class="flex-1"><%= item %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% else %>
+      <%# Empty State %>
+      <div class="px-6 pb-4 border-t border-neutral-200">
+        <div class="py-8 text-center">
+          <p class="text-sm text-neutral-500">
+            No hay <%= title.downcase %> registradas para este programa
+          </p>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</div>
