@@ -127,7 +127,7 @@ def create_syllabus_template():
     add_heading_with_style(doc, 'I. INFORMACIÓN GENERAL', level=1)
 
     # Create information table
-    table = doc.add_table(rows=15, cols=2)
+    table = doc.add_table(rows=16, cols=2)
     table.style = 'Light Grid Accent 1'
 
     # Set column widths
@@ -152,6 +152,7 @@ def create_syllabus_template():
         ('Email:', '{{instructor_email}}'),
         ('Turno:', '{{shift}}'),
         ('Período Académico:', '{{academic_period_name}} (inicio: {{start_date}})'),
+        ('Enfoque Académico:', '{% if academic_approach %}{{academic_approach}}{% else %}N/A{% endif %}'),
     ]
 
     for i, (label, value) in enumerate(info_data):

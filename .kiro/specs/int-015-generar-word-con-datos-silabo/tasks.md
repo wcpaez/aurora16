@@ -7,17 +7,17 @@
   - Usar fuentes y espaciado apropiados para documento académico
   - _Requirements: INT-015-2, INT-015-4_
 
-- [ ] INT-015-BOLT-002: Insertar variables simples en el template
-  - [ ] 2.1 Agregar variables de organización y programa académico
+- [x] INT-015-BOLT-002: Insertar variables simples en el template
+  - [x] 2.1 Agregar variables de organización y programa académico
     - Insertar {{organization_name}}, {{academic_program_name}}, {{curriculum_plan_name}}
     - Agregar bloque condicional para {{modular_certification_name}} (opcional)
     - _Requirements: INT-015-1, INT-015-2_
-  - [ ] 2.2 Agregar variables de unidad didáctica
+  - [x] 2.2 Agregar variables de unidad didáctica
     - Insertar {{didactic_unit_name}}, {{didactic_unit_code}}
     - Agregar {{theoretical_credits}}, {{practical_credits}}, {{total_credits}}
     - Agregar {{theoretical_hours}}, {{practical_hours}}, {{total_hours}}
     - _Requirements: INT-015-1, INT-015-2_
-  - [ ] 2.3 Agregar variables de oferta de curso e instructor
+  - [x] 2.3 Agregar variables de oferta de curso e instructor
     - Insertar {{section_code}}, {{full_code}}, {{modality}}
     - Agregar bloque condicional para {{capacity}} (opcional)
     - Insertar {{instructor_name}}, {{instructor_email}}, {{shift}}
