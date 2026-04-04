@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-015-BOLT-001: Crear template Word base con estructura completa del sílabo
+- [x] INT-015-BOLT-001: Crear template Word base con estructura completa del sílabo
   - Crear archivo syllabus_template_sample.docx en docs/templates/
   - Diseñar estructura del documento con secciones: encabezado institucional, información general, sumilla, competencias, capacidades, cronograma semanal, metodología, recursos, evaluación, instrumentos de evaluación, bibliografía
   - Aplicar formato profesional con estilos consistentes (títulos, párrafos, tablas)
