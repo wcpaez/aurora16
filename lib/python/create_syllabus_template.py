@@ -188,9 +188,9 @@ def create_syllabus_template():
     doc.add_paragraph()
 
     # ========================================
-    # IV. CAPACIDADES
+    # IV. CAPACIDADES E INDICADORES DE LOGRO
     # ========================================
-    add_heading_with_style(doc, 'IV. CAPACIDADES', level=1)
+    add_heading_with_style(doc, 'IV. CAPACIDADES E INDICADORES DE LOGRO', level=1)
     doc.add_paragraph('{% for section in sections %}{% if section.type == "capabilities" %}{{section.content}}{% endif %}{% endfor %}')
     doc.add_paragraph()
 
@@ -255,9 +255,9 @@ def create_syllabus_template():
     doc.add_paragraph()
 
     # ========================================
-    # VII. RECURSOS DIDÁCTICOS
+    # VII. AMBIENTES Y RECURSOS
     # ========================================
-    add_heading_with_style(doc, 'VII. RECURSOS DIDÁCTICOS', level=1)
+    add_heading_with_style(doc, 'VII. AMBIENTES Y RECURSOS', level=1)
     doc.add_paragraph('{% for section in sections %}{% if section.type == "resources" %}{{section.content}}{% endif %}{% endfor %}')
     doc.add_paragraph()
 
@@ -269,17 +269,18 @@ def create_syllabus_template():
     doc.add_paragraph()
 
     # ========================================
-    # IX. INSTRUMENTOS DE EVALUACIÓN
+    # IX. TÉCNICAS E INSTRUMENTOS DE EVALUACIÓN
     # ========================================
-    add_heading_with_style(doc, 'IX. INSTRUMENTOS DE EVALUACIÓN', level=1)
+    add_heading_with_style(doc, 'IX. TÉCNICAS E INSTRUMENTOS DE EVALUACIÓN', level=1)
     doc.add_paragraph('{% for section in sections %}{% if section.type == "evaluation_instruments" %}{{section.content}}{% endif %}{% endfor %}')
     doc.add_paragraph()
 
     # ========================================
-    # X. BIBLIOGRAFÍA
+    # X. FUENTES DE INFORMACIÓN / BIBLIOGRAFÍA
     # ========================================
-    add_heading_with_style(doc, 'X. BIBLIOGRAFÍA', level=1)
+    add_heading_with_style(doc, 'X. FUENTES DE INFORMACIÓN / BIBLIOGRAFÍA', level=1)
     doc.add_paragraph('{% for section in sections %}{% if section.type == "bibliography" %}{{section.content}}{% endif %}{% endfor %}')
+    doc.add_paragraph()
 
     # ========================================
     # FOOTER

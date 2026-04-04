@@ -24,7 +24,7 @@
     - Agregar {{start_date}}, {{academic_period_name}}, {{academic_approach}}
     - _Requirements: INT-015-1, INT-015-2_
 
-- [ ] INT-015-BOLT-003: Implementar loop para secciones del sílabo
+- [x] INT-015-BOLT-003: Implementar loop para secciones del sílabo
   - Crear tabla o estructura para iterar sobre sections array
   - Agregar loop Jinja2: {% for section in sections %}
   - Insertar {{section.type_label}} como título de sección
