@@ -53,6 +53,7 @@ class GenerateSyllabusDocumentJob < ApplicationJob
 
       if status.success? && File.exist?(output_file.path) && File.size(output_file.path) > 0
         # Attach generated document to syllabus
+
         syllabus.generated_document.attach(
           io: File.open(output_file.path),
           filename: "silabo_#{syllabus.didactic_unit.code}_#{syllabus.course_offering.section_code}.docx",
