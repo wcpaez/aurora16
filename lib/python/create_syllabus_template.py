@@ -199,9 +199,18 @@ def create_syllabus_template():
     # ========================================
     add_heading_with_style(doc, 'V. CRONOGRAMA SEMANAL', level=1)
 
-    # Create weekly schedule table
+    # Create weekly schedule table with header only
+    # The data rows will be added dynamically by the rendering process
     schedule_table = doc.add_table(rows=1, cols=8)
     schedule_table.style = 'Light Grid Accent 1'
+    schedule_table.autofit = False
+
+    # Set column widths for better readability
+    widths = [Inches(0.6), Inches(0.8), Inches(1.2), Inches(1.3), Inches(1.0),
+              Inches(1.5), Inches(1.3), Inches(1.0)]
+    for row in schedule_table.rows:
+        for idx, width in enumerate(widths):
+            row.cells[idx].width = width
 
     # Header row
     header_cells = schedule_table.rows[0].cells
@@ -223,29 +232,52 @@ def create_syllabus_template():
         shading_elm.set(qn('w:fill'), 'E2E8F0')  # neutral-200
         header_cells[i]._element.get_or_add_tcPr().append(shading_elm)
 
-    # Add Jinja2 loop for weeks
-    # We need to add this as a template row
-    doc.add_paragraph('{% for week in weeks %}')
+        # Add borders to header cells
+        set_cell_border(
+            header_cells[i],
+            top={"sz": 12, "val": "single", "color": "CBD5E1"},
+            bottom={"sz": 12, "val": "single", "color": "CBD5E1"},
+            start={"sz": 12, "val": "single", "color": "CBD5E1"},
+            end={"sz": 12, "val": "single", "color": "CBD5E1"}
+        )
 
-    # Add a row for each week (this will be repeated by Jinja2)
+    # Add template row (will be removed and replaced with actual data during rendering)
+    # This row serves as a placeholder to show the structure
     row_cells = schedule_table.add_row().cells
-    row_cells[0].text = '{{week.week_number}}'
-    row_cells[1].text = '{{week.week_type_label}}'
-    row_cells[2].text = '{{week.start_date}} - {{week.end_date}}'
-    row_cells[3].text = '{{week.capacity_indicator}}'
-    row_cells[4].text = '{{week.learning_session}}'
-    row_cells[5].text = '{{week.content_description}}'
-    row_cells[6].text = '{{week.session_indicators}}'
-    row_cells[7].text = '{{week.evaluation_instrument}}'
 
-    for cell in row_cells:
+    # Set column widths for data row
+    for idx, width in enumerate(widths):
+        row_cells[idx].width = width
+
+    row_cells[0].text = 'TEMPLATE_ROW'
+    row_cells[1].text = ''
+    row_cells[2].text = ''
+    row_cells[3].text = ''
+    row_cells[4].text = ''
+    row_cells[5].text = ''
+    row_cells[6].text = ''
+    row_cells[7].text = ''
+
+    # Style data cells
+    for i, cell in enumerate(row_cells):
         for paragraph in cell.paragraphs:
+            if i == 0:  # Week number - center aligned
+                paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
             for run in paragraph.runs:
                 run.font.name = 'Inter'
                 run.font.size = Pt(9)
+                run.font.color.rgb = RGBColor(71, 85, 105)  # secondary-600
 
-    doc.add_paragraph('{% endfor %}')
-    doc.add_paragraph()
+        # Add borders to data cells
+        set_cell_border(
+            cell,
+            top={"sz": 6, "val": "single", "color": "E2E8F0"},
+            bottom={"sz": 6, "val": "single", "color": "E2E8F0"},
+            start={"sz": 6, "val": "single", "color": "E2E8F0"},
+            end={"sz": 6, "val": "single", "color": "E2E8F0"}
+        )
+
+    doc.add_paragraph()  # Spacing
 
     # ========================================
     # VI. METODOLOGÍA

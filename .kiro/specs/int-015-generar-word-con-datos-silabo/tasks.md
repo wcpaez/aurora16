@@ -33,7 +33,7 @@
   - Manejar secciones sin content con bloque condicional
   - _Requirements: INT-015-1, INT-015-2, INT-015-4_
 
-- [ ] INT-015-BOLT-004: Implementar tabla de cronograma semanal
+- [x] INT-015-BOLT-004: Implementar tabla de cronograma semanal
   - Crear tabla con columnas: Semana, Tipo, Fechas, Indicador de Capacidad, Sesión de Aprendizaje, Descripción de Contenido, Indicadores de Sesión, Instrumento de Evaluación
   - Agregar loop Jinja2: {% for week in weeks %}
   - Insertar variables de semana en cada columna de la tabla
