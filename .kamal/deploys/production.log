@@ -8,3 +8,4 @@
 2026-03-31T00:28:44Z | env=production | commit=792a0e227d68ea3b021b780941d30e31e46b2192 | branch=main | by=wcpaez@gmail.com | runtime=130s | msg=Merge pull request #83 from wcpaez/wp/12-manejar-unidades-didácticas-en-un-módulo-certificable-como-coordinador
 2026-03-31T16:26:46Z | env=production | commit=b91f72b32261f558b80db4fd26abdba8944e28b4 | branch=main | by=wcpaez@gmail.com | runtime=139s | msg=Merge pull request #84 from wcpaez/wp/14-mejorar-dashboard-de-coordinador
 2026-03-31T17:42:03Z | env=production | commit=c3180c0862a97e616c5e447750a1d2182abc9773 | branch=main | by=wcpaez@gmail.com | runtime=130s | msg=Fix Curriculum plan view
+2026-04-05T01:02:04Z | env=production | commit=9cf4b7726abde846d562c89876602787f7dd0bc7 | branch=main | by=wcpaez@gmail.com | runtime=140s | msg=Merge pull request #87 from wcpaez/wp/15-generar-work-con-datos-del-sílabo
