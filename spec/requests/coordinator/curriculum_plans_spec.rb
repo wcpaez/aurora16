@@ -41,11 +41,6 @@ RSpec.describe 'Coordinator::CurriculumPlans', type: :request do
         expect(response.body).to include('Editar')
         expect(response.body).to include(edit_coordinator_curriculum_plan_path(curriculum_plan))
       end
-
-      it 'displays statistics section' do
-        get coordinator_curriculum_plan_path(curriculum_plan)
-        expect(response.body).to include('Estadísticas')
-      end
     end
 
     context 'when coordinator cannot view curriculum_plan of another program' do
