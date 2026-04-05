@@ -41,7 +41,7 @@
   - Aplicar formato de tabla profesional con bordes y colores alternados
   - _Requirements: INT-015-1, INT-015-2, INT-015-4_
 
-- [ ] INT-015-BOLT-005: Crear documentación de variables del template
+- [x] INT-015-BOLT-005: Crear documentación de variables del template
   - Crear archivo docs/SYLLABUS_TEMPLATE_VARIABLES.md
   - Documentar todas las variables simples con tipo de dato y descripción
   - Documentar estructura del array sections con todos sus campos
