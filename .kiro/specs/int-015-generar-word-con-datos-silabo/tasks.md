@@ -50,7 +50,7 @@
   - Incluir ejemplos de valores para cada variable
   - _Requirements: INT-015-5_
 
-- [ ] INT-015-BOLT-006: Crear guía de creación de templates
+- [x] INT-015-BOLT-006: Crear guía de creación de templates
   - Crear archivo docs/SYLLABUS_TEMPLATE_GUIDE.md
   - Explicar cómo crear un template Word desde cero
   - Documentar sintaxis Jinja2 para variables simples: {{variable}}
