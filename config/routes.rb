@@ -69,7 +69,9 @@ Rails.application.routes.draw do
     root to: "dashboard#index"
 
     # Singular resource for academic program (coordinator has only one)
-    resource :academic_program, only: [ :edit, :update ]
+    resource :academic_program, only: [ :edit, :update ] do
+      delete :remove_template
+    end
 
     # Curriculum plans management (no index - shown in dashboard, no destroy - only admin can delete)
     resources :curriculum_plans, except: [ :index, :destroy ] do

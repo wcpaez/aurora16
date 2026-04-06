@@ -14,7 +14,7 @@
   - Crear tests para detach de template
   - _Requirements: INT-016-5_
 
-- [ ] INT-016-BOLT-003: Actualizar controlador de coordinador para permitir gestión de template
+- [x] INT-016-BOLT-003: Actualizar controlador de coordinador para permitir gestión de template
 - [ ] 3.1 Agregar :syllabus_template a permitted params
   - Modificar método `academic_program_params`
   - Agregar `:syllabus_template` a la lista de parámetros permitidos
