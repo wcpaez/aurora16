@@ -39,7 +39,7 @@
   - Crear tests para autorización de coordinador
   - _Requirements: INT-016-4_
 
-- [ ] INT-016-BOLT-005: Actualizar vista del formulario de programa académico
+- [x] INT-016-BOLT-005: Actualizar vista del formulario de programa académico
 - [ ] 5.1 Agregar sección de plantilla de sílabo al formulario
   - Modificar `app/views/coordinator/academic_programs/_form.html.erb`
   - Agregar nueva sección después de "Ámbitos de Desempeño"
