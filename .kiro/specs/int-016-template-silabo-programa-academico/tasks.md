@@ -75,7 +75,7 @@
   - Actualizar todas las referencias a template en el método
   - _Requirements: INT-016-3_
 
-- [ ] INT-016-BOLT-007: Escribir tests de integración para resolución de templates
+- [x] INT-016-BOLT-007: Escribir tests de integración para resolución de templates
   - Crear test para uso de template de academic program
   - Crear test para fallback a template de organization
   - Crear test para caso sin template disponible
