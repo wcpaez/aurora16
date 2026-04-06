@@ -7,7 +7,7 @@
   - Agregar métodos privados de validación siguiendo patrón de Organization
   - _Requirements: INT-016-1, INT-016-5_
 
-- [ ] INT-016-BOLT-002: Escribir tests para el modelo AcademicProgram
+- [x] INT-016-BOLT-002: Escribir tests para el modelo AcademicProgram
   - Crear tests para attachment de syllabus_template
   - Crear tests para validación de content type
   - Crear tests para validación de tamaño
