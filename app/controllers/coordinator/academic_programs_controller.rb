@@ -26,6 +26,16 @@ module Coordinator
       end
     end
 
+    # DELETE /coordinator/academic_program/remove_template
+    # Removes the syllabus template from the academic program
+    def remove_template
+      if @academic_program.syllabus_template.attached?
+        @academic_program.syllabus_template.purge
+        flash[:success] = "Plantilla eliminada exitosamente."
+      end
+      redirect_to edit_coordinator_academic_program_path
+    end
+
     private
 
     # Sets the academic program from the current user's coordinated program
@@ -55,7 +65,7 @@ module Coordinator
     # Excludes: organization_id, coordinator_id, active
     def academic_program_params
       permitted = params.require(:academic_program).permit(
-        :name, :code, :description, :graduation_profile,
+        :name, :code, :description, :graduation_profile, :syllabus_template,
         specific_competencies: [],
         performance_scopes: [],
         employability_competencies: [ :title, :description ]
