@@ -1,4 +1,7 @@
 class AcademicProgram < ApplicationRecord
+  # Active Storage attachments
+  has_one_attached :syllabus_template
+
   # Associations
   belongs_to :organization
   belongs_to :coordinator, class_name: "User", optional: true
@@ -11,6 +14,10 @@ class AcademicProgram < ApplicationRecord
 
   validate :coordinator_uniqueness_with_context, if: :coordinator_id?
   validate :coordinator_must_have_coordinator_role, if: :coordinator_id?
+
+  # Syllabus template validations
+  validate :validate_syllabus_template_content_type, if: -> { syllabus_template.attached? }
+  validate :validate_syllabus_template_size, if: -> { syllabus_template.attached? }
 
   # Scopes
   scope :active, -> { where(active: true) }
@@ -61,6 +68,19 @@ class AcademicProgram < ApplicationRecord
   def coordinator_must_have_coordinator_role
     if coordinator && !coordinator.coordinator?
       errors.add(:coordinator_id, "debe ser un usuario con rol de coordinador")
+    end
+  end
+
+  def validate_syllabus_template_content_type
+    acceptable_types = [ "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ]
+    unless syllabus_template.content_type.in?(acceptable_types)
+      errors.add(:syllabus_template, "debe ser un archivo .docx")
+    end
+  end
+
+  def validate_syllabus_template_size
+    if syllabus_template.byte_size > 10.megabytes
+      errors.add(:syllabus_template, "debe ser menor a 10MB")
     end
   end
 end

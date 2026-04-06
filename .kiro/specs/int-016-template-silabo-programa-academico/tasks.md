@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-016-BOLT-001: Agregar Active Storage attachment al modelo AcademicProgram
+- [x] INT-016-BOLT-001: Agregar Active Storage attachment al modelo AcademicProgram
   - Agregar `has_one_attached :syllabus_template` al modelo
   - Agregar validaciones de content type (.docx)
   - Agregar validaciones de tamaño (max 10MB)
