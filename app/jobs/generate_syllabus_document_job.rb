@@ -6,14 +6,21 @@ class GenerateSyllabusDocumentJob < ApplicationJob
   def perform(syllabus_id)
     syllabus = Syllabus.find(syllabus_id)
     organization = syllabus.organization
+    academic_program = syllabus.didactic_unit.curriculum_plan.academic_program
     broadcaster = SyllabusServices::Broadcaster.new(syllabus)
 
-    # Check if organization has a template
-    unless organization.syllabus_template.attached?
-      Rails.logger.error("Organization #{organization.id} does not have a syllabus template")
+    # Resolve template with priority: academic_program → organization → nil
+    template = resolve_template(academic_program, organization)
+
+    unless template
+      Rails.logger.error("No syllabus template found for syllabus #{syllabus_id}")
       broadcaster.toast(I18n.t("app.syllabus.document_no_template"), variant: :error)
       return
     end
+
+    # Log which template is being used
+    template_source = template == academic_program.syllabus_template ? "Academic Program" : "Organization"
+    Rails.logger.info("Using #{template_source} template for syllabus #{syllabus_id}")
 
     # Create temporary files
     template_file = Tempfile.new([ "template", ".docx" ])
@@ -23,7 +30,7 @@ class GenerateSyllabusDocumentJob < ApplicationJob
     begin
       # Download template to temp file
       template_file.binmode
-      organization.syllabus_template.download do |chunk|
+      template.download do |chunk|
         template_file.write(chunk)
       end
       template_file.close
@@ -80,5 +87,18 @@ class GenerateSyllabusDocumentJob < ApplicationJob
       output_file.unlink
       data_file.unlink
     end
+  end
+
+  private
+
+  def resolve_template(academic_program, organization)
+    # Priority 1: Academic Program template
+    return academic_program.syllabus_template if academic_program.syllabus_template.attached?
+
+    # Priority 2: Organization template (fallback)
+    return organization.syllabus_template if organization.syllabus_template.attached?
+
+    # No template available
+    nil
   end
 end

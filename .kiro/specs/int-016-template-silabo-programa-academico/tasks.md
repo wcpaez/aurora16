@@ -39,7 +39,7 @@
   - Crear tests para autorización de coordinador
   - _Requirements: INT-016-4_
 
-- [x] INT-016-BOLT-005: Actualizar vista del formulario de programa académico
+- [X] INT-016-BOLT-005: Actualizar vista del formulario de programa académico
 - [ ] 5.1 Agregar sección de plantilla de sílabo al formulario
   - Modificar `app/views/coordinator/academic_programs/_form.html.erb`
   - Agregar nueva sección después de "Ámbitos de Desempeño"
@@ -60,7 +60,7 @@
   - Usar estilos de info box (bg-blue-50)
   - _Requirements: INT-016-6_
 
-- [ ] INT-016-BOLT-006: Implementar lógica de resolución de templates en GenerateSyllabusDocumentJob
+- [x] INT-016-BOLT-006: Implementar lógica de resolución de templates en GenerateSyllabusDocumentJob
 - [ ] 6.1 Crear método resolve_template
   - Agregar método privado `resolve_template(academic_program, organization)`
   - Implementar lógica de prioridad: academic_program → organization → nil
