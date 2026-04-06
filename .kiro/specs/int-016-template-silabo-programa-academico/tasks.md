@@ -32,7 +32,7 @@
   - Agregar `delete :remove_template` dentro del resource
   - _Requirements: INT-016-2_
 
-- [ ] INT-016-BOLT-004: Escribir tests para el controlador de coordinador
+- [x] INT-016-BOLT-004: Escribir tests para el controlador de coordinador
   - Crear tests para update con syllabus_template
   - Crear tests para validación de permisos
   - Crear tests para remove_template action

@@ -326,4 +326,210 @@ RSpec.describe 'Coordinator::AcademicPrograms', type: :request do
       end
     end
   end
+
+  describe 'PATCH /coordinator/academic_program with syllabus_template' do
+    context 'with valid .docx template' do
+      let(:valid_template) do
+        fixture_file_upload('spec/fixtures/files/valid_template.docx',
+                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+      end
+
+      let(:params_with_template) do
+        {
+          academic_program: {
+            name: academic_program.name,
+            syllabus_template: valid_template
+          }
+        }
+      end
+
+      it 'attaches the syllabus template' do
+        patch coordinator_academic_program_path, params: params_with_template
+        academic_program.reload
+        expect(academic_program.syllabus_template).to be_attached
+      end
+
+      it 'stores the correct filename' do
+        patch coordinator_academic_program_path, params: params_with_template
+        academic_program.reload
+        expect(academic_program.syllabus_template.filename.to_s).to eq('valid_template.docx')
+      end
+
+      it 'redirects to coordinator root path' do
+        patch coordinator_academic_program_path, params: params_with_template
+        expect(response).to redirect_to(coordinator_root_path)
+      end
+
+      it 'displays success message' do
+        patch coordinator_academic_program_path, params: params_with_template
+        expect(flash[:success]).to eq('Programa académico actualizado exitosamente.')
+      end
+    end
+
+    context 'with invalid file type' do
+      let(:invalid_template) do
+        fixture_file_upload('spec/fixtures/files/test.pdf', 'application/pdf')
+      end
+
+      let(:params_with_invalid_template) do
+        {
+          academic_program: {
+            name: academic_program.name,
+            syllabus_template: invalid_template
+          }
+        }
+      end
+
+      it 'does not attach the template' do
+        patch coordinator_academic_program_path, params: params_with_invalid_template
+        academic_program.reload
+        expect(academic_program.syllabus_template).not_to be_attached
+      end
+
+      it 'returns unprocessable entity status' do
+        patch coordinator_academic_program_path, params: params_with_invalid_template
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
+      it 'displays validation error' do
+        patch coordinator_academic_program_path, params: params_with_invalid_template
+        expect(response.body).to include('debe ser un archivo .docx')
+      end
+    end
+
+    context 'replacing existing template' do
+      let(:old_template) do
+        fixture_file_upload('spec/fixtures/files/valid_template.docx',
+                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+      end
+
+      let(:new_template) do
+        fixture_file_upload('spec/fixtures/files/new_template.docx',
+                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+      end
+
+      before do
+        academic_program.syllabus_template.attach(old_template)
+        academic_program.save!
+      end
+
+      it 'replaces the old template with the new one' do
+        params = {
+          academic_program: {
+            name: academic_program.name,
+            syllabus_template: new_template
+          }
+        }
+
+        patch coordinator_academic_program_path, params: params
+        academic_program.reload
+        expect(academic_program.syllabus_template.filename.to_s).to eq('new_template.docx')
+      end
+    end
+  end
+
+  describe 'DELETE /coordinator/academic_program/remove_template' do
+    context 'when template is attached' do
+      let(:template_file) do
+        fixture_file_upload('spec/fixtures/files/valid_template.docx',
+                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+      end
+
+      before do
+        academic_program.syllabus_template.attach(template_file)
+        academic_program.save!
+      end
+
+      it 'removes the syllabus template' do
+        expect(academic_program.syllabus_template).to be_attached
+
+        delete remove_template_coordinator_academic_program_path
+
+        academic_program.reload
+        expect(academic_program.syllabus_template).not_to be_attached
+      end
+
+      it 'redirects to edit page' do
+        delete remove_template_coordinator_academic_program_path
+        expect(response).to redirect_to(edit_coordinator_academic_program_path)
+      end
+
+      it 'displays success message' do
+        delete remove_template_coordinator_academic_program_path
+        expect(flash[:success]).to eq('Plantilla eliminada exitosamente.')
+      end
+    end
+
+    context 'when no template is attached' do
+      before do
+        # Ensure no template is attached
+        academic_program.syllabus_template.purge if academic_program.syllabus_template.attached?
+      end
+
+      it 'does not raise an error' do
+        expect {
+          delete remove_template_coordinator_academic_program_path
+        }.not_to raise_error
+      end
+
+      it 'redirects to edit page' do
+        delete remove_template_coordinator_academic_program_path
+        expect(response).to redirect_to(edit_coordinator_academic_program_path)
+      end
+
+      it 'does not display success message' do
+        delete remove_template_coordinator_academic_program_path
+        expect(flash[:success]).to be_nil
+      end
+    end
+
+    context 'when coordinator does not have an assigned academic program' do
+      let(:coordinator_without_program) { create(:user, role: :coordinator) }
+
+      before do
+        sign_out coordinator
+        sign_in coordinator_without_program, scope: :user
+      end
+
+      it 'redirects to coordinator root path' do
+        delete remove_template_coordinator_academic_program_path
+        expect(response).to redirect_to(coordinator_root_path)
+      end
+
+      it 'displays alert message' do
+        delete remove_template_coordinator_academic_program_path
+        expect(flash[:alert]).to eq('No tienes un programa académico asignado.')
+      end
+    end
+
+    context 'when user is not a coordinator' do
+      let(:profesor) { create(:user, role: :profesor) }
+
+      before do
+        sign_out coordinator
+        sign_in profesor, scope: :user
+      end
+
+      it 'redirects to app root path' do
+        delete remove_template_coordinator_academic_program_path
+        expect(response).to redirect_to(app_root_path)
+      end
+
+      it 'displays error message' do
+        delete remove_template_coordinator_academic_program_path
+        expect(flash[:error]).to eq('No tienes permisos para acceder a esta sección.')
+      end
+    end
+
+    context 'when user is not authenticated' do
+      before do
+        sign_out coordinator
+      end
+
+      it 'redirects to sign in page' do
+        delete remove_template_coordinator_academic_program_path
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
 end
