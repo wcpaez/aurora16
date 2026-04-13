@@ -82,7 +82,7 @@
   - Aplicar spacing vertical consistente (space-y-6)
   - _Requirements: INT-017-3_
 
-- [ ] INT-017-BOLT-012: Agregar actions footer con referencias a funcionalidades futuras
+- [x] INT-017-BOLT-012: Agregar actions footer con referencias a funcionalidades futuras
   - Crear `app/views/app/learning_sessions/_actions_footer.html.erb`
   - Incluir botones deshabilitados: "Generar con IA" y "Exportar Word"
   - Agregar tooltips explicando que son funcionalidades futuras
