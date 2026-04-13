@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-017-BOLT-001: Configurar rutas para learning sessions
+- [x] INT-017-BOLT-001: Configurar rutas para learning sessions
   - Agregar nested resource `learning_session` bajo `weeks` en namespace `app`
   - Definir ruta singular (singular resource pattern)
   - Verificar que las rutas generadas sean correctas con `bin/rails routes | grep learning_session`
