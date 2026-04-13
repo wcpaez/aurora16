@@ -19,7 +19,7 @@
   - Documentar que este método será reemplazado cuando se implemente el modelo real
   - _Requirements: INT-017-1_
 
-- [ ] INT-017-BOLT-004: Crear partial para status badge de learning session
+- [x] INT-017-BOLT-004: Crear partial para status badge de learning session
   - Crear `app/views/app/learning_sessions/_status_badge.html.erb`
   - Implementar tres variantes: pending (gris), in_development (amarillo), approved (verde)
   - Usar `badge_classes` del Design System
