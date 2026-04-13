@@ -74,7 +74,7 @@
   - Aplicar padding y spacing del grid de 8px
   - _Requirements: INT-017-3_
 
-- [ ] INT-017-BOLT-011: Implementar las cuatro secciones de contenido en show view
+- [x] INT-017-BOLT-011: Implementar las cuatro secciones de contenido en show view
   - Agregar sección "1. Información General" usando section_block partial
   - Agregar sección "2. Secuencia Didáctica" usando section_block partial
   - Agregar sección "3. Actividades de Evaluación" usando section_block partial

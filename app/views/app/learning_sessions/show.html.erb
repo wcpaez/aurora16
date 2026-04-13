@@ -33,64 +33,32 @@
       <div class="space-y-6">
 
         <%# Section 1: Información General %>
-        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
-          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
-            1. Información General
-          </h3>
-          <% if @learning_session_status == :approved %>
-            <div class="prose prose-neutral max-w-none">
-              <%# Content will be rendered here when approved %>
-              <p class="text-neutral-600">Contenido de información general...</p>
-            </div>
-          <% else %>
-            <%= render "app/learning_sessions/content_placeholder" %>
-          <% end %>
-        </div>
+        <%= render "app/learning_sessions/section_block",
+          title: "Información General",
+          section_number: 1,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de información general...</p>" : nil,
+          status: @learning_session_status %>
 
         <%# Section 2: Secuencia Didáctica %>
-        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
-          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
-            2. Secuencia Didáctica
-          </h3>
-          <% if @learning_session_status == :approved %>
-            <div class="prose prose-neutral max-w-none">
-              <%# Content will be rendered here when approved %>
-              <p class="text-neutral-600">Contenido de secuencia didáctica...</p>
-            </div>
-          <% else %>
-            <%= render "app/learning_sessions/content_placeholder" %>
-          <% end %>
-        </div>
+        <%= render "app/learning_sessions/section_block",
+          title: "Secuencia Didáctica",
+          section_number: 2,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de secuencia didáctica...</p>" : nil,
+          status: @learning_session_status %>
 
         <%# Section 3: Actividades de Evaluación %>
-        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
-          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
-            3. Actividades de Evaluación
-          </h3>
-          <% if @learning_session_status == :approved %>
-            <div class="prose prose-neutral max-w-none">
-              <%# Content will be rendered here when approved %>
-              <p class="text-neutral-600">Contenido de actividades de evaluación...</p>
-            </div>
-          <% else %>
-            <%= render "app/learning_sessions/content_placeholder" %>
-          <% end %>
-        </div>
+        <%= render "app/learning_sessions/section_block",
+          title: "Actividades de Evaluación",
+          section_number: 3,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de actividades de evaluación...</p>" : nil,
+          status: @learning_session_status %>
 
         <%# Section 4: Lista de Cotejo %>
-        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
-          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
-            4. Lista de Cotejo
-          </h3>
-          <% if @learning_session_status == :approved %>
-            <div class="prose prose-neutral max-w-none">
-              <%# Content will be rendered here when approved %>
-              <p class="text-neutral-600">Contenido de lista de cotejo...</p>
-            </div>
-          <% else %>
-            <%= render "app/learning_sessions/content_placeholder" %>
-          <% end %>
-        </div>
+        <%= render "app/learning_sessions/section_block",
+          title: "Lista de Cotejo",
+          section_number: 4,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de lista de cotejo...</p>" : nil,
+          status: @learning_session_status %>
 
       </div>
     </div>
