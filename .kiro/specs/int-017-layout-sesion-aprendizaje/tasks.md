@@ -26,7 +26,7 @@
   - Incluir iconos SVG apropiados para cada estado
   - _Requirements: INT-017-1_
 
-- [ ] INT-017-BOLT-005: Modificar week card para incluir indicador de learning session
+- [x] INT-017-BOLT-005: Modificar week card para incluir indicador de learning session
   - Editar `app/views/app/syllabus/_week_card.html.erb`
   - Agregar sección "Sesión de Aprendizaje" después del contenido de la semana
   - Mostrar status badge usando el partial creado
