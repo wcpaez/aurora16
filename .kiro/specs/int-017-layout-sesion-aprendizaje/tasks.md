@@ -90,7 +90,7 @@
   - Usar button_classes del Design System con variant disabled
   - _Requirements: INT-017-4_
 
-- [ ] INT-017-BOLT-013: Agregar estilos responsive para mobile
+- [x] INT-017-BOLT-013: Agregar estilos responsive para mobile
   - Verificar que week card funciona en mobile (320px+)
   - Verificar que learning session detail funciona en mobile
   - Ajustar padding y font sizes para pantallas pequeñas
