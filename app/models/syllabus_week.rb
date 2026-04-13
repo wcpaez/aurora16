@@ -19,6 +19,16 @@ class SyllabusWeek < ApplicationRecord
   scope :regular_weeks, -> { where(week_type: :regular) }
   scope :recovery_weeks, -> { where(week_type: [ :recovery_process, :recovery_evaluation ]) }
 
+  # Public methods
+
+  # Returns the status of the learning session for this week
+  # This is a temporary implementation that returns :pending by default
+  # TODO: Replace this method when the LearningSession model is implemented
+  # Expected return values: :pending, :in_development, :approved
+  def learning_session_status
+    :pending
+  end
+
   private
 
   def end_date_after_start_date

@@ -13,7 +13,7 @@
   - Implementar acción `show` con manejo básico de estados
   - _Requirements: INT-017-2, INT-017-5_
 
-- [ ] INT-017-BOLT-003: Agregar método helper para determinar estado de learning session
+- [x] INT-017-BOLT-003: Agregar método helper para determinar estado de learning session
   - Agregar método `learning_session_status` en `SyllabusWeek` model
   - Retornar `:pending` por defecto (ya que el modelo LearningSession no existe aún)
   - Documentar que este método será reemplazado cuando se implemente el modelo real
