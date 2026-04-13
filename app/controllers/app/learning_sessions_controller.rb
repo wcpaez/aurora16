@@ -32,6 +32,9 @@ module App
         status: :pending,
         week: @week
       )
+
+      # Set the status for the view (using the helper method from SyllabusWeek)
+      @learning_session_status = @week.learning_session_status
     end
   end
 end

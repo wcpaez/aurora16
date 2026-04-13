@@ -1,0 +1,143 @@
+<div class="min-h-screen bg-neutral-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <%# Header Section %>
+    <div class="mb-6">
+      <%# Breadcrumb Navigation %>
+      <div class="mb-4">
+        <%= link_to app_course_syllabus_path(@course),
+          class: "inline-flex items-center text-sm text-neutral-600 hover:text-neutral-900 transition-colors duration-200" do %>
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Volver al Sílabo
+        <% end %>
+      </div>
+
+      <%# Title and Status Badge %>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h1 class="text-2xl sm:text-3xl font-semibold text-neutral-900 font-serif tracking-tight">
+          Semana <%= @week.week_number %> - Sesión de Aprendizaje
+        </h1>
+        <div class="flex-shrink-0">
+          <%= render "app/learning_sessions/status_badge", status: @learning_session_status %>
+        </div>
+      </div>
+    </div>
+
+    <%# Info Banner (when status is pending or in_development) %>
+    <% if @learning_session_status.in?([:pending, :in_development]) %>
+      <div class="mb-6 <%= card_classes(padding: :md, shadow: :sm) %> bg-info-50 border-info-200">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-info-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          <div class="flex-1">
+            <p class="text-sm text-info-900 font-medium">
+              <%= @learning_session_status == :pending ? "Sesión pendiente de creación" : "Sesión en desarrollo" %>
+            </p>
+            <p class="text-sm text-info-700 mt-1">
+              <%= @learning_session_status == :pending ?
+                "Esta sesión aún no ha sido creada. El contenido estará disponible próximamente." :
+                "Esta sesión está en desarrollo. El contenido puede cambiar hasta su aprobación final." %>
+            </p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <%# Main Content Card %>
+    <div class="<%= card_classes(padding: :lg, shadow: :md) %> bg-white">
+      <div class="space-y-6">
+
+        <%# Section 1: Información General %>
+        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
+            1. Información General
+          </h3>
+          <% if @learning_session_status == :approved %>
+            <div class="prose prose-neutral max-w-none">
+              <%# Content will be rendered here when approved %>
+              <p class="text-neutral-600">Contenido de información general...</p>
+            </div>
+          <% else %>
+            <%= render "app/learning_sessions/content_placeholder" %>
+          <% end %>
+        </div>
+
+        <%# Section 2: Secuencia Didáctica %>
+        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
+            2. Secuencia Didáctica
+          </h3>
+          <% if @learning_session_status == :approved %>
+            <div class="prose prose-neutral max-w-none">
+              <%# Content will be rendered here when approved %>
+              <p class="text-neutral-600">Contenido de secuencia didáctica...</p>
+            </div>
+          <% else %>
+            <%= render "app/learning_sessions/content_placeholder" %>
+          <% end %>
+        </div>
+
+        <%# Section 3: Actividades de Evaluación %>
+        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
+            3. Actividades de Evaluación
+          </h3>
+          <% if @learning_session_status == :approved %>
+            <div class="prose prose-neutral max-w-none">
+              <%# Content will be rendered here when approved %>
+              <p class="text-neutral-600">Contenido de actividades de evaluación...</p>
+            </div>
+          <% else %>
+            <%= render "app/learning_sessions/content_placeholder" %>
+          <% end %>
+        </div>
+
+        <%# Section 4: Lista de Cotejo %>
+        <div class="border border-neutral-200 rounded-lg p-6 <%= @learning_session_status == :approved ? 'bg-white' : 'bg-neutral-50' %>">
+          <h3 class="text-lg font-semibold text-neutral-900 mb-3">
+            4. Lista de Cotejo
+          </h3>
+          <% if @learning_session_status == :approved %>
+            <div class="prose prose-neutral max-w-none">
+              <%# Content will be rendered here when approved %>
+              <p class="text-neutral-600">Contenido de lista de cotejo...</p>
+            </div>
+          <% else %>
+            <%= render "app/learning_sessions/content_placeholder" %>
+          <% end %>
+        </div>
+
+      </div>
+    </div>
+
+    <%# Actions Footer (only when status is approved) %>
+    <% if @learning_session_status == :approved %>
+      <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+        <button
+          type="button"
+          disabled
+          class="<%= button_classes(variant: :outline, size: :md) %> opacity-50 cursor-not-allowed"
+          title="Funcionalidad disponible próximamente">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+          Generar con IA
+        </button>
+        <button
+          type="button"
+          disabled
+          class="<%= button_classes(variant: :outline, size: :md) %> opacity-50 cursor-not-allowed"
+          title="Funcionalidad disponible próximamente">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+          Exportar Word
+        </button>
+      </div>
+    <% end %>
+
+  </div>
+</div>

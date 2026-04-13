@@ -42,7 +42,7 @@
   - Integrar en `_week_card.html.erb` solo cuando status = approved
   - _Requirements: INT-017-6_
 
-- [ ] INT-017-BOLT-007: Crear layout base para learning session detail view
+- [x] INT-017-BOLT-007: Crear layout base para learning session detail view
   - Crear `app/views/app/learning_sessions/show.html.erb`
   - Implementar estructura: header, info banner, main content card, actions footer
   - Agregar breadcrumb navigation con link "Volver al Sílabo"
