@@ -6,7 +6,7 @@
       <%# Breadcrumb Navigation %>
       <div class="mb-3 sm:mb-4">
         <%= link_to app_course_syllabus_path(@course),
-          class: "inline-flex items-center text-xs sm:text-sm text-neutral-600 hover:text-neutral-900 transition-colors duration-200 min-h-[44px]" do %>
+          class: "inline-flex items-center text-xs sm:text-sm text-neutral-600 hover:text-neutral-900 transition-colors duration-200 min-h-[44px] motion-reduce:transition-none" do %>
           <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
           </svg>
@@ -29,7 +29,7 @@
     <%= render "app/learning_sessions/status_banner" %>
 
     <%# Main Content Card %>
-    <div class="<%= card_classes(padding: :md, shadow: :md) %> bg-white">
+    <div class="<%= card_classes(padding: :md, shadow: :md) %> bg-white transition-colors duration-200 motion-reduce:transition-none">
       <div class="space-y-4 sm:space-y-6">
 
         <%# Section 1: Información General %>

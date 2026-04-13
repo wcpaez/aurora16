@@ -5,7 +5,7 @@
       <button
         type="button"
         disabled
-        class="<%= button_classes(variant: :ai, size: :md) %> opacity-50 cursor-not-allowed w-full sm:w-auto min-h-[44px]"
+        class="<%= button_classes(variant: :ai, size: :md) %> opacity-50 cursor-not-allowed w-full sm:w-auto min-h-[44px] transition-colors duration-200 motion-reduce:transition-none"
         data-controller="tooltip"
         data-tooltip-text="Funcionalidad disponible próximamente">
         <svg class="w-5 h-5 mr-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -14,7 +14,7 @@
         Generar con IA
       </button>
       <!-- Tooltip -->
-      <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-neutral-900 text-white text-xs sm:text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 hidden sm:block">
+      <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-neutral-900 text-white text-xs sm:text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 hidden sm:block motion-reduce:transition-none">
         Funcionalidad disponible próximamente
         <div class="absolute top-full left-1/2 transform -translate-x-1/2 -mt-1">
           <div class="border-4 border-transparent border-t-neutral-900"></div>
@@ -27,7 +27,7 @@
       <button
         type="button"
         disabled
-        class="<%= button_classes(variant: :outline, size: :md) %> opacity-50 cursor-not-allowed w-full sm:w-auto min-h-[44px]"
+        class="<%= button_classes(variant: :outline, size: :md) %> opacity-50 cursor-not-allowed w-full sm:w-auto min-h-[44px] transition-colors duration-200 motion-reduce:transition-none"
         data-controller="tooltip"
         data-tooltip-text="Funcionalidad disponible próximamente">
         <svg class="w-5 h-5 mr-2 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,7 +36,7 @@
         Exportar Word
       </button>
       <!-- Tooltip -->
-      <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-neutral-900 text-white text-xs sm:text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 hidden sm:block">
+      <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-neutral-900 text-white text-xs sm:text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 hidden sm:block motion-reduce:transition-none">
         Funcionalidad disponible próximamente
         <div class="absolute top-full left-1/2 transform -translate-x-1/2 -mt-1">
           <div class="border-4 border-transparent border-t-neutral-900"></div>

@@ -98,7 +98,7 @@
   - Usar clases responsive de Tailwind (sm:, md:, lg:)
   - _Requirements: INT-017-1, INT-017-3_
 
-- [ ] INT-017-BOLT-014: Agregar transiciones y hover states
+- [x] INT-017-BOLT-014: Agregar transiciones y hover states
   - Aplicar transition-colors a botones y links
   - Agregar hover:shadow-md a cards interactivas
   - Implementar hover:border-neutral-300 en week cards
