@@ -50,7 +50,7 @@
   - Incluir status badge en header
   - _Requirements: INT-017-2, INT-017-3_
 
-- [ ] INT-017-BOLT-008: Crear partial para info banner de estado
+- [x] INT-017-BOLT-008: Crear partial para info banner de estado
   - Crear `app/views/app/learning_sessions/_status_banner.html.erb`
   - Mostrar banner informativo cuando status = pending o in_development
   - Usar colores info del Design System (bg-info-50, border-info-200)
