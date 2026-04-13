@@ -6,7 +6,7 @@
   - Verificar que las rutas generadas sean correctas con `bin/rails routes | grep learning_session`
   - _Requirements: INT-017-2, INT-017-5_
 
-- [ ] INT-017-BOLT-002: Crear controller stub para LearningSessionsController
+- [x] INT-017-BOLT-002: Crear controller stub para LearningSessionsController
   - Crear archivo `app/controllers/app/learning_sessions_controller.rb`
   - Heredar de `App::BaseController`
   - Implementar `before_action` filters: `set_course`, `set_week`, `set_learning_session`
