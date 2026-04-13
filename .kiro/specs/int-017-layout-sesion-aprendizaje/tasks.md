@@ -34,7 +34,7 @@
   - Aplicar estilos del Design System (bg-neutral-50, border-neutral-200)
   - _Requirements: INT-017-1, INT-017-2_
 
-- [ ] INT-017-BOLT-006: Crear summary card para sesiones aprobadas
+- [x] INT-017-BOLT-006: Crear summary card para sesiones aprobadas
   - Crear `app/views/app/learning_sessions/_summary_card.html.erb`
   - Mostrar título, badge de aprobación, y excerpt del contenido
   - Usar colores success del Design System (bg-success-50, border-success-200)

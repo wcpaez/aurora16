@@ -1,0 +1,42 @@
+<%
+  # Summary Card for Approved Learning Sessions
+  # Requirements: INT-017-6
+  #
+  # Displays a condensed view of an approved learning session:
+  # - Title/learning objective
+  # - Approved status badge
+  # - Content excerpt (first 80 chars)
+  # - Link to full session detail
+  #
+  # Usage: <%= render "app/learning_sessions/summary_card", week: @week %>
+
+  # Extract summary text (first 80 chars of learning_session field)
+  summary_text = week.learning_session.present? ? week.learning_session.truncate(80) : "Sesión de aprendizaje"
+%>
+
+<div class="bg-success-50 border border-success-200 rounded-lg p-4">
+  <div class="flex items-start gap-3">
+    <span class="text-success-600 shrink-0 mt-0.5">
+      <%= render "shared/icons/book_open", width: 20, height: 20 %>
+    </span>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-sm font-medium text-neutral-900">Sesión de Aprendizaje</span>
+        <%= render "app/learning_sessions/status_badge", status: :approved %>
+      </div>
+
+      <p class="text-sm text-neutral-700 mb-3">
+        <%= summary_text %>
+      </p>
+
+      <%= link_to app_course_week_learning_session_path(week.syllabus.teaching_assignment, week),
+                  class: button_classes(variant: :outline, size: :sm),
+                  data: { turbo_frame: "_top" } do %>
+        <span>Ver sesión completa</span>
+        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      <% end %>
+    </div>
+  </div>
+</div>
