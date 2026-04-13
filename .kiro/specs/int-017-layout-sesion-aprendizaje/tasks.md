@@ -66,7 +66,7 @@
   - Aplicar jerarquía visual con typography tokens
   - _Requirements: INT-017-3_
 
-- [ ] INT-017-BOLT-010: Crear partial para placeholder de contenido
+- [x] INT-017-BOLT-010: Crear partial para placeholder de contenido
   - Crear `app/views/app/learning_sessions/_content_placeholder.html.erb`
   - Mostrar icono SVG centrado (documento o edición)
   - Incluir texto "Esta sección está en desarrollo"
