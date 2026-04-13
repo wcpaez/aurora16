@@ -58,7 +58,7 @@
   - Ocultar cuando status = approved
   - _Requirements: INT-017-3_
 
-- [ ] INT-017-BOLT-009: Crear partial para bloques de sección de contenido
+- [x] INT-017-BOLT-009: Crear partial para bloques de sección de contenido
   - Crear `app/views/app/learning_sessions/_section_block.html.erb`
   - Aceptar parámetros: title, content, status
   - Implementar dos variantes: placeholder (cuando no hay contenido) y content (cuando hay contenido)
