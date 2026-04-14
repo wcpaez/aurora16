@@ -70,6 +70,43 @@
             </h3>
           </div>
         <% end %>
+
+        <%# Learning Session Link %>
+        <div class="mt-6 pt-6 border-t border-neutral-200">
+          <% session_status = week.learning_session_status %>
+
+          <% if session_status == :approved %>
+            <%# Show summary card for approved sessions %>
+            <%= render "app/learning_sessions/summary_card", week: week %>
+          <% else %>
+            <%# Show status indicator for pending/in_development sessions %>
+            <div class="bg-neutral-50 border border-neutral-200 rounded-lg p-4 transition-colors duration-200 hover:shadow-md motion-reduce:transition-none">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-neutral-400 shrink-0">
+                    <%= render "shared/icons/book_open", width: 20, height: 20 %>
+                  </span>
+                  <div>
+                    <span class="text-sm font-medium text-neutral-900">Sesión de Aprendizaje</span>
+                    <div class="mt-1">
+                      <%= render "app/learning_sessions/status_badge", status: session_status %>
+                    </div>
+                  </div>
+                </div>
+                <%
+                  is_pending = session_status == :pending
+                  button_text = is_pending ? "Próximamente" : "Ver sesión"
+                %>
+                <%= link_to button_text,
+                            app_course_week_learning_session_path(week.syllabus.teaching_assignment, week),
+                            class: "#{button_classes(variant: :outline, size: :sm, disabled: is_pending)} w-full sm:w-auto text-center min-h-[44px] flex items-center justify-center",
+                            data: { turbo_frame: "_top" },
+                            aria: { disabled: is_pending },
+                            tabindex: (is_pending ? -1 : nil) %>
+              </div>
+            </div>
+          <% end %>
+        </div>
       </div>
     </div>
   <% else %>
