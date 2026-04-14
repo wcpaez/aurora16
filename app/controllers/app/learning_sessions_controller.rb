@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "ostruct"
+
 module App
   class LearningSessionsController < BaseController
     before_action :set_course
