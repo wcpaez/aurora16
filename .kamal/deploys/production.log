@@ -10,3 +10,4 @@
 2026-03-31T17:42:03Z | env=production | commit=c3180c0862a97e616c5e447750a1d2182abc9773 | branch=main | by=wcpaez@gmail.com | runtime=130s | msg=Fix Curriculum plan view
 2026-04-05T01:02:04Z | env=production | commit=9cf4b7726abde846d562c89876602787f7dd0bc7 | branch=main | by=wcpaez@gmail.com | runtime=140s | msg=Merge pull request #87 from wcpaez/wp/15-generar-work-con-datos-del-sílabo
 2026-04-06T02:09:32Z | env=production | commit=401fec8c02257287a64867edb9561e8c752f05d7 | branch=main | by=wcpaez@gmail.com | runtime=158s | msg=Merge pull request #88 from wcpaez/wp/16-agregar-un-template-de-sílabo-como-coordinador
+2026-04-14T00:25:22Z | env=production | commit=beb4545d1d6839eb0f749836791da5bbbf2b0774 | branch=main | by=wcpaez@gmail.com | runtime=137s | msg=Merge pull request #91 from wcpaez/wp/17-layout-para-sesión-de-aprendizaje
