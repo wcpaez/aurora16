@@ -1,0 +1,62 @@
+<%
+  # Parameters:
+  # - title: String (required) - Section title
+  # - content: String (optional) - Section content (HTML safe)
+  # - status: Symbol (required) - :pending, :in_development, or :approved
+  # - section_number: Integer (optional) - Section number for display
+
+  title ||= "Sección"
+  content ||= nil
+  status ||= :approved
+  section_number ||= nil
+
+  has_content = content.present? && status == :approved
+
+  # Card styling based on status using Design System
+  if has_content
+    # Approved content: white background with card_classes helper
+    card_base = card_classes(padding: :md, shadow: :none, border: true)
+  else
+    # Pending/in_development: neutral background
+    card_base = "bg-neutral-50 border border-neutral-200 rounded-xl p-4 sm:p-6"
+  end
+%>
+
+<div class="<%= card_base %> transition-colors duration-200 motion-reduce:transition-none">
+  <!-- Section Header with Design System typography -->
+  <h3 class="text-base sm:text-lg font-semibold text-neutral-900 mb-3 sm:mb-4 break-words">
+    <% if section_number.present? %>
+      <%= section_number %>. <%= title %>
+    <% else %>
+      <%= title %>
+    <% end %>
+  </h3>
+
+  <% if has_content %>
+    <!-- Content Variant: Display actual content -->
+    <div class="prose prose-neutral max-w-none prose-sm sm:prose-base">
+      <div class="text-sm sm:text-base text-neutral-600 leading-relaxed break-words">
+        <%= content.html_safe %>
+      </div>
+    </div>
+  <% else %>
+    <!-- Placeholder Variant: Show placeholder when no content -->
+    <div class="bg-white border border-dashed border-neutral-300 rounded-lg p-6 sm:p-8 text-center transition-colors duration-200 motion-reduce:transition-none">
+      <!-- Document Icon -->
+      <svg class="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 sm:mb-3 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+      </svg>
+
+      <!-- Placeholder Text -->
+      <p class="text-xs sm:text-sm font-medium text-neutral-500">
+        Esta sección está en desarrollo
+      </p>
+
+      <% if status == :in_development %>
+        <p class="text-[10px] sm:text-xs text-neutral-400 mt-2">
+          El contenido se está generando
+        </p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

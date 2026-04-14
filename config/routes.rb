@@ -108,6 +108,11 @@ Rails.application.routes.draw do
         post "sections/:id/regenerate", to: "syllabus#regenerate_section", as: :regenerate_section
         patch :update_instructor_info
       end
+
+      # Learning sessions nested under weeks
+      resources :weeks, only: [] do
+        resource :learning_session, only: [ :show ]
+      end
     end
   end
 

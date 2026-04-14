@@ -1,0 +1,72 @@
+<div class="min-h-screen bg-neutral-50">
+  <div class="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8">
+
+    <%# Header Section %>
+    <div class="mb-4 sm:mb-6">
+      <%# Breadcrumb Navigation %>
+      <div class="mb-3 sm:mb-4">
+        <%= link_to app_course_syllabus_path(@course),
+          class: "inline-flex items-center text-xs sm:text-sm text-neutral-600 hover:text-neutral-900 transition-colors duration-200 min-h-[44px] motion-reduce:transition-none" do %>
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Volver al Sílabo
+        <% end %>
+      </div>
+
+      <%# Title and Status Badge %>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold text-neutral-900 font-serif tracking-tight break-words">
+          Semana <%= @week.week_number %> - Sesión de Aprendizaje
+        </h1>
+        <div class="flex-shrink-0">
+          <%= render "app/learning_sessions/status_badge", status: @learning_session_status %>
+        </div>
+      </div>
+    </div>
+
+    <%# Info Banner (when status is pending or in_development) %>
+    <%= render "app/learning_sessions/status_banner" %>
+
+    <%# Main Content Card %>
+    <div class="<%= card_classes(padding: :md, shadow: :md) %> bg-white transition-colors duration-200 motion-reduce:transition-none">
+      <div class="space-y-4 sm:space-y-6">
+
+        <%# Section 1: Información General %>
+        <%= render "app/learning_sessions/section_block",
+          title: "Información General",
+          section_number: 1,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de información general...</p>" : nil,
+          status: @learning_session_status %>
+
+        <%# Section 2: Secuencia Didáctica %>
+        <%= render "app/learning_sessions/section_block",
+          title: "Secuencia Didáctica",
+          section_number: 2,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de secuencia didáctica...</p>" : nil,
+          status: @learning_session_status %>
+
+        <%# Section 3: Actividades de Evaluación %>
+        <%= render "app/learning_sessions/section_block",
+          title: "Actividades de Evaluación",
+          section_number: 3,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de actividades de evaluación...</p>" : nil,
+          status: @learning_session_status %>
+
+        <%# Section 4: Lista de Cotejo %>
+        <%= render "app/learning_sessions/section_block",
+          title: "Lista de Cotejo",
+          section_number: 4,
+          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de lista de cotejo...</p>" : nil,
+          status: @learning_session_status %>
+
+      </div>
+    </div>
+
+    <%# Actions Footer (only when status is approved) %>
+    <% if @learning_session_status == :approved %>
+      <%= render "app/learning_sessions/actions_footer" %>
+    <% end %>
+
+  </div>
+</div>
