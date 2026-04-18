@@ -41,7 +41,7 @@
   - Agregar manejo de errores
   - _Requirements: INT-019-5_
 
-- [ ] INT-019-BOLT-005: Crear rutas para Learning Session
+- [x] INT-019-BOLT-005: Crear rutas para Learning Session
   - Agregar namespace resources :weeks con resource :learning_session
   - Agregar ruta show para /weeks/:week_id/learning_session
   - Agregar ruta post :regenerate
