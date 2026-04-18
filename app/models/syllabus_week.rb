@@ -3,6 +3,7 @@
 class SyllabusWeek < ApplicationRecord
   # Associations
   belongs_to :syllabus
+  has_one :learning_session, dependent: :destroy
 
   # Enums
   enum :week_type, { regular: 0, recovery_process: 1, recovery_evaluation: 2 }

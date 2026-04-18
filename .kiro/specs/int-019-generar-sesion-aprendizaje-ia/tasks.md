@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-019-BOLT-001: Crear modelos y migraciones para Learning Session
+- [x] INT-019-BOLT-001: Crear modelos y migraciones para Learning Session
   - Crear migración para tabla learning_sessions
   - Crear migración para tabla learning_session_sections
   - Crear modelo LearningSession con relaciones, enums y validaciones
@@ -115,7 +115,7 @@
   - Verificar foreign keys
   - _Requirements: INT-019-9_
 
-- [ ]* INT-019-BOLT-012: Escribir tests unitarios para modelos
+- [ ] INT-019-BOLT-012: Escribir tests unitarios para modelos
   - Test de validaciones en LearningSession
   - Test de validaciones en LearningSessionSection
   - Test de relaciones
@@ -125,7 +125,7 @@
   - Test de método to_context_data
   - _Requirements: INT-019-9_
 
-- [ ]* INT-019-BOLT-013: Escribir tests para LearningSessionGeneratorService
+- [ ] INT-019-BOLT-013: Escribir tests para LearningSessionGeneratorService
   - Test de build_context_data
   - Test de build_prompt con diferentes section_types
   - Test de section_specific_prompt para cada tipo
@@ -135,7 +135,7 @@
   - Mock de LLM service
   - _Requirements: INT-019-2, INT-019-3, INT-019-7_
 
-- [ ]* INT-019-BOLT-014: Escribir tests de integración para controller
+- [ ] INT-019-BOLT-014: Escribir tests de integración para controller
   - Test de show action creando nueva learning_session
   - Test de show action con learning_session existente
   - Test de regenerate action
@@ -144,7 +144,7 @@
   - Test de ensure_learning_session_editable
   - _Requirements: INT-019-1, INT-019-2, INT-019-5, INT-019-8_
 
-- [ ]* INT-019-BOLT-015: Escribir tests de sistema para flujo completo
+- [ ] INT-019-BOLT-015: Escribir tests de sistema para flujo completo
   - Test de usuario hace clic en "Generar Sesión de Aprendizaje"
   - Test de usuario ve secciones generándose en tiempo real
   - Test de usuario regenera una sección específica
@@ -152,7 +152,7 @@
   - Test de botón no aparece si learning_session ya existe
   - _Requirements: INT-019-1, INT-019-4, INT-019-5, INT-019-6_
 
-- [ ]* INT-019-BOLT-016: Documentar prompt genérico y estructura de datos
+- [ ] INT-019-BOLT-016: Documentar prompt genérico y estructura de datos
   - Crear documento con template de prompt genérico
   - Documentar variables de contexto disponibles
   - Documentar estructura esperada de respuesta LLM para cada sección
