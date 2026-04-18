@@ -1,0 +1,64 @@
+<%#
+  Regenerate Modal Partial
+  Requirements: INT-019-5
+
+  Displays:
+  - Modal with textarea for instructions
+  - Submit and cancel buttons
+  - Uses design system modal components
+%>
+
+<div class="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200"
+     data-controller="modal"
+     data-modal-target="container"
+     data-action="keydown@window->modal#keydown">
+  <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 transform scale-95 transition-transform duration-200"
+       data-modal-target="content"
+       data-action="click->modal#stopPropagation">
+
+    <%# Modal Header %>
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600">
+          <%= render "shared/icons/sparkle", width: 20, height: 20, stroke_width: 2 %>
+        </span>
+        <h3 class="text-lg font-semibold text-neutral-900"><%= t('app.learning_sessions.regenerate_modal.title') %></h3>
+      </div>
+      <button type="button"
+              class="text-neutral-400 hover:text-neutral-600"
+              data-action="click->modal#close">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <%# Modal Body %>
+    <%= form_with url: regenerate_section_app_course_week_learning_session_path(course, week, section),
+                  method: :post,
+                  data: { turbo: true } do |f| %>
+      <div class="mb-4">
+        <p class="text-sm text-neutral-600 mb-3">
+          <%= t('app.learning_sessions.regenerate_modal.description') %>
+        </p>
+        <label class="block text-sm font-medium text-neutral-700 mb-1.5">
+          <%= t('app.learning_sessions.regenerate_modal.context_label') %>
+        </label>
+        <%= f.text_area :user_context,
+            class: "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-base text-neutral-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500 min-h-[120px] resize-none",
+            placeholder: t('app.learning_sessions.regenerate_modal.context_placeholder') %>
+      </div>
+
+      <%# Modal Footer %>
+      <div class="flex justify-end gap-2">
+        <button type="button"
+                class="<%= button_classes(variant: :ghost, size: :md) %>"
+                data-action="click->modal#close">
+          <%= t('app.learning_sessions.regenerate_modal.cancel') %>
+        </button>
+        <%= f.submit t('app.learning_sessions.regenerate_modal.submit'),
+            class: "inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+</div>

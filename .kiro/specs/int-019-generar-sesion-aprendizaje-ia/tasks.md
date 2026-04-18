@@ -58,7 +58,7 @@
   - Agregar strong parameters si es necesario
   - _Requirements: INT-019-1, INT-019-2, INT-019-5_
 
-- [ ] INT-019-BOLT-007: Crear vistas para Learning Session
+- [x] INT-019-BOLT-007: Crear vistas para Learning Session
 - [ ] 7.1 Crear vista show.html.erb
   - Implementar layout similar a syllabus show
   - Agregar turbo_stream_from para subscripción a updates

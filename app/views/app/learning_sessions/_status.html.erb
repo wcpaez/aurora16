@@ -1,0 +1,40 @@
+<%#
+  Status Banner Partial
+  Requirements: INT-019-4
+
+  Displays:
+  - Status banner during generation
+  - Success message when completed
+  - Error message when failed
+%>
+
+<% if learning_session.generating? %>
+  <div class="mb-6 bg-purple-50 border border-purple-200 rounded-lg p-4">
+    <div class="flex items-start gap-3">
+      <span class="relative w-6 h-6 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg class="w-5 h-5 text-purple-500 animate-sparkle-main" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+        </svg>
+        <svg class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 text-purple-300 animate-sparkle-sm" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+        </svg>
+      </span>
+      <div class="flex-1">
+        <h3 class="text-sm font-semibold text-purple-900"><%= t('app.learning_sessions.show.generating_title') %></h3>
+        <p class="text-sm text-purple-700 mt-1"><%= t('app.learning_sessions.show.generating_description') %></p>
+      </div>
+    </div>
+  </div>
+<% elsif learning_session.failed? %>
+  <div class="mb-6 bg-error-50 border border-error-200 rounded-lg p-4">
+    <div class="flex items-start gap-3">
+      <svg class="w-6 h-6 text-error-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+      </svg>
+      <div class="flex-1">
+        <h3 class="text-sm font-semibold text-error-900"><%= t('app.learning_sessions.show.error_title') %></h3>
+        <p class="text-sm text-error-700 mt-1"><%= t('app.learning_sessions.show.error_description') %></p>
+      </div>
+    </div>
+  </div>
+<% end %>

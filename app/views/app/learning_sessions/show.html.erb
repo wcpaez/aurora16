@@ -1,72 +1,94 @@
-<div class="min-h-screen bg-neutral-50">
-  <div class="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8">
+<%#
+  Learning Session Show View
+  Requirements: INT-019-4
 
-    <%# Header Section %>
-    <div class="mb-4 sm:mb-6">
-      <%# Breadcrumb Navigation %>
-      <div class="mb-3 sm:mb-4">
-        <%= link_to app_course_syllabus_path(@course),
-          class: "inline-flex items-center text-xs sm:text-sm text-neutral-600 hover:text-neutral-900 transition-colors duration-200 min-h-[44px] motion-reduce:transition-none" do %>
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-          Volver al Sílabo
+  Displays:
+  - Status banner during generation
+  - All sections with status indicators
+  - Real-time updates via Turbo Streams
+  - Similar layout to Syllabus show view
+%>
+
+<% content_for :title, "#{t('app.learning_sessions.show.title')} - #{@course.display_name}" %>
+
+<%# Turbo Stream subscription for real-time updates %>
+<%= turbo_stream_from @learning_session %>
+
+<div class="min-h-screen bg-app-bg print:bg-white print:min-h-0">
+  <div class="mx-auto max-w-5xl px-4 md:px-6 py-8 print:px-0 print:py-0 print:max-w-none">
+
+    <%# Header with back link and actions %>
+    <div class="flex items-center justify-between h-9 mb-6 print:hidden">
+      <%= link_to app_course_syllabus_path(@course), class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900" do %>
+        <%= render "shared/icons/chevron_left", width: 16, height: 16 %>
+        <%= t('app.learning_sessions.show.back_to_syllabus') %>
+      <% end %>
+
+      <%# Regenerate button (only if editable) %>
+      <% if @learning_session.editable? && @learning_session.completed? %>
+        <%= button_to regenerate_app_course_week_learning_session_path(@course, @week),
+            method: :post,
+            class: "#{button_classes(variant: :ai, size: :sm)} gap-2",
+            data: { turbo_confirm: "¿Estás seguro de que deseas regenerar toda la sesión de aprendizaje?" } do %>
+          <%= render "shared/icons/sparkle", width: 16, height: 16, stroke_width: 2 %>
+          <%= t('app.learning_sessions.show.regenerate') %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <%# Status Banner (shown during generation) %>
+    <div id="learning_session_status">
+      <%= render "app/learning_sessions/status", learning_session: @learning_session %>
+    </div>
+
+    <%# Main Learning Session Card %>
+    <div class="<%= card_classes(padding: :md, shadow: :sm) %> md:p-8 print:shadow-none print:border-0">
+
+      <%# Header with Organization %>
+      <%= render "app/shared/organization_header",
+                 organization: @course.organization,
+                 title: "SESIÓN DE APRENDIZAJE" %>
+
+      <%# Week Information %>
+      <div class="mb-8 pb-6 border-b border-neutral-200">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-neutral-900 text-white text-sm font-semibold">
+            <%= format('%02d', @week.week_number) %>
+          </span>
+          <div>
+            <h2 class="text-xl font-semibold text-neutral-900">Semana <%= @week.week_number %></h2>
+            <% if @week.start_date && @week.end_date %>
+              <p class="text-sm text-neutral-500">
+                <%= l(@week.start_date, format: :short) %> - <%= l(@week.end_date, format: :short) %>
+              </p>
+            <% end %>
+          </div>
+        </div>
+
+        <% if @week.learning_session.present? %>
+          <div class="mt-4">
+            <span class="text-xs text-neutral-500 uppercase tracking-wide">Sesión de Aprendizaje</span>
+            <p class="text-base font-medium text-neutral-900 mt-1"><%= @week.learning_session %></p>
+          </div>
+        <% end %>
+
+        <% if @week.capacity_indicator.present? %>
+          <div class="mt-3">
+            <span class="text-xs text-neutral-500 uppercase tracking-wide">Indicador de Logro</span>
+            <p class="text-sm text-neutral-700 mt-1"><%= @week.capacity_indicator %></p>
+          </div>
         <% end %>
       </div>
 
-      <%# Title and Status Badge %>
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-        <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold text-neutral-900 font-serif tracking-tight break-words">
-          Semana <%= @week.week_number %> - Sesión de Aprendizaje
-        </h1>
-        <div class="flex-shrink-0">
-          <%= render "app/learning_sessions/status_badge", status: @learning_session_status %>
-        </div>
+      <%# Sections %>
+      <div class="space-y-8 print:space-y-6" id="learning_session_sections">
+        <% @sections.each do |section| %>
+          <%= render "app/learning_sessions/section", section: section, learning_session: @learning_session, course: @course, week: @week, editable: @learning_session.editable? %>
+        <% end %>
       </div>
     </div>
-
-    <%# Info Banner (when status is pending or in_development) %>
-    <%= render "app/learning_sessions/status_banner" %>
-
-    <%# Main Content Card %>
-    <div class="<%= card_classes(padding: :md, shadow: :md) %> bg-white transition-colors duration-200 motion-reduce:transition-none">
-      <div class="space-y-4 sm:space-y-6">
-
-        <%# Section 1: Información General %>
-        <%= render "app/learning_sessions/section_block",
-          title: "Información General",
-          section_number: 1,
-          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de información general...</p>" : nil,
-          status: @learning_session_status %>
-
-        <%# Section 2: Secuencia Didáctica %>
-        <%= render "app/learning_sessions/section_block",
-          title: "Secuencia Didáctica",
-          section_number: 2,
-          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de secuencia didáctica...</p>" : nil,
-          status: @learning_session_status %>
-
-        <%# Section 3: Actividades de Evaluación %>
-        <%= render "app/learning_sessions/section_block",
-          title: "Actividades de Evaluación",
-          section_number: 3,
-          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de actividades de evaluación...</p>" : nil,
-          status: @learning_session_status %>
-
-        <%# Section 4: Lista de Cotejo %>
-        <%= render "app/learning_sessions/section_block",
-          title: "Lista de Cotejo",
-          section_number: 4,
-          content: @learning_session_status == :approved ? "<p class='text-neutral-600'>Contenido de lista de cotejo...</p>" : nil,
-          status: @learning_session_status %>
-
-      </div>
-    </div>
-
-    <%# Actions Footer (only when status is approved) %>
-    <% if @learning_session_status == :approved %>
-      <%= render "app/learning_sessions/actions_footer" %>
-    <% end %>
-
   </div>
 </div>
+
+<%# Toast container for notifications %>
+<div id="learning_session_toast"></div>
