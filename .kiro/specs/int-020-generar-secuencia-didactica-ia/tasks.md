@@ -92,7 +92,7 @@
   - Usar Turbo Frame para modal
   - _Requirements: INT-020-7_
 
-- [ ] INT-020-BOLT-011: Crear vista principal de learning session
+- [x] INT-020-BOLT-011: Crear vista principal de learning session
   - Crear archivo `show.html.erb`
   - Agregar estructura con `space-y-6` para separar secciones
   - Renderizar partial `learning_session_general_info` (ya existe de INT-019)

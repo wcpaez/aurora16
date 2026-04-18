@@ -1,7 +1,7 @@
 <div class="min-h-screen bg-neutral-50">
   <div class="max-w-5xl mx-auto px-4 md:px-6 py-8">
 
-    <%# Header with back link - h-9 for consistent height %>
+    <%# Header with back link %>
     <div class="flex items-center justify-between h-9 mb-6">
       <%= link_to app_course_syllabus_path(@course),
         class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900 transition-colors" do %>
@@ -12,7 +12,7 @@
       <% end %>
     </div>
 
-    <%# Main Content Card - Single card like syllabus %>
+    <%# Main Content Card %>
     <div class="<%= card_classes(padding: :md, shadow: :sm) %> bg-white md:p-8">
 
       <%# Header with Logo and Organization %>
@@ -22,184 +22,21 @@
                  subtitle: "Semana #{@week.week_number} - #{@week.learning_session || 'Sesión de aprendizaje'}",
                  subtitle_icon: "calendar" %>
 
-      <%# Sections - Collapsible like syllabus %>
-      <div class="space-y-8">
+      <%# Sections with space-y-6 %>
+      <div class="space-y-6">
 
-        <%# Section 1: Información General - Always visible with collapsible structure %>
-        <div class="syllabus-section" data-controller="collapsible-section">
-          <%# Section Header - Clickable to collapse %>
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <button type="button"
-                    class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 hover:text-neutral-700 transition-colors text-left"
-                    data-action="click->collapsible-section#toggle">
-              <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 flex-shrink-0"
-                   data-collapsible-section-target="icon"
-                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-              1. Información General
-            </button>
-          </div>
+        <%# I. INFORMACIÓN GENERAL %>
+        <%= render "learning_session_general_info", week: @week %>
 
-          <%# Section Content - Collapsible %>
-          <div class="section-content transition-all duration-200 pl-0 md:pl-6" data-collapsible-section-target="content">
-            <%= render "app/learning_sessions/learning_session_general_info", week: @week %>
-          </div>
+        <%# II. SECUENCIA DIDÁCTICA %>
+        <div id="didactic_sequence_section">
+          <%= render "didactic_sequence_section", week: @week, course: @course %>
         </div>
 
-        <%# Section 2: Secuencia Didáctica %>
-        <div class="syllabus-section" data-controller="collapsible-section">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <button type="button"
-                    class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 hover:text-neutral-700 transition-colors text-left"
-                    data-action="click->collapsible-section#toggle">
-              <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 flex-shrink-0"
-                   data-collapsible-section-target="icon"
-                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-              2. Secuencia Didáctica
-            </button>
-          </div>
-
-          <div class="section-content transition-all duration-200 pl-0 md:pl-6" data-collapsible-section-target="content">
-            <%= render "app/learning_sessions/didactic_sequence_section", week: @week, course: @course %>
-          </div>
-        </div>
-
-        <%# Section 3: Actividades de Evaluación %>
-        <div class="syllabus-section" data-controller="collapsible-section">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <button type="button"
-                    class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 hover:text-neutral-700 transition-colors text-left"
-                    data-action="click->collapsible-section#toggle">
-              <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 flex-shrink-0"
-                   data-collapsible-section-target="icon"
-                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-              3. Actividades de Evaluación
-            </button>
-
-            <% if @learning_session_status != :approved %>
-              <div class="flex-shrink-0">
-                <% if @learning_session_status == :pending %>
-                  <span class="<%= badge_classes(variant: :default, size: :sm) %>">
-                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    Pendiente
-                  </span>
-                <% elsif @learning_session_status == :in_development %>
-                  <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">
-                    <svg class="w-3 h-3 mr-1 animate-spin" fill="none" viewBox="0 0 24 24">
-                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    En desarrollo
-                  </span>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-
-          <div class="section-content transition-all duration-200 pl-0 md:pl-6" data-collapsible-section-target="content">
-            <% if @learning_session_status == :approved %>
-              <div class="prose max-w-none">
-                <p class='text-neutral-600'>Contenido de actividades de evaluación...</p>
-              </div>
-            <% else %>
-              <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">
-                <% if @learning_session_status == :in_development %>
-                  <div class="flex items-center gap-2 text-neutral-500">
-                    <span class="relative w-5 h-5 flex items-center justify-center">
-                      <svg class="w-4 h-4 text-purple-500 animate-sparkle-main" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
-                      </svg>
-                      <svg class="absolute -top-0.5 -right-0.5 w-2 h-2 text-purple-300 animate-sparkle-sm" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
-                      </svg>
-                    </span>
-                    <span class="text-sm">El contenido se está generando</span>
-                  </div>
-                <% else %>
-                  <p class="text-neutral-400 text-sm">Esta sección está en desarrollo</p>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-        </div>
-
-        <%# Section 4: Lista de Cotejo %>
-        <div class="syllabus-section" data-controller="collapsible-section">
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <button type="button"
-                    class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 hover:text-neutral-700 transition-colors text-left"
-                    data-action="click->collapsible-section#toggle">
-              <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 flex-shrink-0"
-                   data-collapsible-section-target="icon"
-                   fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-              4. Lista de Cotejo
-            </button>
-
-            <% if @learning_session_status != :approved %>
-              <div class="flex-shrink-0">
-                <% if @learning_session_status == :pending %>
-                  <span class="<%= badge_classes(variant: :default, size: :sm) %>">
-                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    Pendiente
-                  </span>
-                <% elsif @learning_session_status == :in_development %>
-                  <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">
-                    <svg class="w-3 h-3 mr-1 animate-spin" fill="none" viewBox="0 0 24 24">
-                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    En desarrollo
-                  </span>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-
-          <div class="section-content transition-all duration-200 pl-0 md:pl-6" data-collapsible-section-target="content">
-            <% if @learning_session_status == :approved %>
-              <div class="prose max-w-none">
-                <p class='text-neutral-600'>Contenido de lista de cotejo...</p>
-              </div>
-            <% else %>
-              <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">
-                <% if @learning_session_status == :in_development %>
-                  <div class="flex items-center gap-2 text-neutral-500">
-                    <span class="relative w-5 h-5 flex items-center justify-center">
-                      <svg class="w-4 h-4 text-purple-500 animate-sparkle-main" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
-                      </svg>
-                      <svg class="absolute -top-0.5 -right-0.5 w-2 h-2 text-purple-300 animate-sparkle-sm" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
-                      </svg>
-                    </span>
-                    <span class="text-sm">El contenido se está generando</span>
-                  </div>
-                <% else %>
-                  <p class="text-neutral-400 text-sm">Esta sección está en desarrollo</p>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
-        </div>
+        <%# Futuras secciones: III. ACTIVIDADES DE EVALUACIÓN, IV. LISTA DE COTEJO %>
 
       </div>
     </div>
-
-    <%# Actions Footer (only when status is approved) %>
-    <% if @learning_session_status == :approved %>
-      <%= render "app/learning_sessions/actions_footer" %>
-    <% end %>
 
   </div>
 </div>
