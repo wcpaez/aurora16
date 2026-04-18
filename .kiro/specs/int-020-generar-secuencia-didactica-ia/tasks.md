@@ -84,7 +84,7 @@
   - Agregar `overflow-x-auto` para scroll horizontal en mobile
   - _Requirements: INT-020-2, INT-020-8, INT-020-10_
 
-- [ ] INT-020-BOLT-010: Crear modal de regeneración con comentario
+- [x] INT-020-BOLT-010: Crear modal de regeneración con comentario
   - Crear partial `_regeneration_modal.html.erb`
   - Agregar formulario con textarea para `user_context` con placeholder en español
   - Usar componentes del Design System (input_classes, button_classes)

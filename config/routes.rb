@@ -113,7 +113,7 @@ Rails.application.routes.draw do
       resources :weeks, only: [] do
         resource :learning_session, only: [ :show ] do
           post :generate_didactic_sequence
-          post :regenerate_didactic_sequence
+          match :regenerate_didactic_sequence, via: [ :get, :post ]
         end
       end
     end

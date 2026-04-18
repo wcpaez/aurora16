@@ -32,11 +32,10 @@
           Generar con IA
         <% end %>
       <% elsif week.didactic_sequence_completed? %>
-        <%# Regenerate button - shown when content exists %>
-        <%= button_to regenerate_didactic_sequence_app_course_week_learning_session_path(course, week),
-                      method: :post,
-                      class: button_classes(variant: :outline, size: :sm),
-                      data: { turbo_frame: "_top" } do %>
+        <%# Regenerate button - shown when content exists - opens modal %>
+        <%= link_to regenerate_didactic_sequence_app_course_week_learning_session_path(course, week),
+                    class: button_classes(variant: :outline, size: :sm),
+                    data: { turbo_frame: "regeneration_modal" } do %>
           <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>

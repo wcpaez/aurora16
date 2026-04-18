@@ -204,5 +204,8 @@
   </div>
 </div>
 
+<%# Turbo Frame for regeneration modal %>
+<%= turbo_frame_tag "regeneration_modal" %>
+
 <%# Subscribe to Turbo Streams for real-time updates %>
 <%= turbo_stream_from "syllabus_#{@syllabus.id}" %>

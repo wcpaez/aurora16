@@ -1,0 +1,59 @@
+<%= turbo_frame_tag "regeneration_modal" do %>
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4" data-controller="modal">
+    <!-- Backdrop -->
+    <div class="fixed inset-0 bg-neutral-900/50" data-action="click->modal#close"></div>
+
+    <!-- Modal Container -->
+    <div class="relative bg-white rounded-xl shadow-lg w-full max-w-lg max-h-[90vh] overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between p-6 border-b border-neutral-200">
+        <h3 class="text-lg font-semibold text-neutral-900">
+          Regenerar Secuencia Didáctica
+        </h3>
+        <button type="button"
+                data-action="click->modal#close"
+                class="text-neutral-400 hover:text-neutral-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6">
+        <%= form_with url: regenerate_didactic_sequence_app_course_week_learning_session_path(@course, @week),
+                      method: :post,
+                      data: { turbo_frame: "_top" } do |form| %>
+
+          <div class="space-y-4">
+            <!-- Instructions -->
+            <p class="text-sm text-neutral-600">
+              Proporciona comentarios o instrucciones específicas para ajustar el contenido generado.
+              Por ejemplo: "Incluir más actividades prácticas" o "Enfocarse en metodologías activas".
+            </p>
+
+            <!-- Textarea -->
+            <div>
+              <%= form.label :user_context, "Comentarios para regeneración", class: "block text-sm font-medium text-neutral-700 mb-2" %>
+              <%= form.text_area :user_context,
+                                 placeholder: "Ejemplo: Necesito que las actividades del momento INICIO sean más dinámicas y participativas...",
+                                 rows: 6,
+                                 class: textarea_classes(state: :default, size: :md) %>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center justify-end gap-3 pt-4">
+              <button type="button"
+                      data-action="click->modal#close"
+                      class="<%= button_classes(variant: :outline, size: :md) %>">
+                Cancelar
+              </button>
+              <%= form.submit "Regenerar",
+                              class: button_classes(variant: :ai, size: :md) %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
