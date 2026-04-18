@@ -9,7 +9,7 @@
   - Agregar índice único compuesto en learning_session_sections (learning_session_id, section_type)
   - _Requirements: INT-019-9_
 
-- [ ] INT-019-BOLT-002: Agregar traducciones i18n para Learning Session
+- [x] INT-019-BOLT-002: Agregar traducciones i18n para Learning Session
   - Agregar traducciones de section_types en es.yml
   - Agregar traducciones de status en es.yml
   - Agregar mensajes de error y éxito en es.yml

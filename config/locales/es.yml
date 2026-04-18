@@ -495,6 +495,57 @@ es:
         recovery_evaluation: "Evaluación de recuperación"
         no_weeks: "No hay programación semanal disponible."
         generating: "Generando programación semanal..."
+    learning_sessions:
+      show:
+        title: "Sesión de Aprendizaje"
+        back_to_syllabus: "Volver al sílabo"
+        regenerate: "Regenerar Sesión Completa"
+        generating_title: "Generando Sesión de Aprendizaje"
+        generating_description: "La sesión se está generando con IA. Verás el progreso en tiempo real."
+        completed_title: "Sesión de Aprendizaje Generada"
+        completed_description: "Tu sesión de aprendizaje está lista para usar."
+        error_title: "Error en la Generación"
+        error_description: "Ocurrió un error al generar la sesión. Puedes intentar regenerarla."
+      section:
+        regenerate: "Regenerar"
+        generating: "Generando..."
+        error: "Error al generar"
+        edited_at: "Editado %{time}"
+      regenerate_modal:
+        title: "Regenerar Sección"
+        description: "La sección será regenerada con IA. Puedes proporcionar instrucciones adicionales para personalizar el resultado."
+        context_label: "Instrucciones adicionales (opcional)"
+        context_placeholder: "Ej: Incluye más actividades prácticas, enfatiza el trabajo colaborativo, ajusta el tiempo de las actividades..."
+        submit: "Regenerar"
+        cancel: "Cancelar"
+      messages:
+        generation_started: "Generación de sesión de aprendizaje iniciada. Verás el progreso en tiempo real."
+        regeneration_started: "Regeneración de sesión iniciada."
+        section_regeneration_started: "Regeneración de sección iniciada."
+        not_found: "Sesión de aprendizaje no encontrada."
+        not_editable: "Esta sesión no puede ser editada porque el sílabo está finalizado."
+      generation_messages:
+        starting: "Iniciando generación de la sesión de aprendizaje..."
+        completed: "¡Sesión de aprendizaje generada exitosamente!"
+        error: "Error en la generación: %{message}"
+        generating_section: "Generando %{section}..."
+      section_titles:
+        general_info: "Información General"
+        didactic_sequence_inicio: "Secuencia Didáctica - Inicio"
+        didactic_sequence_proceso: "Secuencia Didáctica - Proceso"
+        didactic_sequence_cierre: "Secuencia Didáctica - Cierre"
+        evaluation_activity: "Actividad de Evaluación"
+        evaluation_instrument: "Instrumento de Evaluación"
+      empty_state:
+        title: "Sesión de Aprendizaje Pendiente"
+        description: "Genera la sesión de aprendizaje para esta semana con asistencia de IA."
+        action: "Generar Sesión de Aprendizaje"
+      card:
+        generate_button: "Generar Sesión de Aprendizaje"
+        view_button: "Ver Sesión de Aprendizaje"
+        generating_badge: "Generando..."
+        completed_badge: "Completada"
+        error_badge: "Error"
 
   # Common UI elements
   ui:
@@ -738,3 +789,22 @@ es:
           regular: "Semana Regular"
           recovery_process: "Proceso de Recuperación"
           recovery_evaluation: "Evaluación de Recuperación"
+      learning_session:
+        status:
+          pending: "Pendiente"
+          generating: "Generando..."
+          completed: "Completado"
+          failed: "Error"
+      learning_session_section:
+        section_types:
+          general_info: "I. Información General"
+          didactic_sequence_inicio: "II. Secuencia Didáctica - Inicio"
+          didactic_sequence_proceso: "II. Secuencia Didáctica - Proceso"
+          didactic_sequence_cierre: "II. Secuencia Didáctica - Cierre"
+          evaluation_activity: "III. Actividad de Evaluación"
+          evaluation_instrument: "III. Instrumento de Evaluación"
+        status:
+          pending: "Pendiente"
+          generating: "Generando..."
+          completed: "Completado"
+          error: "Error"
