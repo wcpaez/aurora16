@@ -38,7 +38,7 @@
   - Manejar errores y actualizar status a error si falla
   - _Requirements: INT-020-1, INT-020-6, INT-020-9_
 
-- [ ] INT-020-BOLT-005: Crear job LearningSessionSectionGenerationJob
+- [x] INT-020-BOLT-005: Crear job LearningSessionSectionGenerationJob
   - Crear archivo `app/jobs/learning_session_section_generation_job.rb`
   - Implementar método `perform` que reciba week_id, section_type y user_context opcional
   - Usar locale español con `I18n.with_locale(:es)`
