@@ -29,7 +29,7 @@
   - Implementar método privado `broadcast_replace` que use Turbo::StreamsChannel
   - _Requirements: INT-020-8, INT-020-9_
 
-- [ ] INT-020-BOLT-004: Crear servicio LearningSessionServices::DidacticSequenceGenerator
+- [x] INT-020-BOLT-004: Crear servicio LearningSessionServices::DidacticSequenceGenerator
   - Crear archivo `didactic_sequence_generator.rb` en `app/services/learning_session_services/`
   - Implementar método `initialize` que reciba week y user_context opcional
   - Implementar método `generate` que actualice status, genere contenido con LLM, actualice week y broadcast
