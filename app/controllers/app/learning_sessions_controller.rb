@@ -31,10 +31,7 @@ module App
     # POST: Regenerates the didactic sequence section with optional user context
     # Requirements: INT-020-7, INT-020-8
     def regenerate_didactic_sequence
-      if request.get?
-        # Render the modal for GET requests
-        render partial: "regeneration_modal", locals: { week: @week, course: @course }
-      else
+      if request.post?
         # Process the regeneration for POST requests
         @week.update!(didactic_sequence_status: :generating)
         user_context = params[:user_context]
@@ -44,6 +41,9 @@ module App
           format.html { redirect_to app_course_week_learning_session_path(@course, @week) }
           format.turbo_stream
         end
+      else
+        # Render the modal for GET/HEAD requests (default)
+        render partial: "regeneration_modal", locals: { week: @week, course: @course }
       end
     end
 
