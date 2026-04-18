@@ -1,42 +1,75 @@
 # frozen_string_literal: true
 
-require "ostruct"
-
 module App
   class LearningSessionsController < BaseController
     before_action :set_course
     before_action :set_week
-    before_action :set_learning_session
+    before_action :ensure_syllabus_editable, only: [ :generate_didactic_sequence, :regenerate_didactic_sequence ]
 
+    # GET /app/courses/:course_id/weeks/:week_id/learning_session
+    # Displays the learning session detail for a specific week
+    # Requirements: INT-020-1, INT-020-10
     def show
-      # Render learning session detail view
-      # The view will handle different status states through conditionals
+      @syllabus = @course.syllabus
+    end
+
+    # POST /app/courses/:course_id/weeks/:week_id/learning_session/generate_didactic_sequence
+    # Generates the didactic sequence section for the learning session
+    # Requirements: INT-020-1, INT-020-8
+    def generate_didactic_sequence
+      @week.update!(didactic_sequence_status: :generating)
+      LearningSessionSectionGenerationJob.perform_later(@week.id, :didactic_sequence)
+
+      respond_to do |format|
+        format.html { redirect_to app_course_week_learning_session_path(@course, @week) }
+        format.turbo_stream
+      end
+    end
+
+    # POST /app/courses/:course_id/weeks/:week_id/learning_session/regenerate_didactic_sequence
+    # Regenerates the didactic sequence section with optional user context
+    # Requirements: INT-020-7, INT-020-8
+    def regenerate_didactic_sequence
+      @week.update!(didactic_sequence_status: :generating)
+      user_context = params[:user_context]
+      LearningSessionSectionGenerationJob.perform_later(@week.id, :didactic_sequence, user_context)
+
+      respond_to do |format|
+        format.html { redirect_to app_course_week_learning_session_path(@course, @week) }
+        format.turbo_stream
+      end
     end
 
     private
 
+    # Sets the course (teaching assignment) from the URL parameter
+    # Ensures the current user owns this teaching assignment
     def set_course
       @course = current_user.teaching_assignments.find(params[:course_id])
     rescue ActiveRecord::RecordNotFound
-      redirect_to app_root_path, alert: "No tienes permiso para acceder a este curso"
+      redirect_to app_courses_path, alert: "Curso no encontrado"
     end
 
+    # Sets the week from the URL parameter
+    # Ensures the week belongs to the course's syllabus
     def set_week
       @week = @course.syllabus.syllabus_weeks.find(params[:week_id])
     rescue ActiveRecord::RecordNotFound
-      redirect_to app_course_syllabus_path(@course), alert: "La semana solicitada no existe"
+      redirect_to app_course_syllabus_path(@course), alert: "Semana no encontrada"
     end
 
-    def set_learning_session
-      # Since LearningSession model doesn't exist yet, we'll prepare a stub
-      # that returns a status for the view to handle
-      @learning_session = OpenStruct.new(
-        status: :pending,
-        week: @week
-      )
+    # Ensures the syllabus is editable (in draft status and course is active)
+    # Only applies to generation/regeneration actions
+    def ensure_syllabus_editable
+      return if @course.syllabus&.editable?
 
-      # Set the status for the view (using the helper method from SyllabusWeek)
-      @learning_session_status = @week.learning_session_status
+      respond_to do |format|
+        format.html do
+          redirect_to app_course_week_learning_session_path(@course, @week),
+                      alert: "El sílabo no es editable"
+        end
+        format.turbo_stream { head :forbidden }
+      end
     end
   end
 end

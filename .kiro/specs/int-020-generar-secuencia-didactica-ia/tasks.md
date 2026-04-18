@@ -54,7 +54,7 @@
   - Agregar rutas POST: `generate_didactic_sequence` y `regenerate_didactic_sequence`
   - _Requirements: INT-020-1_
 
-- [ ] INT-020-BOLT-007: Crear controlador App::LearningSessionsController
+- [x] INT-020-BOLT-007: Crear controlador App::LearningSessionsController
   - Crear archivo `app/controllers/app/learning_sessions_controller.rb`
   - Heredar de `App::BaseController`
   - Agregar before_actions: `set_course`, `set_week`, `ensure_syllabus_editable` (solo para acciones de generación)
