@@ -94,7 +94,7 @@
   - Reemplazar textos estáticos actuales ("Sesión de Aprendizaje", "En desarrollo", "Ver sesión")
   - _Requirements: INT-019-1_
 
-- [ ] INT-019-BOLT-009: Implementar Turbo Streams broadcasts
+- [x] INT-019-BOLT-009: Implementar Turbo Streams broadcasts
   - Configurar broadcast en LearningSessionGeneratorService.broadcast_section_update
   - Usar Turbo::StreamsChannel.broadcast_replace_to con target dinámico
   - Configurar turbo_stream_from en vista show

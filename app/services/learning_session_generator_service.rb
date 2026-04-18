@@ -40,8 +40,12 @@ class LearningSessionGeneratorService
       generation_duration_seconds: duration.to_i,
       llm_model: RubyLLM.config.default_model
     )
+
+    # Broadcast completion status
+    broadcast_status_update
   rescue StandardError => e
     @learning_session.update!(status: :failed)
+    broadcast_status_update
     Rails.logger.error("LearningSession generation failed: #{e.message}")
     raise
   end
@@ -317,16 +321,31 @@ class LearningSessionGeneratorService
   def broadcast_section_update(section, status:, error_message: nil)
     locals = {
       section: section,
-      learning_session: @learning_session
+      learning_session: @learning_session,
+      course: @teaching_assignment,
+      week: @week,
+      editable: @learning_session.editable?
     }
 
     locals[:error_message] = error_message if error_message
 
     Turbo::StreamsChannel.broadcast_replace_to(
-      "learning_session_#{@learning_session.id}",
+      @learning_session,
       target: "learning_session_section_#{section.id}",
       partial: "app/learning_sessions/section",
       locals: locals
+    )
+  end
+
+  # Broadcast status banner updates
+  def broadcast_status_update
+    Turbo::StreamsChannel.broadcast_replace_to(
+      @learning_session,
+      target: "learning_session_status",
+      partial: "app/learning_sessions/status",
+      locals: {
+        learning_session: @learning_session
+      }
     )
   end
 end
