@@ -19,7 +19,7 @@
   - Incluir formato de salida con tabla HTML usando clases de Tailwind CSS
   - _Requirements: INT-020-2, INT-020-3, INT-020-4, INT-020-5, INT-020-6_
 
-- [-] INT-020-BOLT-003: Crear servicio LearningSessionServices::Broadcaster
+- [x] INT-020-BOLT-003: Crear servicio LearningSessionServices::Broadcaster
   - Crear directorio `app/services/learning_session_services/`
   - Crear archivo `broadcaster.rb`
   - Implementar método `initialize` que reciba week
