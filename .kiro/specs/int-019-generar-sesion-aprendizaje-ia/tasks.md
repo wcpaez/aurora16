@@ -16,7 +16,7 @@
   - Agregar labels de UI en es.yml
   - _Requirements: INT-019-4_
 
-- [ ] INT-019-BOLT-003: Implementar LearningSessionGeneratorService
+- [x] INT-019-BOLT-003: Implementar LearningSessionGeneratorService
   - Crear servicio con constante SECTIONS definiendo las 6 secciones
   - Implementar método build_context_data para obtener datos desde SyllabusWeek, Syllabus, TeachingAssignment
   - Implementar método build_prompt con template genérico y datos dinámicos
