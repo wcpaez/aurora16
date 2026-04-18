@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_18_164045) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_18_221212) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -208,6 +208,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_164045) do
     t.text "capacity_indicator"
     t.text "content_description"
     t.datetime "created_at", null: false
+    t.text "didactic_sequence"
+    t.datetime "didactic_sequence_edited_at"
+    t.datetime "didactic_sequence_generated_at"
+    t.integer "didactic_sequence_status", default: 0
     t.datetime "edited_at"
     t.date "end_date", null: false
     t.string "evaluation_instrument"

@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-020-BOLT-001: Extender modelo SyllabusWeek con campos para secuencia didáctica
+- [x] INT-020-BOLT-001: Extender modelo SyllabusWeek con campos para secuencia didáctica
   - Crear migración para agregar campos: `didactic_sequence` (text), `didactic_sequence_status` (integer), `didactic_sequence_generated_at` (datetime), `didactic_sequence_edited_at` (datetime)
   - Agregar enum `didactic_sequence_status` con valores: pending (0), generating (1), completed (2), error (3)
   - Agregar scopes: `with_didactic_sequence`, `didactic_sequence_completed`
@@ -106,32 +106,32 @@
   - Usar `app_course_week_learning_session_path(@course, week)` como ruta
   - _Requirements: INT-020-10_
 
-- [ ]* INT-020-BOLT-013: Escribir tests unitarios para SyllabusWeek
+- [ ] INT-020-BOLT-013: Escribir tests unitarios para SyllabusWeek
   - Crear spec para validar enum states
   - Crear spec para validar scopes
   - Crear spec para validar método `didactic_sequence_editable?`
   - _Requirements: INT-020-1_
 
-- [ ]* INT-020-BOLT-014: Escribir tests unitarios para método didactic_sequence
+- [ ] INT-020-BOLT-014: Escribir tests unitarios para método didactic_sequence
   - Crear spec para validar que el prompt incluye todo el contexto requerido
   - Crear spec para validar formato del prompt
   - Crear spec para validar con diferentes datos de week
   - _Requirements: INT-020-6_
 
-- [ ]* INT-020-BOLT-015: Escribir tests unitarios para DidacticSequenceGenerator
+- [ ] INT-020-BOLT-015: Escribir tests unitarios para DidacticSequenceGenerator
   - Crear spec para validar generación exitosa
   - Crear spec para validar manejo de errores
   - Crear spec para validar actualización de status
   - _Requirements: INT-020-1_
 
-- [ ]* INT-020-BOLT-016: Escribir tests de integración para LearningSessionSectionGenerationJob
+- [ ] INT-020-BOLT-016: Escribir tests de integración para LearningSessionSectionGenerationJob
   - Crear spec para validar que el job se encola correctamente
   - Crear spec para validar procesamiento exitoso
   - Crear spec para validar manejo de errores
   - Crear spec para validar lógica de retry
   - _Requirements: INT-020-1_
 
-- [ ]* INT-020-BOLT-017: Escribir tests de request para LearningSessionsController
+- [ ] INT-020-BOLT-017: Escribir tests de request para LearningSessionsController
   - Crear spec para acción show
   - Crear spec para acción generate_didactic_sequence
   - Crear spec para acción regenerate_didactic_sequence
