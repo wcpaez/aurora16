@@ -4,11 +4,12 @@
 # Follows the same pattern as SyllabusGeneratorService
 class LearningSessionGeneratorService
   SECTIONS = [
-    { type: :didactic_sequence_inicio, position: 1 },
-    { type: :didactic_sequence_proceso, position: 2 },
-    { type: :didactic_sequence_cierre, position: 3 },
-    { type: :evaluation_activity, position: 4 },
-    { type: :evaluation_instrument, position: 5 }
+    { type: :general_info, position: 1 },
+    { type: :didactic_sequence_inicio, position: 2 },
+    { type: :didactic_sequence_proceso, position: 3 },
+    { type: :didactic_sequence_cierre, position: 4 },
+    { type: :evaluation_activity, position: 5 },
+    { type: :evaluation_instrument, position: 6 }
   ].freeze
 
   attr_reader :learning_session, :week, :syllabus, :teaching_assignment
@@ -51,6 +52,8 @@ class LearningSessionGeneratorService
 
   # Generate a single section
   def generate_section(section, user_context: nil)
+    return unless section
+
     section.update!(status: :generating)
     broadcast_section_update(section, status: :generating)
 
@@ -67,11 +70,11 @@ class LearningSessionGeneratorService
 
     broadcast_section_update(section, status: :completed)
   rescue StandardError => e
-    section.update!(
+    section&.update!(
       status: :error,
       error_message: e.message
     )
-    broadcast_section_update(section, status: :error, error_message: e.message)
+    broadcast_section_update(section, status: :error, error_message: e.message) if section
     Rails.logger.error("LearningSessionSection generation failed: #{e.message}")
     raise
   end
@@ -128,6 +131,18 @@ class LearningSessionGeneratorService
   # Generate section-specific prompts
   def section_specific_prompt(section_type, context)
     case section_type.to_sym
+    when :general_info
+      <<~PROMPT
+        Genera la sección I. Información General en formato de tabla markdown SIMPLE.
+
+        Incluye:
+        - Nombre de la sesión: #{context[:session_name]}
+        - Indicador de logro: #{context[:achievement_indicator]}
+        - Duración: #{context[:total_hours]} horas
+        - Fecha: [dejar en blanco]
+
+        Formato de tabla markdown simple con 2 columnas.
+      PROMPT
     when :didactic_sequence_inicio
       <<~PROMPT
         Genera el momento INICIO en formato de tabla markdown SIMPLE.

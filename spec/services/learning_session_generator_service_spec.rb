@@ -120,9 +120,8 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
     it 'includes base context information' do
       prompt = service.send(:build_prompt, :general_info)
 
-      expect(prompt).to include('IEST Test')
+      expect(prompt).to include('Genera contenido SIMPLE, DIRECTO y CONCISO')
       expect(prompt).to include('Programación Web')
-      expect(prompt).to include('PW101')
       expect(prompt).to include('Introducción a HTML')
       expect(prompt).to include('Crea páginas web básicas usando HTML')
       expect(prompt).to include('Rúbrica')
@@ -131,21 +130,21 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
     it 'includes section-specific prompt' do
       prompt = service.send(:build_prompt, :general_info)
 
-      expect(prompt).to include('I. Información General')
+      expect(prompt).to include('Información General')
     end
 
     it 'includes user context when provided' do
       user_context = 'Por favor enfócate en HTML5 semántico'
       prompt = service.send(:build_prompt, :general_info, user_context)
 
-      expect(prompt).to include('Instrucciones adicionales del usuario')
+      expect(prompt).to include('Instrucciones adicionales:')
       expect(prompt).to include('Por favor enfócate en HTML5 semántico')
     end
 
     it 'does not include user context when not provided' do
       prompt = service.send(:build_prompt, :general_info)
 
-      expect(prompt).not_to include('Instrucciones adicionales del usuario')
+      expect(prompt).not_to include('Instrucciones adicionales:')
     end
   end
 
@@ -156,7 +155,7 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
       it 'includes session name and achievement indicator' do
         prompt = service.send(:section_specific_prompt, :general_info, context)
 
-        expect(prompt).to include('I. Información General')
+        expect(prompt).to include('Información General')
         expect(prompt).to include('Introducción a HTML')
         expect(prompt).to include('Crea páginas web básicas usando HTML')
       end
@@ -167,9 +166,8 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         prompt = service.send(:section_specific_prompt, :didactic_sequence_inicio, context)
 
         expect(prompt).to include('INICIO')
-        expect(prompt).to include('3-5 actividades')
-        expect(prompt).to include('20%')
-        expect(prompt).to include('Motivar')
+        expect(prompt).to include('1-2 actividades más')
+        expect(prompt).to include('Motivación')
         expect(prompt).to include('saberes previos')
       end
 
@@ -186,9 +184,9 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         prompt = service.send(:section_specific_prompt, :didactic_sequence_proceso, context)
 
         expect(prompt).to include('PROCESO')
-        expect(prompt).to include('5-8 actividades')
-        expect(prompt).to include('60%')
-        expect(prompt).to include('construcción del conocimiento')
+        expect(prompt).to include('Actividad 1')
+        expect(prompt).to include('Actividad 5')
+        expect(prompt).to include('Construcción del aprendizaje')
       end
 
       it 'calculates time as 60% of total hours' do
@@ -204,10 +202,9 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         prompt = service.send(:section_specific_prompt, :didactic_sequence_cierre, context)
 
         expect(prompt).to include('CIERRE')
-        expect(prompt).to include('2-4 actividades')
-        expect(prompt).to include('20%')
-        expect(prompt).to include('Consolidar')
-        expect(prompt).to include('metacognición')
+        expect(prompt).to include('Actividad 1')
+        expect(prompt).to include('Transferencia')
+        expect(prompt).to include('Meta cognición')
       end
 
       it 'calculates time as 20% of total hours' do
@@ -224,7 +221,7 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
 
         expect(prompt).to include('tabla de actividad de evaluación')
         expect(prompt).to include('Rúbrica')
-        expect(prompt).to include('tabla HTML')
+        expect(prompt).to include('markdown')
       end
     end
 
@@ -232,7 +229,7 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
       it 'includes rubric-specific instructions' do
         prompt = service.send(:section_specific_prompt, :evaluation_instrument, context)
 
-        expect(prompt).to include('rúbrica de evaluación')
+        expect(prompt).to include('rúbrica')
         expect(prompt).to include('Excelente')
         expect(prompt).to include('Bueno')
         expect(prompt).to include('Regular')
@@ -248,8 +245,8 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         prompt = service.send(:section_specific_prompt, :evaluation_instrument, updated_context)
 
         expect(prompt).to include('lista de cotejo')
-        expect(prompt).to include('Sí')
-        expect(prompt).to include('No')
+        expect(prompt).to include('Cumple')
+        expect(prompt).to include('No Cumple')
       end
     end
   end

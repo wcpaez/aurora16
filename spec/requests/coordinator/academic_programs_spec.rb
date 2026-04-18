@@ -194,7 +194,7 @@ RSpec.describe 'Coordinator::AcademicPrograms', type: :request do
 
       it 'returns unprocessable entity status' do
         patch coordinator_academic_program_path, params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it 'displays error message' do
@@ -388,7 +388,7 @@ RSpec.describe 'Coordinator::AcademicPrograms', type: :request do
 
       it 'returns unprocessable entity status' do
         patch coordinator_academic_program_path, params: params_with_invalid_template
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it 'displays validation error' do

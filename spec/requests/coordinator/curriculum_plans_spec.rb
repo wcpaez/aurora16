@@ -213,7 +213,7 @@ RSpec.describe 'Coordinator::CurriculumPlans', type: :request do
 
       it 'renders new template with errors' do
         post coordinator_curriculum_plans_path, params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('Nuevo Plan de Estudios')
       end
 
@@ -391,7 +391,7 @@ RSpec.describe 'Coordinator::CurriculumPlans', type: :request do
 
       it 'renders edit template with errors' do
         patch coordinator_curriculum_plan_path(curriculum_plan), params: invalid_update_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('Editar Plan de Estudios')
       end
 

@@ -253,7 +253,7 @@ RSpec.describe 'Coordinator::ModularCertifications', type: :request do
 
       it 're-renders new template with errors' do
         post coordinator_curriculum_plan_modular_certifications_path(curriculum_plan), params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('Nuevo Módulo Formativo')
       end
 
@@ -292,7 +292,7 @@ RSpec.describe 'Coordinator::ModularCertifications', type: :request do
       it 'displays validation error' do
         post coordinator_curriculum_plan_modular_certifications_path(curriculum_plan),
              params: duplicate_position_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end
@@ -416,7 +416,7 @@ RSpec.describe 'Coordinator::ModularCertifications', type: :request do
       it 're-renders edit template with errors' do
         patch coordinator_curriculum_plan_modular_certification_path(curriculum_plan, modular_certification),
               params: invalid_update_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('Editar Módulo Formativo')
       end
 

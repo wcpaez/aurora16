@@ -284,7 +284,7 @@ RSpec.describe 'Coordinator::DidacticUnits', type: :request do
 
       it 're-renders new template with errors' do
         post coordinator_modular_certification_didactic_units_path(modular_certification), params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('Nueva Unidad Didáctica')
       end
 
@@ -492,7 +492,7 @@ RSpec.describe 'Coordinator::DidacticUnits', type: :request do
       it 're-renders edit template with errors' do
         patch coordinator_modular_certification_didactic_unit_path(modular_certification, didactic_unit),
               params: invalid_update_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('Editar Unidad Didáctica')
       end
 

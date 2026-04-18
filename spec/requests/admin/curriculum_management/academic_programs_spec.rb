@@ -131,7 +131,7 @@ RSpec.describe 'Admin::CurriculumManagement::AcademicPrograms', type: :request d
         patch admin_curriculum_management_academic_program_path(academic_program),
               params: { academic_program: { coordinator_id: coordinator.id } }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it 'displays error message with conflicting program name' do
@@ -154,7 +154,7 @@ RSpec.describe 'Admin::CurriculumManagement::AcademicPrograms', type: :request d
         patch admin_curriculum_management_academic_program_path(academic_program),
               params: { academic_program: { coordinator_id: coordinator.id } }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('ya está asignado al programa')
         expect(response.body).to include('Coordinador Académico')
       end
@@ -188,7 +188,7 @@ RSpec.describe 'Admin::CurriculumManagement::AcademicPrograms', type: :request d
         patch admin_curriculum_management_academic_program_path(academic_program),
               params: { academic_program: { coordinator_id: profesor.id } }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it 'displays role validation error' do
