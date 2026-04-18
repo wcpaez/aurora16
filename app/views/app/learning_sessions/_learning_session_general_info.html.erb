@@ -49,7 +49,16 @@
 
   # Extract competencies and indicators with truncation to 200 chars
   module_competency = modular_certification&.competencies&.truncate(200) || "-"
-  employability_competency = academic_program.employability_competencies&.first&.truncate(200) || "-"
+
+  # employability_competencies is an array of hashes with 'title' and 'description'
+  employability_competency = if academic_program.employability_competencies.present? && academic_program.employability_competencies.first
+    first_comp = academic_program.employability_competencies.first
+    comp_text = "#{first_comp['title']}: #{first_comp['description']}"
+    comp_text.truncate(200)
+  else
+    "-"
+  end
+
   capacity_description = didactic_unit.capacity_description&.truncate(200) || "-"
 
   # Get first indicator from didactic unit (JSONB array)

@@ -18,7 +18,7 @@
   - Escribir todas las etiquetas directamente en español (NO usar i18n)
   - _Requirements: INT-019-1, INT-019-7, INT-019-8_
 
-- [ ] INT-019-BOLT-003: Poblar las primeras 5 filas de la tabla
+- [x] INT-019-BOLT-003: Poblar las primeras 5 filas de la tabla
   - Fila 1.1: "Programa de Estudios" - `academic_program.name`
   - Fila 1.2: "Módulo formativo" - `modular_certification&.name || "-"`
   - Fila 1.3: "Competencia del módulo" - `modular_certification&.competencies&.truncate(200) || "-"`
@@ -27,7 +27,7 @@
   - Escribir etiquetas directamente en español en el HTML
   - _Requirements: INT-019-2, INT-019-3_
 
-- [ ] INT-019-BOLT-004: Poblar las filas 6-10 de la tabla
+- [x] INT-019-BOLT-004: Poblar las filas 6-10 de la tabla
   - Fila 1.6: "Periodo Lectivo" - `academic_period.code`
   - Fila 1.7: "Periodo Académico" - `semester_roman` (calculado)
   - Fila 1.8: "Capacidad de la unidad didáctica" - `didactic_unit.capacity_description&.truncate(200) || "-"`
@@ -36,7 +36,7 @@
   - Escribir etiquetas directamente en español en el HTML
   - _Requirements: INT-019-3, INT-019-4_
 
-- [ ] INT-019-BOLT-005: Poblar las filas 11-15 de la tabla
+- [x] INT-019-BOLT-005: Poblar las filas 11-15 de la tabla
   - Fila 1.11: "Sesión de aprendizaje" - `week.learning_session || "-"`
   - Fila 1.12: "Fechas de desarrollo" - formatear con `I18n.l(week.start_date, format: :long)` y `I18n.l(week.end_date, format: :long)`
   - Fila 1.13: "Tipo de actividad" - usar case statement para traducir week_type (regular, recovery_process, recovery_evaluation)
@@ -45,7 +45,7 @@
   - Escribir etiquetas directamente en español en el HTML
   - _Requirements: INT-019-5, INT-019-6_
 
-- [ ] INT-019-BOLT-006: Integrar el partial en la vista de sesión de aprendizaje
+- [x] INT-019-BOLT-006: Integrar el partial en la vista de sesión de aprendizaje
   - Modificar `app/views/app/learning_sessions/show.html.erb`
   - Actualizar la llamada a `section_block` para la Sección 1 (Información General)
   - Cambiar el parámetro `content` para usar `render("app/learning_sessions/learning_session_general_info", week: @week)`
