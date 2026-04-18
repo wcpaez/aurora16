@@ -65,7 +65,7 @@
   - Soportar formatos HTML y Turbo Stream
   - _Requirements: INT-020-1, INT-020-7, INT-020-8_
 
-- [ ] INT-020-BOLT-008: Crear partials para estados de la sección
+- [x] INT-020-BOLT-008: Crear partials para estados de la sección
   - Crear directorio `app/views/app/learning_sessions/`
   - Crear archivo `_didactic_sequence_generating.html.erb` con spinner y mensaje "Generando secuencia didáctica..."
   - Crear archivo `_didactic_sequence_error.html.erb` con mensaje de error en español
