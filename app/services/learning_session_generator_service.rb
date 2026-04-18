@@ -4,12 +4,11 @@
 # Follows the same pattern as SyllabusGeneratorService
 class LearningSessionGeneratorService
   SECTIONS = [
-    { type: :general_info, position: 1 },
-    { type: :didactic_sequence_inicio, position: 2 },
-    { type: :didactic_sequence_proceso, position: 3 },
-    { type: :didactic_sequence_cierre, position: 4 },
-    { type: :evaluation_activity, position: 5 },
-    { type: :evaluation_instrument, position: 6 }
+    { type: :didactic_sequence_inicio, position: 1 },
+    { type: :didactic_sequence_proceso, position: 2 },
+    { type: :didactic_sequence_cierre, position: 3 },
+    { type: :evaluation_activity, position: 4 },
+    { type: :evaluation_instrument, position: 5 }
   ].freeze
 
   attr_reader :learning_session, :week, :syllabus, :teaching_assignment
@@ -129,14 +128,6 @@ class LearningSessionGeneratorService
   # Generate section-specific prompts
   def section_specific_prompt(section_type, context)
     case section_type.to_sym
-    when :general_info
-      <<~PROMPT
-        Genera solo estos dos elementos (texto plano):
-
-        **Sesión de Aprendizaje:** #{context[:session_name]}
-
-        **Indicador de logro:** #{context[:achievement_indicator]}
-      PROMPT
     when :didactic_sequence_inicio
       <<~PROMPT
         Genera el momento INICIO en formato de tabla markdown SIMPLE.

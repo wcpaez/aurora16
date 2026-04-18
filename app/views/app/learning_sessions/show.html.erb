@@ -49,29 +49,10 @@
                  organization: @course.organization,
                  title: "SESIÓN DE APRENDIZAJE" %>
 
-      <%# Week Information %>
-      <div class="mb-8 pb-6 border-b border-neutral-200">
-        <% if @week.session_name.present? %>
-          <div class="mb-4">
-            <h2 class="text-lg font-semibold text-neutral-900">
-              <%= @week.session_name %>
-            </h2>
-            <% if @week.start_date && @week.end_date %>
-              <p class="text-sm text-neutral-500 mt-1">
-                <%= l(@week.start_date, format: :short) %> - <%= l(@week.end_date, format: :short) %>
-              </p>
-            <% end %>
-          </div>
-        <% end %>
-
-        <% if @week.capacity_indicator.present? %>
-          <div>
-            <p class="text-sm text-neutral-700">
-              <span class="font-medium">Indicador de logro:</span> <%= @week.capacity_indicator %>
-            </p>
-          </div>
-        <% end %>
-      </div>
+      <%# General Information Table %>
+      <%= render "app/learning_sessions/general_info_table",
+                 course: @course,
+                 syllabus_week: @week %>
 
       <%# Sections %>
       <div class="space-y-8 print:space-y-6" id="learning_session_sections">

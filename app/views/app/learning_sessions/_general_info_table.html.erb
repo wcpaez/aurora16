@@ -1,0 +1,269 @@
+<%#
+  General Information Table for Learning Session
+
+  Displays fixed data from the course and its relationships.
+  Similar to syllabus general info but focused on session-specific data.
+
+  Data sources:
+  - Academic Program: course.didactic_unit.curriculum_plan.academic_program
+  - Modular Certification: course.didactic_unit.modular_certification
+  - Didactic Unit: course.didactic_unit
+  - Academic Period: course.academic_period
+  - User (Teacher): course.user
+  - Week: syllabus_week (for session-specific data)
+%>
+
+<%
+  # Extract all related data
+  didactic_unit = course.didactic_unit
+  modular_certification = didactic_unit.modular_certification
+  curriculum_plan = didactic_unit.curriculum_plan
+  academic_program = curriculum_plan.academic_program
+  academic_period = course.academic_period
+  teacher = course.user
+  week = syllabus_week
+
+  # Format semester/period (I, II, III, etc.)
+  semester_roman = case didactic_unit.recommended_semester
+    when 1 then "I"
+    when 2 then "II"
+    when 3 then "III"
+    when 4 then "IV"
+    when 5 then "V"
+    when 6 then "VI"
+    else didactic_unit.recommended_semester&.to_s || "-"
+  end
+
+  # Get competency from didactic unit
+  competency_description = modular_certification.competencies || "-"
+
+  # Get employability competency from academic program
+  employability_competency = if academic_program.employability_competencies.present?
+    first_competency = academic_program.employability_competencies.first
+    if first_competency.is_a?(Hash)
+      # Format: "Title - Description"
+      "#{first_competency['title']} - #{first_competency['description']}"
+    else
+      first_competency.to_s
+    end
+  else
+    "Trabajo colaborativo. - Participar activamente en objetivos comunes, con respeto, justicia y sin estereotipos."
+  end
+
+  # Get capacity from didactic unit
+  capacity_description = didactic_unit.capacity_description || "-"
+
+  # Get indicator from week
+  achievement_indicator = week.capacity_indicator || "-"
+
+  # Get session indicator from week
+  session_indicator = week.session_indicators || "-"
+
+  # Format dates as range
+  date_display = if week.start_date && week.end_date
+    start_formatted = week.start_date.strftime("%Y-%^b-%d")
+    end_formatted = week.end_date.strftime("%Y-%^b-%d")
+
+    # If same date, show only once
+    if week.start_date == week.end_date
+      start_formatted
+    else
+      "#{start_formatted} al #{end_formatted}"
+    end
+  else
+    "-"
+  end
+
+  # Activity type (based on hours)
+  theoretical_hours = didactic_unit.theoretical_hours || 0
+  practical_hours = didactic_unit.practical_hours || 0
+  activity_type = if theoretical_hours > 0 && practical_hours > 0
+    "Teórico-Práctico ( X ) Teórico ( ) Práctico ( )"
+  elsif theoretical_hours > 0
+    "Teórico-Práctico ( ) Teórico ( X ) Práctico ( )"
+  elsif practical_hours > 0
+    "Teórico-Práctico ( ) Teórico ( ) Práctico ( X )"
+  else
+    "Teórico-Práctico ( ) Teórico ( ) Práctico ( )"
+  end
+
+  # Calculate weekly hours
+  theoretical_hours_weekly = theoretical_hours / 16
+  practical_hours_weekly = practical_hours / 16
+  hours_display = "Teóricas: #{theoretical_hours_weekly.to_i.to_s.rjust(2, '0')} Horas Practicas: #{practical_hours_weekly.to_i.to_s.rjust(2, '0')} Horas"
+%>
+
+<div class="mb-8" data-controller="collapsible-section">
+  <%# Section Header - Clickable to collapse %>
+  <div class="flex items-center justify-between mb-3 print:mb-2">
+    <button type="button"
+            class="flex items-center gap-2 text-base font-semibold text-neutral-900 print:text-base hover:text-neutral-700 transition-colors print:pointer-events-none"
+            data-action="click->collapsible-section#toggle">
+      <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 print:hidden"
+           data-collapsible-section-target="icon"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+      I. Información General
+    </button>
+  </div>
+
+  <%# General Information Table - Collapsible %>
+  <div class="section-content transition-all duration-200 pl-0 md:pl-6 print:pl-0" data-collapsible-section-target="content">
+    <div class="border border-neutral-200 rounded-lg overflow-x-auto -mx-4 md:mx-0">
+    <table class="w-full text-sm min-w-[400px]">
+      <tbody class="divide-y divide-neutral-200">
+        <%# 1.1 Programa de estudios %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 w-2/5 print:w-1/3 text-xs md:text-sm">
+            1.1. Programa de estudios
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= academic_program.name %>
+          </td>
+        </tr>
+
+        <%# 1.2 Módulo Formativo %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.2. Módulo Formativo
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= modular_certification.name %>
+          </td>
+        </tr>
+
+        <%# 1.3 Competencia del módulo %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.3. Competencia del módulo
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= competency_description %>
+          </td>
+        </tr>
+
+        <%# 1.4 Competencia para la empleabilidad %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.4. Competencia para la empleabilidad
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= employability_competency %>
+          </td>
+        </tr>
+
+        <%# 1.5 Unidad didáctica %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.5. Unidad didáctica
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= didactic_unit.name %>
+          </td>
+        </tr>
+
+        <%# 1.6 Periodo Lectivo %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.6. Periodo Lectivo
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= academic_period.code %>
+          </td>
+        </tr>
+
+        <%# 1.7 Periodo académico %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.7. Periodo académico
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= semester_roman %>
+          </td>
+        </tr>
+
+        <%# 1.8 Capacidad de la unidad didáctica %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.8. Capacidad de la unidad didáctica
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= capacity_description %>
+          </td>
+        </tr>
+
+        <%# 1.9 Indicador de logro de la capacidad %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.9. Indicador de logro de la capacidad
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= achievement_indicator %>
+          </td>
+        </tr>
+
+        <%# 1.10 Indicador de logro vinculado a la sesión de aprendizaje %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.10. Indicador de logro vinculado a la sesión de aprendizaje
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= session_indicator %>
+          </td>
+        </tr>
+
+        <%# 1.11 Sesión de Aprendizaje %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.11. Sesión de Aprendizaje
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= week.session_name %>
+          </td>
+        </tr>
+
+        <%# 1.12 Fechas de desarrollo %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.12. Fechas de desarrollo
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= date_display %>
+          </td>
+        </tr>
+
+        <%# 1.13 Tipo de actividad %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.13. Tipo de actividad
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= activity_type %>
+          </td>
+        </tr>
+
+        <%# 1.14 Horas de dedicación pedagógica %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.14. Horas de dedicación pedagógica
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= hours_display %>
+          </td>
+        </tr>
+
+        <%# 1.15 Docente responsable %>
+        <tr>
+          <td class="px-3 md:px-4 py-2.5 bg-neutral-50 font-medium text-neutral-700 text-xs md:text-sm">
+            1.15. Docente responsable
+          </td>
+          <td class="px-3 md:px-4 py-2.5 text-neutral-900 text-xs md:text-sm">
+            <%= course.display_formal_name %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</div>
