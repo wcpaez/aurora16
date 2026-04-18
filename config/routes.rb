@@ -111,7 +111,10 @@ Rails.application.routes.draw do
 
       # Learning sessions nested under weeks
       resources :weeks, only: [] do
-        resource :learning_session, only: [ :show ]
+        resource :learning_session, only: [ :show ] do
+          post :generate_didactic_sequence
+          post :regenerate_didactic_sequence
+        end
       end
     end
   end

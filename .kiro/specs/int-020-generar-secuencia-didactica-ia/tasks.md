@@ -47,7 +47,7 @@
   - Configurar retry con backoff exponencial (3 intentos)
   - _Requirements: INT-020-1, INT-020-8, INT-020-9_
 
-- [ ] INT-020-BOLT-006: Agregar rutas para learning sessions
+- [x] INT-020-BOLT-006: Agregar rutas para learning sessions
   - Abrir archivo `config/routes.rb`
   - Dentro del namespace `app`, agregar rutas anidadas bajo `resources :courses`
   - Agregar `resources :weeks, only: [] do` con `resource :learning_session, only: [:show]`
