@@ -220,6 +220,15 @@
 }
 
 @layer utilities {
+  /* AI Glow Effects */
+  .ai-glow {
+    box-shadow: 0 0 20px rgb(134 39 229 / 0.15);
+  }
+
+  .ai-glow-strong {
+    box-shadow: 0 20px 60px -20px rgb(134 39 229 / 0.35);
+  }
+
   .animate-fade-in {
     animation: fade-in 0.2s ease-out;
   }

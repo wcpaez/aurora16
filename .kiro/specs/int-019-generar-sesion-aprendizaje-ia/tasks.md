@@ -85,7 +85,7 @@
   - Usar design system modal components
   - _Requirements: INT-019-5_
 
-- [ ] INT-019-BOLT-008: Actualizar week card con botón de generación
+- [x] INT-019-BOLT-008: Actualizar week card con botón de generación
   - Modificar partial del week card en syllabus show view
   - Agregar condicional: si no existe learning_session, mostrar botón "Generar Sesión de Aprendizaje"
   - Aplicar button_classes(variant: :ai) con ai-glow effect
