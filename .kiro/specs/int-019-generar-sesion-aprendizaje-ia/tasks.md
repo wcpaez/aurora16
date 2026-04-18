@@ -135,7 +135,7 @@
   - Mock de LLM service
   - _Requirements: INT-019-2, INT-019-3, INT-019-7_
 
-- [ ] INT-019-BOLT-014: Escribir tests de integración para controller
+- [x] INT-019-BOLT-014: Escribir tests de integración para controller
   - Test de show action creando nueva learning_session
   - Test de show action con learning_session existente
   - Test de regenerate action

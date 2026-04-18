@@ -400,7 +400,7 @@ es:
         cancel: "Cancelar"
     learning_sessions:
       week_not_found: "Semana no encontrada."
-      not_editable: "Esta sesión de aprendizaje no puede ser editada porque el sílabo ya fue finalizado."
+      not_editable: "Esta sesión de aprendizaje no puede ser editada porque el sílabo ya fue finalizado o el curso está finalizado."
       regeneration_started: "Regeneración de la sesión de aprendizaje iniciada. Verás el progreso en tiempo real."
       section_regeneration_started: "Regeneración de la sección iniciada. Verás el progreso en tiempo real."
       show:
@@ -501,6 +501,10 @@ es:
         no_weeks: "No hay programación semanal disponible."
         generating: "Generando programación semanal..."
     learning_sessions:
+      week_not_found: "Semana no encontrada."
+      not_editable: "Esta sesión de aprendizaje no puede ser editada porque el sílabo ya fue finalizado o el curso está finalizado."
+      regeneration_started: "Regeneración de la sesión de aprendizaje iniciada. Verás el progreso en tiempo real."
+      section_regeneration_started: "Regeneración de la sección iniciada. Verás el progreso en tiempo real."
       show:
         title: "Sesión de Aprendizaje"
         back_to_syllabus: "Volver al sílabo"
