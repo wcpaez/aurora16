@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-019-BOLT-001: Crear partial para información general de sesión de aprendizaje
+- [x] INT-019-BOLT-001: Crear partial para información general de sesión de aprendizaje
   - Crear archivo `app/views/app/learning_sessions/_learning_session_general_info.html.erb`
   - Extraer todas las variables de datos a través de la cadena de relaciones: week → syllabus → teaching_assignment → course_offering → didactic_unit / academic_period
   - Implementar lógica de cálculo para semestre romano (I-VI) y horas semanales (total_hours / 16)
