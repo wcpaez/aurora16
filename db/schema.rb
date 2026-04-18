@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_19_144213) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_18_164045) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -126,6 +126,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_19_144213) do
     t.index ["curriculum_plan_id", "code"], name: "index_didactic_units_on_curriculum_plan_id_and_code", unique: true
     t.index ["curriculum_plan_id"], name: "index_didactic_units_on_curriculum_plan_id"
     t.index ["modular_certification_id"], name: "index_didactic_units_on_modular_certification_id"
+  end
+
+  create_table "learning_session_sections", force: :cascade do |t|
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.datetime "edited_at"
+    t.text "error_message"
+    t.datetime "generated_at"
+    t.bigint "learning_session_id", null: false
+    t.integer "position", null: false
+    t.integer "section_type", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["learning_session_id", "section_type"], name: "index_ls_sections_on_session_and_type", unique: true
+    t.index ["learning_session_id"], name: "index_learning_session_sections_on_learning_session_id"
+  end
+
+  create_table "learning_sessions", force: :cascade do |t|
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.integer "generation_duration_seconds"
+    t.string "llm_model"
+    t.integer "status", default: 0, null: false
+    t.bigint "syllabus_week_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["syllabus_week_id"], name: "index_learning_sessions_on_syllabus_week_id", unique: true
   end
 
   create_table "modular_certifications", force: :cascade do |t|
@@ -264,6 +290,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_19_144213) do
   add_foreign_key "curriculum_plans", "academic_programs"
   add_foreign_key "didactic_units", "curriculum_plans"
   add_foreign_key "didactic_units", "modular_certifications"
+  add_foreign_key "learning_session_sections", "learning_sessions"
+  add_foreign_key "learning_sessions", "syllabus_weeks"
   add_foreign_key "modular_certifications", "curriculum_plans"
   add_foreign_key "payments", "users"
   add_foreign_key "syllabus_sections", "syllabuses"
