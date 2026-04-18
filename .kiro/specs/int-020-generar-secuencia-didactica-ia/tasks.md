@@ -72,7 +72,7 @@
   - Usar clases del Design System para styling consistente
   - _Requirements: INT-020-8, INT-020-10_
 
-- [ ] INT-020-BOLT-009: Crear partial para sección de secuencia didáctica
+- [x] INT-020-BOLT-009: Crear partial para sección de secuencia didáctica
   - Crear archivo `_didactic_sequence_section.html.erb`
   - Usar `card_classes` del Design System para el contenedor
   - Agregar encabezado "II. SECUENCIA DIDÁCTICA" con `text-lg font-semibold`
