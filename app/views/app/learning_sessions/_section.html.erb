@@ -92,7 +92,7 @@
       <%# Completed content - Display %>
       <div class="prose max-w-none">
         <div class="section-content-display text-justify overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 md:overflow-visible">
-          <%= simple_format(section.content) %>
+          <%= markdown(section.content) %>
         </div>
       </div>
     <% end %>

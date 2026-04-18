@@ -105,34 +105,22 @@ class LearningSessionGeneratorService
     context = build_context_data
 
     base_prompt = <<~PROMPT
-      Genera una sesión de aprendizaje siguiendo exactamente la estructura institucional definida.
+      Genera contenido SIMPLE, DIRECTO y CONCISO para una sesión de aprendizaje.
+
+      IMPORTANTE: Sé BREVE. Evita explicaciones largas. Usa formato simple.
 
       Contexto:
-      - Organización: #{context[:organization_name]}
-      - Unidad Didáctica: #{context[:didactic_unit_name]} (#{context[:didactic_unit_code]})
-      - Semana: #{context[:week_number]}
+      - Unidad Didáctica: #{context[:didactic_unit_name]}
       - Sesión: #{context[:session_name]}
       - Indicador de logro: #{context[:achievement_indicator]}
-      - Horas totales: #{context[:total_hours]} (Teóricas: #{context[:theoretical_hours]}, Prácticas: #{context[:practical_hours]})
-      - Instrumento de evaluación: #{context[:evaluation_instrument]}
-
-      Sumilla del sílabo:
-      #{context[:syllabus_summary]}
-
-      Competencia del módulo:
-      #{context[:syllabus_competency]}
-
-      Metodología del sílabo:
-      #{context[:syllabus_methodology]}
-
-      Capacidad de la unidad didáctica:
-      #{context[:capacity_description]}
+      - Horas: #{context[:total_hours]} (Teóricas: #{context[:theoretical_hours]}, Prácticas: #{context[:practical_hours]})
+      - Instrumento: #{context[:evaluation_instrument]}
     PROMPT
 
     section_prompt = section_specific_prompt(section_type, context)
 
     if user_context.present?
-      base_prompt += "\n\nInstrucciones adicionales del usuario:\n#{user_context}"
+      base_prompt += "\n\nInstrucciones adicionales:\n#{user_context}"
     end
 
     base_prompt + "\n\n" + section_prompt
@@ -143,159 +131,95 @@ class LearningSessionGeneratorService
     case section_type.to_sym
     when :general_info
       <<~PROMPT
-        Genera la sección I. Información General con:
-        - Sesión de Aprendizaje: #{context[:session_name]}
-        - Indicador de logro: #{context[:achievement_indicator]}
+        Genera solo estos dos elementos (texto plano):
 
-        Formato esperado (texto plano):
-        Sesión de Aprendizaje: [nombre]
-        Indicador de logro: [indicador]
+        **Sesión de Aprendizaje:** #{context[:session_name]}
+
+        **Indicador de logro:** #{context[:achievement_indicator]}
       PROMPT
     when :didactic_sequence_inicio
       <<~PROMPT
-        Genera el momento INICIO de la secuencia didáctica con:
-        - Estrategia pedagógica apropiada para el inicio de la sesión
-        - Actividades enumeradas (3-5 actividades concretas)
-        - Recursos necesarios para cada actividad
-        - Tiempo en minutos (aproximadamente 20% del tiempo total: #{(context[:total_hours] * 60 * 0.2).round} minutos)
+        Genera el momento INICIO en formato de tabla markdown SIMPLE.
 
-        El momento de INICIO debe:
-        - Motivar y captar la atención de los estudiantes
-        - Recuperar saberes previos
-        - Presentar el propósito de la sesión
-        - Generar conflicto cognitivo
+        Tiempo: #{(context[:total_hours] * 60 * 0.2).round} minutos
 
-        Formato esperado:
-        Estrategia: [nombre de la estrategia]
-
-        Actividades:
-        1. [Actividad 1]
-        2. [Actividad 2]
-        3. [Actividad 3]
-
-        Recursos: [lista de recursos]
-
-        Tiempo: [X] minutos
+        Formato:
+        | Momentos | Estrategias de Enseñanza - Aprendizaje | Recursos / Herramientas | Tiempo |
+        |----------|----------------------------------------|------------------------|--------|
+        | **INICIO**<br>(Motivación, recuperación de saberes previos y conflicto cognitivo) | **Estrategia:** [nombre breve]<br><br>**Actividades:**<br>- Saludo cordial a los estudiantes.<br>- Toma de asistencia y verificación en el cuaderno de control docente.<br>- Presentación del propósito de la sesión: [propósito breve]<br>- Pregunta detonante: [pregunta]<br>- [1-2 actividades más] | [recursos separados por comas] | #{(context[:total_hours] * 60 * 0.2).round} minutos |
       PROMPT
     when :didactic_sequence_proceso
       <<~PROMPT
-        Genera el momento PROCESO de la secuencia didáctica con:
-        - Estrategia pedagógica apropiada para el desarrollo de la sesión
-        - Actividades enumeradas (5-8 actividades concretas y secuenciales)
-        - Recursos necesarios para cada actividad
-        - Tiempo en minutos (aproximadamente 60% del tiempo total: #{(context[:total_hours] * 60 * 0.6).round} minutos)
+        Genera el momento PROCESO en formato de tabla markdown SIMPLE.
 
-        El momento de PROCESO debe:
-        - Desarrollar los contenidos principales
-        - Promover la construcción del conocimiento
-        - Incluir práctica guiada y autónoma
-        - Aplicar el indicador de logro: #{context[:achievement_indicator]}
+        Tiempo: #{(context[:total_hours] * 60 * 0.6).round} minutos
+        Debe desarrollar: #{context[:achievement_indicator]}
 
-        Formato esperado:
-        Estrategia: [nombre de la estrategia]
-
-        Actividades:
-        1. [Actividad 1]
-        2. [Actividad 2]
-        3. [Actividad 3]
-        4. [Actividad 4]
-        5. [Actividad 5]
-
-        Recursos: [lista de recursos]
-
-        Tiempo: [X] minutos
+        Formato:
+        | Momentos | Estrategias de Enseñanza - Aprendizaje | Recursos / Herramientas | Tiempo |
+        |----------|----------------------------------------|------------------------|--------|
+        | **PROCESO**<br>(Construcción del aprendizaje, recepción, elaboración o procesamiento y comunicación del aprendizaje) | **Estrategia:** [nombre breve]<br><br>**Actividades:**<br>- [Actividad 1]<br>- [Actividad 2]<br>- [Actividad 3]<br>- [Actividad 4]<br>- [Actividad 5]<br><br>**Evaluación:**<br>Se aplica una ficha de cotejo durante la observación del trabajo, valorando logros alcanzados. | [recursos separados por comas] | #{(context[:total_hours] * 60 * 0.6).round} minutos |
       PROMPT
     when :didactic_sequence_cierre
       <<~PROMPT
-        Genera el momento CIERRE de la secuencia didáctica con:
-        - Estrategia pedagógica apropiada para el cierre de la sesión
-        - Actividades enumeradas (2-4 actividades concretas)
-        - Recursos necesarios para cada actividad
-        - Tiempo en minutos (aproximadamente 20% del tiempo total: #{(context[:total_hours] * 60 * 0.2).round} minutos)
+        Genera el momento CIERRE en formato de tabla markdown SIMPLE.
 
-        El momento de CIERRE debe:
-        - Consolidar los aprendizajes
-        - Realizar metacognición
-        - Evaluar el logro del indicador
-        - Asignar tareas o extensiones si es necesario
+        Tiempo: #{(context[:total_hours] * 60 * 0.2).round} minutos
 
-        Formato esperado:
-        Estrategia: [nombre de la estrategia]
-
-        Actividades:
-        1. [Actividad 1]
-        2. [Actividad 2]
-        3. [Actividad 3]
-
-        Recursos: [lista de recursos]
-
-        Tiempo: [X] minutos
+        Formato:
+        | Momentos | Estrategias de Enseñanza - Aprendizaje | Recursos / Herramientas | Tiempo |
+        |----------|----------------------------------------|------------------------|--------|
+        | **CIERRE**<br>(Transferencia, Meta cognición y Evaluación) | **Estrategia:** [nombre breve]<br><br>**Actividades:**<br>- [Actividad 1: exposición o síntesis]<br>- [Actividad 2: reflexión colectiva con preguntas]<br>- [Actividad 3: refuerzo de idea clave]<br>- Anuncio: En la siguiente sesión [tema siguiente] | [recursos separados por comas] | #{(context[:total_hours] * 60 * 0.2).round} minutos |
       PROMPT
     when :evaluation_activity
       <<~PROMPT
-        Genera la tabla de actividad de evaluación con:
-        - Indicador de logro: #{context[:achievement_indicator]}
-        - Técnica de evaluación apropiada
-        - Instrumento: #{context[:evaluation_instrument]}
-        - Peso (porcentaje) de esta evaluación
-        - Momento de aplicación (durante la sesión o al final)
+        Genera SOLO la tabla de actividad de evaluación (markdown):
 
-        Formato esperado (tabla HTML):
-        <table class="w-full border-collapse border border-neutral-300">
-          <tr>
-            <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Indicador de logro</th>
-            <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Técnica</th>
-            <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Instrumento</th>
-            <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Peso</th>
-            <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Momento</th>
-          </tr>
-          <tr>
-            <td class="border border-neutral-300 px-3 py-2">[indicador]</td>
-            <td class="border border-neutral-300 px-3 py-2">[técnica]</td>
-            <td class="border border-neutral-300 px-3 py-2">[instrumento]</td>
-            <td class="border border-neutral-300 px-3 py-2">[peso]%</td>
-            <td class="border border-neutral-300 px-3 py-2">[momento]</td>
-          </tr>
-        </table>
+        | Indicador de logro | Técnicas | Instrumentos | Peso o Porcentaje % | Momento |
+        |-------------------|----------|--------------|---------------------|---------|
+        | #{context[:achievement_indicator]} | Observación directa | #{context[:evaluation_instrument]} | 100 | Proceso |
       PROMPT
     when :evaluation_instrument
       if context[:evaluation_instrument]&.downcase&.include?("rúbrica")
         <<~PROMPT
-          Genera una rúbrica de evaluación completa con:
-          - Criterios de evaluación basados en el indicador: #{context[:achievement_indicator]}
-          - Niveles de desempeño (Excelente, Bueno, Regular, Deficiente)
-          - Puntajes para cada nivel
-          - Descriptores claros para cada criterio y nivel
+          Genera una rúbrica SIMPLE (máximo 5 criterios).
 
-          Formato esperado (tabla HTML):
-          <table class="w-full border-collapse border border-neutral-300">
-            <tr>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Criterio</th>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Excelente (4)</th>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Bueno (3)</th>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Regular (2)</th>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Deficiente (1)</th>
-            </tr>
-            [filas con criterios y descriptores]
-          </table>
+          Encabezado:
+          **RÚBRICA DE EVALUACIÓN – SESIÓN DE APRENDIZAJE N.º #{context[:week_number]}**
+
+          Unidad Didáctica: #{context[:didactic_unit_name]}
+          Indicador de logro: #{context[:achievement_indicator]}
+          Escala: Vigesimal (nota de 0 a 20)
+
+          Tabla markdown:
+          | N.° | Criterios de Evaluación | Excelente (4 pts) | Bueno (3 pts) | Regular (2 pts) | Deficiente (1 pt) |
+          |-----|------------------------|-------------------|---------------|-----------------|-------------------|
+          | 1 | [criterio] | [descriptor] | [descriptor] | [descriptor] | [descriptor] |
+          | ... | ... | ... | ... | ... | ... |
         PROMPT
       else
         <<~PROMPT
-          Genera una lista de cotejo completa con:
-          - Criterios de evaluación basados en el indicador: #{context[:achievement_indicator]}
-          - Indicadores observables y medibles
-          - Columnas para Sí/No o Logrado/No Logrado
+          Genera una lista de cotejo SIMPLE (máximo 6 criterios).
 
-          Formato esperado (tabla HTML):
-          <table class="w-full border-collapse border border-neutral-300">
-            <tr>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">N°</th>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Criterio/Indicador</th>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">Sí</th>
-              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100">No</th>
-            </tr>
-            [filas con criterios]
-          </table>
+          Encabezado:
+          **LISTA DE COTEJO – SESIÓN DE APRENDIZAJE N.º #{context[:week_number]}**
+
+          Unidad Didáctica: #{context[:didactic_unit_name]}
+          Indicador de logro: #{context[:achievement_indicator]}
+          Escala: Vigesimal (nota de 0 a 20)
+
+          Tabla markdown:
+          | N.° | Criterios de Evaluación | Puntaje | Cumple | No Cumple |
+          |-----|------------------------|---------|--------|-----------|
+          | 1 | [criterio específico] | 3 pts | | |
+          | 2 | [criterio específico] | 4 pts | | |
+          | 3 | [criterio específico] | 3 pts | | |
+          | 4 | [criterio específico] | 3 pts | | |
+          | 5 | [criterio específico] | 4 pts | | |
+          | 6 | [criterio específico] | 3 pts | | |
+          | | **TOTAL** | **20 pts** | | |
+
+          Los puntajes deben sumar 20 puntos.
         PROMPT
       end
     else

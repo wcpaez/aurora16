@@ -51,31 +51,24 @@
 
       <%# Week Information %>
       <div class="mb-8 pb-6 border-b border-neutral-200">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-neutral-900 text-white text-sm font-semibold">
-            <%= format('%02d', @week.week_number) %>
-          </span>
-          <div>
-            <h2 class="text-xl font-semibold text-neutral-900">Semana <%= @week.week_number %></h2>
+        <% if @week.session_name.present? %>
+          <div class="mb-4">
+            <h2 class="text-lg font-semibold text-neutral-900">
+              <%= @week.session_name %>
+            </h2>
             <% if @week.start_date && @week.end_date %>
-              <p class="text-sm text-neutral-500">
+              <p class="text-sm text-neutral-500 mt-1">
                 <%= l(@week.start_date, format: :short) %> - <%= l(@week.end_date, format: :short) %>
               </p>
             <% end %>
           </div>
-        </div>
-
-        <% if @week.session_name.present? %>
-          <div class="mt-4">
-            <span class="text-xs text-neutral-500 uppercase tracking-wide">Sesión de Aprendizaje</span>
-            <p class="text-base font-medium text-neutral-900 mt-1"><%= @week.session_name %></p>
-          </div>
         <% end %>
 
         <% if @week.capacity_indicator.present? %>
-          <div class="mt-3">
-            <span class="text-xs text-neutral-500 uppercase tracking-wide">Indicador de Logro</span>
-            <p class="text-sm text-neutral-700 mt-1"><%= @week.capacity_indicator %></p>
+          <div>
+            <p class="text-sm text-neutral-700">
+              <span class="font-medium">Indicador de logro:</span> <%= @week.capacity_indicator %>
+            </p>
           </div>
         <% end %>
       </div>
