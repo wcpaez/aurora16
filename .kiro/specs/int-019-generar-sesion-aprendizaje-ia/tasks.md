@@ -48,7 +48,7 @@
   - Agregar ruta post 'sections/:id/regenerate'
   - _Requirements: INT-019-1_
 
-- [ ] INT-019-BOLT-006: Implementar App::LearningSessionsController
+- [x] INT-019-BOLT-006: Implementar App::LearningSessionsController
   - Crear controller heredando de App::BaseController
   - Implementar before_actions: set_week, set_course, load_active_courses, set_learning_session, ensure_learning_session_editable
   - Implementar acción show que crea learning_session si no existe y enqueue job
