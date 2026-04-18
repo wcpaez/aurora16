@@ -144,7 +144,7 @@
   - Test de ensure_learning_session_editable
   - _Requirements: INT-019-1, INT-019-2, INT-019-5, INT-019-8_
 
-- [ ] INT-019-BOLT-015: Escribir tests de sistema para flujo completo
+- [X] INT-019-BOLT-015: Escribir tests de sistema para flujo completo
   - Test de usuario hace clic en "Generar Sesión de Aprendizaje"
   - Test de usuario ve secciones generándose en tiempo real
   - Test de usuario regenera una sección específica
@@ -152,7 +152,7 @@
   - Test de botón no aparece si learning_session ya existe
   - _Requirements: INT-019-1, INT-019-4, INT-019-5, INT-019-6_
 
-- [ ] INT-019-BOLT-016: Documentar prompt genérico y estructura de datos
+- [x] INT-019-BOLT-016: Documentar prompt genérico y estructura de datos
   - Crear documento con template de prompt genérico
   - Documentar variables de contexto disponibles
   - Documentar estructura esperada de respuesta LLM para cada sección
