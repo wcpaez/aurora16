@@ -28,7 +28,7 @@
   - Agregar manejo de errores con rescue y actualización de status
   - _Requirements: INT-019-2, INT-019-3, INT-019-7_
 
-- [ ] INT-019-BOLT-004: Implementar background jobs para generación
+- [x] INT-019-BOLT-004: Implementar background jobs para generación
 - [ ] 4.1 Crear LearningSessionGenerationJob
   - Implementar perform method que llama a LearningSessionGeneratorService
   - Actualizar learning_session con generation_duration_seconds y llm_model
