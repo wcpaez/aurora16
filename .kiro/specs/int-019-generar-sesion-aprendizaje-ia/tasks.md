@@ -125,7 +125,7 @@
   - Test de método to_context_data
   - _Requirements: INT-019-9_
 
-- [ ] INT-019-BOLT-013: Escribir tests para LearningSessionGeneratorService
+- [x] INT-019-BOLT-013: Escribir tests para LearningSessionGeneratorService
   - Test de build_context_data
   - Test de build_prompt con diferentes section_types
   - Test de section_specific_prompt para cada tipo

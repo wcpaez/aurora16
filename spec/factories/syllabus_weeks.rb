@@ -5,6 +5,7 @@ FactoryBot.define do
     week_type { :regular }
     start_date { Date.current }
     end_date { Date.current + 6.days }
+
     session_name { "Sesión de aprendizaje #{week_number}" }
     capacity_indicator { "Indicador de capacidad" }
     content_description { "Descripción del contenido" }

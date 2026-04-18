@@ -85,7 +85,7 @@ class LearningSessionGeneratorService
       organization_name: @organization.name,
       didactic_unit_name: @didactic_unit.name,
       didactic_unit_code: @didactic_unit.code,
-      session_name: @week.learning_session,
+      session_name: @week.session_name,
       achievement_indicator: @week.capacity_indicator,
       session_indicators: @week.session_indicators,
       evaluation_instrument: @week.evaluation_instrument,
