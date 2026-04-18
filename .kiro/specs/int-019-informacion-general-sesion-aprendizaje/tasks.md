@@ -9,7 +9,7 @@
   - Implementar lógica para tipo de actividad (case statement para week_type: regular, recovery_process, recovery_evaluation)
   - _Requirements: INT-019-2, INT-019-3, INT-019-4, INT-019-5, INT-019-6_
 
-- [ ] INT-019-BOLT-002: Implementar estructura de tabla HTML en el partial
+- [x] INT-019-BOLT-002: Implementar estructura de tabla HTML en el partial
   - Crear tabla con estructura de dos columnas: label (40%) y value (60%)
   - Aplicar clases de Tailwind CSS del Design System: border-neutral-200, rounded-lg, text-xs md:text-sm
   - Implementar 15 filas de datos con bg-neutral-50 para labels y text-neutral-900 para values
