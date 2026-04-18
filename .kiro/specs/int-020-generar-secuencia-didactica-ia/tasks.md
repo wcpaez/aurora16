@@ -8,7 +8,7 @@
   - Ejecutar migración
   - _Requirements: INT-020-1, INT-020-9_
 
-- [ ] INT-020-BOLT-002: Extender SyllabusServices::Prompts con método didactic_sequence
+- [x] INT-020-BOLT-002: Extender SyllabusServices::Prompts con método didactic_sequence
   - Abrir archivo `app/services/syllabus_services/prompts.rb`
   - Agregar método `didactic_sequence(week)` que construya el prompt base
   - Incluir contexto del sílabo: programa, módulo, unidad didáctica, capacidad, semana, indicadores
@@ -19,7 +19,7 @@
   - Incluir formato de salida con tabla HTML usando clases de Tailwind CSS
   - _Requirements: INT-020-2, INT-020-3, INT-020-4, INT-020-5, INT-020-6_
 
-- [ ] INT-020-BOLT-003: Crear servicio LearningSessionServices::Broadcaster
+- [-] INT-020-BOLT-003: Crear servicio LearningSessionServices::Broadcaster
   - Crear directorio `app/services/learning_session_services/`
   - Crear archivo `broadcaster.rb`
   - Implementar método `initialize` que reciba week

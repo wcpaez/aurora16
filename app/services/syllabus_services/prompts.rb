@@ -218,6 +218,84 @@ module SyllabusServices
     end
 
     # ============================================
+    # DIDACTIC SEQUENCE PROMPT (Learning Session)
+    # ============================================
+
+    def didactic_sequence(week)
+      <<~PROMPT
+        Genera únicamente la sección II. SECUENCIA DIDÁCTICA de una sesión de aprendizaje, usando principalmente la información del sílabo.
+
+        CONTEXTO DEL SÍLABO:
+        - Programa de estudios: #{@academic_program.name}
+        - Módulo formativo: #{@modular_certification.name}
+        - Unidad didáctica: #{@didactic_unit.name}
+        - Capacidad: #{@didactic_unit.capacity_description}
+        - Semana #{week.week_number}: #{week.learning_session}
+        - Indicador de capacidad: #{week.capacity_indicator}
+        - Indicadores de sesión: #{week.session_indicators}
+        - Descripción de contenido: #{week.content_description}
+
+        INDICADORES DE LOGRO DE LA UNIDAD:
+        #{indicators_with_contents}
+
+        INSTRUCCIONES:
+        - Devuelve solo una tabla HTML simple.
+        - La tabla debe tener estas columnas:
+           1. MOMENTOS
+           2. ESTRATEGIAS DE ENSEÑANZA – APRENDIZAJE
+           3. RECURSOS / HERRAMIENTAS
+           4. TIEMPO
+        - Debe incluir siempre estos 3 momentos:
+          - INICIO
+          - PROCESO
+          - CIERRE
+        - En cada momento redacta actividades claras, concretas y coherentes con el sílabo.
+        - En INICIO incluye motivación, recuperación de saberes previos y conflicto cognitivo.
+        - En PROCESO incluye construcción del aprendizaje, desarrollo de actividades y acompañamiento docente.
+        - En CIERRE incluye reflexión, metacognición y síntesis del aprendizaje.
+        - Usa tono pedagógico, claro y operativo.
+        - Basa la respuesta principalmente en el propósito de aprendizaje, competencias, capacidades, desempeños, evidencias, tema y recursos del sílabo.
+        - No generes actividades de evaluación ni lista de cotejo.
+        - No agregues texto fuera de la tabla.
+        - Usa clases de Tailwind CSS para el estilo: border border-neutral-300, px-3 py-2, bg-neutral-100 para encabezados.
+
+        FORMATO DE SALIDA (HTML):
+        <table class="w-full border-collapse border border-neutral-300">
+          <thead>
+            <tr>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">MOMENTOS</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">ESTRATEGIAS DE ENSEÑANZA – APRENDIZAJE</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">RECURSOS / HERRAMIENTAS</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">TIEMPO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-neutral-300 px-3 py-2 bg-neutral-50 font-semibold">INICIO</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+            </tr>
+            <tr>
+              <td class="border border-neutral-300 px-3 py-2 bg-neutral-50 font-semibold">PROCESO</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+            </tr>
+            <tr>
+              <td class="border border-neutral-300 px-3 py-2 bg-neutral-50 font-semibold">CIERRE</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+            </tr>
+          </tbody>
+        </table>
+
+        Genera ÚNICAMENTE la tabla HTML, sin texto adicional.
+      PROMPT
+    end
+
+    # ============================================
     # WEEKLY SCHEDULE PROMPT
     # ============================================
 
