@@ -104,27 +104,6 @@
           </div>
         </div>
       <% end %>
-
-      <%# Learning Session Button %>
-      <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-neutral-200 print:hidden">
-        <% if week.session_name.present? %>
-          <%# Show "Ver Sesión de Aprendizaje" button if learning_session exists %>
-          <%= link_to week_learning_session_path(week),
-                      class: "#{button_classes(variant: :outline, size: :md)} w-full flex items-center justify-center gap-2",
-                      data: { turbo_frame: "_top" } do %>
-            <%= render "shared/icons/book_open", width: 20, height: 20 %>
-            <span>Ver Sesión de Aprendizaje</span>
-          <% end %>
-        <% else %>
-          <%# Show "Generar Sesión de Aprendizaje" button with AI styling if no learning_session exists %>
-          <%= link_to week_learning_session_path(week),
-                      class: "#{button_classes(variant: :ai, size: :md)} w-full flex items-center justify-center gap-2 ai-glow",
-                      data: { turbo_frame: "_top" } do %>
-            <%= render "shared/icons/wand_sparkles", width: 20, height: 20 %>
-            <span>Generar Sesión de Aprendizaje</span>
-          <% end %>
-        <% end %>
-      </div>
     </div>
   <% else %>
     <%# Recovery week - centered, simplified content %>
