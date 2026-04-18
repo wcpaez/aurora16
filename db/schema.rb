@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_18_011724) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_18_024351) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -211,8 +211,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_011724) do
     t.datetime "edited_at"
     t.date "end_date", null: false
     t.string "evaluation_instrument"
-    t.string "learning_session"
     t.text "session_indicators"
+    t.string "session_name"
     t.date "start_date", null: false
     t.bigint "syllabus_id", null: false
     t.datetime "updated_at", null: false

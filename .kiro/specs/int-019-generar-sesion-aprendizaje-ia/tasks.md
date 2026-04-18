@@ -101,7 +101,7 @@
   - Probar updates en tiempo real durante generación
   - _Requirements: INT-019-6_
 
-- [ ] INT-019-BOLT-010: Agregar delegations y métodos helper en modelos
+- [x] INT-019-BOLT-010: Agregar delegations y métodos helper en modelos
   - Agregar delegate :syllabus en LearningSession
   - Agregar delegate :teaching_assignment, :organization, :didactic_unit, :course_offering en LearningSession
   - Implementar método editable? en LearningSession
@@ -115,7 +115,7 @@
   - Verificar foreign keys
   - _Requirements: INT-019-9_
 
-- [ ] INT-019-BOLT-012: Escribir tests unitarios para modelos
+- [x] INT-019-BOLT-012: Escribir tests unitarios para modelos
   - Test de validaciones en LearningSession
   - Test de validaciones en LearningSessionSection
   - Test de relaciones

@@ -19,7 +19,7 @@ class LearningSession < ApplicationRecord
     {
       organization_name: organization.name,
       didactic_unit_name: didactic_unit.name,
-      session_name: syllabus_week.learning_session,
+      session_name: syllabus_week.session_name,
       achievement_indicator: syllabus_week.capacity_indicator,
       session_indicators: syllabus_week.session_indicators,
       evaluation_instrument: syllabus_week.evaluation_instrument,

@@ -65,10 +65,10 @@
           </div>
         </div>
 
-        <% if @week.learning_session.present? %>
+        <% if @week.session_name.present? %>
           <div class="mt-4">
             <span class="text-xs text-neutral-500 uppercase tracking-wide">Sesión de Aprendizaje</span>
-            <p class="text-base font-medium text-neutral-900 mt-1"><%= @week.learning_session %></p>
+            <p class="text-base font-medium text-neutral-900 mt-1"><%= @week.session_name %></p>
           </div>
         <% end %>
 

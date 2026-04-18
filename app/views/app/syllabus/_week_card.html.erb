@@ -52,14 +52,14 @@
     <%# Regular week content %>
     <div class="space-y-2 sm:space-y-3 print:space-y-1">
       <%# Learning Session (Activity title) %>
-      <% if week.learning_session.present? %>
+      <% if week.session_name.present? %>
         <div class="flex items-start gap-2">
           <span class="text-neutral-400 shrink-0 mt-0.5 print:hidden">
             <%= render "shared/icons/book_open", width: 16, height: 16 %>
           </span>
           <div class="flex-1 min-w-0">
             <span class="text-[10px] sm:text-xs text-neutral-500 uppercase tracking-wide print:text-[10px]">Sesión de Aprendizaje</span>
-            <p class="text-xs sm:text-sm font-medium text-neutral-900 print:text-xs break-words"><%= week.learning_session %></p>
+            <p class="text-xs sm:text-sm font-medium text-neutral-900 print:text-xs break-words"><%= week.session_name %></p>
           </div>
         </div>
       <% end %>
@@ -107,7 +107,7 @@
 
       <%# Learning Session Button %>
       <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-neutral-200 print:hidden">
-        <% if week.learning_session.present? %>
+        <% if week.session_name.present? %>
           <%# Show "Ver Sesión de Aprendizaje" button if learning_session exists %>
           <%= link_to week_learning_session_path(week),
                       class: "#{button_classes(variant: :outline, size: :md)} w-full flex items-center justify-center gap-2",

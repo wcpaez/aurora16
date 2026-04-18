@@ -10,8 +10,8 @@
   #
   # Usage: <%= render "app/learning_sessions/summary_card", week: @week %>
 
-  # Extract summary text (first 80 chars of learning_session field)
-  summary_text = week.learning_session.present? ? week.learning_session.truncate(80) : "Sesión de aprendizaje"
+  # Extract summary text (first 80 chars of session_name field)
+  summary_text = week.session_name.present? ? week.session_name.truncate(80) : "Sesión de aprendizaje"
 %>
 
 <div class="bg-success-50 border border-success-200 rounded-lg p-3 sm:p-4 transition-colors duration-200 hover:shadow-md motion-reduce:transition-none">
