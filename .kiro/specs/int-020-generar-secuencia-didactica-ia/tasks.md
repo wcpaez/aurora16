@@ -199,7 +199,7 @@
   - Validar que redirige con forbidden si no es editable
   - _Requirements: INT-020-7, INT-020-8_
 
-- [ ] INT-020-BOLT-022: Escribir tests de request para LearningSessionsController#update_section
+- [x] INT-020-BOLT-022: Escribir tests de request para LearningSessionsController#update_section
   - Agregar tests en `spec/requests/app/learning_sessions_spec.rb`
   - Validar que actualiza el contenido de la sección manualmente
   - Validar que actualiza `edited_at` timestamp

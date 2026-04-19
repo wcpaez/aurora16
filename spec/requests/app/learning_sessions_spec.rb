@@ -482,4 +482,246 @@ RSpec.describe 'App::LearningSessions', type: :request do
       end
     end
   end
+
+  describe 'PATCH /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id' do
+    let(:section) { learning_session.learning_session_sections.find_by(section_type: :didactic_sequence) }
+    let(:new_content) { '<p>Updated content for the section</p>' }
+
+    context 'when user is authenticated and owns the course' do
+      before do
+        sign_in user, scope: :user
+      end
+
+      context 'when learning_session is editable' do
+        before do
+          # Ensure learning_session is editable (draft and course active)
+          learning_session.update!(review_status: :draft)
+          teaching_assignment.update!(finished: false)
+        end
+
+        it 'updates the section content' do
+          patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                params: { content: new_content }
+
+          expect(section.reload.content).to eq(new_content)
+        end
+
+        it 'updates the edited_at timestamp' do
+          patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                params: { content: new_content }
+
+          expect(section.reload.edited_at).to be_present
+          expect(section.edited_at).to be_within(2.seconds).of(Time.current)
+        end
+
+        context 'with HTML format' do
+          it 'redirects to learning session show page' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content }
+
+            expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          end
+
+          it 'shows success message' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content }
+
+            expect(flash[:notice]).to match(/actualizada/)
+          end
+        end
+
+        context 'with Turbo Stream format' do
+          it 'returns success response' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content },
+                  headers: { 'Accept' => 'text/vnd.turbo-stream.html' }
+
+            expect(response).to have_http_status(:success)
+          end
+        end
+
+        context 'with JSON format' do
+          it 'returns success status' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id, format: :json),
+                  params: { content: new_content }
+
+            expect(response).to have_http_status(:ok)
+          end
+        end
+
+        context 'when update fails' do
+          before do
+            # Stub update to return false
+            allow_any_instance_of(LearningSessionSection).to receive(:update).and_return(false)
+            allow_any_instance_of(LearningSessionSection).to receive(:errors).and_return(
+              double(full_messages: [ 'Error al actualizar' ])
+            )
+          end
+
+          context 'with HTML format' do
+            it 'redirects with error message' do
+              patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                    params: { content: new_content }
+
+              expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+              expect(flash[:alert]).to match(/No se pudo actualizar/)
+            end
+          end
+
+          context 'with JSON format' do
+            it 'returns unprocessable entity status' do
+              patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id, format: :json),
+                    params: { content: new_content }
+
+              expect(response).to have_http_status(:unprocessable_entity)
+              expect(JSON.parse(response.body)).to have_key('error')
+            end
+          end
+        end
+      end
+
+      context 'when learning_session is not editable (finalized)' do
+        before do
+          learning_session.update!(review_status: :finalized)
+        end
+
+        context 'with HTML format' do
+          it 'redirects to learning session show page' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content }
+
+            expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          end
+
+          it 'shows not editable message' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content }
+
+            expect(flash[:alert]).to match(/no es editable/)
+          end
+
+          it 'does not update the section content' do
+            original_content = section.content
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content }
+
+            expect(section.reload.content).to eq(original_content)
+          end
+
+          it 'does not update the edited_at timestamp' do
+            original_edited_at = section.edited_at
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content }
+
+            expect(section.reload.edited_at).to eq(original_edited_at)
+          end
+        end
+
+        context 'with Turbo Stream format' do
+          it 'returns forbidden status' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                  params: { content: new_content },
+                  headers: { 'Accept' => 'text/vnd.turbo-stream.html' }
+
+            expect(response).to have_http_status(:forbidden)
+          end
+        end
+
+        context 'with JSON format' do
+          it 'returns forbidden status' do
+            patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id, format: :json),
+                  params: { content: new_content }
+
+            expect(response).to have_http_status(:forbidden)
+          end
+        end
+      end
+
+      context 'when learning_session is not editable (course finished)' do
+        before do
+          learning_session.update!(review_status: :draft)
+          teaching_assignment.update!(finished: true)
+        end
+
+        it 'redirects with forbidden message' do
+          patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                params: { content: new_content }
+
+          expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          expect(flash[:alert]).to match(/no es editable/)
+        end
+
+        it 'does not update the section content' do
+          original_content = section.content
+          patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                params: { content: new_content }
+
+          expect(section.reload.content).to eq(original_content)
+        end
+      end
+    end
+
+    context 'when user does not own the course' do
+      let(:other_teaching_assignment) { create(:teaching_assignment, user: other_user, course_offering: course_offering) }
+      let(:other_syllabus) { create(:syllabus, teaching_assignment: other_teaching_assignment) }
+      let(:other_week) do
+        other_syllabus.syllabus_weeks.create!(
+          week_number: 1,
+          week_type: :regular,
+          start_date: Date.current,
+          end_date: Date.current + 6.days,
+          learning_session: "Otra sesión"
+        )
+      end
+      let(:other_learning_session) do
+        other_week.create_learning_session_record!(
+          status: :completed,
+          review_status: :draft
+        )
+      end
+      let(:other_section) do
+        other_learning_session.learning_session_sections.create!(
+          section_type: :didactic_sequence,
+          position: 2,
+          status: :completed,
+          content: "Test content"
+        )
+      end
+
+      before do
+        sign_in user, scope: :user
+      end
+
+      it 'does not allow update' do
+        patch update_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_section.id),
+              params: { content: new_content }
+
+        expect(response).to redirect_to(app_root_path)
+      end
+
+      it 'shows permission denied message' do
+        patch update_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_section.id),
+              params: { content: new_content }
+
+        expect(flash[:alert]).to match(/No tienes permiso/)
+      end
+
+      it 'does not update the section content' do
+        original_content = other_section.content
+        patch update_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_section.id),
+              params: { content: new_content }
+
+        expect(other_section.reload.content).to eq(original_content)
+      end
+    end
+
+    context 'when user is not authenticated' do
+      it 'redirects to sign in' do
+        patch update_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+              params: { content: new_content }
+
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
 end
