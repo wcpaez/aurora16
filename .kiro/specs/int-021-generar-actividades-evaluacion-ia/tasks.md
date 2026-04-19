@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] INT-021-BOLT-001: Extender SyllabusServices::Prompts con método evaluation_activities
+- [X] INT-021-BOLT-001: Extender SyllabusServices::Prompts con método evaluation_activities
   - Agregar método público `evaluation_activities(week)` en `app/services/syllabus_services/prompts.rb`
   - Incluir contexto completo del sílabo: programa, módulo, unidad didáctica, capacidad, semana
   - Incluir campos específicos de la semana: capacity_indicator, session_indicators, content_description, evaluation_instrument
