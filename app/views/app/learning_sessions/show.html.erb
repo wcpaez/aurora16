@@ -1,7 +1,9 @@
+<%= turbo_stream_from @learning_session %>
+
 <div class="min-h-screen bg-neutral-50">
   <div class="max-w-5xl mx-auto px-4 md:px-6 py-8">
 
-    <%# Header with back link %>
+    <%# Header with back link - h-9 for consistent height %>
     <div class="flex items-center justify-between h-9 mb-6">
       <%= link_to app_course_syllabus_path(@course),
         class: "inline-flex items-center text-sm text-neutral-500 hover:text-neutral-900 transition-colors" do %>
@@ -12,7 +14,7 @@
       <% end %>
     </div>
 
-    <%# Main Content Card %>
+    <%# Main Content Card - Single card like syllabus %>
     <div class="<%= card_classes(padding: :md, shadow: :sm) %> bg-white md:p-8">
 
       <%# Header with Logo and Organization %>
@@ -22,27 +24,20 @@
                  subtitle: "Semana #{@week.week_number} - #{@week.learning_session || 'Sesión de aprendizaje'}",
                  subtitle_icon: "calendar" %>
 
-      <%# Sections with space-y-6 %>
-      <div class="space-y-6">
+      <%# Generation Status Banner (Turbo target) %>
+      <%= render "app/learning_sessions/status",
+                 learning_session: @learning_session %>
 
-        <%# I. INFORMACIÓN GENERAL %>
-        <%= render "learning_session_general_info", week: @week %>
-
-        <%# II. SECUENCIA DIDÁCTICA %>
-        <div id="didactic_sequence_section">
-          <%= render "didactic_sequence_section", week: @week, course: @course %>
-        </div>
-
-        <%# Futuras secciones: III. ACTIVIDADES DE EVALUACIÓN, IV. LISTA DE COTEJO %>
-
+      <%# Sections - Collapsible like syllabus %>
+      <div class="space-y-8">
+        <% @learning_session.learning_session_sections.ordered.each_with_index do |section, index| %>
+          <%= render "app/learning_sessions/section",
+                     section: section,
+                     week: @week,
+                     index: index %>
+        <% end %>
       </div>
     </div>
 
   </div>
 </div>
-
-<%# Turbo Frame for regeneration modal %>
-<%= turbo_frame_tag "regeneration_modal" %>
-
-<%# Subscribe to Turbo Streams for real-time updates %>
-<%= turbo_stream_from "syllabus_#{@syllabus.id}" %>

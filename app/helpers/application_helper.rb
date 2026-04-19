@@ -134,3 +134,14 @@ module ApplicationHelper
     content_for(:twitter_image, og_image) if og_image.present?
   end
 end
+
+  # Learning session section titles
+  def section_title(section_type)
+    titles = {
+      "general_info" => "Información General",
+      "didactic_sequence" => "Secuencia Didáctica",
+      "evaluation_activities" => "Actividades de Evaluación",
+      "checklist" => "Lista de Cotejo"
+    }
+    titles[section_type.to_s] || section_type.to_s.titleize
+  end

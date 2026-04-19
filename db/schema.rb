@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_18_221212) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_19_000600) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -139,7 +139,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_221212) do
     t.integer "section_type", null: false
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
-    t.index ["learning_session_id", "section_type"], name: "index_ls_sections_on_session_and_type", unique: true
+    t.index ["learning_session_id", "position"], name: "index_learning_session_sections_on_session_and_position"
+    t.index ["learning_session_id", "section_type"], name: "index_learning_session_sections_on_session_and_type", unique: true
     t.index ["learning_session_id"], name: "index_learning_session_sections_on_learning_session_id"
   end
 
@@ -148,9 +149,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_221212) do
     t.datetime "created_at", null: false
     t.integer "generation_duration_seconds"
     t.string "llm_model"
+    t.integer "review_status", default: 0, null: false
     t.integer "status", default: 0, null: false
     t.bigint "syllabus_week_id", null: false
     t.datetime "updated_at", null: false
+    t.text "user_context"
     t.index ["syllabus_week_id"], name: "index_learning_sessions_on_syllabus_week_id", unique: true
   end
 

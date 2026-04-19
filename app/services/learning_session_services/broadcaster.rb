@@ -1,44 +1,47 @@
 # frozen_string_literal: true
 
 module LearningSessionServices
+  # Handles Turbo Stream broadcasts for learning session generation progress
   class Broadcaster
-    def initialize(week)
-      @week = week
-      @syllabus = week.syllabus
-      @teaching_assignment = @syllabus.teaching_assignment
+    SECTION_TITLES = {
+      "general_info" => "Información General",
+      "didactic_sequence" => "Secuencia Didáctica",
+      "evaluation_activities" => "Actividades de Evaluación",
+      "checklist" => "Lista de Cotejo"
+    }.freeze
+
+    TOTAL_SECTIONS = 4
+
+    def initialize(learning_session)
+      @learning_session = learning_session
+      @week = learning_session.syllabus_week
     end
 
-    def didactic_sequence_generating
-      broadcast_replace(
-        "didactic_sequence_section",
-        partial: "app/learning_sessions/didactic_sequence_generating"
-      )
-    end
-
-    def didactic_sequence_completed
-      broadcast_replace(
-        "didactic_sequence_section",
-        partial: "app/learning_sessions/didactic_sequence_section",
-        locals: { week: @week }
-      )
-    end
-
-    def didactic_sequence_error(error_message)
-      broadcast_replace(
-        "didactic_sequence_section",
-        partial: "app/learning_sessions/didactic_sequence_error",
-        locals: { error_message: error_message }
-      )
-    end
-
-    private
-
-    def broadcast_replace(target, partial:, locals: {})
+    def status(message, current_section: nil, total_sections: nil)
       Turbo::StreamsChannel.broadcast_replace_to(
-        "syllabus_#{@syllabus.id}",
-        target: target,
-        partial: partial,
-        locals: locals
+        @learning_session,
+        target: "learning_session_status",
+        partial: "app/learning_sessions/status",
+        locals: {
+          learning_session: @learning_session,
+          message: message,
+          current_section: current_section,
+          total_sections: total_sections
+        }
+      )
+    end
+
+    def section_update(section)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @learning_session,
+        target: "learning_session_section_#{section.id}",
+        partial: "app/learning_sessions/section",
+        locals: {
+          section: section,
+          learning_session: @learning_session,
+          week: @week,
+          index: section.position - 1
+        }
       )
     end
   end

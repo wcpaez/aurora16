@@ -1,59 +1,93 @@
-<%= turbo_frame_tag "regeneration_modal" do %>
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4" data-controller="modal">
-    <!-- Backdrop -->
-    <div class="fixed inset-0 bg-neutral-900/50" data-action="click->modal#close"></div>
+<%#
+  Learning Session Section Regeneration Modal
+  Reusable dialog that posts a user comment to regenerate a single section.
+  Mirrors the per-section regeneration pattern used in syllabus.
 
-    <!-- Modal Container -->
-    <div class="relative bg-white rounded-xl shadow-lg w-full max-w-lg max-h-[90vh] overflow-hidden">
-      <!-- Header -->
-      <div class="flex items-center justify-between p-6 border-b border-neutral-200">
-        <h3 class="text-lg font-semibold text-neutral-900">
-          Regenerar Secuencia Didáctica
-        </h3>
+  Required locals:
+    - course:           TeachingAssignment
+    - week:             SyllabusWeek
+    - learning_session: LearningSession
+    - section:          LearningSessionSection
+%>
+
+<% modal_id = "learning-session-regeneration-modal-#{section.id}" %>
+
+<dialog id="<%= modal_id %>"
+        class="modal-dialog"
+        data-controller="modal"
+        aria-labelledby="<%= modal_id %>-title"
+        aria-describedby="<%= modal_id %>-description">
+
+  <%# Backdrop %>
+  <div class="fixed inset-0 bg-neutral-900/50 z-40"
+       data-modal-target="backdrop"
+       data-action="click->modal#close"></div>
+
+  <%# Modal Container %>
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="relative bg-white rounded-xl shadow-lg w-full max-w-lg max-h-[90vh] overflow-hidden"
+         data-modal-target="container"
+         role="document">
+
+      <%# Header %>
+      <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
+        <div>
+          <h2 id="<%= modal_id %>-title" class="text-lg font-semibold text-neutral-900">
+            Regenerar <%= section_title(section.section_type) %>
+          </h2>
+          <p class="text-sm text-neutral-500 mt-0.5">
+            Semana <%= week.week_number %><%= " - #{week.learning_session}" if week.learning_session.present? %>
+          </p>
+        </div>
         <button type="button"
+                class="p-2 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 rounded-lg transition-colors"
                 data-action="click->modal#close"
-                class="text-neutral-400 hover:text-neutral-600 transition-colors">
+                aria-label="<%= t('ui.close') %>">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
 
-      <!-- Body -->
-      <div class="p-6">
-        <%= form_with url: regenerate_didactic_sequence_app_course_week_learning_session_path(@course, @week),
-                      method: :post,
-                      data: { turbo_frame: "_top" } do |form| %>
+      <%# Body %>
+      <div id="<%= modal_id %>-description" class="px-6 py-5">
+        <%= form_with url: regenerate_section_app_course_week_learning_session_path(course, week, id: section.id),
+            method: :post,
+            data: { turbo_frame: "_top" },
+            class: "space-y-5" do |f| %>
 
-          <div class="space-y-4">
-            <!-- Instructions -->
-            <p class="text-sm text-neutral-600">
-              Proporciona comentarios o instrucciones específicas para ajustar el contenido generado.
-              Por ejemplo: "Incluir más actividades prácticas" o "Enfocarse en metodologías activas".
+          <p class="text-sm text-neutral-600">
+            Proporciona comentarios o instrucciones específicas para ajustar el contenido generado.
+            Por ejemplo: "Incluir más actividades prácticas" o "Enfocarse en metodologías activas".
+          </p>
+
+          <div class="form-group">
+            <label for="<%= modal_id %>-user-context" class="form-label mb-1.5">
+              Comentarios para regeneración
+            </label>
+            <%= f.text_area :user_context,
+                class: "#{textarea_classes(state: :default, size: :md)} min-h-[120px]",
+                rows: 6,
+                maxlength: 2000,
+                placeholder: "Ejemplo: Necesito que las actividades del momento INICIO sean más dinámicas y participativas...",
+                id: "#{modal_id}-user-context",
+                data: { controller: "auto-resize" } %>
+            <p class="text-xs text-neutral-500 mt-1.5">
+              Opcional – ayuda a personalizar el contenido regenerado.
             </p>
+          </div>
 
-            <!-- Textarea -->
-            <div>
-              <%= form.label :user_context, "Comentarios para regeneración", class: "block text-sm font-medium text-neutral-700 mb-2" %>
-              <%= form.text_area :user_context,
-                                 placeholder: "Ejemplo: Necesito que las actividades del momento INICIO sean más dinámicas y participativas...",
-                                 rows: 6,
-                                 class: textarea_classes(state: :default, size: :md) %>
-            </div>
-
-            <!-- Actions -->
-            <div class="flex items-center justify-end gap-3 pt-4">
-              <button type="button"
-                      data-action="click->modal#close"
-                      class="<%= button_classes(variant: :outline, size: :md) %>">
-                Cancelar
-              </button>
-              <%= form.submit "Regenerar",
-                              class: button_classes(variant: :ai, size: :md) %>
-            </div>
+          <div class="flex justify-end gap-3 pt-2">
+            <button type="button"
+                    data-action="click->modal#close"
+                    class="<%= button_classes(variant: :ghost, size: :md) %>">
+              Cancelar
+            </button>
+            <%= f.submit "Regenerar",
+                class: button_classes(variant: :ai, size: :md) %>
           </div>
         <% end %>
       </div>
     </div>
   </div>
-<% end %>
+</dialog>

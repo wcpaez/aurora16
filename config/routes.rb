@@ -111,9 +111,11 @@ Rails.application.routes.draw do
 
       # Learning sessions nested under weeks
       resources :weeks, only: [] do
-        resource :learning_session, only: [ :show ] do
-          post :generate_didactic_sequence
-          match :regenerate_didactic_sequence, via: [ :get, :post ]
+        resource :learning_session, only: [ :show, :create ] do
+          post :regenerate
+          post :finalize
+          patch "sections/:id", to: "learning_sessions#update_section", as: :update_section
+          post "sections/:id/regenerate", to: "learning_sessions#regenerate_section", as: :regenerate_section
         end
       end
     end
