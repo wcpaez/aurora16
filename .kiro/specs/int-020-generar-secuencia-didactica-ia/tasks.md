@@ -169,7 +169,7 @@
   - Validar que no procesa si learning_session ya está `completed`
   - _Requirements: INT-020-1, INT-020-8_
 
-- [ ] INT-020-BOLT-019: Escribir tests de request para LearningSessionsController#show
+- [x] INT-020-BOLT-019: Escribir tests de request para LearningSessionsController#show
   - Crear spec `spec/requests/app/learning_sessions_spec.rb`
   - Validar que muestra la vista de learning session correctamente
   - Validar que carga el curso, week y learning_session
