@@ -159,7 +159,7 @@
   - Validar targets: `learning_session_status`, `learning_session_section_{id}`
   - _Requirements: INT-020-8, INT-020-9_
 
-- [ ] INT-020-BOLT-018: Escribir tests de integración para LearningSessionGenerationJob
+- [x] INT-020-BOLT-018: Escribir tests de integración para LearningSessionGenerationJob
   - Crear spec `spec/jobs/learning_session_generation_job_spec.rb`
   - Validar que el job se encola correctamente con `perform_later`
   - Validar que llama a `LearningSessionGeneratorService#generate`
