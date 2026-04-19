@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_18_164045) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_19_000521) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -139,7 +139,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_164045) do
     t.integer "section_type", null: false
     t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
-    t.index ["learning_session_id", "section_type"], name: "index_ls_sections_on_session_and_type", unique: true
+    t.index ["learning_session_id", "position"], name: "index_learning_session_sections_on_session_and_position"
+    t.index ["learning_session_id", "section_type"], name: "index_learning_session_sections_on_session_and_type", unique: true
     t.index ["learning_session_id"], name: "index_learning_session_sections_on_learning_session_id"
   end
 
@@ -148,6 +149,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_164045) do
     t.datetime "created_at", null: false
     t.integer "generation_duration_seconds"
     t.string "llm_model"
+    t.integer "review_status", default: 0, null: false
     t.integer "status", default: 0, null: false
     t.bigint "syllabus_week_id", null: false
     t.datetime "updated_at", null: false
@@ -208,6 +210,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_18_164045) do
     t.text "capacity_indicator"
     t.text "content_description"
     t.datetime "created_at", null: false
+    t.text "didactic_sequence"
+    t.datetime "didactic_sequence_edited_at"
+    t.datetime "didactic_sequence_generated_at"
+    t.integer "didactic_sequence_status", default: 0
     t.datetime "edited_at"
     t.date "end_date", null: false
     t.string "evaluation_instrument"

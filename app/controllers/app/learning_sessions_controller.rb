@@ -1,16 +1,42 @@
 # frozen_string_literal: true
 
-require "ostruct"
-
 module App
   class LearningSessionsController < BaseController
     before_action :set_course
     before_action :set_week
-    before_action :set_learning_session
+    before_action :set_learning_session, only: [ :show ]
 
     def show
       # Render learning session detail view
-      # The view will handle different status states through conditionals
+    end
+
+    def create
+      # Check if learning session already exists
+      if @week.learning_session_record.present?
+        redirect_to app_course_week_learning_session_path(@course, @week),
+                    alert: "La sesión de aprendizaje ya existe para esta semana"
+        return
+      end
+
+      # Create learning session
+      @learning_session = @week.build_learning_session_record(
+        status: :pending,
+        review_status: :draft
+      )
+
+      if @learning_session.save
+        # Create the 4 sections
+        create_learning_session_sections
+
+        # Enqueue job to generate content
+        LearningSessionGenerationJob.perform_later(@learning_session.id)
+
+        redirect_to app_course_week_learning_session_path(@course, @week),
+                    notice: "Generando sesión de aprendizaje con IA..."
+      else
+        redirect_to app_course_syllabus_path(@course),
+                    alert: "No se pudo crear la sesión de aprendizaje"
+      end
     end
 
     private
@@ -28,15 +54,25 @@ module App
     end
 
     def set_learning_session
-      # Since LearningSession model doesn't exist yet, we'll prepare a stub
-      # that returns a status for the view to handle
-      @learning_session = OpenStruct.new(
-        status: :pending,
-        week: @week
-      )
+      @learning_session = @week.learning_session_record
 
-      # Set the status for the view (using the helper method from SyllabusWeek)
-      @learning_session_status = @week.learning_session_status
+      unless @learning_session
+        redirect_to app_course_syllabus_path(@course),
+                    alert: "La sesión de aprendizaje no existe para esta semana"
+      end
+    end
+
+    def create_learning_session_sections
+      sections = [
+        { section_type: :general_info, position: 1 },
+        { section_type: :didactic_sequence, position: 2 },
+        { section_type: :evaluation_activities, position: 3 },
+        { section_type: :checklist, position: 4 }
+      ]
+
+      sections.each do |section_attrs|
+        @learning_session.learning_session_sections.create!(section_attrs)
+      end
     end
   end
 end

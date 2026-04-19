@@ -26,7 +26,7 @@
   <%# Weeks %>
   <div class="space-y-2 print:space-y-1">
     <% weeks.each do |week| %>
-      <%= render "app/syllabus/week_card", week: week %>
+      <%= render "app/syllabus/week_card", week: week, syllabus: week.syllabus %>
     <% end %>
   </div>
 </div>

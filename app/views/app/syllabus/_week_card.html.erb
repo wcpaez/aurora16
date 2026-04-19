@@ -18,19 +18,22 @@
 <div id="syllabus_week_<%= week.id %>" class="<%= card_class %> rounded-lg border p-3 sm:p-4 print:p-2 print:rounded print:border-neutral-300 text-sm transition-colors duration-200 hover:border-neutral-300 hover:shadow-md motion-reduce:transition-none">
   <% if week.regular? %>
     <%# Regular week header %>
-    <div class="flex items-center justify-between mb-3 print:mb-1">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-neutral-900 text-white text-xs sm:text-sm font-semibold print:w-6 print:h-6 print:text-xs">
-          <%= format('%02d', week.week_number) %>
-        </span>
-        <div>
+    <div class="flex items-start gap-2 mb-3 print:mb-1">
+      <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-neutral-900 text-white text-xs sm:text-sm font-semibold print:w-6 print:h-6 print:text-xs shrink-0">
+        <%= format('%02d', week.week_number) %>
+      </span>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-baseline gap-2">
           <span class="text-xs sm:text-sm font-medium text-neutral-900 print:text-xs">Semana <%= week.week_number %></span>
           <% if week.start_date && week.end_date %>
-            <span class="text-[10px] sm:text-xs text-neutral-500 block sm:inline sm:ml-2 print:block print:ml-0">
+            <span class="text-[10px] sm:text-xs text-neutral-500 print:text-[10px]">
               <%= l(week.start_date, format: :short) %> - <%= l(week.end_date, format: :short) %>
             </span>
           <% end %>
         </div>
+        <% if week.learning_session.present? %>
+          <p class="text-xs sm:text-sm text-neutral-700 mt-0.5 print:text-xs line-clamp-2"><%= week.learning_session %></p>
+        <% end %>
       </div>
     </div>
   <% else %>
