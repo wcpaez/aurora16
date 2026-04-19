@@ -189,7 +189,7 @@
   - Validar que solo el owner del curso puede crear
   - _Requirements: INT-020-1, INT-020-7_
 
-- [ ] INT-020-BOLT-021: Escribir tests de request para LearningSessionsController#regenerate_section
+- [x] INT-020-BOLT-021: Escribir tests de request para LearningSessionsController#regenerate_section
   - Agregar tests en `spec/requests/app/learning_sessions_spec.rb`
   - Validar que marca la sección como `generating`
   - Validar que encola job de regeneración con `user_context`

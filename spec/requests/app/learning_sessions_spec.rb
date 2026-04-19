@@ -208,7 +208,7 @@ RSpec.describe 'App::LearningSessions', type: :request do
 
         expect(sections.count).to eq(4)
         expect(sections.map(&:section_type)).to eq(%w[general_info didactic_sequence evaluation_activities checklist])
-        expect(sections.map(&:position)).to eq([1, 2, 3, 4])
+        expect(sections.map(&:position)).to eq([ 1, 2, 3, 4 ])
       end
 
       it 'enqueues LearningSessionGenerationJob' do
@@ -298,6 +298,186 @@ RSpec.describe 'App::LearningSessions', type: :request do
     context 'when user is not authenticated' do
       it 'redirects to sign in' do
         post app_course_week_learning_session_path(teaching_assignment, week_without_session)
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
+
+  describe 'POST /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id/regenerate' do
+    let(:section) { learning_session.learning_session_sections.find_by(section_type: :didactic_sequence) }
+
+    context 'when user is authenticated and owns the course' do
+      before do
+        sign_in user, scope: :user
+      end
+
+      context 'when learning_session is editable' do
+        before do
+          # Ensure learning_session is editable (draft and course active)
+          learning_session.update!(review_status: :draft)
+          teaching_assignment.update!(finished: false)
+        end
+
+        it 'marks the section as generating' do
+          post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+          expect(section.reload.status).to eq('generating')
+        end
+
+        it 'enqueues LearningSessionSectionRegenerationJob with user_context' do
+          user_context = "Agregar más ejemplos prácticos"
+
+          expect {
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                 params: { user_context: user_context }
+          }.to have_enqueued_job(LearningSessionSectionRegenerationJob).with(section.id, user_context)
+        end
+
+        it 'enqueues job without user_context when not provided' do
+          expect {
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+          }.to have_enqueued_job(LearningSessionSectionRegenerationJob).with(section.id, nil)
+        end
+
+        context 'with HTML format' do
+          it 'redirects to learning session show page' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+            expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          end
+        end
+
+        context 'with Turbo Stream format' do
+          it 'returns success response' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                 headers: { 'Accept' => 'text/vnd.turbo-stream.html' }
+            expect(response).to have_http_status(:success)
+          end
+        end
+
+        context 'with JSON format' do
+          it 'returns success JSON response' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id, format: :json)
+            expect(response).to have_http_status(:success)
+            expect(JSON.parse(response.body)).to eq({ 'success' => true })
+          end
+        end
+      end
+
+      context 'when learning_session is not editable (finalized)' do
+        before do
+          learning_session.update!(review_status: :finalized)
+        end
+
+        context 'with HTML format' do
+          it 'redirects to learning session show page' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+            expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          end
+
+          it 'shows not editable message' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+            expect(flash[:alert]).to match(/no es editable/)
+          end
+
+          it 'does not mark section as generating' do
+            original_status = section.status
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+            expect(section.reload.status).to eq(original_status)
+          end
+
+          it 'does not enqueue job' do
+            expect {
+              post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+            }.not_to have_enqueued_job(LearningSessionSectionRegenerationJob)
+          end
+        end
+
+        context 'with Turbo Stream format' do
+          it 'returns forbidden status' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id),
+                 headers: { 'Accept' => 'text/vnd.turbo-stream.html' }
+            expect(response).to have_http_status(:forbidden)
+          end
+        end
+
+        context 'with JSON format' do
+          it 'returns forbidden status' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id, format: :json)
+            expect(response).to have_http_status(:forbidden)
+          end
+        end
+      end
+
+      context 'when learning_session is not editable (course finished)' do
+        before do
+          learning_session.update!(review_status: :draft)
+          teaching_assignment.update!(finished: true)
+        end
+
+        it 'redirects with forbidden message' do
+          post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+          expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          expect(flash[:alert]).to match(/no es editable/)
+        end
+
+        it 'does not enqueue job' do
+          expect {
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
+          }.not_to have_enqueued_job(LearningSessionSectionRegenerationJob)
+        end
+      end
+    end
+
+    context 'when user does not own the course' do
+      let(:other_teaching_assignment) { create(:teaching_assignment, user: other_user, course_offering: course_offering) }
+      let(:other_syllabus) { create(:syllabus, teaching_assignment: other_teaching_assignment) }
+      let(:other_week) do
+        other_syllabus.syllabus_weeks.create!(
+          week_number: 1,
+          week_type: :regular,
+          start_date: Date.current,
+          end_date: Date.current + 6.days,
+          learning_session: "Otra sesión"
+        )
+      end
+      let(:other_learning_session) do
+        other_week.create_learning_session_record!(
+          status: :completed,
+          review_status: :draft
+        )
+      end
+      let(:other_section) do
+        other_learning_session.learning_session_sections.create!(
+          section_type: :didactic_sequence,
+          position: 2,
+          status: :completed,
+          content: "Test content"
+        )
+      end
+
+      before do
+        sign_in user, scope: :user
+      end
+
+      it 'does not allow regeneration' do
+        post regenerate_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_section.id)
+        expect(response).to redirect_to(app_root_path)
+      end
+
+      it 'shows permission denied message' do
+        post regenerate_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_section.id)
+        expect(flash[:alert]).to match(/No tienes permiso/)
+      end
+
+      it 'does not enqueue job' do
+        expect {
+          post regenerate_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_section.id)
+        }.not_to have_enqueued_job(LearningSessionSectionRegenerationJob)
+      end
+    end
+
+    context 'when user is not authenticated' do
+      it 'redirects to sign in' do
+        post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: section.id)
         expect(response).to redirect_to(new_user_session_path)
       end
     end
