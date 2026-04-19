@@ -63,7 +63,7 @@
   - Test: método retorna contenido HTML generado
   - _Requirements: INT-021-9, INT-021-11_
 
-- [ ] INT-021-BOLT-007: Agregar tests de integración para generación completa
+- [X] INT-021-BOLT-007: Agregar tests de integración para generación completa
   - Crear tests en `spec/services/learning_session_generator_service_spec.rb`
   - Test: flujo completo de generación incluye sección evaluation_activities
   - Test: sección evaluation_activities se marca como completed después de generación exitosa
@@ -72,7 +72,7 @@
   - Test: regeneración incluye user_context en el prompt
   - _Requirements: INT-021-1, INT-021-9, INT-021-10_
 
-- [ ] INT-021-BOLT-008: Agregar tests de request para generación de sección
+- [X] INT-021-BOLT-008: Agregar tests de request para generación de sección
   - Crear tests en `spec/requests/app/learning_sessions_spec.rb`
   - Test: POST generate_section con section_type: evaluation_activities enqueue job correctamente
   - Test: solo docente propietario puede generar sección (authorization)

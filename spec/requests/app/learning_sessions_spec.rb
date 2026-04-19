@@ -481,6 +481,112 @@ RSpec.describe 'App::LearningSessions', type: :request do
         expect(response).to redirect_to(new_user_session_path)
       end
     end
+
+    context 'when regenerating an evaluation_activities section' do
+      let(:evaluation_section) { learning_session.learning_session_sections.find_by(section_type: :evaluation_activities) }
+
+      context 'when user is authenticated and owns the course' do
+        before do
+          sign_in user, scope: :user
+        end
+
+        context 'when learning_session is editable' do
+          before do
+            learning_session.update!(review_status: :draft)
+            teaching_assignment.update!(finished: false)
+          end
+
+          it 'marks the evaluation_activities section as generating' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: evaluation_section.id)
+            expect(evaluation_section.reload.status).to eq('generating')
+          end
+
+          it 'enqueues LearningSessionSectionRegenerationJob with user_context' do
+            user_context = "Incluye evaluación diagnóstica en el INICIO"
+
+            expect {
+              post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: evaluation_section.id),
+                   params: { user_context: user_context }
+            }.to have_enqueued_job(LearningSessionSectionRegenerationJob).with(evaluation_section.id, user_context)
+          end
+
+          it 'enqueues job without user_context when not provided' do
+            expect {
+              post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: evaluation_section.id)
+            }.to have_enqueued_job(LearningSessionSectionRegenerationJob).with(evaluation_section.id, nil)
+          end
+
+          it 'redirects to learning session show page' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: evaluation_section.id)
+            expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          end
+        end
+
+        context 'when learning_session is not editable (finalized)' do
+          before do
+            learning_session.update!(review_status: :finalized)
+          end
+
+          it 'shows not editable message' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: evaluation_section.id)
+            expect(flash[:alert]).to match(/no es editable/)
+          end
+
+          it 'does not mark section as generating' do
+            original_status = evaluation_section.status
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: evaluation_section.id)
+            expect(evaluation_section.reload.status).to eq(original_status)
+          end
+
+          it 'does not enqueue job' do
+            expect {
+              post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: evaluation_section.id)
+            }.not_to have_enqueued_job(LearningSessionSectionRegenerationJob)
+          end
+        end
+      end
+
+      context 'when user does not own the course' do
+        let(:other_teaching_assignment) { create(:teaching_assignment, user: other_user, course_offering: course_offering) }
+        let(:other_syllabus) { create(:syllabus, teaching_assignment: other_teaching_assignment) }
+        let(:other_week) do
+          other_syllabus.syllabus_weeks.create!(
+            week_number: 1,
+            week_type: :regular,
+            start_date: Date.current,
+            end_date: Date.current + 6.days,
+            learning_session: "Otra sesión"
+          )
+        end
+        let(:other_learning_session) do
+          other_week.create_learning_session_record!(status: :completed, review_status: :draft)
+        end
+        let(:other_evaluation_section) do
+          other_learning_session.learning_session_sections.create!(
+            section_type: :evaluation_activities,
+            position: 3,
+            status: :completed,
+            content: "Original evaluation content"
+          )
+        end
+
+        before do
+          sign_in user, scope: :user
+        end
+
+        it 'denies access and redirects to app root' do
+          post regenerate_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_evaluation_section.id)
+          expect(response).to redirect_to(app_root_path)
+          expect(flash[:alert]).to match(/No tienes permiso/)
+        end
+
+        it 'does not enqueue job' do
+          expect {
+            post regenerate_section_app_course_week_learning_session_path(other_teaching_assignment, other_week, id: other_evaluation_section.id)
+          }.not_to have_enqueued_job(LearningSessionSectionRegenerationJob)
+        end
+      end
+    end
   end
 
   describe 'PATCH /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id' do
