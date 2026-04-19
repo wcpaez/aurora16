@@ -127,7 +127,7 @@
   - Validar método `mark_as_error!(error_msg)` (actualiza status y error_message)
   - _Requirements: INT-020-1_
 
-- [ ] INT-020-BOLT-015: Escribir tests unitarios para SyllabusServices::Prompts#didactic_sequence
+- [x] INT-020-BOLT-015: Escribir tests unitarios para SyllabusServices::Prompts#didactic_sequence
   - Crear spec `spec/services/syllabus_services/prompts_spec.rb` (si no existe)
   - Agregar contexto para `#didactic_sequence`
   - Validar que el prompt incluye información del programa académico
