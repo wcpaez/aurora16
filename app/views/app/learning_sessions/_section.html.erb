@@ -1,0 +1,82 @@
+<%#
+  Renders a single learning session section block.
+  Used by show.html.erb for the initial render and replaced in place by
+  LearningSessionServices::Broadcaster#section_update during generation.
+
+  Required locals:
+    - section: LearningSessionSection
+    - week:    SyllabusWeek
+    - index:   Integer (zero-based position, used for the visible "N. Title")
+%>
+
+<div id="learning_session_section_<%= section.id %>"
+     class="syllabus-section"
+     data-controller="collapsible-section">
+  <div class="flex items-start justify-between gap-2 mb-3">
+    <button type="button"
+            class="flex items-center gap-2 text-base md:text-lg font-semibold text-neutral-900 hover:text-neutral-700 transition-colors text-left"
+            data-action="click->collapsible-section#toggle">
+      <svg class="w-4 h-4 text-neutral-400 transition-transform duration-200 flex-shrink-0"
+           data-collapsible-section-target="icon"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+      </svg>
+      <%= "#{index + 1}. #{section_title(section.section_type)}" %>
+    </button>
+
+    <% if section.pending? || section.generating? %>
+      <div class="flex-shrink-0">
+        <% if section.pending? %>
+          <span class="<%= badge_classes(variant: :default, size: :sm) %>">
+            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Pendiente
+          </span>
+        <% elsif section.generating? %>
+          <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">
+            <svg class="w-3 h-3 mr-1 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Generando
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="section-content transition-all duration-200 pl-0 md:pl-6" data-collapsible-section-target="content">
+    <% if section.completed? %>
+      <% if section.section_type == "general_info" %>
+        <%= render "app/learning_sessions/learning_session_general_info", week: week %>
+      <% else %>
+        <div class="prose max-w-none">
+          <div class="text-neutral-600"><%= simple_format(section.content) %></div>
+        </div>
+      <% end %>
+    <% elsif section.error? %>
+      <div class="bg-red-50 rounded-lg p-4 border border-red-200">
+        <p class="text-red-600 text-sm">Error: <%= section.error_message %></p>
+      </div>
+    <% else %>
+      <div class="bg-neutral-50 rounded-lg p-4 border border-neutral-200 border-dashed">
+        <% if section.generating? %>
+          <div class="flex items-center gap-2 text-neutral-500">
+            <span class="relative w-5 h-5 flex items-center justify-center">
+              <svg class="w-4 h-4 text-purple-500 animate-sparkle-main" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+              </svg>
+              <svg class="absolute -top-0.5 -right-0.5 w-2 h-2 text-purple-300 animate-sparkle-sm" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+              </svg>
+            </span>
+            <span class="text-sm">El contenido se está generando</span>
+          </div>
+        <% else %>
+          <p class="text-neutral-400 text-sm">Esta sección está pendiente de generación</p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

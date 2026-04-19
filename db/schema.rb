@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_19_000521) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_19_000600) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -153,6 +153,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_19_000521) do
     t.integer "status", default: 0, null: false
     t.bigint "syllabus_week_id", null: false
     t.datetime "updated_at", null: false
+    t.text "user_context"
     t.index ["syllabus_week_id"], name: "index_learning_sessions_on_syllabus_week_id", unique: true
   end
 

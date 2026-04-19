@@ -1,0 +1,93 @@
+<%#
+  Learning Session Generation Modal
+  Shows a dialog with a user_context textarea ("enfoque") before
+  kicking off AI generation for a specific week's learning session.
+
+  Required locals:
+    - course: TeachingAssignment
+    - week:   SyllabusWeek
+%>
+
+<% modal_id = "learning-session-generation-modal-#{week.id}" %>
+
+<dialog id="<%= modal_id %>"
+        class="modal-dialog"
+        data-controller="modal"
+        aria-labelledby="<%= modal_id %>-title"
+        aria-describedby="<%= modal_id %>-description">
+
+  <%# Backdrop %>
+  <div class="fixed inset-0 bg-neutral-900/50 z-40"
+       data-modal-target="backdrop"
+       data-action="click->modal#close"></div>
+
+  <%# Modal Container %>
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="relative bg-white rounded-xl shadow-lg w-full max-w-lg max-h-[90vh] overflow-hidden"
+         data-modal-target="container"
+         role="document">
+
+      <%# Header %>
+      <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 id="<%= modal_id %>-title" class="text-lg font-semibold text-neutral-900">
+              Generar sesión de aprendizaje
+            </h2>
+            <p class="text-sm text-neutral-500">
+              Semana <%= week.week_number %><%= " - #{week.learning_session}" if week.learning_session.present? %>
+            </p>
+          </div>
+        </div>
+        <button type="button"
+                class="p-2 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 rounded-lg transition-colors"
+                data-action="click->modal#close"
+                aria-label="<%= t('ui.close') %>">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <%# Body %>
+      <div id="<%= modal_id %>-description" class="px-6 py-5">
+        <%= form_with url: app_course_week_learning_session_path(course, week),
+            method: :post,
+            data: { turbo_frame: "_top" },
+            class: "space-y-5" do |f| %>
+
+          <div class="form-group">
+            <label for="<%= modal_id %>-user-context" class="form-label mb-1.5">
+              ¿Cómo quieres enfocar esta sesión?
+            </label>
+            <%= f.text_area "learning_session[user_context]",
+                class: "#{textarea_classes(state: :default, size: :md)} min-h-[120px]",
+                rows: 5,
+                maxlength: 2000,
+                placeholder: "Describe el enfoque de la sesión: énfasis en ciertas actividades, vinculación con casos reales, dinámica específica, etc.",
+                id: "#{modal_id}-user-context",
+                data: { controller: "auto-resize" } %>
+            <p class="text-xs text-neutral-500 mt-1.5">
+              Opcional – ayuda a personalizar el contenido generado.
+            </p>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-2">
+            <button type="button"
+                    data-action="click->modal#close"
+                    class="<%= button_classes(variant: :ghost, size: :md) %>">
+              Cancelar
+            </button>
+            <%= f.submit "Comenzar a generar",
+                class: button_classes(variant: :ai, size: :md) %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</dialog>

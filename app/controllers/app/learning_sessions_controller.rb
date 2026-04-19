@@ -21,7 +21,8 @@ module App
       # Create learning session
       @learning_session = @week.build_learning_session_record(
         status: :pending,
-        review_status: :draft
+        review_status: :draft,
+        user_context: learning_session_params[:user_context]
       )
 
       if @learning_session.save
@@ -60,6 +61,10 @@ module App
         redirect_to app_course_syllabus_path(@course),
                     alert: "La sesión de aprendizaje no existe para esta semana"
       end
+    end
+
+    def learning_session_params
+      params.fetch(:learning_session, {}).permit(:user_context)
     end
 
     def create_learning_session_sections
