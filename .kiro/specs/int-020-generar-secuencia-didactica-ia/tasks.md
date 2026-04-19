@@ -179,7 +179,7 @@
   - Validar que redirige si el curso no pertenece al usuario
   - _Requirements: INT-020-1, INT-020-10_
 
-- [ ] INT-020-BOLT-020: Escribir tests de request para LearningSessionsController#create
+- [x] INT-020-BOLT-020: Escribir tests de request para LearningSessionsController#create
   - Agregar tests en `spec/requests/app/learning_sessions_spec.rb`
   - Validar que crea un learning_session con status `pending`
   - Validar que crea las 4 secciones (general_info, didactic_sequence, evaluation_activities, checklist)
