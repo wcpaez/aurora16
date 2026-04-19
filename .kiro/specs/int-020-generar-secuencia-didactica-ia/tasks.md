@@ -116,7 +116,7 @@
   - Validar método `finalize!` (cambia review_status a finalized)
   - _Requirements: INT-020-1_
 
-- [ ] INT-020-BOLT-014: Escribir tests unitarios para LearningSessionSection model
+- [x] INT-020-BOLT-014: Escribir tests unitarios para LearningSessionSection model
   - Crear spec `spec/models/learning_session_section_spec.rb`
   - Validar asociación: `belongs_to :learning_session`
   - Validar enums: `section_type` (general_info, didactic_sequence, evaluation_activities, checklist), `status` (pending, generating, completed, error)
