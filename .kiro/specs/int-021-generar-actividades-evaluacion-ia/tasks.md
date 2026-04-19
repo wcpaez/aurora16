@@ -13,7 +13,7 @@
   - Usar tono pedagógico, claro y operativo
   - _Requirements: INT-021-1, INT-021-2, INT-021-3, INT-021-4, INT-021-5, INT-021-6, INT-021-7, INT-021-8_
 
-- [ ] INT-021-BOLT-002: Extender LearningSessionGeneratorService para soportar evaluation_activities
+- [X] INT-021-BOLT-002: Extender LearningSessionGeneratorService para soportar evaluation_activities
   - Agregar case `:evaluation_activities` en método `generate_content` de `app/services/learning_session_generator_service.rb`
   - Crear método privado `generate_evaluation_activities(user_context: nil, previous_content: nil)`
   - Obtener base_prompt usando `@prompts.evaluation_activities(@week)`
@@ -23,7 +23,7 @@
   - Retornar contenido generado
   - _Requirements: INT-021-1, INT-021-9, INT-021-11_
 
-- [ ] INT-021-BOLT-003: Crear partial para renderizar sección de actividades de evaluación
+- [X] INT-021-BOLT-003: Crear partial para renderizar sección de actividades de evaluación
   - Crear archivo `app/views/app/learning_sessions/_evaluation_activities_section.html.erb`
   - Usar card_classes del design system con padding :md
   - Agregar encabezado "III. ACTIVIDADES DE EVALUACIÓN" con text-lg font-semibold
@@ -37,14 +37,14 @@
   - Aplicar responsive design con overflow-x-auto para scroll horizontal en mobile
   - _Requirements: INT-021-2, INT-021-10, INT-021-12_
 
-- [ ] INT-021-BOLT-004: Extender partial _section.html.erb para incluir evaluation_activities
+- [X] INT-021-BOLT-004: Extender partial _section.html.erb para incluir evaluation_activities
   - Modificar archivo `app/views/app/learning_sessions/_section.html.erb`
   - Agregar case `when "evaluation_activities"` en el switch de section_type
   - Renderizar partial `app/learning_sessions/evaluation_activities_section` con locals: section, week, learning_session
   - Mantener estructura consistente con otros cases (didactic_sequence, checklist)
   - _Requirements: INT-021-12_
 
-- [ ] INT-021-BOLT-005: Agregar tests unitarios para SyllabusServices::Prompts#evaluation_activities
+- [X] INT-021-BOLT-005: Agregar tests unitarios para SyllabusServices::Prompts#evaluation_activities
   - Crear tests en `spec/services/syllabus_services/prompts_spec.rb`
   - Test: prompt incluye contexto de la semana (learning_session, capacity_indicator, session_indicators)
   - Test: prompt incluye evaluation_instrument de la semana
