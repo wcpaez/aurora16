@@ -1,0 +1,5 @@
+<%# Turbo Stream response for learning session section regeneration %>
+<%# Actual completed content arrives later via Broadcaster#section_update %>
+<%= turbo_stream.replace "learning_session_section_#{@section.id}",
+      partial: "app/learning_sessions/section",
+      locals: { section: @section, week: @week, index: @section.position - 1 } %>

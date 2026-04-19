@@ -1,0 +1,251 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe SyllabusServices::Prompts, type: :service do
+  let(:organization) { create(:organization, name: "Instituto Superior Tecnológico") }
+  let(:academic_program) { create(:academic_program, organization: organization, name: "Desarrollo de Software") }
+  let(:curriculum_plan) { create(:curriculum_plan, academic_program: academic_program) }
+  let(:modular_certification) { create(:modular_certification, curriculum_plan: curriculum_plan, name: "Desarrollo Web") }
+  let(:didactic_unit) do
+    create(:didactic_unit,
+           curriculum_plan: curriculum_plan,
+           modular_certification: modular_certification,
+           name: "Programación Web Avanzada",
+           capacity_description: "Desarrollar aplicaciones web modernas",
+           indicators: [
+             {
+               "description" => "Implementa componentes reactivos",
+               "contents" => "React, Hooks, State Management"
+             },
+             {
+               "description" => "Desarrolla APIs RESTful",
+               "contents" => "Node.js, Express, MongoDB"
+             }
+           ])
+  end
+  let(:academic_period) { create(:academic_period, organization: organization, status: :active) }
+  let(:course_offering) { create(:course_offering, didactic_unit: didactic_unit, academic_period: academic_period) }
+  let(:user) { create(:user) }
+  let(:teaching_assignment) { create(:teaching_assignment, course_offering: course_offering, user: user) }
+  let(:syllabus) { create(:syllabus, teaching_assignment: teaching_assignment) }
+  let(:prompts) { described_class.new(syllabus) }
+
+  describe '#didactic_sequence' do
+    let(:syllabus_week) do
+      SyllabusWeek.create!(
+        syllabus: syllabus,
+        week_number: 5,
+        start_date: Date.current,
+        end_date: Date.current + 7.days,
+        learning_session: "Actividad 05: Implementación de componentes React",
+        capacity_indicator: "Implementa componentes reactivos con hooks",
+        session_indicators: "Crea componentes funcionales usando useState y useEffect",
+        content_description: "Hooks de React - useState - useEffect - Custom Hooks"
+      )
+    end
+
+    let(:prompt) { prompts.didactic_sequence(syllabus_week) }
+
+    context 'when generating prompt for didactic sequence' do
+      it 'includes academic program information' do
+        expect(prompt).to include("Programa de estudios: #{academic_program.name}")
+      end
+
+      it 'includes modular certification information' do
+        expect(prompt).to include("Módulo formativo: #{modular_certification.name}")
+      end
+
+      it 'includes didactic unit information' do
+        expect(prompt).to include("Unidad didáctica: #{didactic_unit.name}")
+      end
+
+      it 'includes capacity description' do
+        expect(prompt).to include("Capacidad: #{didactic_unit.capacity_description}")
+      end
+
+      it 'includes week number' do
+        expect(prompt).to include("Semana #{syllabus_week.week_number}")
+      end
+
+      it 'includes learning session title' do
+        expect(prompt).to include(syllabus_week.learning_session)
+      end
+
+      it 'includes capacity indicator' do
+        expect(prompt).to include("Indicador de capacidad: #{syllabus_week.capacity_indicator}")
+      end
+
+      it 'includes session indicators' do
+        expect(prompt).to include("Indicadores de sesión: #{syllabus_week.session_indicators}")
+      end
+
+      it 'includes content description' do
+        expect(prompt).to include("Descripción de contenido: #{syllabus_week.content_description}")
+      end
+
+      it 'includes unit indicators with contents' do
+        expect(prompt).to include("INDICADORES DE LOGRO DE LA UNIDAD:")
+        expect(prompt).to include("Indicador 1: Implementa componentes reactivos")
+        expect(prompt).to include("Contenidos: React, Hooks, State Management")
+        expect(prompt).to include("Indicador 2: Desarrolla APIs RESTful")
+        expect(prompt).to include("Contenidos: Node.js, Express, MongoDB")
+      end
+    end
+
+    context 'pedagogical instructions for INICIO moment' do
+      it 'includes instruction for motivation' do
+        expect(prompt).to include("En INICIO incluye motivación")
+      end
+
+      it 'includes instruction for prior knowledge recovery' do
+        expect(prompt).to include("recuperación de saberes previos")
+      end
+
+      it 'includes instruction for cognitive conflict' do
+        expect(prompt).to include("conflicto cognitivo")
+      end
+    end
+
+    context 'pedagogical instructions for PROCESO moment' do
+      it 'includes instruction for knowledge construction' do
+        expect(prompt).to include("En PROCESO incluye construcción del aprendizaje")
+      end
+
+      it 'includes instruction for activity development' do
+        expect(prompt).to include("desarrollo de actividades")
+      end
+
+      it 'includes instruction for teacher accompaniment' do
+        expect(prompt).to include("acompañamiento docente")
+      end
+    end
+
+    context 'pedagogical instructions for CIERRE moment' do
+      it 'includes instruction for reflection' do
+        expect(prompt).to include("En CIERRE incluye reflexión")
+      end
+
+      it 'includes instruction for metacognition' do
+        expect(prompt).to include("metacognición")
+      end
+
+      it 'includes instruction for learning synthesis' do
+        expect(prompt).to include("síntesis del aprendizaje")
+      end
+    end
+
+    context 'table structure instructions' do
+      it 'specifies three pedagogical moments' do
+        expect(prompt).to include("Debe incluir siempre estos 3 momentos:")
+        expect(prompt).to include("- INICIO")
+        expect(prompt).to include("- PROCESO")
+        expect(prompt).to include("- CIERRE")
+      end
+
+      it 'specifies four columns' do
+        expect(prompt).to include("La tabla debe tener estas columnas:")
+        expect(prompt).to include("1. MOMENTOS")
+        expect(prompt).to include("2. ESTRATEGIAS DE ENSEÑANZA – APRENDIZAJE")
+        expect(prompt).to include("3. RECURSOS / HERRAMIENTAS")
+        expect(prompt).to include("4. TIEMPO")
+      end
+
+      it 'includes HTML table format with Tailwind classes' do
+        expect(prompt).to include('<table class="w-full border-collapse border border-neutral-300">')
+        expect(prompt).to include('class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold"')
+        expect(prompt).to include('class="border border-neutral-300 px-3 py-2 bg-neutral-50 font-semibold"')
+      end
+
+      it 'includes table header structure' do
+        expect(prompt).to include("<thead>")
+        expect(prompt).to include("<th")
+        expect(prompt).to include("MOMENTOS</th>")
+        expect(prompt).to include("ESTRATEGIAS DE ENSEÑANZA – APRENDIZAJE</th>")
+        expect(prompt).to include("RECURSOS / HERRAMIENTAS</th>")
+        expect(prompt).to include("TIEMPO</th>")
+      end
+
+      it 'includes table body structure with three moments' do
+        expect(prompt).to include("<tbody>")
+        expect(prompt).to include("<td")
+        expect(prompt).to include("INICIO</td>")
+        expect(prompt).to include("PROCESO</td>")
+        expect(prompt).to include("CIERRE</td>")
+      end
+    end
+
+    context 'output format instructions' do
+      it 'instructs to return only HTML table' do
+        expect(prompt).to include("Devuelve solo una tabla HTML simple")
+        expect(prompt).to include("Genera ÚNICAMENTE la tabla HTML, sin texto adicional")
+      end
+
+      it 'instructs not to include evaluation activities' do
+        expect(prompt).to include("No generes actividades de evaluación ni lista de cotejo")
+      end
+
+      it 'instructs not to add text outside the table' do
+        expect(prompt).to include("No agregues texto fuera de la tabla")
+      end
+
+      it 'instructs to use pedagogical tone' do
+        expect(prompt).to include("Usa tono pedagógico, claro y operativo")
+      end
+
+      it 'instructs to base on syllabus context' do
+        expect(prompt).to include("Basa la respuesta principalmente en el propósito de aprendizaje, competencias, capacidades")
+      end
+    end
+
+    context 'when didactic unit has no indicators' do
+      let(:didactic_unit_without_indicators) do
+        create(:didactic_unit,
+               curriculum_plan: curriculum_plan,
+               modular_certification: modular_certification,
+               name: "Unidad sin indicadores",
+               indicators: [])
+      end
+      let(:course_offering_without_indicators) do
+        create(:course_offering, didactic_unit: didactic_unit_without_indicators, academic_period: academic_period)
+      end
+      let(:teaching_assignment_without_indicators) do
+        create(:teaching_assignment, course_offering: course_offering_without_indicators, user: user)
+      end
+      let(:syllabus_without_indicators) do
+        create(:syllabus, teaching_assignment: teaching_assignment_without_indicators)
+      end
+      let(:prompts_without_indicators) { described_class.new(syllabus_without_indicators) }
+      let(:prompt_without_indicators) { prompts_without_indicators.didactic_sequence(syllabus_week) }
+
+      it 'includes fallback message for missing indicators' do
+        expect(prompt_without_indicators).to include("No hay indicadores de logro definidos para esta unidad didáctica")
+      end
+    end
+
+    context 'when week has minimal information' do
+      let(:minimal_week) do
+        SyllabusWeek.create!(
+          syllabus: syllabus,
+          week_number: 1,
+          start_date: Date.current,
+          end_date: Date.current + 7.days,
+          learning_session: "Actividad 01: Introducción",
+          capacity_indicator: "Conoce los fundamentos",
+          session_indicators: "Identifica conceptos básicos",
+          content_description: "Conceptos básicos"
+        )
+      end
+
+      it 'generates valid prompt with minimal data' do
+        minimal_prompt = prompts.didactic_sequence(minimal_week)
+
+        expect(minimal_prompt).to include("Semana 1")
+        expect(minimal_prompt).to include("Actividad 01: Introducción")
+        expect(minimal_prompt).to include("Conoce los fundamentos")
+        expect(minimal_prompt).to include("Identifica conceptos básicos")
+        expect(minimal_prompt).to include("Conceptos básicos")
+      end
+    end
+  end
+end

@@ -4,7 +4,8 @@ module App
   class LearningSessionsController < BaseController
     before_action :set_course
     before_action :set_week
-    before_action :set_learning_session, only: [ :show ]
+    before_action :set_learning_session, only: [ :show, :regenerate_section, :update_section ]
+    before_action :ensure_editable, only: [ :regenerate_section, :update_section ]
 
     def show
       # Render learning session detail view
@@ -40,6 +41,40 @@ module App
       end
     end
 
+    # POST /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id/regenerate
+    # Regenerates a single section with optional user context (teacher comment).
+    def regenerate_section
+      @section = @learning_session.learning_session_sections.find(params[:id])
+      @section.mark_as_generating!
+
+      LearningSessionSectionRegenerationJob.perform_later(@section.id, params[:user_context])
+
+      respond_to do |format|
+        format.html { redirect_to app_course_week_learning_session_path(@course, @week) }
+        format.turbo_stream
+        format.json { render json: { success: true } }
+      end
+    end
+
+    # PATCH /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id
+    # Updates a single section's content manually.
+    def update_section
+      @section = @learning_session.learning_session_sections.find(params[:id])
+
+      if @section.update(content: params[:content], edited_at: Time.current)
+        respond_to do |format|
+          format.html { redirect_to app_course_week_learning_session_path(@course, @week), notice: "Sección actualizada" }
+          format.turbo_stream
+          format.json { head :ok }
+        end
+      else
+        respond_to do |format|
+          format.html { redirect_to app_course_week_learning_session_path(@course, @week), alert: "No se pudo actualizar" }
+          format.json { render json: { error: @section.errors.full_messages }, status: :unprocessable_entity }
+        end
+      end
+    end
+
     private
 
     def set_course
@@ -60,6 +95,19 @@ module App
       unless @learning_session
         redirect_to app_course_syllabus_path(@course),
                     alert: "La sesión de aprendizaje no existe para esta semana"
+      end
+    end
+
+    def ensure_editable
+      return if @learning_session&.editable?
+
+      respond_to do |format|
+        format.html do
+          redirect_to app_course_week_learning_session_path(@course, @week),
+                      alert: "La sesión no es editable"
+        end
+        format.turbo_stream { head :forbidden }
+        format.json { head :forbidden }
       end
     end
 
