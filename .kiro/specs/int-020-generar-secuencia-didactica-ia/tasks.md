@@ -106,35 +106,105 @@
   - Usar `app_course_week_learning_session_path(@course, week)` como ruta
   - _Requirements: INT-020-10_
 
-- [ ] INT-020-BOLT-013: Escribir tests unitarios para SyllabusWeek
-  - Crear spec para validar enum states
-  - Crear spec para validar scopes
-  - Crear spec para validar método `didactic_sequence_editable?`
+- [x] INT-020-BOLT-013: Escribir tests unitarios para LearningSession model
+  - Crear spec `spec/models/learning_session_spec.rb`
+  - Validar asociaciones: `belongs_to :syllabus_week`, `has_many :learning_session_sections`
+  - Validar delegations: `syllabus`, `week_number`, `teaching_assignment`, `didactic_unit`, etc.
+  - Validar enums: `status` (pending, generating, completed, failed), `review_status` (draft, finalized)
+  - Validar validación de uniqueness de `syllabus_week_id`
+  - Validar método `editable?` (solo draft y curso activo)
+  - Validar método `finalize!` (cambia review_status a finalized)
   - _Requirements: INT-020-1_
 
-- [ ] INT-020-BOLT-014: Escribir tests unitarios para método didactic_sequence
-  - Crear spec para validar que el prompt incluye todo el contexto requerido
-  - Crear spec para validar formato del prompt
-  - Crear spec para validar con diferentes datos de week
-  - _Requirements: INT-020-6_
-
-- [ ] INT-020-BOLT-015: Escribir tests unitarios para DidacticSequenceGenerator
-  - Crear spec para validar generación exitosa
-  - Crear spec para validar manejo de errores
-  - Crear spec para validar actualización de status
+- [ ] INT-020-BOLT-014: Escribir tests unitarios para LearningSessionSection model
+  - Crear spec `spec/models/learning_session_section_spec.rb`
+  - Validar asociación: `belongs_to :learning_session`
+  - Validar enums: `section_type` (general_info, didactic_sequence, evaluation_activities, checklist), `status` (pending, generating, completed, error)
+  - Validar validación de uniqueness de `section_type` scoped a `learning_session_id`
+  - Validar scope `ordered` (order by position)
+  - Validar método `mark_as_generating!` (actualiza status y limpia error_message)
+  - Validar método `mark_as_completed!(content)` (actualiza status, content, generated_at)
+  - Validar método `mark_as_error!(error_msg)` (actualiza status y error_message)
   - _Requirements: INT-020-1_
 
-- [ ] INT-020-BOLT-016: Escribir tests de integración para LearningSessionSectionGenerationJob
-  - Crear spec para validar que el job se encola correctamente
-  - Crear spec para validar procesamiento exitoso
-  - Crear spec para validar manejo de errores
-  - Crear spec para validar lógica de retry
-  - _Requirements: INT-020-1_
+- [ ] INT-020-BOLT-015: Escribir tests unitarios para SyllabusServices::Prompts#didactic_sequence
+  - Crear spec `spec/services/syllabus_services/prompts_spec.rb` (si no existe)
+  - Agregar contexto para `#didactic_sequence`
+  - Validar que el prompt incluye información del programa académico
+  - Validar que el prompt incluye información del módulo y unidad didáctica
+  - Validar que el prompt incluye capacidad e indicadores de la semana
+  - Validar que el prompt incluye instrucciones para los 3 momentos (INICIO, PROCESO, CIERRE)
+  - Validar que el prompt incluye formato de tabla HTML con clases Tailwind
+  - Validar que el prompt incluye instrucciones pedagógicas específicas por momento
+  - _Requirements: INT-020-2, INT-020-3, INT-020-4, INT-020-5, INT-020-6_
 
-- [ ] INT-020-BOLT-017: Escribir tests de request para LearningSessionsController
-  - Crear spec para acción show
-  - Crear spec para acción generate_didactic_sequence
-  - Crear spec para acción regenerate_didactic_sequence
-  - Crear spec para validar autorización (solo owner puede generar)
-  - Crear spec para validar check de editable
+- [ ] INT-020-BOLT-016: Escribir tests unitarios para LearningSessionGeneratorService
+  - Crear spec `spec/services/learning_session_generator_service_spec.rb`
+  - Validar método `generate` con generación exitosa de las 4 secciones
+  - Validar que actualiza status a `generating` al inicio
+  - Validar que genera secciones en orden: general_info, didactic_sequence, evaluation_activities, checklist
+  - Validar que actualiza status a `completed` al finalizar
+  - Validar que guarda `completed_at` y `generation_duration_seconds`
+  - Validar manejo de errores (actualiza status a `failed`)
+  - Validar método `regenerate_section` con user_context y previous_content
+  - Validar que llama a `LearningSessionServices::Broadcaster` correctamente
+  - _Requirements: INT-020-1, INT-020-8, INT-020-9_
+
+- [ ] INT-020-BOLT-017: Escribir tests unitarios para LearningSessionServices::Broadcaster
+  - Crear spec `spec/services/learning_session_services/broadcaster_spec.rb`
+  - Validar método `status` que broadcast mensaje de progreso
+  - Validar que incluye `current_section` y `total_sections` en el broadcast
+  - Validar método `section_update` que broadcast actualización de sección
+  - Validar que usa `Turbo::StreamsChannel.broadcast_replace_to` correctamente
+  - Validar targets: `learning_session_status`, `learning_session_section_{id}`
+  - _Requirements: INT-020-8, INT-020-9_
+
+- [ ] INT-020-BOLT-018: Escribir tests de integración para LearningSessionGenerationJob
+  - Crear spec `spec/jobs/learning_session_generation_job_spec.rb`
+  - Validar que el job se encola correctamente con `perform_later`
+  - Validar que llama a `LearningSessionGeneratorService#generate`
+  - Validar que usa locale español (`I18n.with_locale(:es)`)
+  - Validar manejo de errores (actualiza status a `failed` y broadcast error)
+  - Validar que descarta job si el learning_session no existe (`discard_on ActiveRecord::RecordNotFound`)
+  - Validar que no procesa si learning_session ya está `completed`
+  - _Requirements: INT-020-1, INT-020-8_
+
+- [ ] INT-020-BOLT-019: Escribir tests de request para LearningSessionsController#show
+  - Crear spec `spec/requests/app/learning_sessions_spec.rb`
+  - Validar que muestra la vista de learning session correctamente
+  - Validar que carga el curso, week y learning_session
+  - Validar que renderiza las 4 secciones en orden
+  - Validar que solo el owner del curso puede acceder
+  - Validar que redirige si el learning_session no existe
+  - Validar que redirige si el curso no pertenece al usuario
+  - _Requirements: INT-020-1, INT-020-10_
+
+- [ ] INT-020-BOLT-020: Escribir tests de request para LearningSessionsController#create
+  - Agregar tests en `spec/requests/app/learning_sessions_spec.rb`
+  - Validar que crea un learning_session con status `pending`
+  - Validar que crea las 4 secciones (general_info, didactic_sequence, evaluation_activities, checklist)
+  - Validar que encola `LearningSessionGenerationJob`
+  - Validar que guarda `user_context` si se proporciona
+  - Validar que redirige si el learning_session ya existe
+  - Validar que solo el owner del curso puede crear
   - _Requirements: INT-020-1, INT-020-7_
+
+- [ ] INT-020-BOLT-021: Escribir tests de request para LearningSessionsController#regenerate_section
+  - Agregar tests en `spec/requests/app/learning_sessions_spec.rb`
+  - Validar que marca la sección como `generating`
+  - Validar que encola job de regeneración con `user_context`
+  - Validar que solo funciona si learning_session es `editable?`
+  - Validar que solo el owner del curso puede regenerar
+  - Validar que soporta formatos HTML, Turbo Stream y JSON
+  - Validar que redirige con forbidden si no es editable
+  - _Requirements: INT-020-7, INT-020-8_
+
+- [ ] INT-020-BOLT-022: Escribir tests de request para LearningSessionsController#update_section
+  - Agregar tests en `spec/requests/app/learning_sessions_spec.rb`
+  - Validar que actualiza el contenido de la sección manualmente
+  - Validar que actualiza `edited_at` timestamp
+  - Validar que solo funciona si learning_session es `editable?`
+  - Validar que solo el owner del curso puede actualizar
+  - Validar que soporta formatos HTML, Turbo Stream y JSON
+  - Validar que redirige con forbidden si no es editable
+  - _Requirements: INT-020-7_
