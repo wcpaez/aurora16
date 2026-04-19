@@ -400,6 +400,96 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         expect(section.content).to include("Contenido generado para checklist")
       end
     end
+
+    context 'regenerating evaluation_activities section' do
+      let(:mock_regenerated_evaluation_content) do
+        '<table class="w-full"><thead><tr><th>INDICADOR DE LOGRO</th><th>TÉCNICAS</th><th>INSTRUMENTOS</th><th>PESO/PORCENTAJE</th><th>MOMENTO</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>'
+      end
+
+      before do
+        allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_regenerated_evaluation_content)
+      end
+
+      it 'regenerates evaluation_activities content successfully' do
+        section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+        expect(section.content).to eq("Original content for evaluation_activities")
+
+        result = service.regenerate_section(:evaluation_activities)
+
+        section.reload
+        expect(result).to eq({ success: true })
+        expect(section.status).to eq('completed')
+        expect(section.content).to eq(mock_regenerated_evaluation_content)
+        expect(section.generated_at).to be_within(5.seconds).of(Time.current)
+      end
+
+      it 'passes previous_content to the prompt' do
+        section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+        previous_content = section.content
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:evaluation_activities).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: nil,
+          previous_content: previous_content
+        ).and_return("final prompt")
+
+        service.regenerate_section(:evaluation_activities)
+      end
+
+      it 'includes user_context when provided' do
+        user_context = "Incluye una evaluación diagnóstica en el INICIO"
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:evaluation_activities).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: user_context,
+          previous_content: anything
+        ).and_return("final prompt")
+
+        service.regenerate_section(:evaluation_activities, user_context: user_context)
+      end
+    end
+  end
+
+  describe 'full generation flow with evaluation_activities' do
+    let(:mock_table_content) do
+      '<table class="w-full border-collapse border border-neutral-300"><thead><tr><th>INDICADOR DE LOGRO</th></tr></thead><tbody><tr><td>Evalúa componentes</td></tr></tbody></table>'
+    end
+
+    before do
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_table_content)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:status)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:section_update)
+    end
+
+    it 'includes evaluation_activities in the generation flow' do
+      service.generate
+
+      section_types = learning_session.learning_session_sections.ordered.pluck(:section_type)
+      expect(section_types).to include('evaluation_activities')
+    end
+
+    it 'marks evaluation_activities as completed after successful generation' do
+      service.generate
+
+      section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+      expect(section.status).to eq('completed')
+    end
+
+    it 'stores HTML table content in evaluation_activities section' do
+      service.generate
+
+      section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+      expect(section.content).to include("<table")
+      expect(section.content).to include("INDICADOR DE LOGRO")
+    end
   end
 
   describe '#generate_evaluation_activities (private)' do

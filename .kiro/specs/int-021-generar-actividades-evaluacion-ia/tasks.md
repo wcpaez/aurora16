@@ -54,7 +54,7 @@
   - Test: prompt incluye instrucciones de momentos (INICIO, PROCESO, CIERRE)
   - _Requirements: INT-021-8_
 
-- [ ] INT-021-BOLT-006: Agregar tests unitarios para LearningSessionGeneratorService#generate_evaluation_activities
+- [X] INT-021-BOLT-006: Agregar tests unitarios para LearningSessionGeneratorService#generate_evaluation_activities
   - Crear tests en `spec/services/learning_session_generator_service_spec.rb`
   - Test: método genera contenido de actividades de evaluación exitosamente
   - Test: método incluye user_context en el prompt cuando se proporciona
