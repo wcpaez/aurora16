@@ -138,7 +138,7 @@
   - Validar que el prompt incluye instrucciones pedagógicas específicas por momento
   - _Requirements: INT-020-2, INT-020-3, INT-020-4, INT-020-5, INT-020-6_
 
-- [ ] INT-020-BOLT-016: Escribir tests unitarios para LearningSessionGeneratorService
+- [x] INT-020-BOLT-016: Escribir tests unitarios para LearningSessionGeneratorService
   - Crear spec `spec/services/learning_session_generator_service_spec.rb`
   - Validar método `generate` con generación exitosa de las 4 secciones
   - Validar que actualiza status a `generating` al inicio

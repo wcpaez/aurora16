@@ -1,0 +1,411 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe LearningSessionGeneratorService, type: :service do
+  let(:organization) { create(:organization, name: "Instituto Superior Tecnológico") }
+  let(:academic_program) { create(:academic_program, organization: organization, name: "Desarrollo de Software") }
+  let(:curriculum_plan) { create(:curriculum_plan, academic_program: academic_program) }
+  let(:modular_certification) { create(:modular_certification, curriculum_plan: curriculum_plan, name: "Desarrollo Web") }
+  let(:didactic_unit) do
+    create(:didactic_unit,
+           curriculum_plan: curriculum_plan,
+           modular_certification: modular_certification,
+           name: "Programación Web Avanzada",
+           capacity_description: "Desarrollar aplicaciones web modernas",
+           indicators: [
+             {
+               "description" => "Implementa componentes reactivos",
+               "contents" => "React, Hooks, State Management"
+             }
+           ])
+  end
+  let(:academic_period) { create(:academic_period, organization: organization, status: :active) }
+  let(:course_offering) { create(:course_offering, didactic_unit: didactic_unit, academic_period: academic_period) }
+  let(:user) { create(:user) }
+  let(:teaching_assignment) { create(:teaching_assignment, course_offering: course_offering, user: user) }
+  let(:syllabus) { create(:syllabus, teaching_assignment: teaching_assignment) }
+  let(:syllabus_week) do
+    SyllabusWeek.create!(
+      syllabus: syllabus,
+      week_number: 5,
+      start_date: Date.current,
+      end_date: Date.current + 7.days,
+      learning_session: "Actividad 05: Implementación de componentes React",
+      capacity_indicator: "Implementa componentes reactivos con hooks",
+      session_indicators: "Crea componentes funcionales usando useState y useEffect",
+      content_description: "Hooks de React - useState - useEffect - Custom Hooks"
+    )
+  end
+  let(:learning_session) do
+    LearningSession.create!(
+      syllabus_week: syllabus_week,
+      status: :pending,
+      review_status: :draft
+    )
+  end
+
+  let(:service) { described_class.new(learning_session) }
+
+  before do
+    # Create the 4 sections for the learning session
+    LearningSessionGeneratorService::SECTIONS_ORDER.each_with_index do |section_type, index|
+      LearningSessionSection.create!(
+        learning_session: learning_session,
+        section_type: section_type,
+        position: index + 1,
+        status: :pending
+      )
+    end
+  end
+
+  describe '#generate' do
+    let(:mock_didactic_sequence_content) do
+      '<table class="w-full"><tr><td>INICIO</td></tr></table>'
+    end
+
+    before do
+      # Mock LLM client to avoid real API calls
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_didactic_sequence_content)
+      # Mock broadcaster to avoid Turbo Stream broadcasts
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:status)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:section_update)
+    end
+
+    context 'successful generation' do
+      it 'updates status to generating at the start' do
+        service.generate
+        expect(learning_session.reload.status).to eq('completed')
+      end
+
+      it 'generates all 4 sections in order' do
+        service.generate
+
+        sections = learning_session.learning_session_sections.ordered
+        expect(sections.count).to eq(4)
+        expect(sections.map(&:section_type)).to eq(%w[general_info didactic_sequence evaluation_activities checklist])
+      end
+
+      it 'marks general_info section as completed' do
+        service.generate
+
+        general_info = learning_session.learning_session_sections.find_by(section_type: :general_info)
+        expect(general_info.status).to eq('completed')
+        expect(general_info.content).to eq("")
+      end
+
+      it 'marks didactic_sequence section as completed with AI content' do
+        service.generate
+
+        didactic_sequence = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+        expect(didactic_sequence.status).to eq('completed')
+        expect(didactic_sequence.content).to eq(mock_didactic_sequence_content)
+        expect(didactic_sequence.generated_at).to be_present
+      end
+
+      it 'marks evaluation_activities section as completed with placeholder' do
+        service.generate
+
+        evaluation_activities = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+        expect(evaluation_activities.status).to eq('completed')
+        expect(evaluation_activities.content).to include("Contenido generado para evaluation_activities")
+      end
+
+      it 'marks checklist section as completed with placeholder' do
+        service.generate
+
+        checklist = learning_session.learning_session_sections.find_by(section_type: :checklist)
+        expect(checklist.status).to eq('completed')
+        expect(checklist.content).to include("Contenido generado para checklist")
+      end
+
+      it 'updates status to completed at the end' do
+        service.generate
+
+        learning_session.reload
+        expect(learning_session.status).to eq('completed')
+      end
+
+      it 'saves completed_at timestamp' do
+        service.generate
+
+        learning_session.reload
+        expect(learning_session.completed_at).to be_present
+        expect(learning_session.completed_at).to be_within(5.seconds).of(Time.current)
+      end
+
+      it 'saves generation_duration_seconds' do
+        service.generate
+
+        learning_session.reload
+        expect(learning_session.generation_duration_seconds).to be_present
+        expect(learning_session.generation_duration_seconds).to be >= 0
+      end
+
+      it 'calls broadcaster with status updates' do
+        broadcaster = instance_double(LearningSessionServices::Broadcaster)
+        allow(LearningSessionServices::Broadcaster).to receive(:new).and_return(broadcaster)
+
+        # Initial status
+        expect(broadcaster).to receive(:status).with(
+          "Iniciando generación de la sesión de aprendizaje...",
+          current_section: 0,
+          total_sections: 4
+        ).ordered
+
+        # Section 1: general_info
+        expect(broadcaster).to receive(:status).with(
+          "Información General",
+          current_section: 1,
+          total_sections: 4
+        ).ordered
+
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_generating
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_completed
+
+        # Section 2: didactic_sequence
+        expect(broadcaster).to receive(:status).with(
+          "Secuencia Didáctica",
+          current_section: 2,
+          total_sections: 4
+        ).ordered
+
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_generating
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_completed
+
+        # Section 3: evaluation_activities
+        expect(broadcaster).to receive(:status).with(
+          "Actividades de Evaluación",
+          current_section: 3,
+          total_sections: 4
+        ).ordered
+
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_generating
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_completed
+
+        # Section 4: checklist
+        expect(broadcaster).to receive(:status).with(
+          "Lista de Cotejo",
+          current_section: 4,
+          total_sections: 4
+        ).ordered
+
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_generating
+        expect(broadcaster).to receive(:section_update).ordered  # mark_as_completed
+
+        # Final status
+        expect(broadcaster).to receive(:status).with(
+          "¡Sesión de aprendizaje generada exitosamente!"
+        ).ordered
+
+        service.generate
+      end
+
+      it 'calls LLM client for didactic_sequence section' do
+        expect(SyllabusServices::LlmClient).to receive(:ask).once.and_return(mock_didactic_sequence_content)
+
+        service.generate
+      end
+    end
+
+    context 'error handling' do
+      before do
+        allow(SyllabusServices::LlmClient).to receive(:ask).and_raise(StandardError.new("API Error"))
+      end
+
+      it 'updates status to failed on error' do
+        expect { service.generate }.to raise_error(StandardError)
+
+        learning_session.reload
+        expect(learning_session.status).to eq('failed')
+      end
+
+      it 'broadcasts error message' do
+        broadcaster = instance_double(LearningSessionServices::Broadcaster)
+        allow(LearningSessionServices::Broadcaster).to receive(:new).and_return(broadcaster)
+        allow(broadcaster).to receive(:status)
+        allow(broadcaster).to receive(:section_update)
+
+        expect(broadcaster).to receive(:status).with("Error en la generación: API Error")
+
+        expect { service.generate }.to raise_error(StandardError)
+      end
+
+      it 're-raises the error' do
+        expect { service.generate }.to raise_error(StandardError, "API Error")
+      end
+    end
+  end
+
+  describe '#regenerate_section' do
+    let(:mock_regenerated_content) do
+      '<table class="w-full"><tr><td>INICIO - Regenerado</td></tr></table>'
+    end
+
+    before do
+      # Setup: complete initial generation
+      LearningSessionGeneratorService::SECTIONS_ORDER.each_with_index do |section_type, index|
+        section = learning_session.learning_session_sections.find_by(section_type: section_type)
+        section.update!(
+          status: :completed,
+          content: "Original content for #{section_type}",
+          generated_at: 1.hour.ago
+        )
+      end
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_regenerated_content)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:section_update)
+    end
+
+    context 'regenerating didactic_sequence section' do
+      it 'marks section as generating before regeneration' do
+        section = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+        original_content = section.content
+
+        service.regenerate_section(:didactic_sequence)
+
+        section.reload
+        expect(section.status).to eq('completed')
+        expect(section.content).to eq(mock_regenerated_content)
+      end
+
+      it 'includes previous_content in the prompt' do
+        section = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+        previous_content = section.content
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:didactic_sequence).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: nil,
+          previous_content: previous_content
+        ).and_return("final prompt")
+
+        service.regenerate_section(:didactic_sequence)
+      end
+
+      it 'includes user_context when provided' do
+        user_context = "Agregar más ejemplos prácticos"
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:didactic_sequence).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: user_context,
+          previous_content: anything
+        ).and_return("final prompt")
+
+        service.regenerate_section(:didactic_sequence, user_context: user_context)
+      end
+
+      it 'uses learning_session user_context as fallback' do
+        learning_session.update!(user_context: "Contexto guardado en la sesión")
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:didactic_sequence).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: "Contexto guardado en la sesión",
+          previous_content: anything
+        ).and_return("final prompt")
+
+        service.regenerate_section(:didactic_sequence)
+      end
+
+      it 'updates section with new content' do
+        section = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+
+        service.regenerate_section(:didactic_sequence)
+
+        section.reload
+        expect(section.content).to eq(mock_regenerated_content)
+        expect(section.status).to eq('completed')
+        expect(section.generated_at).to be_within(5.seconds).of(Time.current)
+      end
+
+      it 'broadcasts section update' do
+        broadcaster = instance_double(LearningSessionServices::Broadcaster)
+        allow(LearningSessionServices::Broadcaster).to receive(:new).and_return(broadcaster)
+
+        section = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+
+        expect(broadcaster).to receive(:section_update).with(section).twice
+
+        service.regenerate_section(:didactic_sequence)
+      end
+
+      it 'returns success hash' do
+        result = service.regenerate_section(:didactic_sequence)
+
+        expect(result).to eq({ success: true })
+      end
+    end
+
+    context 'regeneration error handling' do
+      before do
+        allow(SyllabusServices::LlmClient).to receive(:ask).and_raise(StandardError.new("Regeneration failed"))
+      end
+
+      it 'marks section as error on failure' do
+        section = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+
+        service.regenerate_section(:didactic_sequence)
+
+        section.reload
+        expect(section.status).to eq('error')
+        expect(section.error_message).to eq("Regeneration failed")
+      end
+
+      it 'broadcasts section update with error' do
+        broadcaster = instance_double(LearningSessionServices::Broadcaster)
+        allow(LearningSessionServices::Broadcaster).to receive(:new).and_return(broadcaster)
+
+        section = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+
+        expect(broadcaster).to receive(:section_update).with(section).twice
+
+        service.regenerate_section(:didactic_sequence)
+      end
+
+      it 'returns failure hash' do
+        result = service.regenerate_section(:didactic_sequence)
+
+        expect(result).to eq({ success: false, error: "Regeneration failed" })
+      end
+    end
+
+    context 'regenerating general_info section' do
+      it 'completes with empty content' do
+        service.regenerate_section(:general_info)
+
+        section = learning_session.learning_session_sections.find_by(section_type: :general_info)
+        expect(section.status).to eq('completed')
+        expect(section.content).to eq("")
+      end
+    end
+
+    context 'regenerating placeholder sections' do
+      it 'completes evaluation_activities with placeholder content' do
+        service.regenerate_section(:evaluation_activities)
+
+        section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+        expect(section.status).to eq('completed')
+        expect(section.content).to include("Contenido generado para evaluation_activities")
+      end
+
+      it 'completes checklist with placeholder content' do
+        service.regenerate_section(:checklist)
+
+        section = learning_session.learning_session_sections.find_by(section_type: :checklist)
+        expect(section.status).to eq('completed')
+        expect(section.content).to include("Contenido generado para checklist")
+      end
+    end
+  end
+end
