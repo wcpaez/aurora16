@@ -73,6 +73,8 @@ class LearningSessionGeneratorService
       ""
     when :didactic_sequence
       generate_didactic_sequence(user_context: user_context, previous_content: previous_content)
+    when :evaluation_activities
+      generate_evaluation_activities(user_context: user_context, previous_content: previous_content)
     else
       # TODO: Replace with real AI generation for remaining sections.
       "Contenido generado para #{section_type} (IA pendiente)."
@@ -81,6 +83,17 @@ class LearningSessionGeneratorService
 
   def generate_didactic_sequence(user_context: nil, previous_content: nil)
     base_prompt = @prompts.didactic_sequence(@week)
+    effective_user_context = user_context.presence || @learning_session.user_context.presence
+    prompt = @prompts.with_context(
+      base_prompt,
+      user_context: effective_user_context,
+      previous_content: previous_content
+    )
+    SyllabusServices::LlmClient.ask(prompt)
+  end
+
+  def generate_evaluation_activities(user_context: nil, previous_content: nil)
+    base_prompt = @prompts.evaluation_activities(@week)
     effective_user_context = user_context.presence || @learning_session.user_context.presence
     prompt = @prompts.with_context(
       base_prompt,

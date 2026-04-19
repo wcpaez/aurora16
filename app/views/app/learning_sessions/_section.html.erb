@@ -15,7 +15,7 @@
   title = "#{index + 1}. #{section_title(section.section_type)}"
 
   # Sections that can be regenerated with AI follow the same pattern as syllabus.
-  regenerable_sections = %w[didactic_sequence]
+  regenerable_sections = %w[didactic_sequence evaluation_activities]
   is_regenerable = learning_session.editable? &&
                    section.completed? &&
                    regenerable_sections.include?(section.section_type)
@@ -93,6 +93,12 @@
       <% if section.section_type == "general_info" %>
         <%= render "app/learning_sessions/learning_session_general_info", week: week %>
       <% elsif section.section_type == "didactic_sequence" %>
+        <div class="prose max-w-none overflow-x-auto">
+          <%= sanitize section.content,
+                       tags: %w[table thead tbody tr th td ul ol li p strong em br span div],
+                       attributes: %w[class style colspan rowspan] %>
+        </div>
+      <% elsif section.section_type == "evaluation_activities" %>
         <div class="prose max-w-none overflow-x-auto">
           <%= sanitize section.content,
                        tags: %w[table thead tbody tr th td ul ol li p strong em br span div],

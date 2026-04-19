@@ -103,12 +103,13 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         expect(didactic_sequence.generated_at).to be_present
       end
 
-      it 'marks evaluation_activities section as completed with placeholder' do
+      it 'marks evaluation_activities section as completed with AI content' do
         service.generate
 
         evaluation_activities = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
         expect(evaluation_activities.status).to eq('completed')
-        expect(evaluation_activities.content).to include("Contenido generado para evaluation_activities")
+        expect(evaluation_activities.content).to eq(mock_didactic_sequence_content)
+        expect(evaluation_activities.generated_at).to be_present
       end
 
       it 'marks checklist section as completed with placeholder' do
@@ -201,8 +202,8 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         service.generate
       end
 
-      it 'calls LLM client for didactic_sequence section' do
-        expect(SyllabusServices::LlmClient).to receive(:ask).once.and_return(mock_didactic_sequence_content)
+      it 'calls LLM client for didactic_sequence and evaluation_activities sections' do
+        expect(SyllabusServices::LlmClient).to receive(:ask).twice.and_return(mock_didactic_sequence_content)
 
         service.generate
       end
@@ -391,14 +392,6 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
     end
 
     context 'regenerating placeholder sections' do
-      it 'completes evaluation_activities with placeholder content' do
-        service.regenerate_section(:evaluation_activities)
-
-        section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
-        expect(section.status).to eq('completed')
-        expect(section.content).to include("Contenido generado para evaluation_activities")
-      end
-
       it 'completes checklist with placeholder content' do
         service.regenerate_section(:checklist)
 
@@ -406,6 +399,193 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         expect(section.status).to eq('completed')
         expect(section.content).to include("Contenido generado para checklist")
       end
+    end
+
+    context 'regenerating evaluation_activities section' do
+      let(:mock_regenerated_evaluation_content) do
+        '<table class="w-full"><thead><tr><th>INDICADOR DE LOGRO</th><th>TÉCNICAS</th><th>INSTRUMENTOS</th><th>PESO/PORCENTAJE</th><th>MOMENTO</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>'
+      end
+
+      before do
+        allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_regenerated_evaluation_content)
+      end
+
+      it 'regenerates evaluation_activities content successfully' do
+        section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+        expect(section.content).to eq("Original content for evaluation_activities")
+
+        result = service.regenerate_section(:evaluation_activities)
+
+        section.reload
+        expect(result).to eq({ success: true })
+        expect(section.status).to eq('completed')
+        expect(section.content).to eq(mock_regenerated_evaluation_content)
+        expect(section.generated_at).to be_within(5.seconds).of(Time.current)
+      end
+
+      it 'passes previous_content to the prompt' do
+        section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+        previous_content = section.content
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:evaluation_activities).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: nil,
+          previous_content: previous_content
+        ).and_return("final prompt")
+
+        service.regenerate_section(:evaluation_activities)
+      end
+
+      it 'includes user_context when provided' do
+        user_context = "Incluye una evaluación diagnóstica en el INICIO"
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:evaluation_activities).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: user_context,
+          previous_content: anything
+        ).and_return("final prompt")
+
+        service.regenerate_section(:evaluation_activities, user_context: user_context)
+      end
+    end
+  end
+
+  describe 'full generation flow with evaluation_activities' do
+    let(:mock_table_content) do
+      '<table class="w-full border-collapse border border-neutral-300"><thead><tr><th>INDICADOR DE LOGRO</th></tr></thead><tbody><tr><td>Evalúa componentes</td></tr></tbody></table>'
+    end
+
+    before do
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_table_content)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:status)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:section_update)
+    end
+
+    it 'includes evaluation_activities in the generation flow' do
+      service.generate
+
+      section_types = learning_session.learning_session_sections.ordered.pluck(:section_type)
+      expect(section_types).to include('evaluation_activities')
+    end
+
+    it 'marks evaluation_activities as completed after successful generation' do
+      service.generate
+
+      section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+      expect(section.status).to eq('completed')
+    end
+
+    it 'stores HTML table content in evaluation_activities section' do
+      service.generate
+
+      section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+      expect(section.content).to include("<table")
+      expect(section.content).to include("INDICADOR DE LOGRO")
+    end
+  end
+
+  describe '#generate_evaluation_activities (private)' do
+    let(:mock_evaluation_content) do
+      '<table class="w-full border-collapse border border-neutral-300"><thead><tr><th>INDICADOR DE LOGRO</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>'
+    end
+
+    before do
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:status)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:section_update)
+    end
+
+    it 'generates evaluation activities content successfully' do
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_evaluation_content)
+
+      result = service.send(:generate_evaluation_activities)
+
+      expect(result).to eq(mock_evaluation_content)
+    end
+
+    it 'returns generated HTML content from the LLM' do
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_evaluation_content)
+
+      result = service.send(:generate_evaluation_activities)
+
+      expect(result).to include("<table")
+      expect(result).to include("INDICADOR DE LOGRO")
+    end
+
+    it 'calls SyllabusServices::LlmClient.ask with the composed prompt' do
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      allow(prompts).to receive(:evaluation_activities).with(syllabus_week).and_return("base prompt")
+      allow(prompts).to receive(:with_context).with(
+        "base prompt",
+        user_context: nil,
+        previous_content: nil
+      ).and_return("final prompt")
+
+      expect(SyllabusServices::LlmClient).to receive(:ask).with("final prompt").and_return(mock_evaluation_content)
+
+      described_class.new(learning_session).send(:generate_evaluation_activities)
+    end
+
+    it 'includes user_context in the prompt when provided' do
+      user_context = "Enfócate en evaluación formativa"
+
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      allow(prompts).to receive(:evaluation_activities).and_return("base prompt")
+
+      expect(prompts).to receive(:with_context).with(
+        "base prompt",
+        user_context: user_context,
+        previous_content: nil
+      ).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_evaluation_content)
+
+      described_class.new(learning_session).send(:generate_evaluation_activities, user_context: user_context)
+    end
+
+    it 'includes previous_content in the prompt for regeneration' do
+      previous_content = "<table>Tabla anterior</table>"
+
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      allow(prompts).to receive(:evaluation_activities).and_return("base prompt")
+
+      expect(prompts).to receive(:with_context).with(
+        "base prompt",
+        user_context: nil,
+        previous_content: previous_content
+      ).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_evaluation_content)
+
+      described_class.new(learning_session).send(:generate_evaluation_activities, previous_content: previous_content)
+    end
+
+    it 'falls back to learning_session.user_context when no explicit context is passed' do
+      learning_session.update!(user_context: "Contexto de la sesión")
+
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      allow(prompts).to receive(:evaluation_activities).and_return("base prompt")
+
+      expect(prompts).to receive(:with_context).with(
+        "base prompt",
+        user_context: "Contexto de la sesión",
+        previous_content: nil
+      ).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_evaluation_content)
+
+      described_class.new(learning_session).send(:generate_evaluation_activities)
     end
   end
 end
