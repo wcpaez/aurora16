@@ -150,7 +150,7 @@
   - Validar que llama a `LearningSessionServices::Broadcaster` correctamente
   - _Requirements: INT-020-1, INT-020-8, INT-020-9_
 
-- [ ] INT-020-BOLT-017: Escribir tests unitarios para LearningSessionServices::Broadcaster
+- [x] INT-020-BOLT-017: Escribir tests unitarios para LearningSessionServices::Broadcaster
   - Crear spec `spec/services/learning_session_services/broadcaster_spec.rb`
   - Validar método `status` que broadcast mensaje de progreso
   - Validar que incluye `current_section` y `total_sections` en el broadcast
