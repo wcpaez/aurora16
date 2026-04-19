@@ -296,6 +296,75 @@ module SyllabusServices
     end
 
     # ============================================
+    # EVALUATION ACTIVITIES PROMPT (Learning Session)
+    # ============================================
+
+    def evaluation_activities(week)
+      <<~PROMPT
+        Genera únicamente la sección III. ACTIVIDADES DE EVALUACIÓN de una sesión de aprendizaje, usando principalmente la información del sílabo.
+
+        CONTEXTO DEL SÍLABO:
+        - Programa de estudios: #{@academic_program.name}
+        - Módulo formativo: #{@modular_certification.name}
+        - Unidad didáctica: #{@didactic_unit.name}
+        - Capacidad: #{@didactic_unit.capacity_description}
+        - Tipo de capacidad: #{capacity_type_label}
+        - Semana #{week.week_number}: #{week.learning_session}
+        - Indicador de capacidad: #{week.capacity_indicator}
+        - Indicadores de sesión: #{week.session_indicators}
+        - Descripción de contenido: #{week.content_description}
+        - Instrumento de evaluación sugerido: #{week.evaluation_instrument}
+
+        INDICADORES DE LOGRO DE LA UNIDAD:
+        #{indicators_with_contents}
+
+        INSTRUCCIONES:
+        - Devuelve solo una tabla HTML simple.
+        - La tabla debe tener exactamente estas 5 columnas:
+           1. INDICADOR DE LOGRO
+           2. TÉCNICAS
+           3. INSTRUMENTOS
+           4. PESO/PORCENTAJE
+           5. MOMENTO
+        - Genera entre 2 y 5 actividades de evaluación.
+        - Los indicadores de logro deben estar alineados con los indicadores de sesión y capacidad del sílabo.
+        - Las técnicas deben ser pedagógicamente apropiadas: observación, prueba escrita, exposición oral, demostración práctica, portafolio, proyecto, etc.
+        - Los instrumentos deben ser específicos y alineados con las técnicas: lista de cotejo, rúbrica, examen escrito, guía de observación, formulario de autoevaluación, etc.
+        - Los porcentajes deben sumar 100% en total.
+        - Los momentos deben ser: INICIO, PROCESO, o CIERRE (distribuidos según el tipo de evaluación).
+        - Usa tono pedagógico, claro y operativo.
+        - Basa la respuesta principalmente en los indicadores de logro, capacidades y contenidos del sílabo.
+        - No agregues texto fuera de la tabla.
+        - Usa clases de Tailwind CSS para el estilo: border border-neutral-300, px-3 py-2, bg-neutral-100 para encabezados.
+
+        FORMATO DE SALIDA (HTML):
+        <table class="w-full border-collapse border border-neutral-300">
+          <thead>
+            <tr>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">INDICADOR DE LOGRO</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">TÉCNICAS</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">INSTRUMENTOS</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">PESO/PORCENTAJE</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">MOMENTO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+              <td class="border border-neutral-300 px-3 py-2">...</td>
+            </tr>
+            <!-- 2 a 5 filas más -->
+          </tbody>
+        </table>
+
+        Genera ÚNICAMENTE la tabla HTML, sin texto adicional.
+      PROMPT
+    end
+
+    # ============================================
     # WEEKLY SCHEDULE PROMPT
     # ============================================
 
