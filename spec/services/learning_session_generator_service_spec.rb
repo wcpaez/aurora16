@@ -636,6 +636,79 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
     end
   end
 
+  describe 'full generation flow with checklist' do
+    let(:mock_table_content) do
+      '<table class="w-full border-collapse border border-neutral-300"><thead><tr><th>CRITERIOS DE EVALUACIÓN</th><th>SÍ</th><th>NO</th></tr></thead><tbody><tr><td>Identifica elementos clave</td><td></td><td></td></tr></tbody></table>'
+    end
+
+    before do
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_table_content)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:status)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:section_update)
+    end
+
+    it 'includes checklist in the generation flow' do
+      service.generate
+
+      section_types = learning_session.learning_session_sections.ordered.pluck(:section_type)
+      expect(section_types).to include('checklist')
+    end
+
+    it 'marks checklist as completed after successful generation' do
+      service.generate
+
+      section = learning_session.learning_session_sections.find_by(section_type: :checklist)
+      expect(section.status).to eq('completed')
+    end
+
+    it 'stores HTML table content in checklist section' do
+      service.generate
+
+      section = learning_session.learning_session_sections.find_by(section_type: :checklist)
+      expect(section.content).to include("<table")
+      expect(section.content).to include("CRITERIOS DE EVALUACIÓN")
+    end
+
+    it 'regenerates checklist with user_context (comentarios)' do
+      service.generate
+
+      user_context = "Incluye criterios para la defensa del producto final"
+      regenerated_content = '<table><thead><tr><th>CRITERIOS DE EVALUACIÓN</th></tr></thead><tbody><tr><td>Defiende el producto con argumentos</td></tr></tbody></table>'
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(regenerated_content)
+
+      result = service.regenerate_section(:checklist, user_context: user_context)
+
+      section = learning_session.learning_session_sections.find_by(section_type: :checklist)
+      expect(result).to eq({ success: true })
+      expect(section.reload.content).to eq(regenerated_content)
+    end
+
+    it 'passes previous sections content to the checklist prompt' do
+      didactic_content = '<table><tr><td>INICIO: Caso real</td></tr></table>'
+      activities_content = '<table><tr><td>Técnica: Demostración</td></tr></table>'
+
+      allow(SyllabusServices::LlmClient).to receive(:ask) do |prompt|
+        if prompt.include?("CRITERIOS DE EVALUACIÓN")
+          # Should include previous sections context
+          expect(prompt).to include("SECUENCIA DIDÁCTICA YA GENERADA:")
+          expect(prompt).to include(didactic_content)
+          expect(prompt).to include("ACTIVIDADES DE EVALUACIÓN YA GENERADAS:")
+          expect(prompt).to include(activities_content)
+          mock_table_content
+        elsif prompt.include?("INDICADOR DE LOGRO")
+          activities_content
+        else
+          didactic_content
+        end
+      end
+
+      service.generate
+
+      section = learning_session.learning_session_sections.find_by(section_type: :checklist)
+      expect(section.status).to eq('completed')
+    end
+  end
+
   describe '#generate_checklist (private)' do
     let(:mock_checklist_content) do
       '<table class="w-full border-collapse border border-neutral-300"><thead><tr><th>CRITERIOS DE EVALUACIÓN</th><th>SÍ</th><th>NO</th></tr></thead><tbody><tr><td>Identifica componentes</td><td></td><td></td></tr></tbody></table>'
