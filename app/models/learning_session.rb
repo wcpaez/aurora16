@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 class LearningSession < ApplicationRecord
+  # Active Storage attachments
+  has_one_attached :generated_document
+
   # Associations
   belongs_to :syllabus_week
   has_many :learning_session_sections, dependent: :destroy
