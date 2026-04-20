@@ -4,7 +4,7 @@ module App
   class LearningSessionsController < BaseController
     before_action :set_course
     before_action :set_week
-    before_action :set_learning_session, only: [ :show, :regenerate, :regenerate_section, :update_section ]
+    before_action :set_learning_session, only: [ :show, :regenerate, :regenerate_section, :update_section, :finalize, :download_document ]
     before_action :ensure_editable, only: [ :regenerate, :regenerate_section, :update_section ]
 
     def show
@@ -72,6 +72,44 @@ module App
         format.turbo_stream
         format.json { render json: { success: true } }
       end
+    end
+
+    # POST /app/courses/:course_id/weeks/:week_id/learning_session/finalize
+    # Finalizes the learning session (marks as accepted, no longer editable).
+    def finalize
+      academic_program = @course.didactic_unit.curriculum_plan.academic_program
+
+      unless academic_program.syllabus_template.attached? || @course.organization.syllabus_template.attached?
+        redirect_to app_course_week_learning_session_path(@course, @week),
+                    alert: "No se encontró una plantilla de documento. Contacta al administrador."
+        return
+      end
+
+      if @learning_session.completed? && @learning_session.review_draft?
+        @learning_session.finalize!
+
+        GenerateLearningSessionDocumentJob.perform_later(@learning_session.id)
+
+        respond_to do |format|
+          format.html { redirect_to app_course_week_learning_session_path(@course, @week), notice: "Sesión de aprendizaje aprobada" }
+          format.turbo_stream
+        end
+      else
+        redirect_to app_course_week_learning_session_path(@course, @week),
+                    alert: "No se puede aprobar la sesión en su estado actual"
+      end
+    end
+
+    # GET /app/courses/:course_id/weeks/:week_id/learning_session/download_document
+    # Downloads the generated Word document
+    def download_document
+      unless @learning_session.generated_document.attached?
+        redirect_to app_course_week_learning_session_path(@course, @week),
+                    alert: "El documento aún no está disponible"
+        return
+      end
+
+      redirect_to rails_blob_path(@learning_session.generated_document, disposition: "attachment")
     end
 
     # PATCH /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id
