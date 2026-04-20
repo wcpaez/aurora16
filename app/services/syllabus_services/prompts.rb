@@ -365,6 +365,73 @@ module SyllabusServices
     end
 
     # ============================================
+    # CHECKLIST PROMPT (Learning Session)
+    # ============================================
+
+    def checklist(week, didactic_sequence_content: nil, evaluation_activities_content: nil)
+      <<~PROMPT
+        Genera únicamente la sección IV. LISTA DE COTEJO de una sesión de aprendizaje, usando principalmente la información del sílabo y las secciones ya generadas.
+
+        CONTEXTO DEL SÍLABO:
+        - Programa de estudios: #{@academic_program.name}
+        - Módulo formativo: #{@modular_certification.name}
+        - Unidad didáctica: #{@didactic_unit.name}
+        - Capacidad: #{@didactic_unit.capacity_description}
+        - Tipo de capacidad: #{capacity_type_label}
+        - Semana #{week.week_number}: #{week.learning_session}
+        - Indicador de capacidad: #{week.capacity_indicator}
+        - Indicadores de sesión: #{week.session_indicators}
+        - Descripción de contenido: #{week.content_description}
+
+        INDICADORES DE LOGRO DE LA UNIDAD:
+        #{indicators_with_contents}
+
+        #{previous_sections_context(didactic_sequence_content, evaluation_activities_content)}
+
+        INSTRUCCIONES:
+        - Devuelve solo una tabla HTML simple.
+        - La tabla debe tener exactamente estas 3 columnas:
+           1. CRITERIOS DE EVALUACIÓN
+           2. SÍ
+           3. NO
+        - Genera entre 5 y 12 criterios de evaluación.
+        - Los criterios deben ser observables, verificables, concretos y medibles.
+        - Los criterios deben estar alineados con los indicadores de logro del sílabo.
+        - Los criterios deben ser coherentes con las actividades de evaluación ya generadas.
+        - Los criterios deben evaluar lo que se enseñó en la secuencia didáctica.
+        - Usa verbos de acción observables: identifica, explica, demuestra, aplica, elabora, resuelve, etc.
+        - Evita términos ambiguos o subjetivos: "bien", "adecuadamente", "correctamente".
+        - Cada criterio debe describir un comportamiento o producto específico.
+        - Cada criterio debe poder verificarse con una respuesta binaria (SÍ o NO).
+        - Las columnas SÍ y NO deben estar vacías (para marcar manualmente).
+        - Usa tono pedagógico, claro y operativo.
+        - No agregues texto fuera de la tabla.
+        - Usa clases de Tailwind CSS para el estilo: border border-neutral-300, px-3 py-2, bg-neutral-100 para encabezados.
+
+        FORMATO DE SALIDA (HTML):
+        <table class="w-full border-collapse border border-neutral-300">
+          <thead>
+            <tr>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold">CRITERIOS DE EVALUACIÓN</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold text-center w-20">SÍ</th>
+              <th class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold text-center w-20">NO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-neutral-300 px-3 py-2">Criterio observable y verificable</td>
+              <td class="border border-neutral-300 px-3 py-2"></td>
+              <td class="border border-neutral-300 px-3 py-2"></td>
+            </tr>
+            <!-- 5 a 12 filas más -->
+          </tbody>
+        </table>
+
+        Genera ÚNICAMENTE la tabla HTML, sin texto adicional.
+      PROMPT
+    end
+
+    # ============================================
     # WEEKLY SCHEDULE PROMPT
     # ============================================
 
@@ -454,6 +521,32 @@ module SyllabusServices
 
     def capacity_type_label
       @didactic_unit.capacity_type_technical? ? "técnica" : "empleabilidad"
+    end
+
+    def previous_sections_context(didactic_sequence_content, evaluation_activities_content)
+      context = ""
+
+      if didactic_sequence_content.present?
+        context += <<~CONTEXT
+
+          SECUENCIA DIDÁCTICA YA GENERADA:
+          #{didactic_sequence_content}
+
+          (Los criterios deben evaluar lo que se enseñó en esta secuencia)
+        CONTEXT
+      end
+
+      if evaluation_activities_content.present?
+        context += <<~CONTEXT
+
+          ACTIVIDADES DE EVALUACIÓN YA GENERADAS:
+          #{evaluation_activities_content}
+
+          (Los criterios deben ser coherentes con estas actividades de evaluación)
+        CONTEXT
+      end
+
+      context
     end
 
     def academic_approach_instruction

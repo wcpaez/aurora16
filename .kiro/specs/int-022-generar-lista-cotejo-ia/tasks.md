@@ -1,13 +1,13 @@
 # Implementation Plan
 
-- [ ] INT-022-BOLT-001: Extender LearningSessionGeneratorService para soportar generación de checklist
+- [X] INT-022-BOLT-001: Extender LearningSessionGeneratorService para soportar generación de checklist
   - Agregar case `:checklist` en método `generate_content`
   - Implementar método privado `generate_checklist`
   - Obtener secciones previas (didactic_sequence y evaluation_activities)
   - Pasar contenido de secciones previas al prompt
   - _Requirements: INT-022-1, INT-022-11_
 
-- [ ] INT-022-BOLT-002: Agregar método checklist en SyllabusServices::Prompts
+- [X] INT-022-BOLT-002: Agregar método checklist en SyllabusServices::Prompts
   - Implementar método público `checklist(week, didactic_sequence_content:, evaluation_activities_content:)`
   - Incluir contexto del sílabo (indicadores, capacidades, contenido)
   - Incluir instrucciones para tabla de 3 columnas (CRITERIOS, SÍ, NO)
@@ -16,7 +16,7 @@
   - Incluir formato HTML con clases Tailwind
   - _Requirements: INT-022-1, INT-022-2, INT-022-3, INT-022-6, INT-022-8_
 
-- [ ] INT-022-BOLT-003: Agregar método helper previous_sections_context en SyllabusServices::Prompts
+- [X] INT-022-BOLT-003: Agregar método helper previous_sections_context en SyllabusServices::Prompts
   - Implementar método privado `previous_sections_context(didactic_sequence_content, evaluation_activities_content)`
   - Incluir secuencia didáctica en contexto si está disponible
   - Incluir actividades de evaluación en contexto si están disponibles
