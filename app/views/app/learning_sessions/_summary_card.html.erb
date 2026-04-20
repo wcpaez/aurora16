@@ -1,16 +1,7 @@
 <%
-  # Summary Card for Approved Learning Sessions
-  # Requirements: INT-017-6
-  #
-  # Displays a condensed view of an approved learning session:
-  # - Title/learning objective
-  # - Approved status badge
-  # - Content excerpt (first 80 chars)
-  # - Link to full session detail
-  #
-  # Usage: <%= render "app/learning_sessions/summary_card", week: @week %>
-
-  # Extract summary text (first 80 chars of learning_session field)
+  # Summary Card for Approved Learning Sessions (INT-017-6).
+  # Renders a condensed view of an approved learning session with a link
+  # to the full detail page.
   summary_text = week.learning_session.present? ? week.learning_session.truncate(80) : "Sesión de aprendizaje"
 %>
 

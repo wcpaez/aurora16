@@ -15,6 +15,33 @@ module LearningSessionServices
     def initialize(learning_session)
       @learning_session = learning_session
       @week = learning_session.syllabus_week
+      @course = learning_session.teaching_assignment
+    end
+
+    def update_header_actions
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @learning_session,
+        target: "learning_session_header_actions",
+        partial: "app/learning_sessions/header_actions",
+        locals: {
+          learning_session: @learning_session.reload,
+          course: @course,
+          week: @week
+        }
+      )
+    end
+
+    def toast(message, variant: :purple)
+      Turbo::StreamsChannel.broadcast_replace_to(
+        @learning_session,
+        target: "learning_session_toast",
+        partial: "shared/toast",
+        locals: {
+          message: message,
+          variant: variant,
+          toast_id: "learning_session_toast"
+        }
+      )
     end
 
     def status(message, current_section: nil, total_sections: nil)

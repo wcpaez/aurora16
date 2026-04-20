@@ -10,6 +10,7 @@
 <%
   variant = local_assigns[:variant] || :purple
   message = local_assigns[:message] || ""
+  toast_id = local_assigns[:toast_id] || "syllabus_toast"
 
   variant_classes = {
     purple: "bg-purple-600 text-white",
@@ -28,7 +29,7 @@
   }
 %>
 
-<div id="syllabus_toast"
+<div id="<%= toast_id %>"
      class="fixed bottom-6 right-6 z-50 animate-slide-up print:hidden"
      data-controller="toast"
      data-toast-duration-value="5000">

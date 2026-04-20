@@ -43,3 +43,9 @@
 
   </div>
 </div>
+
+<%# Finalize Modal %>
+<%= render "app/learning_sessions/finalize_modal", learning_session: @learning_session, course: @course, week: @week %>
+
+<%# Toast container for notifications %>
+<div id="learning_session_toast"></div>

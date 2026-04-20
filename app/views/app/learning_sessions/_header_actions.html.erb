@@ -1,8 +1,11 @@
 <%#
   Header Actions Partial
-  Shows the regenerate button for learning sessions:
-  - Draft + Completed + Active Course: Regenerate button (disabled if a section is regenerating)
-  - Otherwise: no button
+  Shows different buttons based on learning session state:
+  - Finalized + document attached: Download Word button
+  - Finalized + document pending: Generando documento... (disabled)
+  - Draft + Completed + Active Course: Regenerate + Finalize buttons
+  - Draft + Failed + Active Course: Regenerate button only
+  - Finished Course / Generating / Pending: No buttons
 %>
 
 <%
@@ -11,12 +14,65 @@
 %>
 
 <div id="learning_session_header_actions" class="flex items-center gap-2 sm:gap-3">
-  <% if !course.finished? && learning_session.completed? && learning_session.review_draft? %>
+  <% if learning_session.review_finalized? %>
+    <%# Download Word button - only when finalized %>
+    <% if learning_session.generated_document.attached? %>
+      <%= link_to download_document_app_course_week_learning_session_path(course, week),
+          class: "#{button_classes(variant: :outline, size: :sm)}",
+          data: { turbo: false } do %>
+        <span class="text-blue-600 sm:mr-1.5">
+          <%= render "shared/icons/file_word", width: 16, height: 16 %>
+        </span>
+        <span class="hidden sm:inline">Descargar Word</span>
+      <% end %>
+    <% else %>
+      <button type="button"
+              disabled
+              class="<%= button_classes(variant: :outline, size: :sm) %> opacity-50 cursor-not-allowed">
+        <span class="text-blue-600 sm:mr-1.5">
+          <%= render "shared/icons/file_word", width: 16, height: 16 %>
+        </span>
+        <span class="hidden sm:inline">Generando documento...</span>
+      </button>
+    <% end %>
+  <% elsif !course.finished? && learning_session.completed? && learning_session.review_draft? %>
+    <%# Regenerate button first (left), then Finalize button (right) %>
     <%= button_to regenerate_app_course_week_learning_session_path(course, week),
         method: :post,
         disabled: section_regenerating,
         class: "#{button_classes(variant: :secondary, size: :sm)} #{'opacity-50 cursor-not-allowed' if section_regenerating}",
         data: { turbo_confirm: section_regenerating ? nil : "¿Estás seguro de que deseas regenerar toda la sesión de aprendizaje? Se perderá el contenido actual." } do %>
+      <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+      </svg>
+      <span class="hidden sm:inline">Regenerar</span>
+    <% end %>
+
+    <% if section_regenerating %>
+      <button type="button"
+              disabled
+              class="<%= button_classes(variant: :primary, size: :sm) %> opacity-50 cursor-not-allowed">
+        <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span class="hidden sm:inline">Aprobar sesión</span>
+      </button>
+    <% else %>
+      <button type="button"
+              onclick="document.getElementById('finalize-learning-session-modal').showModal()"
+              class="<%= button_classes(variant: :primary, size: :sm) %>">
+        <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span class="hidden sm:inline">Aprobar sesión</span>
+      </button>
+    <% end %>
+  <% elsif !course.finished? && learning_session.editable? && learning_session.failed? %>
+    <%# Only regenerate button when failed and course is active %>
+    <%= button_to regenerate_app_course_week_learning_session_path(course, week),
+        method: :post,
+        class: button_classes(variant: :secondary, size: :sm),
+        data: { turbo_confirm: "¿Estás seguro de que deseas regenerar toda la sesión de aprendizaje? Se perderá el contenido actual." } do %>
       <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
       </svg>
