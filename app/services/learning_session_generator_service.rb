@@ -75,6 +75,8 @@ class LearningSessionGeneratorService
       generate_didactic_sequence(user_context: user_context, previous_content: previous_content)
     when :evaluation_activities
       generate_evaluation_activities(user_context: user_context, previous_content: previous_content)
+    when :checklist
+      generate_checklist(user_context: user_context, previous_content: previous_content)
     else
       # TODO: Replace with real AI generation for remaining sections.
       "Contenido generado para #{section_type} (IA pendiente)."
@@ -94,6 +96,25 @@ class LearningSessionGeneratorService
 
   def generate_evaluation_activities(user_context: nil, previous_content: nil)
     base_prompt = @prompts.evaluation_activities(@week)
+    effective_user_context = user_context.presence || @learning_session.user_context.presence
+    prompt = @prompts.with_context(
+      base_prompt,
+      user_context: effective_user_context,
+      previous_content: previous_content
+    )
+    SyllabusServices::LlmClient.ask(prompt)
+  end
+
+  def generate_checklist(user_context: nil, previous_content: nil)
+    didactic_sequence_section = @learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+    evaluation_activities_section = @learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+
+    base_prompt = @prompts.checklist(
+      @week,
+      didactic_sequence_content: didactic_sequence_section&.content,
+      evaluation_activities_content: evaluation_activities_section&.content
+    )
+
     effective_user_context = user_context.presence || @learning_session.user_context.presence
     prompt = @prompts.with_context(
       base_prompt,

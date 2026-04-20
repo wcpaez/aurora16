@@ -587,6 +587,66 @@ RSpec.describe 'App::LearningSessions', type: :request do
         end
       end
     end
+
+    context 'when regenerating a checklist section' do
+      let(:checklist_section) { learning_session.learning_session_sections.find_by(section_type: :checklist) }
+
+      context 'when user is authenticated and owns the course' do
+        before do
+          sign_in user, scope: :user
+        end
+
+        context 'when learning_session is editable' do
+          before do
+            learning_session.update!(review_status: :draft)
+            teaching_assignment.update!(finished: false)
+          end
+
+          it 'marks the checklist section as generating' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: checklist_section.id)
+            expect(checklist_section.reload.status).to eq('generating')
+          end
+
+          it 'enqueues LearningSessionSectionRegenerationJob with user_context' do
+            user_context = "Agrega criterios para el producto final"
+
+            expect {
+              post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: checklist_section.id),
+                   params: { user_context: user_context }
+            }.to have_enqueued_job(LearningSessionSectionRegenerationJob).with(checklist_section.id, user_context)
+          end
+
+          it 'enqueues job without user_context when not provided' do
+            expect {
+              post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: checklist_section.id)
+            }.to have_enqueued_job(LearningSessionSectionRegenerationJob).with(checklist_section.id, nil)
+          end
+
+          it 'redirects to learning session show page' do
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: checklist_section.id)
+            expect(response).to redirect_to(app_course_week_learning_session_path(teaching_assignment, week))
+          end
+        end
+
+        context 'when learning_session is not editable (finalized)' do
+          before do
+            learning_session.update!(review_status: :finalized)
+          end
+
+          it 'does not mark section as generating' do
+            original_status = checklist_section.status
+            post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: checklist_section.id)
+            expect(checklist_section.reload.status).to eq(original_status)
+          end
+
+          it 'does not enqueue job' do
+            expect {
+              post regenerate_section_app_course_week_learning_session_path(teaching_assignment, week, id: checklist_section.id)
+            }.not_to have_enqueued_job(LearningSessionSectionRegenerationJob)
+          end
+        end
+      end
+    end
   end
 
   describe 'PATCH /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id' do
