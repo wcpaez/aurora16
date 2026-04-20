@@ -1,0 +1,21 @@
+<%# Close the modal %>
+<%= turbo_stream.append "learning_session_finalize_modal" do %>
+  <script>
+    document.getElementById('finalize-learning-session-modal')?.close();
+  </script>
+<% end %>
+
+<%# Update header actions (removes finalize/regenerate buttons, shows download placeholder) %>
+<%= turbo_stream.replace "learning_session_header_actions" do %>
+  <%= render "app/learning_sessions/header_actions", learning_session: @learning_session, course: @course, week: @week %>
+<% end %>
+
+<%# Update the finalize modal (removes it since the session is no longer draft+completed) %>
+<%= turbo_stream.replace "learning_session_finalize_modal" do %>
+  <%= render "app/learning_sessions/finalize_modal", learning_session: @learning_session, course: @course, week: @week %>
+<% end %>
+
+<%# Show success toast %>
+<%= turbo_stream.replace "learning_session_toast" do %>
+  <%= render "shared/toast", message: "Sesión de aprendizaje aprobada", variant: :neutral, toast_id: "learning_session_toast" %>
+<% end %>
