@@ -114,6 +114,7 @@ Rails.application.routes.draw do
         resource :learning_session, only: [ :show, :create ] do
           post :regenerate
           post :finalize
+          get :download_document
           patch "sections/:id", to: "learning_sessions#update_section", as: :update_section
           post "sections/:id/regenerate", to: "learning_sessions#regenerate_section", as: :regenerate_section
         end
