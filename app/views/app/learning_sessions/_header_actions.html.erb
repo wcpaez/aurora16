@@ -1,0 +1,26 @@
+<%#
+  Header Actions Partial
+  Shows the regenerate button for learning sessions:
+  - Draft + Completed + Active Course: Regenerate button (disabled if a section is regenerating)
+  - Otherwise: no button
+%>
+
+<%
+  # Check if any section is currently regenerating
+  section_regenerating = learning_session.learning_session_sections.exists?(status: :generating)
+%>
+
+<div id="learning_session_header_actions" class="flex items-center gap-2 sm:gap-3">
+  <% if !course.finished? && learning_session.completed? && learning_session.review_draft? %>
+    <%= button_to regenerate_app_course_week_learning_session_path(course, week),
+        method: :post,
+        disabled: section_regenerating,
+        class: "#{button_classes(variant: :secondary, size: :sm)} #{'opacity-50 cursor-not-allowed' if section_regenerating}",
+        data: { turbo_confirm: section_regenerating ? nil : "¿Estás seguro de que deseas regenerar toda la sesión de aprendizaje? Se perderá el contenido actual." } do %>
+      <svg class="w-4 h-4 sm:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+      </svg>
+      <span class="hidden sm:inline">Regenerar</span>
+    <% end %>
+  <% end %>
+</div>
