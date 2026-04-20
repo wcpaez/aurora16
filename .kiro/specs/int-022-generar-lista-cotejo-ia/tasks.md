@@ -23,7 +23,7 @@
   - Agregar instrucciones de coherencia con secciones previas
   - _Requirements: INT-022-4, INT-022-5_
 
-- [ ] INT-022-BOLT-004: Crear partial _checklist_section.html.erb
+- [X] INT-022-BOLT-004: Crear partial _checklist_section.html.erb
   - Crear archivo `app/views/app/learning_sessions/_checklist_section.html.erb`
   - Implementar estructura con card del design system
   - Agregar título "IV. LISTA DE COTEJO"
@@ -36,7 +36,7 @@
   - Aplicar overflow-x-auto para responsive
   - _Requirements: INT-022-2, INT-022-10, INT-022-12_
 
-- [ ] INT-022-BOLT-005: Extender partial _section.html.erb para incluir checklist
+- [X] INT-022-BOLT-005: Extender partial _section.html.erb para incluir checklist
   - Agregar case `when "checklist"` en switch de section_type
   - Renderizar partial `checklist_section` con parámetros section, week, learning_session
   - _Requirements: INT-022-12_
