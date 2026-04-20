@@ -4,8 +4,8 @@ module App
   class LearningSessionsController < BaseController
     before_action :set_course
     before_action :set_week
-    before_action :set_learning_session, only: [ :show, :regenerate_section, :update_section ]
-    before_action :ensure_editable, only: [ :regenerate_section, :update_section ]
+    before_action :set_learning_session, only: [ :show, :regenerate, :regenerate_section, :update_section ]
+    before_action :ensure_editable, only: [ :regenerate, :regenerate_section, :update_section ]
 
     def show
       # Render learning session detail view
@@ -39,6 +39,24 @@ module App
         redirect_to app_course_syllabus_path(@course),
                     alert: "No se pudo crear la sesión de aprendizaje"
       end
+    end
+
+    # POST /app/courses/:course_id/weeks/:week_id/learning_session/regenerate
+    # Regenerates the entire learning session by resetting all sections and enqueuing the generation job.
+    def regenerate
+      @learning_session.transaction do
+        @learning_session.update!(status: :generating, completed_at: nil)
+        @learning_session.learning_session_sections.update_all(
+          status: :pending,
+          content: nil,
+          generated_at: nil,
+          error_message: nil
+        )
+      end
+
+      LearningSessionGenerationJob.perform_later(@learning_session.id)
+
+      redirect_to app_course_week_learning_session_path(@course, @week)
     end
 
     # POST /app/courses/:course_id/weeks/:week_id/learning_session/sections/:id/regenerate
