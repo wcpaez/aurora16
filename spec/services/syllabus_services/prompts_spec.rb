@@ -398,4 +398,227 @@ RSpec.describe SyllabusServices::Prompts, type: :service do
       end
     end
   end
+
+  describe '#checklist' do
+    let(:syllabus_week) do
+      SyllabusWeek.create!(
+        syllabus: syllabus,
+        week_number: 9,
+        start_date: Date.current,
+        end_date: Date.current + 7.days,
+        learning_session: "Actividad 09: Evaluación con lista de cotejo",
+        capacity_indicator: "Implementa componentes reactivos con hooks",
+        session_indicators: "Aplica criterios observables en la evaluación de componentes",
+        content_description: "Criterios de evaluación - Observación - Verificación"
+      )
+    end
+
+    let(:didactic_sequence_content) do
+      "<table><tr><td>INICIO</td><td>Motivación con caso real</td></tr></table>"
+    end
+
+    let(:evaluation_activities_content) do
+      "<table><tr><td>Demostración</td><td>Lista de cotejo</td><td>50%</td></tr></table>"
+    end
+
+    let(:prompt) do
+      prompts.checklist(
+        syllabus_week,
+        didactic_sequence_content: didactic_sequence_content,
+        evaluation_activities_content: evaluation_activities_content
+      )
+    end
+
+    context 'syllabus context' do
+      it 'includes academic program information' do
+        expect(prompt).to include("Programa de estudios: #{academic_program.name}")
+      end
+
+      it 'includes modular certification information' do
+        expect(prompt).to include("Módulo formativo: #{modular_certification.name}")
+      end
+
+      it 'includes didactic unit information' do
+        expect(prompt).to include("Unidad didáctica: #{didactic_unit.name}")
+      end
+
+      it 'includes capacity description' do
+        expect(prompt).to include("Capacidad: #{didactic_unit.capacity_description}")
+      end
+
+      it 'includes capacity type label' do
+        expect(prompt).to include("Tipo de capacidad:")
+      end
+
+      it 'includes week learning session' do
+        expect(prompt).to include("Semana #{syllabus_week.week_number}")
+        expect(prompt).to include(syllabus_week.learning_session)
+      end
+
+      it 'includes capacity indicator' do
+        expect(prompt).to include("Indicador de capacidad: #{syllabus_week.capacity_indicator}")
+      end
+
+      it 'includes session indicators' do
+        expect(prompt).to include("Indicadores de sesión: #{syllabus_week.session_indicators}")
+      end
+
+      it 'includes content description' do
+        expect(prompt).to include("Descripción de contenido: #{syllabus_week.content_description}")
+      end
+
+      it 'includes unit indicators of logro' do
+        expect(prompt).to include("INDICADORES DE LOGRO DE LA UNIDAD:")
+        expect(prompt).to include("Indicador 1: Implementa componentes reactivos")
+        expect(prompt).to include("Indicador 2: Desarrolla APIs RESTful")
+      end
+    end
+
+    context 'previous sections context' do
+      it 'includes didactic sequence content when available' do
+        expect(prompt).to include("SECUENCIA DIDÁCTICA YA GENERADA:")
+        expect(prompt).to include(didactic_sequence_content)
+      end
+
+      it 'includes evaluation activities content when available' do
+        expect(prompt).to include("ACTIVIDADES DE EVALUACIÓN YA GENERADAS:")
+        expect(prompt).to include(evaluation_activities_content)
+      end
+
+      it 'omits didactic sequence context when blank' do
+        prompt_without_didactic = prompts.checklist(
+          syllabus_week,
+          didactic_sequence_content: nil,
+          evaluation_activities_content: evaluation_activities_content
+        )
+        expect(prompt_without_didactic).not_to include("SECUENCIA DIDÁCTICA YA GENERADA:")
+        expect(prompt_without_didactic).to include("ACTIVIDADES DE EVALUACIÓN YA GENERADAS:")
+      end
+
+      it 'omits evaluation activities context when blank' do
+        prompt_without_activities = prompts.checklist(
+          syllabus_week,
+          didactic_sequence_content: didactic_sequence_content,
+          evaluation_activities_content: nil
+        )
+        expect(prompt_without_activities).to include("SECUENCIA DIDÁCTICA YA GENERADA:")
+        expect(prompt_without_activities).not_to include("ACTIVIDADES DE EVALUACIÓN YA GENERADAS:")
+      end
+
+      it 'works with both previous sections missing' do
+        minimal_prompt = prompts.checklist(
+          syllabus_week,
+          didactic_sequence_content: nil,
+          evaluation_activities_content: nil
+        )
+        expect(minimal_prompt).not_to include("SECUENCIA DIDÁCTICA YA GENERADA:")
+        expect(minimal_prompt).not_to include("ACTIVIDADES DE EVALUACIÓN YA GENERADAS:")
+        expect(minimal_prompt).to include("CRITERIOS DE EVALUACIÓN")
+      end
+    end
+
+    context 'table structure instructions' do
+      it 'specifies three columns' do
+        expect(prompt).to include("La tabla debe tener exactamente estas 3 columnas:")
+        expect(prompt).to include("1. CRITERIOS DE EVALUACIÓN")
+        expect(prompt).to include("2. SÍ")
+        expect(prompt).to include("3. NO")
+      end
+
+      it 'instructs between 5 and 12 criteria' do
+        expect(prompt).to include("Genera entre 5 y 12 criterios de evaluación")
+      end
+
+      it 'instructs criteria to be observable and verifiable' do
+        expect(prompt).to include("observables, verificables, concretos y medibles")
+      end
+
+      it 'instructs binary answer verification' do
+        expect(prompt).to include("respuesta binaria (SÍ o NO)")
+      end
+
+      it 'instructs SÍ and NO columns to stay empty' do
+        expect(prompt).to include("Las columnas SÍ y NO deben estar vacías")
+      end
+
+      it 'instructs to use observable action verbs' do
+        expect(prompt).to include("verbos de acción observables")
+        expect(prompt).to include("identifica, explica, demuestra, aplica, elabora, resuelve")
+      end
+
+      it 'instructs to avoid ambiguous terms' do
+        expect(prompt).to include("Evita términos ambiguos o subjetivos")
+      end
+
+      it 'includes HTML table format with Tailwind classes' do
+        expect(prompt).to include('<table class="w-full border-collapse border border-neutral-300">')
+        expect(prompt).to include('class="border border-neutral-300 px-3 py-2 bg-neutral-100 font-bold"')
+      end
+
+      it 'includes table header with three column titles' do
+        expect(prompt).to include("<thead>")
+        expect(prompt).to include("CRITERIOS DE EVALUACIÓN</th>")
+        expect(prompt).to include("SÍ</th>")
+        expect(prompt).to include("NO</th>")
+      end
+    end
+
+    context 'output format instructions' do
+      it 'instructs to return only HTML table' do
+        expect(prompt).to include("Devuelve solo una tabla HTML simple")
+        expect(prompt).to include("Genera ÚNICAMENTE la tabla HTML, sin texto adicional")
+      end
+
+      it 'instructs not to add text outside the table' do
+        expect(prompt).to include("No agregues texto fuera de la tabla")
+      end
+
+      it 'instructs to use pedagogical tone' do
+        expect(prompt).to include("Usa tono pedagógico, claro y operativo")
+      end
+
+      it 'instructs criteria to be aligned with syllabus indicators' do
+        expect(prompt).to include("alineados con los indicadores de logro del sílabo")
+      end
+
+      it 'instructs coherence with generated evaluation activities' do
+        expect(prompt).to include("coherentes con las actividades de evaluación ya generadas")
+      end
+
+      it 'instructs criteria to evaluate what was taught in the didactic sequence' do
+        expect(prompt).to include("evaluar lo que se enseñó en la secuencia didáctica")
+      end
+    end
+
+    context 'when didactic unit has no indicators' do
+      let(:didactic_unit_without_indicators) do
+        create(:didactic_unit,
+               curriculum_plan: curriculum_plan,
+               modular_certification: modular_certification,
+               name: "Unidad sin indicadores",
+               indicators: [])
+      end
+      let(:course_offering_without_indicators) do
+        create(:course_offering, didactic_unit: didactic_unit_without_indicators, academic_period: academic_period)
+      end
+      let(:teaching_assignment_without_indicators) do
+        create(:teaching_assignment, course_offering: course_offering_without_indicators, user: user)
+      end
+      let(:syllabus_without_indicators) do
+        create(:syllabus, teaching_assignment: teaching_assignment_without_indicators)
+      end
+      let(:prompts_without_indicators) { described_class.new(syllabus_without_indicators) }
+      let(:prompt_without_indicators) do
+        prompts_without_indicators.checklist(
+          syllabus_week,
+          didactic_sequence_content: nil,
+          evaluation_activities_content: nil
+        )
+      end
+
+      it 'includes fallback message for missing indicators' do
+        expect(prompt_without_indicators).to include("No hay indicadores de logro definidos para esta unidad didáctica")
+      end
+    end
+  end
 end
