@@ -145,3 +145,13 @@ end
     }
     titles[section_type.to_s] || section_type.to_s.titleize
   end
+
+  # Section-specific placeholders for the regenerate-with-AI modal textarea.
+  def section_regenerate_placeholder(section_type)
+    placeholders = {
+      "didactic_sequence" => "Ej: Que las actividades del momento INICIO sean más dinámicas; añade más tiempo al PROCESO; enfatiza la metacognición en el CIERRE...",
+      "evaluation_activities" => "Ej: Incluye una evaluación diagnóstica al INICIO; usa rúbrica en lugar de lista de cotejo; ajusta los porcentajes para dar más peso al producto final...",
+      "checklist" => "Ej: Agrega criterios para la defensa del producto; enfócate en criterios procedimentales; reduce a 6 criterios clave; usa verbos más específicos del área técnica..."
+    }
+    placeholders[section_type.to_s] || "Describe los ajustes que quieres aplicar al regenerar esta sección..."
+  end
