@@ -112,12 +112,13 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         expect(evaluation_activities.generated_at).to be_present
       end
 
-      it 'marks checklist section as completed with placeholder' do
+      it 'marks checklist section as completed with AI content' do
         service.generate
 
         checklist = learning_session.learning_session_sections.find_by(section_type: :checklist)
         expect(checklist.status).to eq('completed')
-        expect(checklist.content).to include("Contenido generado para checklist")
+        expect(checklist.content).to eq(mock_didactic_sequence_content)
+        expect(checklist.generated_at).to be_present
       end
 
       it 'updates status to completed at the end' do
@@ -202,8 +203,8 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
         service.generate
       end
 
-      it 'calls LLM client for didactic_sequence and evaluation_activities sections' do
-        expect(SyllabusServices::LlmClient).to receive(:ask).twice.and_return(mock_didactic_sequence_content)
+      it 'calls LLM client for didactic_sequence, evaluation_activities and checklist sections' do
+        expect(SyllabusServices::LlmClient).to receive(:ask).exactly(3).times.and_return(mock_didactic_sequence_content)
 
         service.generate
       end
@@ -391,13 +392,59 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
       end
     end
 
-    context 'regenerating placeholder sections' do
-      it 'completes checklist with placeholder content' do
-        service.regenerate_section(:checklist)
+    context 'regenerating checklist section' do
+      let(:mock_regenerated_checklist_content) do
+        '<table class="w-full"><thead><tr><th>CRITERIOS DE EVALUACIÓN</th><th>SÍ</th><th>NO</th></tr></thead><tbody><tr><td>Criterio regenerado</td><td></td><td></td></tr></tbody></table>'
+      end
 
+      before do
+        allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_regenerated_checklist_content)
+      end
+
+      it 'regenerates checklist content successfully' do
         section = learning_session.learning_session_sections.find_by(section_type: :checklist)
+        expect(section.content).to eq("Original content for checklist")
+
+        result = service.regenerate_section(:checklist)
+
+        section.reload
+        expect(result).to eq({ success: true })
         expect(section.status).to eq('completed')
-        expect(section.content).to include("Contenido generado para checklist")
+        expect(section.content).to eq(mock_regenerated_checklist_content)
+        expect(section.generated_at).to be_within(5.seconds).of(Time.current)
+      end
+
+      it 'passes previous_content to the prompt' do
+        section = learning_session.learning_session_sections.find_by(section_type: :checklist)
+        previous_content = section.content
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:checklist).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: nil,
+          previous_content: previous_content
+        ).and_return("final prompt")
+
+        service.regenerate_section(:checklist)
+      end
+
+      it 'includes user_context when provided' do
+        user_context = "Agrega criterios para el producto final"
+
+        prompts = instance_double(SyllabusServices::Prompts)
+        allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+        allow(prompts).to receive(:checklist).and_return("base prompt")
+
+        expect(prompts).to receive(:with_context).with(
+          "base prompt",
+          user_context: user_context,
+          previous_content: anything
+        ).and_return("final prompt")
+
+        service.regenerate_section(:checklist, user_context: user_context)
       end
     end
 
@@ -586,6 +633,123 @@ RSpec.describe LearningSessionGeneratorService, type: :service do
       allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_evaluation_content)
 
       described_class.new(learning_session).send(:generate_evaluation_activities)
+    end
+  end
+
+  describe '#generate_checklist (private)' do
+    let(:mock_checklist_content) do
+      '<table class="w-full border-collapse border border-neutral-300"><thead><tr><th>CRITERIOS DE EVALUACIÓN</th><th>SÍ</th><th>NO</th></tr></thead><tbody><tr><td>Identifica componentes</td><td></td><td></td></tr></tbody></table>'
+    end
+
+    before do
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:status)
+      allow_any_instance_of(LearningSessionServices::Broadcaster).to receive(:section_update)
+    end
+
+    it 'generates checklist content successfully' do
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_checklist_content)
+
+      result = service.send(:generate_checklist)
+
+      expect(result).to eq(mock_checklist_content)
+    end
+
+    it 'returns HTML table content from the LLM' do
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_checklist_content)
+
+      result = service.send(:generate_checklist)
+
+      expect(result).to include("<table")
+      expect(result).to include("CRITERIOS DE EVALUACIÓN")
+    end
+
+    it 'passes previous sections content to the prompt builder' do
+      didactic_section = learning_session.learning_session_sections.find_by(section_type: :didactic_sequence)
+      didactic_section.update!(status: :completed, content: "<table>DS content</table>")
+      activities_section = learning_session.learning_session_sections.find_by(section_type: :evaluation_activities)
+      activities_section.update!(status: :completed, content: "<table>EA content</table>")
+
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      expect(prompts).to receive(:checklist).with(
+        syllabus_week,
+        didactic_sequence_content: "<table>DS content</table>",
+        evaluation_activities_content: "<table>EA content</table>"
+      ).and_return("base prompt")
+      allow(prompts).to receive(:with_context).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_checklist_content)
+
+      described_class.new(learning_session).send(:generate_checklist)
+    end
+
+    it 'handles missing previous sections gracefully' do
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      expect(prompts).to receive(:checklist).with(
+        syllabus_week,
+        didactic_sequence_content: nil,
+        evaluation_activities_content: nil
+      ).and_return("base prompt")
+      allow(prompts).to receive(:with_context).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_checklist_content)
+
+      described_class.new(learning_session).send(:generate_checklist)
+    end
+
+    it 'includes user_context in the prompt when provided' do
+      user_context = "Incluye criterios para la evaluación del producto final"
+
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      allow(prompts).to receive(:checklist).and_return("base prompt")
+
+      expect(prompts).to receive(:with_context).with(
+        "base prompt",
+        user_context: user_context,
+        previous_content: nil
+      ).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_checklist_content)
+
+      described_class.new(learning_session).send(:generate_checklist, user_context: user_context)
+    end
+
+    it 'includes previous_content in the prompt for regeneration' do
+      previous_content = "<table>Lista de cotejo anterior</table>"
+
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      allow(prompts).to receive(:checklist).and_return("base prompt")
+
+      expect(prompts).to receive(:with_context).with(
+        "base prompt",
+        user_context: nil,
+        previous_content: previous_content
+      ).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_checklist_content)
+
+      described_class.new(learning_session).send(:generate_checklist, previous_content: previous_content)
+    end
+
+    it 'falls back to learning_session.user_context when no explicit context is passed' do
+      learning_session.update!(user_context: "Contexto guardado")
+
+      prompts = instance_double(SyllabusServices::Prompts)
+      allow(SyllabusServices::Prompts).to receive(:new).and_return(prompts)
+      allow(prompts).to receive(:checklist).and_return("base prompt")
+
+      expect(prompts).to receive(:with_context).with(
+        "base prompt",
+        user_context: "Contexto guardado",
+        previous_content: nil
+      ).and_return("final prompt")
+
+      allow(SyllabusServices::LlmClient).to receive(:ask).and_return(mock_checklist_content)
+
+      described_class.new(learning_session).send(:generate_checklist)
     end
   end
 end

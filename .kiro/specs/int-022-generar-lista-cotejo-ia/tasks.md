@@ -41,7 +41,7 @@
   - Renderizar partial `checklist_section` con parámetros section, week, learning_session
   - _Requirements: INT-022-12_
 
-- [ ] INT-022-BOLT-006: Escribir tests unitarios para SyllabusServices::Prompts#checklist
+- [X] INT-022-BOLT-006: Escribir tests unitarios para SyllabusServices::Prompts#checklist
 - [ ] 6.1 Test prompt incluye contexto del sílabo
   - Verificar que incluye learning_session, capacity_indicator, session_indicators
   - Verificar que incluye indicadores de logro de la unidad
@@ -57,7 +57,7 @@
   - Verificar que incluye instrucciones para criterios observables
   - _Requirements: INT-022-2, INT-022-6, INT-022-7_
 
-- [ ] INT-022-BOLT-007: Escribir tests unitarios para LearningSessionGeneratorService#generate_checklist
+- [X] INT-022-BOLT-007: Escribir tests unitarios para LearningSessionGeneratorService#generate_checklist
 - [ ] 7.1 Test generación exitosa de checklist
   - Mock de LlmClient.ask retornando tabla HTML
   - Verificar que retorna contenido HTML
