@@ -1,0 +1,73 @@
+<%#
+  Finalize Modal Partial
+  Shows confirmation dialog for finalizing the learning session
+  Only rendered when the session is draft and completed
+%>
+
+<div id="learning_session_finalize_modal">
+  <% if learning_session.review_draft? && learning_session.completed? %>
+    <%
+      academic_program = course.didactic_unit.curriculum_plan.academic_program
+      has_template = academic_program.syllabus_template.attached? || course.organization.syllabus_template.attached?
+    %>
+    <dialog id="finalize-learning-session-modal" class="bg-transparent p-0 max-w-lg w-full mx-auto my-auto backdrop:bg-black/50 open:flex open:items-center open:justify-center">
+      <div class="bg-white rounded-xl shadow-xl p-6 w-full">
+        <%# Modal Header %>
+        <div class="mb-4">
+          <h3 class="text-lg font-semibold text-neutral-900">Aprobar Sesión de Aprendizaje</h3>
+        </div>
+
+        <%# Modal Body %>
+        <div class="mb-6 space-y-3">
+          <p class="text-neutral-600 text-sm">Al aprobar esta sesión de aprendizaje:</p>
+
+          <ul class="list-disc list-inside space-y-2 text-sm text-neutral-600">
+            <li>No podrás editar ni regenerar el contenido</li>
+            <li>Se generará automáticamente un documento Word</li>
+            <li>La sesión quedará marcada como finalizada</li>
+          </ul>
+
+          <% unless has_template %>
+            <%# Error: No template configured %>
+            <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+              <div class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-red-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                </svg>
+                <p class="text-red-800 text-sm">No se encontró una plantilla de documento. Contacta al administrador.</p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <%# Modal Footer %>
+        <div class="flex justify-end gap-3">
+          <button type="button"
+                  onclick="document.getElementById('finalize-learning-session-modal').close()"
+                  class="<%= button_classes(variant: :ghost, size: :md) %>">
+            Cancelar
+          </button>
+          <% if has_template %>
+            <%= button_to finalize_app_course_week_learning_session_path(course, week),
+                method: :post,
+                class: button_classes(variant: :primary, size: :md) do %>
+              <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Aprobar sesión
+            <% end %>
+          <% else %>
+            <button type="button"
+                    disabled
+                    class="<%= button_classes(variant: :primary, size: :md) %> opacity-50 cursor-not-allowed">
+              <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Aprobar sesión
+            </button>
+          <% end %>
+        </div>
+      </div>
+    </dialog>
+  <% end %>
+</div>
